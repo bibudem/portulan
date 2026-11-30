@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="logo/png/portulan-banniere-accueil-transparente-sombre.png">
+  <img alt="Portulan : guidez vos notes, pilotez vos projets" src="logo/png/portulan-banniere-accueil-transparente.png">
+</picture>
+
 # Déclaration d'utilisation de l'intelligence artificielle générative
 
 ## Déclaration DDIA
