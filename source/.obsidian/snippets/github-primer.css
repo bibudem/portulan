@@ -1,0 +1,2131 @@
+/* --- Signifiants de Tasks en octicons (2026-10-13) ---------------------
+   Police minuscule qui ne contient que sept caractères : 📅 ✅ ⏳ ➕ ❌ 🛫,
+   et ⚠ depuis le 2026-10-14 (guides du Pilote RCS).
+   Elle les dessine avec les octicons de Primer (calendar, check-circle,
+   hourglass, plus-circle, x-circle, play, alert), en monochrome, dans la
+   couleur du texte. Placée en tête de --font-text-theme et limitée par
+   unicode-range : tout autre caractère passe à la police suivante.
+   Le texte des notes ne change pas — Tasks continue de lire ses émojis.
+   Octicons : MIT, GitHub Inc. */
+@font-face {
+  font-family: "Octicons Taches";
+  src: url(data:font/ttf;base64,AAEAAAAKAIAAAwAgT1MvMulTUCMAAAEoAAAAYGNtYXAlqe89AAABoAAAANRnbHlm9molkgAAAogAAAVCaGVhZDDf9/kAAACsAAAANmhoZWEHYQOpAAAA5AAAACRobXR4CIQA+QAAAYgAAAAYbG9jYQRYBe4AAAJ0AAAAFG1heHAADgBaAAABCAAAACBuYW1lMcEPJQAAB8wAAAB4cG9zdJ4cLO4AAAhEAAAAeQABAAAAAQAAcLlBWl8PPPUAAQPoAAAAAOb0UE0AAAAA5vVkUwA1/4EDrAL4AAAAAwACAAAAAAAAAAEAAANw/4gAAAPoADwANQOzAAEAAAAAAAAAAAAAAAAAAAADAAEAAAAJAFgABAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAwPoAZAABQAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgCAgAgAAAAAAAAAPz8/PwAAI/P//wNw/4gAAANwAHgAAAAAAAAAAAAAAAAAAAAgAAAD6AAAAAAAAAPoADwAPAA8ADwAPAA8AEUAAAADAAAAAwAAABwAAwABAAAAHAADAAoAAABkAAQASAAAAA4ACAACAAYj8yagJwUnTCeV/g///wAAI/MmoCcFJ0wnlf4P///cEdlo2P7YuthwAfIAAQAAAAAAAAAAAAAAAAAAAAwAAAAAAHAAAAAAAAAACAAAI/MAACPzAAAABAAAJqAAACagAAAACAAAJwUAACcFAAAAAwAAJ0wAACdMAAAABgAAJ5UAACeVAAAABQAA/g8AAP4PAAAAAQAB9MUAAfTFAAAAAgAB9usAAfbrAAAABwAAAAAAAABHAJ4BFgF4AfACQgKhAAMAc/+IA3UC+AAhACkAMQAAASIGFRUjIgYVERQWMyEyNjURNCYjIzU0JiMiBhUVITU0JgMhERQjISI1ATIVFSE1NDMBQREYRSg4OCgCQig4OChFGBERGP7tGYwCXQ79vg0CTw79ow0C+BgRRTgo/b4oODgoAkIoOEURGBgRRUURGP5k/owNDQJQDnx8DgADADz/iAOsAvgAFAApADwAABMxFB4CMzI+AjU0LgIjIg4CFzE0PgIzMh4CFRQOAiMiLgIlNjQnJiIHBycmBgcGFBcXFjI3PER5oFtboHlERHmgW1ugeURTN2KCSkqCYjg4YoJKSoJiNwI1CwwMIQzbUQwhDAwLbgwiDAFAW6B5RER5oFtboHlERHmgW0qCYjg4YoJKSoJiNzdigqkMIQwMC9pQDAEMCyIMbgwMAAACAKr/vwM+AsEAOQBXAAATIgYVFBYzMxUUFhcXFhUUBwcGBhUVIyIGFRQWMyEyNjU0JiMjNTQmJycmNTQ3NzY2NTUzMjY1NCYjBxUUBgcHBhUUFxcWFhUVITU0Njc3NjYmJycmJjU10xEYGBEqNzESBgYSMTcqERgYEQJCERgYESk4MRIGBhIxOCkRGBgRfCYhEyYmEiIm/rYmIhIaEREaEiImAsEYEREYRT5uJQ4EBwcEDiVuPkQZEREYGBERGUQ+biUOBAcHBA4lbj5FGBERGFJFKkwZDh0wMB0OGUwqREQqTBkOEzo6Ew4ZTCpFAAADADz/iAOsAvgAFAApAEkAAAExIg4CFRQeAjMyPgI1NC4CATE0PgIzMh4CFRQOAiMiLgIlNCYjIgYVFSMiBhUUFjMzFRQWMzI2NTUzMjY1NCYjIwH0W6B5RER5oFtboHlERHmg/kA3YoJKSoJiODhigkpKgmI3AY4YEREYihEYGBGKGBERGIoRGBgRigL4RHmgW1ugeUREeaBbW6B5RP5ISoJiODhigkpKgmI3N2KC/REYGBGKGBERGIoRGBgRihgRERgAAwA1/4EDrAL4ABcAKwBMAAATMQ4CFx4CFxY2Njc2NjQmJyYmIgYHEzEmJjQ2Nz4CFhcWFgcGBgcGJhMxJgYHBgYXFwcGFxYXFjc3FxY3Njc2Jyc3NicmJyYHB704Qg4UFFl/TEyajTdBQEBBQKGsoUA6NDQzMzSBioM1RjUYGIddXbtNDSEMCwELbW0SBwYXGBFsbBEYFwcGEm1tEgcGFxgRbAJ3N42aTEx/WRQUDkI4QKGsoUBBQEBB/cw0goqDNDU1AjIzQ7leXYoZGjIB6AsBCwwhDWxsERgXBwYSbW0SBwYXGBFsbBEYFwcGEm0AAwA8/4gDrAL4ABQAKQA4AAABMSIOAhUUHgIzMj4CNTQuAgExND4CMzIeAhUUDgIjIi4CJSYHBhURFBcWNzc2NTQnAfRboHlERHmgW1ugeUREeaD+QDdigkpKgmI4OGKCSkqCYjcBDAcHBwcHB+oHBwL4RHmgW1ugeUREeaBbW6B5RP5ISoJiODhigkpKgmI3N2KC4wQEBAj+5ggEBASNBAgIBAAEAEX/vwOjAvEAEwAiADAAPAAAAQEGFhcWFjMhMjY3NjYnASYmIgYXARYHBiMhIicmNwE2MzIXNCYjIgYVFRQWMzI2NRc0JiMiBhUUFjMyNgGf/rIMAQ0NLBkCnhksDQ0BDP6yDi00LVMBTwMEBAf9YgcEBAMBTwQICCEYEREYGBERGA4gFxcgIBcXIAK+/Y8XMhYWGRkWFjIXAnEaGRlA/Y4HBwYGBwcCcgfjERgYEYoRGBgRlxcgIBcXICAAAAAAAAQANgABAAAAAAABAA8AAAABAAAAAAACAAcADwADAAEECQABAB4AFgADAAEECQACAA4ANE9jdGljb25zIFRhY2hlc1JlZ3VsYXIATwBjAHQAaQBjAG8AbgBzACAAVABhAGMAaABlAHMAUgBlAGcAdQBsAGEAcgACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAkAAAECAQMBBAEFAQYBBwEIAQkEdnMxNghjYWxlbmRhcgxjaGVjay1jaXJjbGUJaG91cmdsYXNzC3BsdXMtY2lyY2xlCHgtY2lyY2xlBHBsYXkFYWxlcnQAAAA=) format("truetype");
+  unicode-range: U+1F4C5, U+2705, U+23F3, U+2795, U+274C, U+1F6EB, U+26A0, U+FE0F;
+}
+
+/* ==========================================================================
+   GitHub Primer — interface d'Obsidian calquée sur github.com (modes sombre et clair)
+   --------------------------------------------------------------------------
+   Se superpose au thème « GitHub Flavored Markdown » (tofrankie, v1.1.0).
+   Ce thème reproduit déjà le rendu des README avec la palette actuelle de
+   Primer dans les notes, mais garde l'ancienne palette pour l'interface
+   (texte #c9d1d9, bordures #30363d). Cet extrait aligne toute l'interface
+   sur github.com, en mode « Dark default ».
+   (Compatible aussi avec « GitHub Theme » de krios2146.)
+
+   Sources des valeurs (aucune couleur inventée) :
+   - @primer/primitives 11.10.0, dist/css/functional/themes/dark.css
+     https://github.com/primer/primitives
+   - github-markdown-css 5.9.0, github-markdown-dark.css (rendu des README)
+     https://github.com/sindresorhus/github-markdown-css
+   - @primer/octicons 19.40.0 (icônes des alertes GitHub)
+     https://github.com/primer/octicons
+   - Valeurs calculées relevées sur github.com le 2026-10-08 (police
+     Mona Sans VF, onglets soulignés #f78166, arborescence de fichiers,
+     étiquettes de sujets, compteurs, boutons).
+   - Variables CSS d'Obsidian : https://docs.obsidian.md/Reference/CSS+variables/
+
+   Mode sombre (« Dark default ») et mode clair (« Light default », 2026-11-28) :
+   les couleurs sont des jetons, définis une fois par mode
+   (body.theme-dark, body.theme-light), tirés de dark.css et light.css de
+   @primer/primitives 11.10.0, et de github-markdown-dark.css et
+   github-markdown-light.css 5.9.0 pour le code. Les règles servent aux deux
+   modes : body:is(.theme-dark, .theme-light), de même spécificité que
+   l'ancien body.theme-dark.
+   ========================================================================== */
+
+body.theme-dark {
+  /* Jetons de couleur, mode sombre : Dark default de Primer */
+  --gh-bgColor-default: #0d1117;
+  --gh-bgColor-muted: #151b23;
+  --gh-bgColor-inset: #010409;
+  --gh-bgColor-emphasis: #3d444d;
+  --gh-bgColor-neutral-muted: #656c7633;
+  --gh-bgColor-accent-muted: #388bfd1a;
+  --gh-bgColor-accent-emphasis: #1f6feb;
+  --gh-bgColor-success-emphasis: #238636;
+  --gh-bgColor-attention-muted: #bb800926;
+  --gh-fgColor-default: #f0f6fc;
+  --gh-fgColor-muted: #9198a1;
+  --gh-fgColor-disabled: #656c76;
+  --gh-fgColor-onEmphasis: #ffffff;
+  --gh-fgColor-accent: #4493f8;
+  --gh-control-transparent-bgColor-selected: #656c7633;   /* @primer/primitives 11.10.0, thème sombre */
+  --gh-fgColor-success: #3fb950;
+  --gh-fgColor-attention: #d29922;
+  --gh-fgColor-severe: #db6d28;
+  --gh-fgColor-danger: #f85149;
+  --gh-button-danger-fgColor-rest: #fa5e55;     /* Button « danger » (@primer/primitives 11.10.0) */
+  --gh-button-danger-bgColor-hover: #b62324;
+  --gh-button-danger-bgColor-active: #da3633;
+  --gh-fgColor-done: #ab7df8;
+  --gh-borderColor-default: #3d444d;
+  --gh-borderColor-muted: #3d444db3;
+  --gh-borderColor-emphasis: #656c76;
+  --gh-borderColor-translucent: #ffffff26;
+  --gh-control-bgColor-rest: #212830;
+  --gh-control-bgColor-hover: #262c36;
+  --gh-control-transparent-bgColor-hover: #656c7633;
+  --gh-control-transparent-bgColor-active: #656c7640;
+  --gh-control-checked-bgColor-hover: #2a7aef;
+  --gh-button-primary-bgColor-hover: #29903b;
+  --gh-sideNav-bgColor-selected: #212830;
+  --gh-underlineNav-borderColor-active: #f78166;
+  --gh-overlay-bgColor: #010409;
+  --gh-overlay-backdrop-bgColor: #21283066;
+  --gh-shadow-floating-small: 0 0 0 1px #3d444d, 0 6px 12px -3px #01040966, 0 6px 18px 0 #01040966;
+  --gh-codeMirror-selection-bgColor: #388bfd66;
+  --gh-bgColor-neutral-emphasis: #656c76;
+  --gh-bgColor-done-emphasis: #8957e5;
+  --gh-bgColor-attention-emphasis: #9e6a03;
+  --gh-borderColor-accent-emphasis: #1f6feb;
+  --gh-borderColor-success-emphasis: #238636;
+  --gh-borderColor-done-emphasis: #8957e5;
+  --gh-borderColor-attention-emphasis: #9e6a03;
+  --gh-borderColor-danger-emphasis: #da3633;
+  --gh-reactionButton-selected-bgColor-rest: #388bfd33;  /* survol des étiquettes : aucun jeton topicTag de survol */
+  --accent-h: 214;           /* #4493f8 en TSL */
+  --accent-s: 93%;
+  --accent-l: 62%;
+  --accent-h-theme: 214;
+  --accent-s-theme: 93%;
+  --accent-l-theme: 62%;
+  --color-cyan: #07ace4;     /* display-cyan-fgColor */
+  --color-pink: #e57bb2;     /* display-pink-fgColor */
+  --color-red-rgb: 248, 81, 73;
+  --color-orange-rgb: 219, 109, 40;
+  --color-yellow-rgb: 210, 153, 34;
+  --color-green-rgb: 63, 185, 80;
+  --color-cyan-rgb: 7, 172, 228;
+  --color-blue-rgb: 68, 147, 248;
+  --color-purple-rgb: 171, 125, 248;
+  --color-pink-rgb: 229, 123, 178;
+  --code-function: #d2a8ff;                  /* pl-en  */
+  --code-important: #ffa657;                 /* pl-v   */
+  --code-keyword: #ff7b72;                   /* pl-k   */
+  --code-operator: #ff7b72;                  /* pl-k   */
+  --code-property: #79c0ff;                  /* pl-c1  */
+  --code-string: #a5d6ff;                    /* pl-s   */
+  --code-tag: #7ee787;                       /* pl-ent */
+  --code-value: #79c0ff;                     /* pl-c1  */
+  --toggle-thumb-color: #262c36;   /* controlKnob-bgColor-rest */
+  --gh-controlTrack-bgColor-hover: #2a313c;
+}
+
+body.theme-light {
+  /* Jetons de couleur, mode clair : Light default de Primer (2026-11-28) */
+  --gh-bgColor-default: #ffffff;
+  --gh-bgColor-muted: #f6f8fa;
+  --gh-bgColor-inset: #f6f8fa;
+  --gh-bgColor-emphasis: #25292e;
+  --gh-bgColor-neutral-muted: #818b981f;
+  --gh-bgColor-accent-muted: #ddf4ff;
+  --gh-bgColor-accent-emphasis: #0969da;
+  --gh-bgColor-success-emphasis: #1f883d;
+  --gh-bgColor-attention-muted: #fff8c5;
+  --gh-fgColor-default: #1f2328;
+  --gh-fgColor-muted: #59636e;
+  --gh-fgColor-disabled: #818b98;
+  --gh-fgColor-onEmphasis: #ffffff;
+  --gh-fgColor-accent: #0969da;
+  --gh-control-transparent-bgColor-selected: #818b9826;
+  --gh-fgColor-success: #1a7f37;
+  --gh-fgColor-attention: #9a6700;
+  --gh-fgColor-severe: #bc4c00;
+  --gh-fgColor-danger: #d1242f;
+  --gh-button-danger-fgColor-rest: #d1242f;     /* Button « danger » (@primer/primitives 11.10.0) */
+  --gh-button-danger-bgColor-hover: #cf222e;
+  --gh-button-danger-bgColor-active: #a40e26;
+  --gh-fgColor-done: #8250df;
+  --gh-borderColor-default: #d1d9e0;
+  --gh-borderColor-muted: #d1d9e0b3;
+  --gh-borderColor-emphasis: #818b98;
+  --gh-borderColor-translucent: #1f232826;
+  --gh-control-bgColor-rest: #f6f8fa;
+  --gh-control-bgColor-hover: #eff2f5;
+  --gh-control-transparent-bgColor-hover: #818b981a;
+  --gh-control-transparent-bgColor-active: #818b9826;
+  --gh-control-checked-bgColor-hover: #0860ca;
+  --gh-button-primary-bgColor-hover: #1c8139;
+  --gh-sideNav-bgColor-selected: #ffffff;
+  --gh-underlineNav-borderColor-active: #fd8c73;
+  --gh-overlay-bgColor: #ffffff;
+  --gh-overlay-backdrop-bgColor: #c8d1da66;
+  --gh-shadow-floating-small: 0 0 0 1px #d1d9e040, 0 6px 12px -3px #25292e0a, 0 6px 18px 0 #25292e1f;
+  --gh-codeMirror-selection-bgColor: #54aeff66;
+  --gh-bgColor-neutral-emphasis: #59636e;
+  --gh-bgColor-done-emphasis: #8250df;
+  --gh-bgColor-attention-emphasis: #9a6700;
+  --gh-borderColor-accent-emphasis: #0969da;
+  --gh-borderColor-success-emphasis: #1a7f37;
+  --gh-borderColor-done-emphasis: #8250df;
+  --gh-borderColor-attention-emphasis: #9a6700;
+  --gh-borderColor-danger-emphasis: #cf222e;
+  --gh-reactionButton-selected-bgColor-rest: #ddf4ff;
+  --accent-h: 212;   /* #0969da en TSL */
+  --accent-s: 92%;
+  --accent-l: 45%;
+  --accent-h-theme: 212;
+  --accent-s-theme: 92%;
+  --accent-l-theme: 45%;
+  --color-cyan: #006a80;   /* display-cyan-fgColor */
+  --color-pink: #b12f79;   /* display-pink-fgColor */
+  --color-red-rgb: 209, 36, 47;   /* fgColor-danger #d1242f */
+  --color-orange-rgb: 188, 76, 0;   /* fgColor-severe #bc4c00 */
+  --color-yellow-rgb: 154, 103, 0;   /* fgColor-attention #9a6700 */
+  --color-green-rgb: 26, 127, 55;   /* fgColor-success #1a7f37 */
+  --color-cyan-rgb: 0, 106, 128;   /* display-cyan-fgColor #006a80 */
+  --color-blue-rgb: 9, 105, 218;   /* fgColor-accent #0969da */
+  --color-purple-rgb: 130, 80, 223;   /* fgColor-done #8250df */
+  --color-pink-rgb: 177, 47, 121;   /* display-pink-fgColor #b12f79 */
+  --code-function: #6639ba;   /* pl-en */
+  --code-important: #953800;   /* pl-v */
+  --code-keyword: #cf222e;   /* pl-k */
+  --code-operator: #cf222e;   /* pl-k */
+  --code-property: #0550ae;   /* pl-c1 */
+  --code-string: #0a3069;   /* pl-s */
+  --code-tag: #0550ae;   /* pl-ent */
+  --code-value: #0550ae;   /* pl-c1 */
+  --toggle-thumb-color: #ffffff;   /* controlKnob-bgColor-rest */
+  --gh-controlTrack-bgColor-hover: #e0e6eb;
+}
+
+body:is(.theme-dark, .theme-light) {
+  /* ------------------------------------------------------------------ *
+   * 1. Jetons Primer communs aux deux modes (les couleurs sont plus haut,
+   *    dans body.theme-dark et body.theme-light) — noms préfixés « gh- »
+   * ------------------------------------------------------------------ */
+  --gh-borderRadius-medium: 0.375rem;
+  /* Ajoutés le 2026-10-14 : plus aucune couleur codée en dur hors d'ici */
+  --gh-bgColor-open-emphasis: var(--gh-bgColor-success-emphasis);
+  --gh-focus-outline: 2px solid var(--gh-borderColor-accent-emphasis);  /* focus.outline */
+  --gh-focus-outline-offset: -2px;                                      /* focus.outline-offset */
+  --gh-radius-small: 3px;    /* borderRadius-small  (0.1875rem) */
+  --gh-radius-medium: 6px;   /* borderRadius-medium (0.375rem)  */
+  --gh-radius-large: 12px;   /* borderRadius-large  (0.75rem)   */
+
+  /* Piles de polices : fontStack-sansSerif et fontStack-monospace de Primer.
+     github.com charge Mona Sans VF en police Web; si elle n'est pas installée
+     sur le poste, macOS passe à SF Pro (-apple-system). */
+  --gh-font-sans: "Mona Sans VF", "Mona Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --gh-font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* ------------------------------------------------------------------ *
+   * 2. Typographie
+   * ------------------------------------------------------------------ */
+  --font-interface-theme: var(--gh-font-sans);
+  --font-text-theme: "Octicons Taches", var(--gh-font-sans);
+  --font-monospace-theme: var(--gh-font-mono);
+  --font-ui-smaller: 12px;   /* base-text-size-xs */
+  --font-ui-small: 14px;     /* base-text-size-sm : texte d'interface de GitHub */
+  --font-ui-medium: 16px;    /* base-text-size-md */
+  --font-ui-large: 20px;     /* base-text-size-lg */
+  --line-height-normal: 1.5;
+  --bold-modifier: 200;      /* 400 + 200 = 600, graisse de <strong> sur GitHub */
+  --p-spacing: 1rem;         /* marge sous les paragraphes des README */
+  --list-indent: 2em;
+  --list-marker-color: var(--gh-fgColor-default);
+
+  /* ------------------------------------------------------------------ *
+   * 3. Palette d'Obsidian → jetons Primer
+   * ------------------------------------------------------------------ */
+  --color-accent: var(--gh-fgColor-accent);
+  --color-accent-1: var(--gh-bgColor-accent-emphasis);
+  --color-accent-2: var(--gh-control-checked-bgColor-hover);
+
+  --color-red: var(--gh-fgColor-danger);
+  --color-orange: var(--gh-fgColor-severe);
+  --color-yellow: var(--gh-fgColor-attention);
+  --color-green: var(--gh-fgColor-success);
+  --color-blue: var(--gh-fgColor-accent);
+  --color-purple: var(--gh-fgColor-done);
+
+  /* Surfaces : le contenu et les barres latérales partagent le fond de page
+     de GitHub; l'en-tête (onglets, ruban, barre de titre) prend le fond
+     « inset », comme la barre d'onglets d'un dépôt sur github.com. */
+  --background-primary: var(--gh-bgColor-default);
+  --background-primary-alt: var(--gh-bgColor-muted);
+  --background-secondary: var(--gh-bgColor-default);
+  --background-secondary-alt: var(--gh-bgColor-inset);
+  --background-modifier-border: var(--gh-borderColor-default);
+  --background-modifier-border-hover: var(--gh-borderColor-emphasis);
+  --background-modifier-border-focus: var(--gh-bgColor-accent-emphasis);
+  --background-modifier-hover: var(--gh-control-transparent-bgColor-hover);
+  --background-modifier-active-hover: var(--gh-control-transparent-bgColor-active);
+  --background-modifier-form-field: var(--gh-bgColor-default);
+  --background-modifier-cover: var(--gh-overlay-backdrop-bgColor);
+  --background-modifier-message: var(--gh-bgColor-emphasis);
+  --background-modifier-error: var(--gh-fgColor-danger);
+  --background-modifier-success: var(--gh-fgColor-success);
+  --divider-color: var(--gh-borderColor-default);
+
+  --text-normal: var(--gh-fgColor-default);
+  --text-muted: var(--gh-fgColor-muted);
+  --text-faint: var(--gh-fgColor-disabled);
+  --text-on-accent: var(--gh-fgColor-onEmphasis);
+  --text-accent: var(--gh-fgColor-accent);
+  --text-accent-hover: var(--gh-fgColor-accent);
+  --text-error: var(--gh-fgColor-danger);
+  --text-success: var(--gh-fgColor-success);
+  --text-warning: var(--gh-fgColor-attention);
+  --text-selection: var(--gh-codeMirror-selection-bgColor);
+  --text-highlight-bg: var(--gh-bgColor-attention-muted);   /* <mark> */
+
+  --interactive-normal: var(--gh-control-bgColor-rest);
+  --interactive-hover: var(--gh-control-bgColor-hover);
+  --interactive-accent: var(--gh-bgColor-accent-emphasis);
+  --interactive-accent-hover: var(--gh-control-checked-bgColor-hover);
+
+  --icon-color: var(--gh-fgColor-muted);
+  --icon-color-hover: var(--gh-fgColor-default);
+  --icon-color-active: var(--gh-fgColor-default);
+  --icon-color-focused: var(--gh-fgColor-default);
+  --icon-opacity: 1;
+
+  --radius-s: var(--gh-radius-medium);
+  --radius-m: var(--gh-radius-medium);
+  --radius-l: var(--gh-radius-large);
+  --button-radius: var(--gh-radius-medium);
+  --input-radius: var(--gh-radius-medium);
+  --input-height: 32px;      /* control-medium-size */
+  --input-shadow: inset 0 0 0 1px var(--gh-borderColor-default);
+  --input-shadow-hover: inset 0 0 0 1px var(--gh-borderColor-default);
+  --input-font-weight: 500;
+  --color-btn-primary-bg: var(--gh-bgColor-success-emphasis);
+  --color-btn-primary-hover-bg: var(--gh-button-primary-bgColor-hover);
+
+  /* ------------------------------------------------------------------ *
+   * 4. Chrome de la fenêtre : en-tête, ruban, onglets, barre d'état
+   * ------------------------------------------------------------------ */
+  --titlebar-background: var(--gh-bgColor-inset);
+  --titlebar-background-focused: var(--gh-bgColor-inset);
+  --titlebar-text-color: var(--gh-fgColor-muted);
+  --titlebar-text-color-focused: var(--gh-fgColor-default);
+  --titlebar-border-width: 1px;
+  --titlebar-border-color: var(--gh-borderColor-muted);
+  --ribbon-background: var(--gh-bgColor-inset);
+  --ribbon-background-collapsed: var(--gh-bgColor-inset);
+
+  --tab-container-background: var(--gh-bgColor-inset);
+  --tab-background-active: transparent;
+  --tab-text-color: var(--gh-fgColor-muted);
+  --tab-text-color-active: var(--gh-fgColor-muted);
+  --tab-text-color-focused: var(--gh-fgColor-default);
+  --tab-text-color-focused-active: var(--gh-fgColor-default);
+  --tab-text-color-focused-highlighted: var(--gh-fgColor-default);
+  --tab-text-color-focused-active-current: var(--gh-fgColor-default);
+  --tab-font-size: 14px;
+  --tab-font-weight: 400;
+  --tab-divider-color: transparent;
+  --tab-outline-color: var(--gh-borderColor-muted);
+  --tab-outline-width: 1px;
+  --tab-curve: 0px;
+  --tab-radius: var(--gh-radius-medium);
+  --tab-radius-active: var(--gh-radius-medium);
+
+  --status-bar-background: var(--gh-bgColor-inset);
+  --status-bar-border-color: var(--gh-borderColor-default);
+  --status-bar-text-color: var(--gh-fgColor-muted);
+
+  /* ------------------------------------------------------------------ *
+   * 5. Arborescences (explorateur de fichiers, plan, signets, recherche)
+   *    TreeView de GitHub : 14 px, texte par défaut, icônes atténuées,
+   *    élément courant sur fond neutre avec barre d'accent.
+   * ------------------------------------------------------------------ */
+  --nav-item-size: 14px;
+  --nav-item-color: var(--gh-fgColor-default);
+  --nav-item-color-hover: var(--gh-fgColor-default);
+  --nav-item-color-active: var(--gh-fgColor-default);
+  --nav-item-color-selected: var(--gh-fgColor-default);
+  --nav-item-background-hover: var(--gh-control-transparent-bgColor-hover);
+  --nav-item-background-active: var(--gh-bgColor-neutral-muted);
+  --nav-item-background-selected: var(--gh-bgColor-neutral-muted);
+  --nav-item-weight-active: 400;
+  --nav-collapse-icon-color: var(--gh-fgColor-muted);
+  --nav-collapse-icon-color-collapsed: var(--gh-fgColor-muted);
+  --nav-heading-color: var(--gh-fgColor-default);
+  --nav-heading-weight: 600;
+  --indentation-guide-color: var(--gh-borderColor-muted);
+  --indentation-guide-color-active: var(--gh-borderColor-emphasis);
+
+  /* ------------------------------------------------------------------ *
+   * 6. Rendu Markdown façon README (github-markdown-css)
+   * ------------------------------------------------------------------ */
+  --heading-formatting: var(--gh-fgColor-disabled);
+  --h-color-theme: var(--gh-fgColor-default);
+  --h1-color-theme: var(--gh-fgColor-default);
+  --h2-color-theme: var(--gh-fgColor-default);
+  --h3-color-theme: var(--gh-fgColor-default);
+  --h4-color-theme: var(--gh-fgColor-default);
+  --h5-color-theme: var(--gh-fgColor-default);
+  --h6-color-theme: var(--gh-fgColor-muted);
+  --h1-color: var(--gh-fgColor-default);
+  --h2-color: var(--gh-fgColor-default);
+  --h3-color: var(--gh-fgColor-default);
+  --h4-color: var(--gh-fgColor-default);
+  --h5-color: var(--gh-fgColor-default);
+  --h6-color: var(--gh-fgColor-muted);
+  /* Titres à l'échelle de Primer (2026-11-27), la même que celle des fenêtres de Portulan, pour un
+     texte de 16 px : titre de la note et H1 Title medium (20 px), H2 Title small (16 px, avec son filet), H3 et H4
+     Body medium semi-gras (14 px), H5 et H6 Body small (12 px). Les tailles des README de GitHub (32, 24, 20 px) ont
+     été jugées trop grosses. Le texte suit le réglage « Taille de police » d'Obsidian. */
+  /* Titres (2026-11-27, choix C) : styles de Primer seulement
+     (@primer/primitives 11.10.0), jamais sous la taille du texte (16 px).
+     Titre de la note et H1 : Title medium (20 px, semi-gras, « Default page
+     title »); H2 : Subtitle (20 px, normal, « Page sections/sub headings »);
+     H3 à H6 : Title small (16 px, semi-gras). Filets sous H1 et H2, H6 en gris
+     comme github-markdown-css. Remplace l'échelle de github-markdown-css
+     (essai B, jugée trop grosse; 24 et 13,6 px absents de Primer). */
+  --h1-size: 1.25em;
+  --h2-size: 1.25em;
+  --h3-size: 1em;
+  --h4-size: 1em;
+  --h5-size: 1em;
+  --h6-size: 1em;
+  --h1-weight: 600;
+  --h2-weight: 400;
+  --h3-weight: 600;
+  --h4-weight: 600;
+  --h5-weight: 600;
+  --h6-weight: 600;
+  --h1-line-height: 1.25;
+  --h2-line-height: 1.25;
+  --h3-line-height: 1.25;
+  --h4-line-height: 1.25;
+  --h5-line-height: 1.25;
+  --h6-line-height: 1.25;
+  --inline-title-color: var(--gh-fgColor-default);
+  --inline-title-size: 1.25em;
+  --inline-title-weight: 600;
+  --inline-title-line-height: 1.25;
+  --inline-title-margin-bottom: 1rem;
+
+  /* Liens : bleu accent, soulignés au survol seulement (2026-11-27, choix A).
+     Comme github-markdown-css 5.9.0 : sa dernière règle
+     « .markdown-body a » met text-decoration: none, et a:hover souligne. */
+  --link-color: var(--gh-fgColor-accent);
+  --link-color-hover: var(--gh-fgColor-accent);
+  --link-decoration: none;
+  --link-decoration-hover: underline;
+  --link-external-color: var(--gh-fgColor-accent);
+  --link-external-color-hover: var(--gh-fgColor-accent);
+  --link-external-decoration: none;
+  --link-external-decoration-hover: underline;
+  --link-unresolved-color: var(--gh-fgColor-accent);
+
+  /* Code : fond neutre pour le code en ligne, bgColor-muted pour les blocs,
+     coloration « prettylights » de GitHub */
+  --code-background: var(--gh-bgColor-muted);
+  --inline-code-background: var(--gh-bgColor-neutral-muted);   /* variable du thème krios2146 */
+  --code-size: 85%;
+  --code-radius: var(--gh-radius-medium);
+  --code-normal: var(--gh-fgColor-default);
+  --code-comment: var(--gh-fgColor-muted);   /* pl-c   */
+  --code-punctuation: var(--gh-fgColor-default);
+
+  /* Citations */
+  --blockquote-border-thickness: 4px;        /* 0.25em à 16 px */
+  --blockquote-border-color: var(--gh-borderColor-default);
+  --blockquote-color: var(--gh-fgColor-muted);
+  --blockquote-font-style: normal;
+  --blockquote-background-color: transparent;
+
+  /* Tableaux : bordures pleines, une rangée sur deux en bgColor-muted */
+  --table-border-width: 1px;
+  --table-border-color: var(--gh-borderColor-default);
+  --table-header-background: var(--gh-bgColor-default);
+  --table-header-background-hover: var(--gh-bgColor-default);
+  --table-header-border-width: 1px;
+  --table-header-border-color: var(--gh-borderColor-default);
+  --table-header-weight: 600;
+  --table-header-color: var(--gh-fgColor-default);
+  --table-text-color: var(--gh-fgColor-default);
+  --table-row-alt-background: var(--gh-bgColor-muted);
+  --table-row-alt-background-hover: var(--gh-bgColor-muted);
+  --table-row-background-hover: var(--gh-bgColor-default);
+  --table-column-first-border-width: 1px;
+  --table-column-last-border-width: 1px;
+  --table-row-last-border-width: 1px;
+
+  /* Règle horizontale : barre de 0,25em */
+  --hr-color: var(--gh-borderColor-default);
+  --hr-thickness: 4px;
+
+  /* Cases à cocher (composant Checkbox de Primer) */
+  --checkbox-radius: var(--gh-radius-small);
+  --checkbox-color: var(--gh-bgColor-accent-emphasis);
+  --checkbox-color-hover: var(--gh-control-checked-bgColor-hover);
+  --checkbox-border-color: var(--gh-borderColor-emphasis);
+  --checkbox-border-color-hover: var(--gh-fgColor-muted);
+  --checkbox-marker-color: var(--gh-fgColor-onEmphasis);
+  /* GitHub ne barre pas les tâches terminées. Depuis le 2026-10-13, leur
+     texte passe en fgColor-muted : l'œil va d'abord à ce qui reste à faire. */
+  --checklist-done-decoration: none;
+  --checklist-done-color: var(--gh-fgColor-muted);
+
+  /* Étiquettes (#tag) : style « topic tag » de GitHub */
+  --tag-size: 0.75em;
+  --tag-weight: 600;
+  --tag-color: var(--gh-fgColor-accent);
+  --tag-color-hover: var(--gh-fgColor-accent);
+  --tag-background: var(--gh-bgColor-accent-muted);
+  --tag-background-hover: var(--gh-reactionButton-selected-bgColor-rest);
+  --tag-border-width: 0px;
+  --tag-decoration: none;
+  --tag-decoration-hover: none;
+  --tag-radius: 2em;
+  --tag-padding-x: 0.75em;
+  --tag-padding-y: 0.15em;
+
+  /* Fenêtres modales et superpositions (Overlay de Primer) */
+  --modal-background: var(--gh-overlay-bgColor);
+  --modal-border-color: var(--gh-borderColor-muted);
+  --modal-border-width: 1px;
+  --modal-radius: var(--gh-radius-medium);
+  --prompt-border-color: var(--gh-borderColor-muted);
+  --shadow-s: var(--gh-shadow-floating-small);
+  --shadow-l: var(--gh-shadow-floating-small);
+
+  /* Graphe */
+  --graph-node: var(--gh-fgColor-muted);
+  --graph-node-focused: var(--gh-fgColor-accent);
+  --graph-node-unresolved: var(--gh-fgColor-disabled);
+  --graph-node-tag: var(--gh-fgColor-success);
+  --graph-node-attachment: var(--gh-fgColor-attention);
+  --graph-line: var(--gh-borderColor-default);
+
+  /* ------------------------------------------------------------------ *
+   * 7. Encadrés (callouts) → alertes GitHub
+   *    Les couleurs d'Obsidian sont des triplets RVB.
+   * ------------------------------------------------------------------ */
+  --callout-default: 68, 147, 248;     /* NOTE      fgColor-accent    */
+  --callout-info: 68, 147, 248;
+  --callout-todo: 68, 147, 248;
+  --callout-summary: 68, 147, 248;
+  --callout-tip: 63, 185, 80;          /* TIP       fgColor-success   */
+  --callout-success: 63, 185, 80;
+  --callout-important: 171, 125, 248;  /* IMPORTANT fgColor-done      */
+  --callout-example: 171, 125, 248;
+  --callout-warning: 210, 153, 34;     /* WARNING   fgColor-attention */
+  --callout-question: 210, 153, 34;
+  --callout-error: 248, 81, 73;        /* CAUTION   fgColor-danger    */
+  --callout-fail: 248, 81, 73;
+  --callout-bug: 248, 81, 73;
+  --callout-quote: 145, 152, 161;      /* neutre    fgColor-muted     */
+
+  /* ------------------------------------------------------------------ *
+   * 8. Bases (variables de tableau d'Obsidian) → DataTable de Primer
+   *    Même grille que les tableaux des README : bordures de 1 px, en-têtes
+   *    en semi-gras, conteneur à coins de 6 px. Ajouté le 2026-10-14.
+   *    https://docs.obsidian.md/Reference/CSS+variables/Editor/Bases
+   * ------------------------------------------------------------------ */
+  --bases-embed-border-color: var(--gh-borderColor-default);
+  --bases-embed-border-radius: var(--gh-radius-medium);
+  --bases-table-container-border-width: 1px;
+  --bases-table-container-border-radius: var(--gh-radius-medium);
+  --bases-table-border-color: var(--gh-borderColor-default);
+  --bases-table-column-border-width: 1px;
+  --bases-table-row-border-width: 1px;
+  --bases-table-header-weight: 600;
+  --bases-table-header-color: var(--gh-fgColor-default);
+  --bases-table-header-background: var(--gh-bgColor-default);
+  --bases-table-header-background-hover: var(--gh-control-transparent-bgColor-hover);
+  --bases-table-row-background-hover: var(--gh-bgColor-muted);
+  --bases-table-text-size: 14px;   /* texte du DataTable de Primer */
+  --bases-table-cell-shadow-active: inset 0 0 0 2px var(--gh-borderColor-accent-emphasis);
+  --bases-table-header-icon-display: none;   /* le DataTable de Primer n'a pas d'icône d'en-tête */
+
+  /* ------------------------------------------------------------------ *
+   * 9. Propriétés, interrupteurs, aperçu au survol (2026-10-14)
+   *    Variables documentées par Obsidian :
+   *    https://docs.obsidian.md/Reference/CSS+variables/Editor/Properties
+   *    https://docs.obsidian.md/Reference/CSS+variables/Components/Toggle
+   *    https://docs.obsidian.md/Reference/CSS+variables/Components/Popover
+   * ------------------------------------------------------------------ */
+  /* Propriétés : Primer n'a pas de composant équivalent; on applique les
+     rôles des jetons. Libellés en texte secondaire, valeurs en texte par
+     défaut, séparateurs discrets, survol des contrôles transparents. */
+  --metadata-label-text-color: var(--gh-fgColor-muted);
+  --metadata-label-text-color-hover: var(--gh-fgColor-default);
+  --metadata-label-font-size: 14px;
+  --metadata-label-font-weight: 400;
+  --metadata-input-text-color: var(--gh-fgColor-default);
+  --metadata-input-font-size: 14px;
+  --metadata-divider-color: var(--gh-borderColor-muted);
+  --metadata-property-radius: var(--gh-radius-medium);
+  --metadata-property-radius-hover: var(--gh-radius-medium);
+  --metadata-property-radius-focus: var(--gh-radius-medium);
+  --metadata-property-background-hover: var(--gh-control-transparent-bgColor-hover);
+  --metadata-label-background-hover: var(--gh-control-transparent-bgColor-hover);
+  --metadata-input-background-hover: var(--gh-control-transparent-bgColor-hover);
+
+  /* Interrupteurs : forme du ToggleSwitch de Primer, taille small
+     (piste de 48 × 24 px, coins de 6 px, bouton de la moitié de la piste,
+     coins de 4 px, fond controlKnob-bgColor-rest). @primer/react,
+     ToggleSwitch.module.css. La piste activée prend déjà
+     --interactive-accent (#1f6feb, control-checked-bgColor-rest). */
+  --toggle-width: 48px;
+  --toggle-radius: var(--gh-radius-medium);
+  --toggle-border-width: 2px;
+  --toggle-thumb-width: 22px;
+  --toggle-thumb-height: 20px;
+  --toggle-thumb-radius: 4px;
+
+  /* Cadre de survol des blocs de requête en aperçu en direct : un filet
+     discret (borderColor-muted) plutôt que le cadre épais du thème */
+  --embed-block-shadow-hover: 0 0 0 1px var(--gh-borderColor-muted);
+  /* Aperçu au survol : largeur overlay-width-medium (30rem) */
+  --popover-width: 480px;
+}
+
+/* ==========================================================================
+   Règles ciblées (là où une variable ne suffit pas)
+   ========================================================================== */
+
+/* --- Onglets : UnderlineNav de GitHub ----------------------------------- */
+body:is(.theme-dark, .theme-light) .workspace-tab-header-container {
+  border-bottom: 1px solid var(--gh-borderColor-muted);
+}
+body:is(.theme-dark, .theme-light) .workspace-tab-header.is-active {
+  box-shadow: inset 0 -2px 0 0 var(--gh-underlineNav-borderColor-active);
+  border-radius: 0;
+}
+body:is(.theme-dark, .theme-light) .workspace-tab-header.is-active .workspace-tab-header-inner-title {
+  font-weight: 600;
+}
+body:is(.theme-dark, .theme-light) .workspace-tab-header.is-active::before,
+body:is(.theme-dark, .theme-light) .workspace-tab-header.is-active::after {
+  box-shadow: none;
+  background: transparent;
+}
+
+/* --- Ruban : séparé du contenu comme l'en-tête de GitHub --------------- */
+body:is(.theme-dark, .theme-light) .workspace-ribbon.mod-left {
+  border-right: 1px solid var(--gh-borderColor-muted);
+}
+/* Icônes du ruban de 20 px, ruban de 48 px (2026-11-28, à l'essai). Choix B essayé d'abord : 24 px, la grande
+   taille des octicons de Primer et la grille de dessin du pictogramme; jugé trop grand. Variable --ribbon-width et
+   sélecteur .side-dock-ribbon svg : fil « Left side ribbon and icons: change width and icon size » du forum
+   d'Obsidian. */
+/* Depuis le 2026-11-29 : ruban de 56 px, icônes de 24 px, pour l'icône Créer (pictogramme
+   et grand +). Plus d'espace autour de l'icône qu'au premier essai à 24 px. */
+body:is(.theme-dark, .theme-light) .side-dock-ribbon {
+  --ribbon-width: 56px;
+}
+body:is(.theme-dark, .theme-light) .side-dock-ribbon svg {
+  width: 24px;
+  height: 24px;
+}
+/* Barre du haut : icônes de 20 px, comme le ruban (2026-11-28) : onglets des barres latérales
+   (fichiers, recherche, signets, rétroliens…), boutons d'ouverture des barres, nouvel onglet et liste des onglets.
+   Les icônes des onglets de notes, à côté de leur titre, gardent leur taille. */
+body:is(.theme-dark, .theme-light) .workspace-split.mod-sidedock .workspace-tab-header-inner-icon svg,
+body:is(.theme-dark, .theme-light) .sidebar-toggle-button svg,
+body:is(.theme-dark, .theme-light) .workspace-tab-header-new-tab svg,
+body:is(.theme-dark, .theme-light) .workspace-tab-header-tab-list svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* --- Élément courant des arborescences : pastille d'accent ------------
+   Comme l'arbre des fichiers de GitHub (TreeView, @primer/react 38.47.0,
+   [aria-current=true]) : fond control-transparent-bgColor-selected et
+   pastille arrondie de 4 × 24 px en fgColor-accent, centrée, à 8 px à
+   gauche de l'élément (2026-11-27, choix A; remplace la barre droite
+   pleine hauteur, qui n'était pas la forme de Primer). */
+body:is(.theme-dark, .theme-light) .tree-item-self.is-active,
+body:is(.theme-dark, .theme-light) .nav-file-title.is-active {
+  position: relative;
+  background-color: var(--gh-control-transparent-bgColor-selected);
+}
+body:is(.theme-dark, .theme-light) .tree-item-self.is-active::after,
+body:is(.theme-dark, .theme-light) .nav-file-title.is-active::after,
+body:is(.theme-dark, .theme-light) .vertical-tab-nav-item.is-active::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 12px);
+  left: -8px;
+  width: 4px;
+  height: 24px;
+  background-color: var(--gh-fgColor-accent);
+  border-radius: var(--gh-borderRadius-medium);
+}
+
+/* --- Explorateur de fichiers : icônes de l'arborescence de GitHub -------
+   Octicons file-directory-fill, file-directory-open-fill et file, en gris
+   (treeViewItem-leadingVisual-iconColor-rest = fgColor-muted). */
+body:is(.theme-dark, .theme-light) .nav-folder-title-content::before,
+body:is(.theme-dark, .theme-light) .nav-file-title-content::before {
+  content: "";
+  display: inline-block;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-right: 8px;
+  vertical-align: text-bottom;
+  background-color: var(--gh-fgColor-muted);
+  -webkit-mask: var(--gh-tree-icon) no-repeat center / 16px 16px;
+  mask: var(--gh-tree-icon) no-repeat center / 16px 16px;
+}
+body:is(.theme-dark, .theme-light) .nav-folder.is-collapsed > .nav-folder-title .nav-folder-title-content {
+  --gh-tree-icon: url("data:image/svg+xml,%3Csvg fill=%22black%22 xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 viewBox=%220 0 16 16%22%3E%3Cpath d=%22M1.75 1A1.75 1.75 0 0 0 0 2.75v10.5C0 14.216.784 15 1.75 15h12.5A1.75 1.75 0 0 0 16 13.25v-8.5A1.75 1.75 0 0 0 14.25 3H7.5a.25.25 0 0 1-.2-.1l-.9-1.2C6.07 1.26 5.55 1 5 1H1.75Z%22/%3E%3C/svg%3E");
+}
+body:is(.theme-dark, .theme-light) .nav-folder:not(.is-collapsed) > .nav-folder-title .nav-folder-title-content {
+  --gh-tree-icon: url("data:image/svg+xml,%3Csvg fill=%22black%22 xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 viewBox=%220 0 16 16%22%3E%3Cpath d=%22M.513 1.513A1.75 1.75 0 0 1 1.75 1h3.5c.55 0 1.07.26 1.4.7l.9 1.2a.25.25 0 0 0 .2.1H13a1 1 0 0 1 1 1v.5H2.75a.75.75 0 0 0 0 1.5h11.978a1 1 0 0 1 .994 1.117L15 13.25A1.75 1.75 0 0 1 13.25 15H1.75A1.75 1.75 0 0 1 0 13.25V2.75c0-.464.184-.91.513-1.237Z%22/%3E%3C/svg%3E");
+}
+body:is(.theme-dark, .theme-light) .nav-file-title-content {
+  --gh-tree-icon: url("data:image/svg+xml,%3Csvg fill=%22black%22 xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 viewBox=%220 0 16 16%22%3E%3Cpath d=%22M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.062V4.25c0 .138.112.25.25.25h2.688l-.011-.013-2.914-2.914-.013-.011Z%22/%3E%3C/svg%3E");
+}
+
+/* --- Compteurs d'Obsidian (volet des étiquettes, recherche) : Counter --- */
+body:is(.theme-dark, .theme-light) .tree-item-flair:not(:empty) {
+  background-color: var(--gh-bgColor-neutral-muted);
+  color: var(--gh-fgColor-default);
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 0 6px;
+}
+
+/* --- Titres : filet sous H1 et H2 (lecture et aperçu en direct) -------- */
+/* Le titre de la note n'a plus de filet (2026-11-29) : l'encadré des propriétés le suit. */
+body:is(.theme-dark, .theme-light) .markdown-rendered h1,
+body:is(.theme-dark, .theme-light) .markdown-rendered h2 {
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--gh-borderColor-muted);
+}
+body:is(.theme-dark, .theme-light) .markdown-rendered h1,
+body:is(.theme-dark, .theme-light) .markdown-rendered h2,
+body:is(.theme-dark, .theme-light) .markdown-rendered h3,
+body:is(.theme-dark, .theme-light) .markdown-rendered h4,
+body:is(.theme-dark, .theme-light) .markdown-rendered h5,
+body:is(.theme-dark, .theme-light) .markdown-rendered h6 {
+  margin-bottom: 1rem;
+}
+body:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-1 {
+  padding-bottom: calc(var(--font-text-size) * 1.25 * 0.3);
+  border-bottom: 1px solid var(--gh-borderColor-muted);
+}
+body:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-2 {
+  padding-bottom: calc(var(--font-text-size) * 1.25 * 0.3);
+  border-bottom: 1px solid var(--gh-borderColor-muted);
+}
+
+/* --- Liens en mode lecture : soulignés au survol seulement (2026-11-28). Le thème GitHub Flavored Markdown
+   souligne toujours « .markdown-rendered a » et « .markdown-rendered .internal-link », sans passer par
+   --link-decoration (relevé dans son theme.css); le choix A (2026-11-27) ne s'appliquait donc qu'en
+   mode d'édition. Constaté dans l'accueil, ouvert en mode lecture. */
+body:is(.theme-dark, .theme-light) .markdown-rendered a:not(.tag),
+body:is(.theme-dark, .theme-light) .markdown-rendered .internal-link {
+  text-decoration: none;
+}
+body:is(.theme-dark, .theme-light) .markdown-rendered a:not(.tag):hover,
+body:is(.theme-dark, .theme-light) .markdown-rendered .internal-link:hover {
+  text-decoration: underline;
+}
+
+/* --- Liens : soulignement (au survol) décalé de 0,2rem, comme sur github.com */
+body:is(.theme-dark, .theme-light) .markdown-rendered a,
+body:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-hmd-internal-link,
+body:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-link,
+body:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-url {
+  text-underline-offset: 0.2rem;
+}
+
+/* --- Code en ligne : fond neutre, coins de 6 px -----------------------
+   En aperçu en direct, seul le fond change : Obsidian gère lui-même le
+   rembourrage des segments de code quand le curseur les découpe. */
+body:is(.theme-dark, .theme-light) .markdown-rendered :not(pre) > code {
+  background-color: var(--gh-bgColor-neutral-muted);
+  color: var(--gh-fgColor-default);
+  border-radius: var(--gh-radius-medium);
+  padding: 0.2em 0.4em;
+  font-size: 85%;
+}
+body:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-inline-code {
+  background-color: var(--gh-bgColor-neutral-muted);
+  color: var(--gh-fgColor-default);
+}
+
+/* --- Blocs de code ---------------------------------------------------- */
+body:is(.theme-dark, .theme-light) .markdown-rendered pre {
+  background-color: var(--gh-bgColor-muted);
+  border-radius: var(--gh-radius-medium);
+  padding: 1rem;
+  line-height: 1.45;
+}
+
+/* --- Tableaux : cellules de 6 × 13 px --------------------------------- */
+body:is(.theme-dark, .theme-light) .markdown-rendered table th,
+body:is(.theme-dark, .theme-light) .markdown-rendered table td {
+  padding: 6px 13px;
+}
+
+/* --- Touches de clavier (<kbd>) ---------------------------------------- */
+body:is(.theme-dark, .theme-light) .markdown-rendered kbd {
+  display: inline-block;
+  padding: 0.25rem;
+  font: 11px var(--gh-font-mono);
+  line-height: 10px;
+  color: var(--gh-fgColor-default);
+  vertical-align: middle;
+  background-color: var(--gh-bgColor-muted);
+  border: 1px solid var(--gh-borderColor-muted);
+  border-radius: var(--gh-radius-medium);
+  box-shadow: inset 0 -1px 0 var(--gh-borderColor-muted);
+}
+
+/* --- Surlignage (==texte==) ------------------------------------------- */
+body:is(.theme-dark, .theme-light) .markdown-rendered mark,
+body:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-highlight {
+  background-color: var(--gh-bgColor-attention-muted);
+  color: var(--gh-fgColor-default);
+}
+
+/* --- Encadrés → alertes GitHub ---------------------------------------- */
+body:is(.theme-dark, .theme-light) .callout {
+  --callout-radius: 0;
+  --callout-border-width: 0;
+  --callout-padding: 0.5rem 1rem;
+  --callout-title-padding: 0;
+  --callout-title-size: inherit;
+  --callout-title-weight: 500;
+  --callout-content-padding: 0;
+  --callout-blend-mode: normal;
+  --gh-alert-border: var(--gh-bgColor-accent-emphasis);
+  background-color: transparent;
+  border-left: 0.25em solid var(--gh-alert-border);
+  color: var(--gh-fgColor-default);
+}
+body:is(.theme-dark, .theme-light) .callout .callout-title {
+  display: flex;   /* icône et titre sur une ligne, comme les alertes de GitHub */
+  align-items: center;
+  gap: 0.5rem;
+  line-height: 1;
+}
+body:is(.theme-dark, .theme-light) .callout .callout-content {
+  color: var(--gh-fgColor-default);
+}
+body:is(.theme-dark, .theme-light) .callout .callout-content > :first-child {
+  margin-top: 1rem;
+}
+body:is(.theme-dark, .theme-light) .callout .callout-content p {
+  margin: 0 0 1rem;
+}
+body:is(.theme-dark, .theme-light) .callout .callout-content > :last-child {
+  margin-bottom: 0;
+}
+/* Le thème GitHub Flavored Markdown masque les icônes SVG des encadrés et
+   dessine, avec une police d'icônes, celles des 5 alertes de GitHub
+   seulement. On réaffiche les octicons de cet extrait pour tous les types. */
+body:is(.theme-dark, .theme-light) .markdown-rendered .callout .callout-icon::before {
+  content: none;
+}
+body:is(.theme-dark, .theme-light) .markdown-rendered .callout-icon > svg {
+  display: block;
+}
+body:is(.theme-dark, .theme-light) .callout-icon svg[viewBox="0 0 16 16"] {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+  stroke: none;
+}
+
+/* NOTE (note, info, todo, abstract) — octicon « info » */
+body:is(.theme-dark, .theme-light) .callout:is([data-callout="note"], [data-callout="info"], [data-callout="todo"], [data-callout="abstract"], [data-callout="summary"], [data-callout="tldr"]) {
+  --gh-alert-border: var(--gh-borderColor-accent-emphasis);
+  --callout-icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"/></svg>';
+}
+/* TIP (tip, hint, success) — octicon « light-bulb » */
+body:is(.theme-dark, .theme-light) .callout:is([data-callout="tip"], [data-callout="hint"], [data-callout="success"], [data-callout="check"], [data-callout="done"]) {
+  --gh-alert-border: var(--gh-borderColor-success-emphasis);
+  --callout-icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M8 1.5c-2.363 0-4 1.69-4 3.75 0 .984.424 1.625.984 2.304l.214.253c.223.264.47.556.673.848.284.411.537.896.621 1.49a.75.75 0 0 1-1.484.211c-.04-.282-.163-.547-.37-.847a8.456 8.456 0 0 0-.542-.68c-.084-.1-.173-.205-.268-.32C3.201 7.75 2.5 6.766 2.5 5.25 2.5 2.31 4.863 0 8 0s5.5 2.31 5.5 5.25c0 1.516-.701 2.5-1.328 3.259-.095.115-.184.22-.268.319-.207.245-.383.453-.541.681-.208.3-.33.565-.37.847a.751.751 0 0 1-1.485-.212c.084-.593.337-1.078.621-1.489.203-.292.45-.584.673-.848.075-.088.147-.173.213-.253.561-.679.985-1.32.985-2.304 0-2.06-1.637-3.75-4-3.75ZM5.75 12h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5ZM6 15.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Z"/></svg>';
+}
+/* IMPORTANT (important, example) — octicon « report » */
+body:is(.theme-dark, .theme-light) .callout:is([data-callout="important"], [data-callout="example"]) {
+  --gh-alert-border: var(--gh-borderColor-done-emphasis);
+  --callout-icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"/></svg>';
+}
+/* WARNING (warning, attention, question) — octicon « alert » */
+body:is(.theme-dark, .theme-light) .callout:is([data-callout="warning"], [data-callout="attention"], [data-callout="question"], [data-callout="help"], [data-callout="faq"]) {
+  --gh-alert-border: var(--gh-borderColor-attention-emphasis);
+  --callout-icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"/></svg>';
+}
+/* CAUTION (caution, danger, error, failure, bug) — octicon « stop »
+   Obsidian traite « caution » comme un alias de « warning »; GitHub en fait
+   une alerte rouge distincte. On suit GitHub. */
+body:is(.theme-dark, .theme-light) .callout:is([data-callout="caution"], [data-callout="danger"], [data-callout="error"], [data-callout="failure"], [data-callout="fail"], [data-callout="missing"], [data-callout="bug"]) {
+  --callout-color: 248, 81, 73;
+  --gh-alert-border: var(--gh-borderColor-danger-emphasis);
+  --callout-icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M4.47.22A.749.749 0 0 1 5 0h6c.199 0 .389.079.53.22l4.25 4.25c.141.14.22.331.22.53v6a.749.749 0 0 1-.22.53l-4.25 4.25A.749.749 0 0 1 11 16H5a.749.749 0 0 1-.53-.22L.22 11.53A.749.749 0 0 1 0 11V5c0-.199.079-.389.22-.53Zm.84 1.28L1.5 5.31v5.38l3.81 3.81h5.38l3.81-3.81V5.31L10.69 1.5ZM8 4a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 8 4Zm0 8a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"/></svg>';
+}
+/* Citation (quote, cite) : bordure neutre, comme un blockquote */
+body:is(.theme-dark, .theme-light) .callout:is([data-callout="quote"], [data-callout="cite"]) {
+  --gh-alert-border: var(--gh-borderColor-default);
+}
+
+/* --- Bouton principal (Button « primary » de Primer) -------------------
+   Les boutons ordinaires suivent déjà les variables --interactive-normal,
+   --interactive-hover, --input-shadow et --button-radius définies plus haut. */
+body:is(.theme-dark, .theme-light) button.mod-cta {
+  background-color: var(--gh-bgColor-success-emphasis);
+  color: var(--gh-fgColor-onEmphasis);
+  box-shadow: inset 0 0 0 1px var(--gh-borderColor-translucent);
+  font-weight: 500;
+}
+body:is(.theme-dark, .theme-light) button.mod-cta:hover {
+  background-color: var(--gh-button-primary-bgColor-hover);
+}
+
+/* --- Bouton d'action destructrice (Button « danger » de Primer, 2026-11-29, choix A) ---
+   Au repos : fond et contour d'un bouton ordinaire, texte rouge. Au survol : fond rouge, texte blanc.
+   Obsidian donne à son bouton Supprimer les classes mod-cta et mod-destructive (promptForDeletion, lu
+   dans 1.15.1) : cette règle, plus loin dans la feuille, passe devant le vert du bouton principal.
+   Les fenêtres de Portulan utilisent la même classe pour leurs actions destructrices. */
+body:is(.theme-dark, .theme-light) button.mod-destructive {
+  --text-color: var(--gh-button-danger-fgColor-rest);
+  background-color: var(--interactive-normal);
+  color: var(--gh-button-danger-fgColor-rest);
+  box-shadow: var(--input-shadow);
+  font-weight: 500;
+}
+body:is(.theme-dark, .theme-light) button.mod-destructive:hover {
+  --text-color: var(--gh-fgColor-onEmphasis);
+  background-color: var(--gh-button-danger-bgColor-hover);
+  color: var(--gh-fgColor-onEmphasis);
+  box-shadow: inset 0 0 0 1px var(--gh-borderColor-translucent);
+}
+body:is(.theme-dark, .theme-light) button.mod-destructive:active {
+  background-color: var(--gh-button-danger-bgColor-active);
+}
+/* --- Fenêtres d'Obsidian (2026-11-29) : comme celles de Portulan et la fenêtre de
+   confirmation de Primer (ConfirmationDialog, @primer/react 37.31.0) : titre en 1,25 rem semi-gras
+   (text-title-size-medium), texte et boutons en 0,875 rem (text-body-size-medium). Les Réglages et les
+   autres fenêtres à volets (mod-sidebar-layout) gardent leurs tailles. */
+body:is(.theme-dark, .theme-light) .modal:not(.mod-sidebar-layout) .modal-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+body:is(.theme-dark, .theme-light) .modal:not(.mod-sidebar-layout) :is(.modal-content, .modal-button-container) {
+  font-size: 0.875rem;
+}
+/* --- Titre d'un menu du ruban (2026-11-29) : titre de groupe de Primer (ActionList GroupHeading,
+   @primer/react 37.31.0 : text-body-size-small, semi-gras, fgColor-muted, interligne 18 px). */
+body:is(.theme-dark, .theme-light) .menu-item.is-label.portulan-menu-titre {
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 18px;
+  color: var(--text-muted);
+}
+/* Le titre commence au même endroit que les icônes des entrées, comme dans Primer (2026-11-29, choix A) :
+   Obsidian crée une place d'icône vide dans chaque entrée (menu-item-icon, lu dans 1.15.1). */
+body:is(.theme-dark, .theme-light) .menu-item.is-label.portulan-menu-titre .menu-item-icon {
+  display: none;
+}
+
+/* --- Entrées de menu : ActionList de Primer (2026-11-29, choix B) ---------------------------
+   @primer/react 37.31.0, variante inset : liste à 8 px du bord (base-size-8), entrée de 32 px de hauteur
+   (control-medium-paddingBlock 6 px + interligne 20 px), marge intérieure latérale de 8 px
+   (control-medium-paddingInline-condensed), coins de 6 px (borderRadius-medium). Tous les menus
+   d'Obsidian, ordinateur seulement : sur téléphone, Obsidian a ses propres marges. */
+body:is(.theme-dark, .theme-light):not(.is-mobile) .menu-scroll {
+  padding: 8px;
+}
+body:is(.theme-dark, .theme-light):not(.is-mobile) .menu-item {
+  padding: 6px 8px;
+  line-height: 20px;
+  border-radius: 6px;
+}
+body:is(.theme-dark, .theme-light):not(.is-mobile) .menu-item.is-label.portulan-menu-titre {
+  line-height: 18px;   /* titre de groupe : 6 px + 18 px, comme GroupHeadingWrap */
+}
+/* Paragraphe vide d'une fenêtre (2026-11-29) : la question retirée de la fenêtre de suppression. */
+body:is(.theme-dark, .theme-light) .modal-content p:empty {
+  display: none;
+}
+
+/* --- Menus, palette de commandes, suggestions (Overlay de Primer) ----- */
+body:is(.theme-dark, .theme-light) .menu,
+body:is(.theme-dark, .theme-light) .prompt,
+body:is(.theme-dark, .theme-light) .suggestion-container {
+  background-color: var(--gh-overlay-bgColor);
+  border-color: transparent;   /* le contour vient de shadow-floating-small (0 0 0 1px), comme sur GitHub */
+  border-radius: var(--gh-radius-medium);
+  box-shadow: var(--gh-shadow-floating-small);
+}
+body:is(.theme-dark, .theme-light) .suggestion-item.is-selected,
+body:is(.theme-dark, .theme-light) .menu-item.selected:not(.is-disabled):not(.is-label) {
+  background-color: var(--gh-control-transparent-bgColor-hover);
+}
+
+/* --- Aperçu au survol d'un lien : Overlay de Primer (2026-10-14) -------
+   overlay-bgColor, bordure borderColor-muted, coins overlay-borderRadius
+   (6 px), ombre shadow-floating-small. La classe .hover-popover n'est
+   pas documentée par Obsidian : si l'aperçu ne change pas, c'est elle. */
+body:is(.theme-dark, .theme-light) .popover.hover-popover {
+  background-color: var(--gh-overlay-bgColor);
+  border-color: transparent;   /* contour fourni par l'ombre */
+  border-radius: var(--gh-radius-medium);
+  box-shadow: var(--gh-shadow-floating-small);
+}
+
+/* --- Raccourcis affichés dans la palette : KeybindingHint de Primer -----
+   Valeurs du composant Chord de @primer/react 38.40.1 (variante normale) :
+   bordure 1 px borderColor-default, coins de 6 px, texte fgColor-muted en
+   12 px, fond transparent. Comme sur GitHub, l'indice accompagne l'action
+   qu'il déclenche, dans la liste de la palette de commandes. Même apparence
+   pour le raccourci affiché à droite des entrées du menu + de Portulan
+   (portulan-touche, 2026-11-21). */
+body:is(.theme-dark, .theme-light) .suggestion-hotkey,
+body:is(.theme-dark, .theme-light) .portulan-touche {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5ch;
+  min-width: 20px;
+  padding: 4px;
+  line-height: 10px;
+  font-family: var(--gh-font-sans);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--gh-fgColor-muted);
+  background: transparent;
+  border: 1px solid var(--gh-borderColor-default);
+  border-radius: var(--gh-radius-medium);
+  box-shadow: none;
+}
+
+/* --- Étiquettes d'état : StateLabel de Primer (taille small) ------------
+   Valeurs de @primer/react 38.40.1 : pastille arrondie, texte blanc en
+   semi-gras 12 px, fond selon le rôle de l'état (Color usage de Primer).
+   Produites par la formule etat_label de Portulan/Tableaux/Projets.base
+   (fonction html() de Bases) : <span class="gh-state gh-state-…">.
+   En cours = open · Terminé = done · En attente = queued
+   À débuter = draft · Abandonné = notplanned */
+body:is(.theme-dark, .theme-light) .gh-state {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  white-space: nowrap;
+  color: var(--gh-fgColor-onEmphasis);
+  background-color: var(--gh-bgColor-neutral-emphasis);
+}
+body:is(.theme-dark, .theme-light) .gh-state-open { background-color: var(--gh-bgColor-open-emphasis); }
+body:is(.theme-dark, .theme-light) .gh-state-done { background-color: var(--gh-bgColor-done-emphasis); }
+body:is(.theme-dark, .theme-light) .gh-state-queued { background-color: var(--gh-bgColor-attention-emphasis); }
+body:is(.theme-dark, .theme-light) .gh-state-draft,
+body:is(.theme-dark, .theme-light) .gh-state-notplanned { background-color: var(--gh-bgColor-neutral-emphasis); }
+
+/* Icônes des étiquettes d'état (2026-10-14) : celles du StateLabel de
+   @primer/react (StateLabel.tsx) — issueOpened → issue-opened,
+   pullQueued → git-merge-queue, issueClosed → issue-closed,
+   issueDraft → issue-draft, issueClosedNotPlanned → skip.
+   Taille small : icône de 1em, marge de 4 px (StateLabel.module.css).
+   Tracés : @primer/octicons, MIT, GitHub Inc. */
+body:is(.theme-dark, .theme-light) .gh-state::before {
+  content: "";
+  flex: none;
+  width: 1em;
+  height: 1em;
+  margin-right: 4px;
+  background-color: currentColor;
+  -webkit-mask: var(--gh-state-icon) no-repeat center / contain;
+  mask: var(--gh-state-icon) no-repeat center / contain;
+}
+body:is(.theme-dark, .theme-light) .gh-state-open { --gh-state-icon: url("data:image/svg+xml,%3Csvg fill=%22black%22 xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22 width=%2216%22 height=%2216%22%3E%3Cpath d=%22M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z%22%3E%3C/path%3E%3Cpath d=%22M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Z%22%3E%3C/path%3E%3C/svg%3E"); }  /* issue-opened */
+body:is(.theme-dark, .theme-light) .gh-state-queued { --gh-state-icon: url("data:image/svg+xml,%3Csvg fill=%22black%22 xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22 width=%2216%22 height=%2216%22%3E%3Cpath d=%22M3.75 4.5a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5ZM3 7.75a.75.75 0 0 1 1.5 0v2.878a2.251 2.251 0 1 1-1.5 0Zm.75 5.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm5-7.75a1.25 1.25 0 1 1-2.5 0 1.25 1.25 0 0 1 2.5 0Zm5.75 2.5a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-1.5 0a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z%22%3E%3C/path%3E%3C/svg%3E"); }  /* git-merge-queue */
+body:is(.theme-dark, .theme-light) .gh-state-done { --gh-state-icon: url("data:image/svg+xml,%3Csvg fill=%22black%22 xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22 width=%2216%22 height=%2216%22%3E%3Cpath d=%22M11.28 6.78a.75.75 0 0 0-1.06-1.06L7.25 8.69 5.78 7.22a.75.75 0 0 0-1.06 1.06l2 2a.75.75 0 0 0 1.06 0l3.5-3.5Z%22%3E%3C/path%3E%3Cpath d=%22M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0Zm-1.5 0a6.5 6.5 0 1 0-13 0 6.5 6.5 0 0 0 13 0Z%22%3E%3C/path%3E%3C/svg%3E"); }  /* issue-closed */
+body:is(.theme-dark, .theme-light) .gh-state-draft { --gh-state-icon: url("data:image/svg+xml,%3Csvg fill=%22black%22 xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22 width=%2216%22 height=%2216%22%3E%3Cpath d=%22M14.307 11.655a.75.75 0 0 1 .165 1.048 8.05 8.05 0 0 1-1.769 1.77.75.75 0 0 1-.883-1.214 6.552 6.552 0 0 0 1.44-1.439.75.75 0 0 1 1.047-.165Zm-2.652-9.962a.75.75 0 0 1 1.048-.165 8.05 8.05 0 0 1 1.77 1.769.75.75 0 0 1-1.214.883 6.552 6.552 0 0 0-1.439-1.44.75.75 0 0 1-.165-1.047ZM6.749.097a8.074 8.074 0 0 1 2.502 0 .75.75 0 1 1-.233 1.482 6.558 6.558 0 0 0-2.036 0A.751.751 0 0 1 6.749.097ZM.955 6.125a.75.75 0 0 1 .624.857 6.558 6.558 0 0 0 0 2.036.75.75 0 1 1-1.482.233 8.074 8.074 0 0 1 0-2.502.75.75 0 0 1 .858-.624Zm14.09 0a.75.75 0 0 1 .858.624c.13.829.13 1.673 0 2.502a.75.75 0 1 1-1.482-.233 6.558 6.558 0 0 0 0-2.036.75.75 0 0 1 .624-.857Zm-8.92 8.92a.75.75 0 0 1 .857-.624 6.558 6.558 0 0 0 2.036 0 .75.75 0 1 1 .233 1.482c-.829.13-1.673.13-2.502 0a.75.75 0 0 1-.624-.858Zm-4.432-3.39a.75.75 0 0 1 1.048.165 6.552 6.552 0 0 0 1.439 1.44.751.751 0 0 1-.883 1.212 8.05 8.05 0 0 1-1.77-1.769.75.75 0 0 1 .166-1.048Zm2.652-9.962A.75.75 0 0 1 4.18 2.74a6.556 6.556 0 0 0-1.44 1.44.751.751 0 0 1-1.212-.883 8.05 8.05 0 0 1 1.769-1.77.75.75 0 0 1 1.048.166Z%22%3E%3C/path%3E%3C/svg%3E"); }  /* issue-draft */
+body:is(.theme-dark, .theme-light) .gh-state-notplanned { --gh-state-icon: url("data:image/svg+xml,%3Csvg fill=%22black%22 xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22 width=%2216%22 height=%2216%22%3E%3Cpath d=%22M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Zm9.78-2.22-5.5 5.5a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734l5.5-5.5a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042Z%22%3E%3C/path%3E%3C/svg%3E"); }  /* skip */
+
+/* --- Résultats de Tasks : octicons au lieu des émojis -------------------
+   Tasks dessine ses boutons « modifier » (📝) et « reporter d'un jour » (⏩)
+   avec des émojis en ::after. Primer exclut les émojis de l'interface : on
+   garde les boutons, mais avec les octicons pencil et arrow-right, en gris
+   comme les boutons d'icône de GitHub. */
+body:is(.theme-dark, .theme-light) .tasks-edit::after,
+body:is(.theme-dark, .theme-light) .tasks-postpone::after {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  vertical-align: -2px;
+  background-color: var(--gh-fgColor-muted);
+  -webkit-mask: var(--gh-tasks-icon) no-repeat center / 14px 14px;
+  mask: var(--gh-tasks-icon) no-repeat center / 14px 14px;
+}
+body:is(.theme-dark, .theme-light) .tasks-edit:hover::after,
+body:is(.theme-dark, .theme-light) .tasks-postpone:hover::after {
+  background-color: var(--gh-fgColor-default);
+}
+body:is(.theme-dark, .theme-light) .tasks-edit {
+  --gh-tasks-icon: url("data:image/svg+xml,%3Csvg fill=%22black%22 xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 viewBox=%220 0 16 16%22%3E%3Cpath d=%22M11.013 1.427a1.75 1.75 0 0 1 2.474 0l1.086 1.086a1.75 1.75 0 0 1 0 2.474l-8.61 8.61c-.21.21-.47.364-.756.445l-3.251.93a.75.75 0 0 1-.927-.928l.929-3.25c.081-.286.235-.547.445-.758l8.61-8.61Zm.176 4.823L9.75 4.81l-6.286 6.287a.253.253 0 0 0-.064.108l-.558 1.953 1.953-.558a.253.253 0 0 0 .108-.064Zm1.238-3.763a.25.25 0 0 0-.354 0L10.811 3.75l1.439 1.44 1.263-1.263a.25.25 0 0 0 0-.354Z%22/%3E%3C/svg%3E");
+}
+body:is(.theme-dark, .theme-light) .tasks-postpone {
+  --gh-tasks-icon: url("data:image/svg+xml,%3Csvg fill=%22black%22 xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 viewBox=%220 0 16 16%22%3E%3Cpath d=%22M8.22 2.97a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042l2.97-2.97H3.75a.75.75 0 0 1 0-1.5h7.44L8.22 4.03a.75.75 0 0 1 0-1.06Z%22/%3E%3C/svg%3E");
+}
+
+/* --- Octicons des tâches en mode Lecture (2026-10-13) --------------------
+   Le thème impose sa propre pile de polices au mode Lecture et aux résultats
+   de requêtes (.markdown-rendered → --fontStack-sansSerif), sans passer par
+   --font-text-theme. On y remet la police des octicons en tête. */
+body:is(.theme-dark, .theme-light) .markdown-rendered {
+  font-family: "Octicons Taches", var(--gh-font-sans);
+}
+
+/* --- Tâches faites en gris (2026-10-13) ---------------------------------
+   Le thème GitHub Flavored Markdown force la couleur normale sur les tâches
+   cochées (ul > li.task-list-item[data-task='x'] et .HyperMD-task-line),
+   ce qui ignore --checklist-done-color. On reprend la main, en mode Lecture
+   comme en aperçu en direct. Les liens restent en bleu. */
+body:is(.theme-dark, .theme-light) ul > li.task-list-item[data-task='x'],
+body:is(.theme-dark, .theme-light) ul > li.task-list-item[data-task='X'],
+body:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .HyperMD-task-line[data-task='x'],
+body:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .HyperMD-task-line[data-task='X'] {
+  color: var(--gh-fgColor-muted);
+}
+
+/* --- Dates de Tasks : métadonnées discrètes (2026-10-13) --------------
+   En mode Lecture et dans les résultats de requêtes, Tasks enveloppe chaque
+   date dans une balise (task-due, task-done…). On les passe en
+   fgColor-muted et en 12 px pour que la description reste le texte
+   principal. Sans effet en aperçu en direct, où les dates sont du texte
+   d'éditeur. */
+body:is(.theme-dark, .theme-light) .task-list-item .task-due,
+body:is(.theme-dark, .theme-light) .task-list-item .task-done,
+body:is(.theme-dark, .theme-light) .task-list-item .task-scheduled,
+body:is(.theme-dark, .theme-light) .task-list-item .task-start,
+body:is(.theme-dark, .theme-light) .task-list-item .task-created,
+body:is(.theme-dark, .theme-light) .task-list-item .task-cancelled {
+  color: var(--gh-fgColor-muted);
+  font-size: 12px;
+  white-space: nowrap; /* une date ne se coupe jamais au trait d'union */
+}
+
+/* --- Focus clavier (2026-10-14) ----------------------------------------
+   Contour de Primer : 2 px en borderColor-accent-emphasis, décalé de -2 px
+   vers l'intérieur (focus.outline, focus.outline-offset de
+   @primer/primitives 11.10.0). Seulement au clavier (:focus-visible), et
+   seulement sur les contrôles : jamais sur l'éditeur ni sur les liens du
+   texte, où un contour intérieur couvrirait les lettres. */
+body:is(.theme-dark, .theme-light) :is(button, [role="button"], .clickable-icon, select, input[type="checkbox"], .vertical-tab-nav-item, .tree-item-self, .workspace-tab-header):focus-visible {
+  outline: var(--gh-focus-outline);
+  outline-offset: var(--gh-focus-outline-offset);
+}
+
+/* --- Infobulles (Tooltip de Primer) ----------------------------------- */
+body:is(.theme-dark, .theme-light) .tooltip {
+  background-color: var(--gh-bgColor-emphasis);
+  color: var(--gh-fgColor-onEmphasis);
+}
+
+/* --- Réglages : navigation latérale (sideNav) ------------------------- */
+body:is(.theme-dark, .theme-light) .vertical-tab-nav-item.is-active {
+  position: relative;   /* pastille d'accent : voir « Élément courant des arborescences » */
+  background-color: var(--gh-sideNav-bgColor-selected);
+  color: var(--gh-fgColor-default);
+}
+
+/* Tableaux Dataview : règles retirées le 2026-11-29, avec le module (aucun bloc Dataview dans Portulan). */
+
+/* Liens externes en mode d'édition (aperçu en direct), 2026-11-28 : Obsidian souligne le texte
+   d'un lien Markdown par « .markdown-source-view.mod-cm6 .cm-link .cm-underline », sans passer par
+   --link-external-decoration (relevé dans les outils de développement : forum d'Obsidian,
+   « CSS hyperlink customization: Can't disable text decoration »). Même règle qu'ailleurs :
+   souligné au survol seulement (choix A, 2026-11-27). */
+body:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-link .cm-underline {
+  text-decoration: none;
+}
+body:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-link .cm-underline:hover {
+  text-decoration: underline;
+}
+
+/* Bannière de l'accueil : toute la largeur de la note, logo au centre (2026-11-28). Obsidian
+   l'affichait plus étroite que la note, collée à gauche, même avec « |1280 ». La règle vise
+   seulement ces images, par l'attribut src que porte chaque image intégrée.
+   Deux bannières (2026-11-28) : encre claire en mode sombre, encre foncée en
+   mode clair. L'accueil intègre les deux; chaque mode cache celle de l'autre. Sans fond depuis le
+   2026-11-28 au soir : la bannière prend le fond de la note, en mode clair comme sombre. En SVG (2026-11-28) :
+   nettes à toute largeur, la version PNG de 1280 px était floue en plein écran. */
+body .internal-embed.image-embed:is([src="portulan-banniere.svg"], [src="portulan-banniere-clair.svg"]) {
+  display: block;
+  width: 100%;
+}
+body .internal-embed.image-embed:is([src="portulan-banniere.svg"], [src="portulan-banniere-clair.svg"]) img {
+  width: 100%;
+  height: auto;
+}
+body.theme-light .internal-embed.image-embed[src="portulan-banniere.svg"],
+body.theme-dark .internal-embed.image-embed[src="portulan-banniere-clair.svg"] {
+  display: none;
+}
+
+/* --- Correctifs relevés sur les captures d'Obsidian (2026-10-14) -------
+   1. Dates : Obsidian affiche les champs de date (propriétés, cellules de
+      Bases) en police à chasse fixe. GitHub écrit les dates dans la police
+      du texte; on garde des chiffres de largeur égale pour l'alignement.
+   2. Liens des tableaux Bases : sans soulignement, soulignés au survol,
+      comme dans le DataTable de Primer. */
+body:is(.theme-dark, .theme-light) input[type="date"],
+body:is(.theme-dark, .theme-light) input[type="datetime-local"] {
+  font-family: var(--gh-font-sans);
+  font-variant-numeric: tabular-nums;
+}
+body:is(.theme-dark, .theme-light) .bases-view a,
+body:is(.theme-dark, .theme-light) .bases-view .internal-link {
+  text-decoration: none;
+}
+body:is(.theme-dark, .theme-light) .bases-view a:hover,
+body:is(.theme-dark, .theme-light) .bases-view .internal-link:hover {
+  text-decoration: underline;
+}
+
+/* --- Interrupteurs : piste du ToggleSwitch de Primer (2026-10-14) ------
+   Classe .checkbox-container relevée dans la fenêtre des Réglages
+   d'Obsidian 1.14.4. Piste désactivée : controlTrack-bgColor-rest
+   (#010409), bordure controlTrack-borderColor-rest, survol
+   controlTrack-bgColor-hover. Bouton : bordure controlKnob-borderColor-rest.
+   L'état activé garde --interactive-accent (control-checked-bgColor-rest).
+   Source : @primer/react, ToggleSwitch.module.css. */
+body:is(.theme-dark, .theme-light) .checkbox-container:not(.is-enabled) {
+  background-color: var(--gh-bgColor-inset);                  /* controlTrack-bgColor-rest (#010409) */
+  box-shadow: inset 0 0 0 1px var(--gh-borderColor-default);  /* controlTrack-borderColor-rest */
+}
+body:is(.theme-dark, .theme-light) .checkbox-container:not(.is-enabled):hover {
+  background-color: var(--gh-controlTrack-bgColor-hover);    /* controlTrack-bgColor-hover */
+}
+body:is(.theme-dark, .theme-light) .checkbox-container::after {
+  box-shadow: 0 0 0 1px var(--gh-borderColor-default);        /* controlKnob-borderColor-rest */
+}
+body:is(.theme-dark, .theme-light) .checkbox-container.is-enabled::after {
+  box-shadow: 0 0 0 1px var(--gh-bgColor-accent-emphasis);    /* controlKnob-borderColor-checked */
+}
+
+/* --- Résultats de Tasks : rappels, échéances, listes vides (2026-10-14)
+   Classes et attributs documentés par Tasks (Advanced/Styling).
+   1. Lien de rappel vers la note : variante « muted » du Link de Primer
+      (fgColor-muted, sans soulignement, accent au survol).
+   2. Échéance des tâches ouvertes : rôle danger si dépassée, attention si
+      c'est aujourd'hui (rôles de couleur de Primer). Les tâches faites et
+      les autres dates restent en fgColor-muted.
+   3. Requête sans résultat : un court message plutôt qu'une rubrique vide
+      (patron Empty states de Primer). Sans effet si Tasks ne laisse pas de
+      liste vide dans la page. */
+body:is(.theme-dark, .theme-light) .tasks-backlink a.internal-link {
+  color: var(--gh-fgColor-muted);
+  text-decoration: none;
+}
+body:is(.theme-dark, .theme-light) .tasks-backlink a.internal-link:hover {
+  color: var(--gh-fgColor-accent);
+}
+/* Le lien de rappel et ses parenthèses suivent la taille des dates
+   (2026-10-21) : toute la ligne de métadonnées en 12 px, fgColor-muted,
+   comme sous le titre d'une issue sur GitHub. */
+body:is(.theme-dark, .theme-light) .tasks-backlink {
+  color: var(--gh-fgColor-muted);
+  font-size: 12px;
+}
+body:is(.theme-dark, .theme-light) .task-list-item:is([data-task-status-type="TODO"], [data-task-status-type="IN_PROGRESS"]) .task-due[data-task-due^="past-"] {
+  color: var(--gh-fgColor-danger);
+}
+body:is(.theme-dark, .theme-light) .task-list-item:is([data-task-status-type="TODO"], [data-task-status-type="IN_PROGRESS"]) .task-due[data-task-due="today"] {
+  color: var(--gh-fgColor-attention);
+}
+body:is(.theme-dark, .theme-light) .block-language-tasks ul.plugin-tasks-query-result:empty::before {
+  content: "Aucune tâche";
+  color: var(--gh-fgColor-muted);
+}
+
+/* --- Fil d'Ariane de l'en-tête de note ---------------------------------
+   Relevé sur github.com (vue d'un fichier) : dossiers en lien bleu
+   semi-gras, « / » en gris, nom du fichier en semi-gras. */
+body:is(.theme-dark, .theme-light) .view-header-breadcrumb {
+  color: var(--gh-fgColor-accent);
+  font-weight: 600;
+}
+body:is(.theme-dark, .theme-light) .view-header-breadcrumb:hover {
+  color: var(--gh-fgColor-accent);
+  text-decoration: underline;
+}
+body:is(.theme-dark, .theme-light) .view-header-breadcrumb-separator {
+  color: var(--gh-fgColor-muted);
+  font-weight: 400;
+}
+body:is(.theme-dark, .theme-light) .view-header-title {
+  color: var(--gh-fgColor-default);
+  font-weight: 600;
+}
+
+/* --- Intertitres en minuscules : repères de position ------------------
+   Sans majuscule initiale, les intertitres se démarquent moins du texte.
+   On reprend l'espace au-dessus des titres de github.com (margin-top:
+   1.5rem; source : github-markdown-css) et on l'applique aussi à l'aperçu
+   en direct pour les niveaux 4 à 6, dont la taille égale ou précède celle
+   du texte courant. Aucune transformation de casse : les noms propres et
+   les sigles restent tels qu'écrits. */
+body:is(.theme-dark, .theme-light) .markdown-rendered h1,
+body:is(.theme-dark, .theme-light) .markdown-rendered h2,
+body:is(.theme-dark, .theme-light) .markdown-rendered h3,
+body:is(.theme-dark, .theme-light) .markdown-rendered h4,
+body:is(.theme-dark, .theme-light) .markdown-rendered h5,
+body:is(.theme-dark, .theme-light) .markdown-rendered h6 {
+  margin-top: 1.5rem;
+}
+body:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-4,
+body:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-5,
+body:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-6 {
+  padding-top: 0.75rem;
+}
+
+/* Portulan (2026-11-06) : propriétés sur deux colonnes, regroupées verticalement. Colonne de gauche :
+   le projet (dates, type, état, échéance); colonne de droite : le classement, les personnes et le partage,
+   à partir de « volet » (projet) ou de « gestionnaire » (rencontre en duo). L'ordre des propriétés est tenu
+   par le script de Portulan. Zone étroite : une seule colonne. Depuis le 2026-11-29, la largeur est celle des
+   propriétés (requête de conteneur) et non plus celle de la fenêtre (@media) : dans un panneau latéral, deux colonnes
+   ne laissaient aucune place aux valeurs (« Raccourcis clavier », ouverte à droite). 600 px : deux colonnes de 288 px,
+   libellé de 7 rem compris. */
+.metadata-container {
+  container-type: inline-size;
+}
+@container (min-width: 600px) {
+  .metadata-properties {
+    display: block;
+    column-count: 2;
+    column-gap: 24px;
+  }
+  .metadata-property {
+    break-inside: avoid;
+  }
+  .metadata-property[data-property-key="volet"],
+  .metadata-property[data-property-key="gestionnaire"] {
+    break-before: column;
+  }
+  /* Participants (2026-11-30) : la
+     dernière propriété affichée, sur toute la largeur. L'ordre des propriétés la place en dernier (Script.md, modèles). */
+  .metadata-property[data-property-key="participants"] {
+    column-span: all;
+  }
+}
+
+/* Documents et code du projet : une ligne, raccourcie d'une ellipse (Primer, Truncate); le texte complet
+   s'affiche quand on clique dans la valeur (2026-11-06). */
+.metadata-property[data-property-key="documents"] .metadata-property-value:not(:focus-within),
+.metadata-property[data-property-key="code"] .metadata-property-value:not(:focus-within),
+.metadata-property[data-property-key="taches"] .metadata-property-value:not(:focus-within),
+.metadata-property[data-property-key="documents"] .metadata-property-value:not(:focus-within) *,
+.metadata-property[data-property-key="code"] .metadata-property-value:not(:focus-within) *,
+.metadata-property[data-property-key="taches"] .metadata-property-value:not(:focus-within) *,
+.metadata-property[data-property-key="teams"] .metadata-property-value:not(:focus-within),
+.metadata-property[data-property-key="teams"] .metadata-property-value:not(:focus-within) * {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Courriel d'une fiche de contact (2026-11-27) : affiché au complet, sur deux lignes au besoin, plutôt que coupé
+   au bord de sa colonne. Le lien Teams, lui, est raccourci d'une ellipse (règle ci-dessus). */
+.metadata-property[data-property-key="courriel"] .metadata-property-value,
+.metadata-property[data-property-key="courriel"] .metadata-property-value * {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+/* Propriétés sans icône de type (2026-11-06) : la valeur montre déjà le type, et une icône sert à
+   compléter un texte, non à le répéter (Primer, Octicons usage guidelines). L'icône de lien d'une date
+   (vers le journal quotidien) est retirée aussi. Le type et le nom se changent dans le volet « Propriétés »
+   d'Obsidian (toutes les propriétés du coffre). */
+.metadata-property-key .metadata-property-icon,
+.metadata-property-value .clickable-icon {
+  display: none;
+}
+
+/* Libellés lisibles (2026-11-06, à l'essai) : les clés restent sans accents et en minuscules
+   (décision du 2026-11-06); le panneau affiche par-dessus un libellé en français, comme GitHub.
+   La clé réelle reste dans un champ transparent, cliquable : au clic, elle réapparaît pour être modifiée.
+   Une clé absente de la liste s'affiche telle quelle. */
+.metadata-property[data-property-key="creation"] .metadata-property-key,
+.metadata-property[data-property-key="maj"] .metadata-property-key,
+.metadata-property[data-property-key="date"] .metadata-property-key,
+.metadata-property[data-property-key="type"] .metadata-property-key,
+.metadata-property[data-property-key="tags"] .metadata-property-key,
+.metadata-property[data-property-key="dossier"] .metadata-property-key,
+.metadata-property[data-property-key="objectif"] .metadata-property-key,
+.metadata-property[data-property-key="etat"] .metadata-property-key,
+.metadata-property[data-property-key="priorite"] .metadata-property-key,
+.metadata-property[data-property-key="echeance"] .metadata-property-key,
+.metadata-property[data-property-key="commentaire"] .metadata-property-key,
+.metadata-property[data-property-key="client"] .metadata-property-key,
+.metadata-property[data-property-key="role"] .metadata-property-key,
+.metadata-property[data-property-key="organisation"] .metadata-property-key,
+.metadata-property[data-property-key="teams"] .metadata-property-key,
+.metadata-property[data-property-key="volet"] .metadata-property-key,
+.metadata-property[data-property-key="secteur"] .metadata-property-key,
+.metadata-property[data-property-key="documents"] .metadata-property-key,
+.metadata-property[data-property-key="code"] .metadata-property-key,
+.metadata-property[data-property-key="taches"] .metadata-property-key,
+.metadata-property[data-property-key="lien"] .metadata-property-key,
+.metadata-property[data-property-key="stats_rcs"] .metadata-property-key,
+.metadata-property[data-property-key="metadonnees_partagees"] .metadata-property-key,
+.metadata-property[data-property-key="responsable"] .metadata-property-key,
+.metadata-property[data-property-key="collaborateurs_rcs"] .metadata-property-key,
+.metadata-property[data-property-key="demandeur"] .metadata-property-key,
+.metadata-property[data-property-key="participants"] .metadata-property-key,
+.metadata-property[data-property-key="mois"] .metadata-property-key,
+.metadata-property[data-property-key="gestionnaire"] .metadata-property-key,
+.metadata-property[data-property-key="equipe_interne"] .metadata-property-key,
+.metadata-property[data-property-key="hors_rotation"] .metadata-property-key,
+.metadata-property[data-property-key="projet"] .metadata-property-key,
+.metadata-property[data-property-key="provenance"] .metadata-property-key,
+.metadata-property[data-property-key="evaluation"] .metadata-property-key,
+.metadata-property[data-property-key="consulte"] .metadata-property-key,
+.metadata-property[data-property-key="poste"] .metadata-property-key,
+.metadata-property[data-property-key="unite"] .metadata-property-key,
+.metadata-property[data-property-key="telephone"] .metadata-property-key,
+.metadata-property[data-property-key="courriel"] .metadata-property-key,
+.metadata-property[data-property-key="organisateur"] .metadata-property-key,
+.metadata-property[data-property-key="formateur"] .metadata-property-key,
+.metadata-property[data-property-key="seance"] .metadata-property-key,
+.metadata-property[data-property-key="categorie"] .metadata-property-key,
+.metadata-property[data-property-key="relance"] .metadata-property-key,
+.metadata-property[data-property-key="auteur"] .metadata-property-key {
+  position: relative;
+}
+.metadata-property[data-property-key="creation"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="maj"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="date"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="type"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="tags"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="dossier"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="objectif"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="etat"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="priorite"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="echeance"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="commentaire"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="client"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="role"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="organisation"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="teams"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="volet"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="secteur"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="documents"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="code"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="taches"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="lien"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="stats_rcs"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="metadonnees_partagees"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="responsable"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="collaborateurs_rcs"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="demandeur"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="participants"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="mois"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="gestionnaire"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="equipe_interne"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="hors_rotation"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="projet"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="provenance"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="evaluation"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="consulte"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="poste"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="unite"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="telephone"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="courriel"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="organisateur"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="formateur"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="seance"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="categorie"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="relance"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="auteur"] .metadata-property-key:not(:focus-within) .metadata-property-key-input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.metadata-property[data-property-key="creation"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="maj"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="date"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="type"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="tags"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="dossier"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="objectif"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="etat"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="priorite"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="echeance"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="commentaire"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="client"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="role"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="organisation"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="teams"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="volet"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="secteur"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="documents"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="code"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="taches"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="lien"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="stats_rcs"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="metadonnees_partagees"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="responsable"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="collaborateurs_rcs"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="demandeur"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="participants"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="mois"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="gestionnaire"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="equipe_interne"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="hors_rotation"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="projet"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="provenance"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="evaluation"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="consulte"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="poste"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="unite"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="telephone"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="courriel"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="organisateur"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="formateur"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="seance"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="categorie"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="relance"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="auteur"] .metadata-property-key:not(:focus-within)::after {
+  display: block;
+  padding: 0 var(--size-4-1);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--metadata-label-text-color, var(--text-muted));
+  font-size: var(--metadata-label-font-size, inherit);
+  /* Même hauteur de ligne que la valeur : le libellé s'aligne sur sa première ligne. */
+  line-height: var(--input-height, 30px);
+  pointer-events: none;
+}
+.metadata-property-key:focus-within::after {
+  display: none !important;
+}
+.metadata-property[data-property-key="creation"] .metadata-property-key::after { content: "Création"; }
+.metadata-property[data-property-key="maj"] .metadata-property-key::after { content: "Mise à jour"; }
+.metadata-property[data-property-key="date"] .metadata-property-key::after { content: "Date"; }
+.metadata-property[data-property-key="type"] .metadata-property-key::after { content: "Type"; }
+.metadata-property[data-property-key="tags"] .metadata-property-key::after { content: "Étiquettes"; }
+.metadata-property[data-property-key="dossier"] .metadata-property-key::after { content: "Dossier"; }
+.metadata-property[data-property-key="objectif"] .metadata-property-key::after { content: "Objectif"; }
+.metadata-property[data-property-key="etat"] .metadata-property-key::after { content: "État"; }
+.metadata-property[data-property-key="priorite"] .metadata-property-key::after { content: "Priorité"; }
+.metadata-property[data-property-key="echeance"] .metadata-property-key::after { content: "Échéance"; }
+.metadata-property[data-property-key="commentaire"] .metadata-property-key::after { content: "Commentaire"; }
+.metadata-property[data-property-key="client"] .metadata-property-key::after { content: "Client"; }
+.metadata-property[data-property-key="role"] .metadata-property-key::after { content: "Rôle"; }
+.metadata-property[data-property-key="organisation"] .metadata-property-key::after { content: "Organisation"; }
+.metadata-property[data-property-key="teams"] .metadata-property-key::after { content: "Teams"; }
+.metadata-property[data-property-key="volet"] .metadata-property-key::after { content: "Volet"; }
+.metadata-property[data-property-key="secteur"] .metadata-property-key::after { content: "Secteur"; }
+.metadata-property[data-property-key="documents"] .metadata-property-key::after { content: "Documents"; }
+.metadata-property[data-property-key="code"] .metadata-property-key::after { content: "Code"; }
+.metadata-property[data-property-key="taches"] .metadata-property-key::after { content: "Tâches"; }
+.metadata-property[data-property-key="lien"] .metadata-property-key::after { content: "Liens"; }
+.metadata-property[data-property-key="stats_rcs"] .metadata-property-key::after { content: "Stats internes"; }   /* 2026-11-29 : abrégé, la colonne de 7 rem le coupait */
+.metadata-property[data-property-key="metadonnees_partagees"] .metadata-property-key::after { content: "Méta. partagées"; }
+.metadata-property[data-property-key="responsable"] .metadata-property-key::after { content: "Responsable"; }
+.metadata-property[data-property-key="collaborateurs_rcs"] .metadata-property-key::after { content: "Collab. internes"; }   /* 2026-11-29 */
+.metadata-property[data-property-key="demandeur"] .metadata-property-key::after { content: "Demandeur"; }
+.metadata-property[data-property-key="participants"] .metadata-property-key::after { content: "Participants"; }
+.portulan-duo .metadata-property[data-property-key="participants"] .metadata-property-key::after { content: "Participant"; }   /* duo : une seule personne (2026-11-30) */
+.metadata-property[data-property-key="mois"] .metadata-property-key::after { content: "Mois"; }
+.metadata-property[data-property-key="gestionnaire"] .metadata-property-key::after { content: "Gestionnaire"; }
+.metadata-property[data-property-key="equipe_interne"] .metadata-property-key::after { content: "Équipe interne"; }   /* 2026-11-30 */
+.metadata-property[data-property-key="hors_rotation"] .metadata-property-key::after { content: "Hors rotation"; }
+.metadata-property[data-property-key="projet"] .metadata-property-key::after { content: "Projet"; }
+.metadata-property[data-property-key="provenance"] .metadata-property-key::after { content: "Provenance"; }
+.metadata-property[data-property-key="evaluation"] .metadata-property-key::after { content: "Évaluation"; }
+.metadata-property[data-property-key="consulte"] .metadata-property-key::after { content: "Consulté"; }
+.metadata-property[data-property-key="poste"] .metadata-property-key::after { content: "Poste"; }
+.metadata-property[data-property-key="unite"] .metadata-property-key::after { content: "Unité"; }
+.metadata-property[data-property-key="telephone"] .metadata-property-key::after { content: "Téléphone"; }
+.metadata-property[data-property-key="courriel"] .metadata-property-key::after { content: "Courriel"; }
+.metadata-property[data-property-key="organisateur"] .metadata-property-key::after { content: "Organisateur"; }
+.metadata-property[data-property-key="formateur"] .metadata-property-key::after { content: "Formateur"; }
+.metadata-property[data-property-key="seance"] .metadata-property-key::after { content: "Séance"; }
+.metadata-property[data-property-key="categorie"] .metadata-property-key::after { content: "Catégorie"; }
+.metadata-property[data-property-key="relance"] .metadata-property-key::after { content: "Relance"; }
+.metadata-property[data-property-key="auteur"] .metadata-property-key::after { content: "Auteur"; }
+/* --- Réglages (2026-11-29) : libellés en français par-dessus les clés, même traitement que
+   ci-dessus. Ces clés n'existent que dans Portulan/Réglages. La colonne des libellés s'élargit dans cette note
+   (classe portulan-reglages, posée par le script). Masqués dans la note : portulan_visible (le menu de la version
+   l'affiche ou le masque) et Ajouter une propriété (Portulan ne lit que les propriétés qu'il définit). */
+.metadata-property[data-property-key="suivi_actif"] .metadata-property-key,
+.metadata-property[data-property-key="taches_actives"] .metadata-property-key,
+.metadata-property[data-property-key="journal_quotidien_au_demarrage"] .metadata-property-key,
+.metadata-property[data-property-key="dossier_onedrive"] .metadata-property-key,
+.metadata-property[data-property-key="adresse_onedrive"] .metadata-property-key,
+.metadata-property[data-property-key="things_actif"] .metadata-property-key,
+.metadata-property[data-property-key="archivage_actif"] .metadata-property-key,
+.metadata-property[data-property-key="suppression_active"] .metadata-property-key,
+.metadata-property[data-property-key="suppression_onedrive"] .metadata-property-key,
+.metadata-property[data-property-key="suppression_zotero"] .metadata-property-key,
+.metadata-property[data-property-key="dev"] .metadata-property-key,
+.metadata-property[data-property-key="dossier_developer"] .metadata-property-key,
+.metadata-property[data-property-key="github_proprietaire"] .metadata-property-key,
+.metadata-property[data-property-key="zotero_actif"] .metadata-property-key,
+.metadata-property[data-property-key="menus_proprietes"] .metadata-property-key,
+.metadata-property[data-property-key="contacts_actif"] .metadata-property-key,
+.metadata-property[data-property-key="idees_actif"] .metadata-property-key,
+.metadata-property[data-property-key="roles"] .metadata-property-key {
+  position: relative;
+}
+.metadata-property[data-property-key="suivi_actif"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="taches_actives"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="journal_quotidien_au_demarrage"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="dossier_onedrive"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="adresse_onedrive"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="things_actif"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="archivage_actif"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="suppression_active"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="suppression_onedrive"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="suppression_zotero"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="dev"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="dossier_developer"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="github_proprietaire"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="zotero_actif"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="menus_proprietes"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="contacts_actif"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="idees_actif"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="roles"] .metadata-property-key:not(:focus-within) .metadata-property-key-input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.metadata-property[data-property-key="suivi_actif"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="taches_actives"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="journal_quotidien_au_demarrage"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="dossier_onedrive"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="adresse_onedrive"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="things_actif"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="archivage_actif"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="suppression_active"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="suppression_onedrive"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="suppression_zotero"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="dev"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="dossier_developer"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="github_proprietaire"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="zotero_actif"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="menus_proprietes"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="contacts_actif"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="idees_actif"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="roles"] .metadata-property-key:not(:focus-within)::after {
+  display: block;
+  padding: 0 var(--size-4-1);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--metadata-label-text-color, var(--text-muted));
+  font-size: var(--metadata-label-font-size, inherit);
+  line-height: var(--input-height, 30px);
+  pointer-events: none;
+}
+.metadata-property[data-property-key="suivi_actif"] .metadata-property-key::after { content: "Suivi des projets"; }
+.metadata-property[data-property-key="taches_actives"] .metadata-property-key::after { content: "Gestionnaire de tâches"; }
+.metadata-property[data-property-key="journal_quotidien_au_demarrage"] .metadata-property-key::after { content: "Journal quotidien au démarrage"; }
+.metadata-property[data-property-key="dossier_onedrive"] .metadata-property-key::after { content: "Dossier OneDrive"; }
+.metadata-property[data-property-key="adresse_onedrive"] .metadata-property-key::after { content: "Adresse OneDrive"; }
+.metadata-property[data-property-key="things_actif"] .metadata-property-key::after { content: "Things"; }
+.metadata-property[data-property-key="archivage_actif"] .metadata-property-key::after { content: "Archivage"; }
+.metadata-property[data-property-key="suppression_active"] .metadata-property-key::after { content: "Suppression des espaces"; }
+.metadata-property[data-property-key="suppression_onedrive"] .metadata-property-key::after { content: "Suppression OneDrive"; }
+.metadata-property[data-property-key="suppression_zotero"] .metadata-property-key::after { content: "Suppression Zotero"; }
+.metadata-property[data-property-key="dev"] .metadata-property-key::after { content: "Mode développeur"; }
+.metadata-property[data-property-key="dossier_developer"] .metadata-property-key::after { content: "Dossier de développement"; }
+.metadata-property[data-property-key="github_proprietaire"] .metadata-property-key::after { content: "Compte GitHub"; }
+.metadata-property[data-property-key="zotero_actif"] .metadata-property-key::after { content: "Zotero"; }
+.metadata-property[data-property-key="menus_proprietes"] .metadata-property-key::after { content: "Menus des propriétés"; }
+.metadata-property[data-property-key="contacts_actif"] .metadata-property-key::after { content: "Gestionnaire de contacts"; }
+.metadata-property[data-property-key="idees_actif"] .metadata-property-key::after { content: "Organisateur d'idées"; }
+.metadata-property[data-property-key="roles"] .metadata-property-key::after { content: "Rôle de projet"; }
+.portulan-reglages .metadata-container {
+  --metadata-label-width: 15em;   /* « Journal quotidien au démarrage » en entier (2026-11-29) */
+}
+/* Disposition (2026-11-29, choix A) : Type et Création masqués, ce ne sont pas des réglages; Rôle de projet
+   garde sa place dans sa colonne, son libellé au-dessus de ses valeurs, qui s'alignent côte à côte sur toute la
+   largeur de la colonne. Les deux colonnes s'équilibrent d'elles-mêmes (column-count, plus haut). */
+.portulan-reglages .metadata-property[data-property-key="roles"] {
+  flex-direction: column;
+}
+.portulan-reglages .metadata-property[data-property-key="roles"] .metadata-property-key {
+  width: 100%;
+  min-width: 0;
+}
+.portulan-reglages .metadata-property[data-property-key="roles"] .metadata-property-value {
+  width: 100%;
+}
+/* Note à classer (2026-11-29) : pas de bouton Ajouter une propriété; au classement, le modèle du dossier
+   remplacerait les propriétés ajoutées. Classe posée par le script (bannieresGerees). */
+.portulan-a-classer .metadata-add-button {
+  display: none;
+}
+.portulan-reglages .metadata-property[data-property-key="type"],
+.portulan-reglages .metadata-property[data-property-key="creation"],
+.portulan-reglages .metadata-property[data-property-key="portulan_visible"],
+.portulan-reglages .metadata-add-button {
+  display: none;
+}
+/* Fonctions de développement (2026-11-29) : Dossier de développement et Compte GitHub masqués tant que la case
+   Mode développeur (dev) n'est pas cochée. :has() suit la case en direct, sans rouvrir la note. */
+.portulan-reglages .metadata-container:not(:has(.metadata-property[data-property-key="dev"] input:checked)) :is(.metadata-property[data-property-key="dossier_developer"], .metadata-property[data-property-key="github_proprietaire"]) {
+  display: none;
+}
+/* Bibliothécaire disciplinaire (2026-11-06) : même traitement que les libellés ci-dessus. */
+.metadata-property[data-property-key="bibliothecaire_disciplinaire"] .metadata-property-key { position: relative; }
+.metadata-property[data-property-key="bibliothecaire_disciplinaire"] .metadata-property-key:not(:focus-within) .metadata-property-key-input { position: absolute; inset: 0; opacity: 0; }
+.metadata-property[data-property-key="bibliothecaire_disciplinaire"] .metadata-property-key:not(:focus-within)::after {
+  display: block;
+  padding: 0 var(--size-4-1);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--metadata-label-text-color, var(--text-muted));
+  font-size: var(--metadata-label-font-size, inherit);
+  line-height: var(--input-height, 30px);
+  pointer-events: none;
+}
+.metadata-property[data-property-key="bibliothecaire_disciplinaire"] .metadata-property-key::after { content: "Bibl. disciplinaire"; }
+
+/* Tableau intégré sans barre d'outils (2026-11-06) : « Échéances » se consulte, elle ne se modifie pas.
+   Déclenché par le texte « no-toolbar » de l'intégration : ![[Projets.base#Actifs seulement|no-toolbar]].
+   Source : forum d'Obsidian, « Bases: Hide Toolbar (after updating to Obsidian 1.10.3) ». */
+.bases-embed[alt~="no-toolbar"] .bases-toolbar-item,
+.bases-embed[alt~="no-toolbar"] :has(> .bases-toolbar-item) {
+  display: none;
+}
+
+/* « × » des valeurs en liste cachés en mode lecture (2026-11-06) : un clic par erreur ne retire plus
+   une personne d'un projet. En mode édition, ils restent. Source : forum d'Obsidian, « Minimal Properties ». */
+.markdown-reading-view .multi-select-pill-remove-button {
+  display: none;
+}
+/* Ailleurs (propriétés en mode édition, tableaux) : le « × » n'apparaît qu'au survol de la valeur
+   (divulgation progressive, Primer); sa place reste réservée, rien ne bouge au survol (2026-11-06). */
+.multi-select-pill-remove-button {
+  opacity: 0;
+}
+.multi-select-pill:hover .multi-select-pill-remove-button,
+.multi-select-pill:focus-within .multi-select-pill-remove-button,
+.multi-select-pill-remove-button:focus-visible {
+  opacity: 1;
+}
+
+/* Pastilles à bordure (2026-11-30, option C) :
+   chaque valeur d'une propriété en liste est entourée d'une bordure à coins ronds (Token de Primer), dans la police des autres
+   valeurs. Toutes les propriétés en liste, sauf les étiquettes (tags). Déclarations explicites : à l'essai du 2026-11-30, les
+   variables --pill-* d'Obsidian 1.15.1 changeaient la police, mais la bordure ne paraissait pas. */
+body:is(.theme-dark, .theme-light) .metadata-property:not([data-property-key="tags"]) .metadata-property-value .multi-select-pill {
+  border: 1px solid var(--gh-borderColor-default) !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  padding: 0 2px 0 8px !important;
+  min-height: 22px;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: 20px;
+}
+body:is(.theme-dark, .theme-light) .markdown-reading-view .metadata-property:not([data-property-key="tags"]) .metadata-property-value .multi-select-pill {
+  padding-right: 8px !important;
+}
+body:is(.theme-dark, .theme-light) .metadata-property:not([data-property-key="tags"]) .multi-select-pill-content {
+  margin-inline-start: 0 !important;
+}
+body:is(.theme-dark, .theme-light) .metadata-property:not([data-property-key="tags"]) .multi-select-container {
+  gap: 4px;
+  align-items: center;
+}
+
+/* Échéance des projets dans les vues (2026-11-06) : rôles de couleur de Primer, « danger » pour une
+   échéance dépassée, « attention » pour aujourd'hui (Primer, Color usage). Un mot suit la date, pour que la
+   couleur ne soit pas le seul signal (WCAG 2.2, critère 1.4.1). Formule « echeance_etat » de Projets.base. */
+.gh-echeance {
+  font-variant-numeric: tabular-nums;
+}
+.gh-echeance-retard {
+  color: var(--gh-fgColor-danger, var(--text-error));
+}
+.gh-echeance-aujourdhui {
+  color: var(--gh-fgColor-attention, var(--color-yellow));
+}
+
+/* Commentaire du tableau de suivi (2026-11-06) : rare, il n'occupe plus une colonne entière. Une icône
+   « comment » d'Octicons (Primer, licence MIT) signale qu'il y en a un; le survol l'affiche en entier,
+   dans l'infobulle d'Obsidian. Formule « commentaire_signe » de Projets suivis.base. */
+.gh-commentaire {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  vertical-align: text-bottom;
+  background-color: var(--text-muted);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M1%202.75C1%201.784%201.784%201%202.75%201h10.5c.966%200%201.75.784%201.75%201.75v7.5A1.75%201.75%200%200%201%2013.25%2012H9.06l-2.573%202.573A1.458%201.458%200%200%201%204%2013.543V12H2.75A1.75%201.75%200%200%201%201%2010.25Zm1.75-.25a.25.25%200%200%200-.25.25v7.5c0%20.138.112.25.25.25h2a.75.75%200%200%201%20.75.75v2.19l2.72-2.72a.749.749%200%200%201%20.53-.22h4.5a.25.25%200%200%200%20.25-.25v-7.5a.25.25%200%200%200-.25-.25Z%22/%3E%3C/svg%3E") no-repeat center / 16px 16px;
+  mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M1%202.75C1%201.784%201.784%201%202.75%201h10.5c.966%200%201.75.784%201.75%201.75v7.5A1.75%201.75%200%200%201%2013.25%2012H9.06l-2.573%202.573A1.458%201.458%200%200%201%204%2013.543V12H2.75A1.75%201.75%200%200%201%201%2010.25Zm1.75-.25a.25.25%200%200%200-.25.25v7.5c0%20.138.112.25.25.25h2a.75.75%200%200%201%20.75.75v2.19l2.72-2.72a.749.749%200%200%201%20.53-.22h4.5a.25.25%200%200%200%20.25-.25v-7.5a.25.25%200%200%200-.25-.25Z%22/%3E%3C/svg%3E") no-repeat center / 16px 16px;
+  cursor: help;
+}
+.gh-commentaire:hover {
+  background-color: var(--text-accent);
+}
+
+/* Explorateur : noms complets, sur deux lignes au besoin, au lieu d'être coupés (2026-11-06).
+   Les noms des notes de rencontre commencent par la date, ce qui les allonge; la date reste dans le nom
+   (tri chronologique, noms uniques). Primer tronque par défaut le texte d'une arborescence, mais permet
+   de ne pas le faire (TreeView, propriété « truncate »). */
+.nav-files-container .tree-item-inner,
+.nav-files-container .nav-file-title-content,
+.nav-files-container .nav-folder-title-content {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+}
+/* Deuxième ligne alignée sur le texte, et non sous l'icône de l'arborescence (thème sombre) :
+   16 px d'icône et 8 px d'espace. */
+body:is(.theme-dark, .theme-light) .nav-files-container .nav-file-title-content,
+body:is(.theme-dark, .theme-light) .nav-files-container .nav-folder-title-content {
+  padding-left: 24px;
+  text-indent: -24px;
+}
+
+
+/* Propriétés en encadré (2026-11-29, variante A; Box de Primer) : bordure de 1 px et coins de 6 px. Le filet
+   du 2026-11-27, sous les propriétés, se confondait avec celui des titres H2, qui reste propre aux titres. */
+.markdown-source-view.mod-cm6 .metadata-container,
+.markdown-reading-view .metadata-container {
+  margin-bottom: 16px;
+  padding: 6px 12px;
+  border: 1px solid var(--gh-borderColor-default);
+  border-radius: var(--gh-radius-medium);
+}
+
+/* Propriétés compactes (2026-11-27, d'après la colonne d'un ticket GitHub) : rangées de 24 px; titre
+   « Propriétés » masqué (sauf si la zone est repliée, pour pouvoir la rouvrir); « Ajouter une propriété » discret,
+   visible au survol de la zone ou au clavier. */
+.metadata-container {
+  --input-height: 24px;
+  /* Libellés plus étroits (2026-11-27 : valeurs trop loin de leurs libellés) : 7 rem. Un libellé plus long,
+     comme « Collaborateurs RCS », passe sur deux lignes. */
+  --metadata-label-width: 7rem;
+}
+.metadata-container .metadata-property-key::after {
+  white-space: normal;
+}
+.metadata-container .metadata-property,
+.metadata-container .metadata-property-key,
+.metadata-container .metadata-property-value {
+  min-height: 24px;
+}
+.metadata-container .metadata-property {
+  padding-block: 0;
+}
+.metadata-container:not(.is-collapsed) .metadata-properties-heading {
+  display: none;
+}
+/* Caché sans garder sa place (2026-11-30, choix A : moins d'espace vide au bas de la zone) : la zone s'allonge
+   au survol ou au clavier, quand le bouton paraît. Avant : opacity 0, place gardée. */
+body:is(.theme-dark, .theme-light) .metadata-container:not(:hover):not(:focus-within) .metadata-add-button {
+  display: none;
+}
+/* Ajouter une propriété (2026-11-29 : même style que le bouton Ajouter un jalon, sans pictogramme) : bouton par
+   défaut de Primer, 32 px, comme .portulan-bouton; le + d'Obsidian reste. */
+/* Taille réelle du bouton Ajouter un jalon (2026-11-29) : 28 px, texte
+   de 12 px, espace de 4 px, comme le style que le script injecte pour .portulan-bouton (Button « small » de Primer).
+   Marge du haut réduite à 4 px : moins d'espace vide au bas de la zone des propriétés. */
+body:is(.theme-dark, .theme-light) .metadata-container .metadata-add-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  width: auto;
+  height: 28px;
+  margin-top: 4px;
+  padding: 0 12px;
+  font-family: var(--font-interface);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--gh-fgColor-default);
+  background-color: var(--gh-control-bgColor-rest);
+  border: 1px solid var(--gh-borderColor-default);
+  border-radius: var(--gh-radius-medium);
+}
+body:is(.theme-dark, .theme-light) .metadata-container .metadata-add-button:hover {
+  background-color: var(--gh-control-bgColor-hover);
+}
+.metadata-add-button .text-button-icon,
+.metadata-add-button .text-button-icon svg {
+  width: 16px;
+  height: 16px;
+}
+.metadata-add-button .text-button-label {
+  font-size: 12px;
+}
+/* Bouton masqué dans Réglages et dans une note à classer (2026-11-29, correctif : la règle de style ci-dessus, plus
+   précise, l'affichait de nouveau). */
+body:is(.theme-dark, .theme-light) :is(.portulan-reglages, .portulan-a-classer) .metadata-container .metadata-add-button {
+  display: none;
+}
+
+/* Tableaux des notes (2026-11-27, d'après DataTable de Primer) : pleine largeur du texte (« Grow
+   (default) : Stretch to fill available space »); texte des cellules et des en-têtes dans la police et la taille du
+   texte normal, aligné à gauche; en-tête en semi-gras; chiffres et dates en chiffres tabulaires. Une colonne alignée
+   autrement dans le Markdown (« :---: », « ---: ») garde son alignement. */
+.markdown-rendered table,
+.markdown-source-view.mod-cm6 .cm-table-widget,
+.markdown-source-view.mod-cm6 .cm-table-widget .table-wrapper,
+.markdown-source-view.mod-cm6 .cm-table-widget table {
+  display: table;
+  width: 100% !important;
+  max-width: 100%;
+}
+.markdown-source-view.mod-cm6 .cm-table-widget,
+.markdown-source-view.mod-cm6 .cm-table-widget .table-wrapper {
+  display: block;
+}
+.markdown-rendered th,
+.markdown-rendered td,
+.markdown-source-view.mod-cm6 .table-editor th,
+.markdown-source-view.mod-cm6 .table-editor td {
+  text-align: left;
+  font-family: var(--font-text);
+  font-size: var(--font-text-size);
+  font-variant-numeric: tabular-nums;
+}
+.markdown-rendered th,
+.markdown-source-view.mod-cm6 .table-editor th {
+  font-weight: var(--font-semibold);
+}
+
+/* --- Marque de Portulan (2026-11-28) ----------------
+   Le dossier « Portulan » porte le pictogramme de Portulan, en une couleur (comme les autres icônes de
+   l'arborescence). La mécanique est masquée dans l'explorateur : « Portulan/Machines » et le README du
+   répertoire GitHub commun (Portulan/Commun; Portulan/Équipe avant le 2026-11-28). Les fichiers restent accessibles par la recherche et le sélecteur rapide.
+   Chemins en NFC et en NFD : macOS peut écrire les accents sous forme décomposée. */
+body:is(.theme-dark, .theme-light) .tree-item.nav-folder > .nav-folder-title[data-path="Portulan"] .nav-folder-title-content {
+  --gh-tree-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 viewBox=%220 0 24 24%22%3E%3Cg stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M1 21C3.5 20.4 5.5 20.6 8 20.2 10.5 19.8 12.5 20.1 15 19.8 17.5 19.5 20 19.6 23 20 20.5 20.5 18 20.6 15.5 20.9 13 21.2 11 21 8.5 21.3 6 21.6 3.5 21.6 1 21Z%22 fill=%22black%22 stroke=%22black%22 stroke-width=%22.8%22/%3E%3Cpath d=%22M10.5 6.5q-4 5-6.5 11.5h6.5Z%22 fill=%22black%22 stroke=%22black%22 stroke-width=%222%22/%3E%3Cpath d=%22M13.25 18.00L13.25 14.90L15.93 16.45Z%22 fill=%22black%22 stroke=%22black%22 stroke-width=%22.8%22/%3E%3Cpath d=%22M13.75 14.03L16.43 15.58L19.63 10.04L16.95 8.49Z%22 fill=%22black%22 stroke=%22black%22 stroke-width=%22.8%22/%3E%3Cpath d=%22M20.01 9.39L20.46 8.61Q20.81 8.01 20.20 7.66L18.73 6.81Q18.12 6.46 17.77 7.06L17.33 7.84Z%22 fill=%22black%22 stroke=%22black%22 stroke-width=%22.8%22/%3E%3C/g%3E%3C/svg%3E");
+}
+.nav-folder:has(> .nav-folder-title[data-path="Portulan/Machines"]),
+.nav-file:has(> .nav-file-title[data-path="Portulan/Commun/README.md"]),
+.nav-file:has(> .nav-file-title[data-path="Portulan/Équipe/README.md"]),
+.nav-file:has(> .nav-file-title[data-path="Portulan/Équipe/README.md"]) {
+  display: none;
+}
+/* Barre d'état : pictogramme et version, en gris (fgColor-muted); un clic ouvre les Réglages. */
+.status-bar-item.portulan-etat {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.status-bar-item.portulan-etat:hover {
+  color: var(--text-normal);
+}
+.portulan-etat-icone {
+  display: inline-flex;
+}
+.portulan-etat-icone svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Barre d'état allégée (2026-11-29, essai 7) : seuls restent l'état de Git et la version de
+   Portulan. Classes « plugin-<module> » qu'Obsidian donne aux éléments de la barre d'état : plugin-backlink et
+   plugin-word-count relevées sur le forum d'Obsidian (« Hiding the backlink counter & pencil »); plugin-properties
+   suit la même règle, à vérifier dans les outils de développement. Le compteur de mots est aussi désactivé
+   (core-plugins.json, « word-count »), et la branche Git par le réglage showBranchStatusBar du module Git. */
+.status-bar-item:is(.plugin-backlink, .plugin-word-count, .plugin-properties) {
+  display: none;
+}
+
+/* Pictogramme de Portulan aux couleurs de la marque (2026-11-29) : voile et gomme en rouge #C8382A
+   (logo/README.md, « Couleurs »), le reste en couleur du texte. Les tracés 2 et 5 de ICONE_PORTULAN (Script.md) sont
+   la voile et la gomme. Barre d'état aussi, à côté de la version (2026-11-29). */
+:is(.portulan-geree-marque, .portulan-avis-marque, .portulan-etat-icone) svg path:nth-of-type(2),
+:is(.portulan-geree-marque, .portulan-avis-marque, .portulan-etat-icone) svg path:nth-of-type(5) {
+  fill: #C8382A;
+  stroke: #C8382A;
+}
+
+/* Bannière des notes gérées par Portulan (2026-11-29, variante D) : Banner de Primer (bordure de 1 px, coins de
+   6 px, fond teinté), dans le rouge de la marque. Le script l'ajoute au-dessus du titre. */
+.portulan-geree {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 8px 12px;
+  border: 1px solid rgba(200, 56, 42, 0.45);
+  border-radius: var(--gh-radius-medium);
+  background-color: rgba(200, 56, 42, 0.1);
+  color: var(--gh-fgColor-default);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.portulan-geree-marque {
+  display: inline-flex;
+  flex: none;
+}
+.portulan-geree-marque svg {
+  width: 16px;
+  height: 16px;
+}
+.portulan-geree-texte strong {
+  font-weight: 600;
+}
+.portulan-geree-source {
+  margin-left: auto;
+  white-space: nowrap;
+  color: var(--gh-fgColor-muted);
+}
+.portulan-geree-source a {
+  color: var(--gh-fgColor-accent);
+  text-decoration: none;
+}
+.portulan-geree-source a:hover {
+  text-decoration: underline;
+}
+/* Fiche : la source est dans la bannière; la propriété est masquée. */
+.portulan-fiche .metadata-property[data-property-key="source"] {
+  display: none;
+}
+
+/* Notifications de Portulan (2026-11-29) : le pictogramme devant le message. */
+.portulan-avis {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+/* Lien « Ouvrir » et bouton de fermeture (2026-11-29) : lien de Primer (Link, couleur accent, souligné) et
+   IconButton invisible, petit, en gris. */
+.portulan-avis-texte {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.portulan-avis-lien {
+  color: var(--text-accent);
+  text-decoration: underline;
+}
+body:is(.theme-dark, .theme-light) .portulan-avis-fermer {
+  flex: none;
+  height: auto;
+  padding: 2px;
+  margin: -1px -4px 0 4px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-muted);
+}
+.portulan-avis-fermer svg {
+  width: 16px;
+  height: 16px;
+}
+/* Notifications d'Obsidian et des modules (2026-11-29) : pictogramme, message et X,
+   comme celles de Portulan (portulan-avis). Grille plutôt qu'enveloppe : un module qui change son message (setMessage)
+   remplace seulement notice-message, et le pictogramme et le X restent. */
+.notice.portulan-notice-externe {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  column-gap: 8px;
+  align-items: start;
+}
+.notice.portulan-notice-externe > .portulan-avis-marque {
+  grid-column: 1;
+  grid-row: 1;
+}
+.notice.portulan-notice-externe > .notice-message {
+  grid-column: 2;
+  grid-row: 1;
+}
+.notice.portulan-notice-externe > .portulan-avis-fermer {
+  grid-column: 3;
+  grid-row: 1;
+}
+.notice.portulan-notice-externe > .notice-button-container {
+  grid-column: 2;
+  grid-row: 2;
+}
+.portulan-avis-marque {
+  display: inline-flex;
+  flex: none;
+  margin-top: 2px;
+}
+.portulan-avis-marque svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Marque devant le titre de toutes les notes, sauf celles à bannière (2026-11-29) : le pictogramme en couleur du texte,
+   comme le ruban. Le script met la classe portulan-marque sur la vue et le pictogramme dans --portulan-pictogramme. */
+.portulan-marque .inline-title::before {
+  content: "";
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  margin-right: 0.35em;
+  vertical-align: -0.08em;
+  background-color: currentColor;
+  -webkit-mask: var(--portulan-pictogramme) center / contain no-repeat;
+  mask: var(--portulan-pictogramme) center / contain no-repeat;
+}
+
+/* Type en majuscule initiale (2026-11-28) : la valeur reste en minuscules, celle que lit le script;
+   seul l'affichage prend la majuscule, comme dans le menu des propriétés. */
+.metadata-property[data-property-key="type"] .metadata-input-longtext::first-letter { text-transform: uppercase; }
+
+/* Dossier Portulan masqué dans l'explorateur (2026-11-29) : classe portulan-masque posée par le script,
+   selon la propriété portulan_visible de Réglages. Le menu de la version, dans la barre d'état, l'affiche ou le masque.
+   Le dossier et ses fichiers restent dans le coffre, dans la recherche et dans l'ouverture rapide. */
+.portulan-masque .nav-files-container .tree-item.nav-folder:has(> .nav-folder-title[data-path="Portulan"]) {
+  display: none;
+}
+
+/* Barre d'actions sous les propriétés (2026-11-29) : boutons par défaut de Primer, taille moyenne
+   (32 px, --control-medium-size de @primer/primitives), de la largeur de leur libellé, alignés à gauche, avec le
+   pictogramme de Portulan. Primer : « Default » pour les actions générales; aucun bouton « Primary ». align-self : en mode
+   édition, la colonne de l'éditeur étirait la barre. Ajoutée par le script à l'affichage. */
+.portulan-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-self: flex-start;
+  gap: 8px;
+  margin: 0;   /* 2026-11-29 : une ligne de moins avant le premier titre; l'espace qui suit est celui du titre */
+}
+.portulan-bouton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 12px;
+  font-family: var(--font-interface);   /* même police que Ajouter une propriété (2026-11-29) */
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--gh-fgColor-default);
+  background-color: var(--gh-control-bgColor-rest);
+  border: 1px solid var(--gh-borderColor-default);
+  border-radius: var(--gh-radius-medium);
+  box-shadow: none;
+  cursor: pointer;
+}
+.portulan-bouton:hover {
+  background-color: var(--gh-control-bgColor-hover);
+}
+.portulan-bouton-icone,
+.portulan-bouton-icone svg {
+  width: 16px;
+  height: 16px;
+}

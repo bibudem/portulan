@@ -1,0 +1,14 @@
+{
+  "file-explorer": true,
+  "command-palette": true,
+  "properties": true,
+  "bases": true,
+  "daily-notes": true,
+  "file-recovery": true,
+  "graph": false,
+  "canvas": false,
+  "templates": false,
+  "word-count": false,
+  "sync": false,
+  "note-composer": false
+}

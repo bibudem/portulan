@@ -1,0 +1,12 @@
+{
+  "commitMessage": "Portulan, {{date}} : {{files}}",
+  "autoCommitMessage": "Portulan, {{date}} : {{files}}",
+  "autoSaveInterval": 10,
+  "autoPullInterval": 1,
+  "autoPullOnBoot": true,
+  "disablePopups": true,
+  "disablePopupsForNoChanges": true,
+  "basePath": "Portulan/Commun",
+  "showBranchStatusBar": false,
+  "showFileMenu": false
+}

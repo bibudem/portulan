@@ -1,0 +1,253 @@
+filters:
+  and:
+    - type == "fichier de métadonnées"
+formulas:
+  nom: file.name.replace(" (fiche)", "")
+  projet: if(link(note.source).asFile(), link(note.source, formula.nom), file.asLink(formula.nom))
+  m2026_05: if(list(mois).contains("2026-05"), "x", "")
+  m2026_06: if(list(mois).contains("2026-06"), "x", "")
+  m2026_07: if(list(mois).contains("2026-07"), "x", "")
+  m2026_08: if(list(mois).contains("2026-08"), "x", "")
+  m2026_09: if(list(mois).contains("2026-09"), "x", "")
+  m2026_10: if(list(mois).contains("2026-10"), "x", "")
+  m2026_11: if(list(mois).contains("2026-11"), "x", "")
+  m2026_12: if(list(mois).contains("2026-12"), "x", "")
+  m2027_01: if(list(mois).contains("2027-01"), "x", "")
+  m2027_02: if(list(mois).contains("2027-02"), "x", "")
+  m2027_03: if(list(mois).contains("2027-03"), "x", "")
+  m2027_04: if(list(mois).contains("2027-04"), "x", "")
+  nb_mois: list(mois).filter(value != null).length
+  ech: if(!echeance, "", if(echeance.isType("date"), echeance, date(echeance)))
+  echeance_etat: if(!echeance, "", if(etat != "Terminé" && etat != "Annulé" && formula.ech < today(), html("<span class='gh-echeance gh-echeance-retard'>" + formula.ech.format("YYYY-MM-DD") + " · en retard</span>"), if(etat != "Terminé" && etat != "Annulé" && formula.ech.format("YYYY-MM-DD") == today().format("YYYY-MM-DD"), html("<span class='gh-echeance gh-echeance-aujourdhui'>" + formula.ech.format("YYYY-MM-DD") + " · aujourd'hui</span>"), html("<span class='gh-echeance'>" + formula.ech.format("YYYY-MM-DD") + "</span>"))))
+  commentaire_signe: if(commentaire.isEmpty(), "", html("<span class='gh-commentaire' role='img' aria-label='" + escapeHTML(commentaire) + "'></span>"))
+properties:
+  formula.projet:
+    displayName: Projet/Livrable/Action
+  file.name:
+    displayName: Projet/Livrable/Action
+  note.stats_rcs:
+    displayName: Statistiques internes
+  note.priorite:
+    displayName: Priorité
+  note.responsable:
+    displayName: Responsable
+  note.collaborateurs_rcs:
+    displayName: Collaborateurs internes
+  note.bibliothecaire_disciplinaire:
+    displayName: Bibl. disciplinaire
+  note.volet:
+    displayName: Volet
+  note.secteur:
+    displayName: Secteur
+  note.etat:
+    displayName: Statut
+  note.commentaire:
+    displayName: Commentaire
+  formula.commentaire_signe:
+    displayName: Commentaire
+  note.mois:
+    displayName: Mois actifs
+  note.echeance:
+    displayName: Échéance
+  formula.echeance_etat:
+    displayName: Échéance
+  note.maj:
+    displayName: Mise à jour
+  formula.m2026_05:
+    displayName: Mai
+  formula.m2026_06:
+    displayName: Juin
+  formula.m2026_07:
+    displayName: Juil.
+  formula.m2026_08:
+    displayName: Août
+  formula.m2026_09:
+    displayName: Sept.
+  formula.m2026_10:
+    displayName: Oct.
+  formula.m2026_11:
+    displayName: Nov.
+  formula.m2026_12:
+    displayName: Déc.
+  formula.m2027_01:
+    displayName: Janv.
+  formula.m2027_02:
+    displayName: Févr.
+  formula.m2027_03:
+    displayName: Mars
+  formula.m2027_04:
+    displayName: Avr.
+  formula.nb_mois:
+    displayName: Nb de mois
+views:
+  - type: table
+    name: Tableau 2026-27
+    filters:
+      or:
+        - etat != "Terminé" && etat != "Annulé"
+        - maj >= date("2026-05-01")
+    order:
+      - formula.projet
+      - stats_rcs
+      - priorite
+      - responsable
+      - collaborateurs_rcs
+      - bibliothecaire_disciplinaire
+      - volet
+      - secteur
+      - etat
+      - formula.echeance_etat
+      - formula.commentaire_signe
+    sort:
+      - property: volet
+        direction: ASC
+      - property: responsable
+        direction: ASC
+      - property: priorite
+        direction: ASC
+    columnSize:
+      formula.commentaire_signe: 110
+  - type: table
+    name: Mois actifs
+    filters:
+      or:
+        - etat != "Terminé" && etat != "Annulé"
+        - maj >= date("2026-05-01")
+    order:
+      - formula.projet
+      - responsable
+      - formula.m2026_05
+      - formula.m2026_06
+      - formula.m2026_07
+      - formula.m2026_08
+      - formula.m2026_09
+      - formula.m2026_10
+      - formula.m2026_11
+      - formula.m2026_12
+      - formula.m2027_01
+      - formula.m2027_02
+      - formula.m2027_03
+      - formula.m2027_04
+      - formula.nb_mois
+    sort:
+      - property: responsable
+        direction: ASC
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Par responsable
+    groupBy:
+      property: responsable
+      direction: ASC
+    order:
+      - formula.projet
+      - priorite
+      - volet
+      - etat
+      - formula.echeance_etat
+      - formula.commentaire_signe
+    sort:
+      - property: priorite
+        direction: ASC
+  - type: table
+    name: Par volet
+    groupBy:
+      property: volet
+      direction: ASC
+    order:
+      - formula.projet
+      - responsable
+      - priorite
+      - etat
+      - secteur
+    sort:
+      - property: priorite
+        direction: ASC
+  - type: table
+    name: Par secteur
+    groupBy:
+      property: secteur
+      direction: ASC
+    order:
+      - formula.projet
+      - responsable
+      - volet
+      - etat
+    sort:
+      - property: volet
+        direction: ASC
+  - type: table
+    name: Actifs ce mois-ci
+    filters:
+      and:
+        - list(mois).contains(today().format("YYYY-MM"))
+    order:
+      - formula.projet
+      - responsable
+      - volet
+      - etat
+      - priorite
+      - formula.echeance_etat
+    sort:
+      - property: volet
+        direction: ASC
+  - type: table
+    name: Priorités 1 et 2 à venir
+    filters:
+      and:
+        - priorite <= 2
+        - etat != "Terminé"
+        - etat != "Annulé"
+    order:
+      - formula.projet
+      - priorite
+      - responsable
+      - etat
+      - formula.echeance_etat
+    sort:
+      - property: priorite
+        direction: ASC
+      - property: echeance
+        direction: ASC
+  - type: table
+    name: Statistiques internes
+    filters:
+      and:
+        - stats_rcs == true
+    order:
+      - formula.projet
+      - responsable
+      - volet
+      - etat
+      - formula.nb_mois
+    sort:
+      - property: volet
+        direction: ASC
+  - type: table
+    name: Mises à jour récentes
+    order:
+      - formula.projet
+      - maj
+      - responsable
+      - etat
+      - priorite
+    sort:
+      - property: maj
+        direction: DESC
+    limit: 30
+  - type: kanban
+    name: Kanban par état
+    groupBy:
+      property: etat
+      direction: ASC
+    groupOrder:
+      - À commencer
+      - En cours
+      - En attente
+      - À titre optionnel
+      - Terminé
+      - Annulé
+    order:
+      - formula.projet
+      - responsable
+      - priorite

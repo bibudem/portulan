@@ -1,0 +1,170 @@
+filters:
+  and:
+    - type == "projet"
+    - not:
+        - file.inFolder("Système")
+    - not:
+        - file.inFolder("Portulan")
+    - not:
+        - file.inFolder("4. Archives")
+formulas:
+  statut: if(!etat, "", if(etat == "En cours", "open", if(etat == "Terminé", "done", if(etat == "En attente", "queued", if(etat == "Annulé", "notplanned", "draft")))))
+  etat_label: if(etat, html("<span class='gh-state gh-state-" + formula.statut + "'>" + escapeHTML(etat) + "</span>"), "")
+  echeance_etat: if(!echeance, "", if(etat != "Terminé" && etat != "Annulé" && echeance < today(), html("<span class='gh-echeance gh-echeance-retard'>" + echeance.format("YYYY-MM-DD") + " · en retard</span>"), if(etat != "Terminé" && etat != "Annulé" && echeance.format("YYYY-MM-DD") == today().format("YYYY-MM-DD"), html("<span class='gh-echeance gh-echeance-aujourdhui'>" + echeance.format("YYYY-MM-DD") + " · aujourd'hui</span>"), html("<span class='gh-echeance'>" + echeance.format("YYYY-MM-DD") + "</span>"))))
+properties:
+  file.name:
+    displayName: Nom
+  note.priorite:
+    displayName: P
+  note.etat:
+    displayName: État
+  formula.etat_label:
+    displayName: État
+  note.echeance:
+    displayName: Échéance
+  formula.echeance_etat:
+    displayName: Échéance
+  note.responsable:
+    displayName: Responsable
+  note.participants:
+    displayName: Participants
+  note.demandeur:
+    displayName: Demandeur
+  note.client:
+    displayName: Client
+  note.documents:
+    displayName: Documents
+  note.code:
+    displayName: Code
+  note.objectif:
+    displayName: Objectif
+  note.volet:
+    displayName: Volet
+  note.secteur:
+    displayName: Secteur
+  note.role:
+    displayName: Rôle
+views:
+  - type: table
+    name: Actifs seulement
+    filters:
+      and:
+        - etat == "En cours"
+    order:
+      - file.name
+      - priorite
+      - formula.echeance_etat
+      - demandeur
+    sort:
+      - property: priorite
+        direction: DESC
+      - property: echeance
+        direction: ASC
+    columnSize:
+      file.name: 292
+      note.priorite: 40
+      formula.echeance_etat: 105
+      note.demandeur: 220
+  - type: table
+    name: Par priorité
+    order:
+      - file.name
+      - priorite
+      - formula.etat_label
+      - formula.echeance_etat
+      - demandeur
+      - responsable
+    sort:
+      - property: formula.etat_label
+        direction: DESC
+      - property: priorite
+        direction: ASC
+      - property: echeance
+        direction: ASC
+      - property: file.name
+        direction: ASC
+    columnSize:
+      file.name: 625
+      formula.etat_label: 143
+      formula.echeance_etat: 147
+      note.demandeur: 345
+  - type: table
+    name: Par rôle
+    groupBy:
+      property: role
+      direction: ASC
+    order:
+      - file.name
+      - priorite
+      - formula.etat_label
+      - formula.echeance_etat
+    sort:
+      - property: priorite
+        direction: ASC
+  - type: table
+    name: Par état
+    groupBy:
+      property: etat
+      direction: ASC
+    order:
+      - file.name
+      - priorite
+      - formula.echeance_etat
+    sort:
+      - property: priorite
+        direction: ASC
+  - type: table
+    name: Échéances à venir
+    filters:
+      and:
+        - echeance
+        - etat != "Terminé"
+        - etat != "Annulé"
+    order:
+      - file.name
+      - formula.echeance_etat
+      - priorite
+      - formula.etat_label
+    sort:
+      - property: echeance
+        direction: ASC
+  - type: table
+    name: À compléter
+    filters:
+      or:
+        - not:
+            - priorite
+        - not:
+            - echeance
+        - not:
+            - objectif
+        - not:
+            - volet
+        - not:
+            - secteur
+    order:
+      - file.name
+      - objectif
+      - priorite
+      - formula.echeance_etat
+      - volet
+      - secteur
+      - formula.etat_label
+      - demandeur
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Terminés à archiver
+    filters:
+      or:
+        - etat == "Terminé"
+        - etat == "Annulé"
+    order:
+      - file.name
+      - formula.etat_label
+      - formula.echeance_etat
+      - demandeur
+    sort:
+      - property: file.name
+        direction: ASC

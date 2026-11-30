@@ -1,0 +1,41 @@
+![[portulan-banniere.svg]]![[portulan-banniere-clair.svg]]
+
+> Le portulan est une carte marine qui servait à repérer les ports et à orienter sa route. Portulan, c'est tenir le tracé des itinéraires de nos entreprises respectives afin de naviguer de conserve.
+
+Portulan est une configuration d'Obsidian : suivi et partage des projets, création guidée des notes et automatisation des flux de travail.
+
+*Portulan est un projet développé à l'interne par l'équipe Recherche et communication savante (Direction de la recherche et des initiatives numériques) des Bibliothèques de l'Université de Montréal.*
+## Créer une note
+- **Ruban de gauche** : icône **Créer** (le pictogramme de Portulan et un +), puis le type de note.
+- **Clic droit sur un dossier** : **Nouvelle note**, avec le modèle du dossier.
+- **Boutons**, sous les propriétés : l'action utile au bon moment, comme **Ajouter un jalon** dans une note de projet.
+
+Les types de notes offerts dépendent de la configuration choisie à l'installation.
+## Suivre les projets
+L'icône **Tableaux** du ruban ouvre chaque tableau :
+- [[Projets.base|Projets]] : les projets en cours du propriétaire du coffre, dans l'onglet épinglé au démarrage.
+- [[Projets communs.base|Projets communs]] : le tableau de suivi des projets de tous les utilisateurs.
+- [[Échéances]] : les projets actifs et les tâches, avec le gestionnaire de tâches.
+- [[Idées.base|Idées]] : les idées, avec l'organisateur d'idées.
+## Fonctionnement
+Les notes restent dans le coffre de leur auteur. Le tableau de suivi reçoit seulement les propriétés de suivi des notes de projet. Un projet clos reste dans le tableau de suivi.
+
+Trois types de notes partagent aussi leur contenu :
+- la note de projet qui est partagée;
+- la note de duo;
+- la note de réunion interne.
+
+Chaque personne rédige son contenu. La note combine le contenu de chacun au sein de blocs, avec un libellé identifiant leurs auteurs.
+
+Un indicateur (point bleu), dans l'explorateur de fichiers, signale que des changements ont été apportés à la note.
+
+Le dossier `Commun` est géré automatiquement par Portulan et ne doit pas être modifié manuellement.
+### Confidentialité
+Le contenu des notes de projet partagées et des notes de duo est chiffré, afin de n'être lisible que par leurs destinataires.
+### Synchronisation
+Git exécute une synchronisation toutes les dix minutes. Pour lancer une synchronisation immédiate, sélectionnez l'icône **Synchroniser**, en bas du ruban de gauche.
+## Réglages et aide
+Le pictogramme et le numéro de version, en bas à droite, ouvrent ces notes et affichent ou masquent le dossier `Portulan`.
+- [[Réglages]] : les fonctionnalités activées.
+- [[Journal des modifications]] : les changements de chaque version.
+- [Documentation](https://helios.bib.umontreal.ca/books/8-experience-numerique-en-recherche/page/portulan-pour-obsidian) : le mode d'emploi complet, dans Hélios.

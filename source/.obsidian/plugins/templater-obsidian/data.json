@@ -1,0 +1,41 @@
+{
+  "data_version": 2,
+  "templates_folder": "Portulan/Modèles",
+  "trigger_on_file_creation_mode": "folder",
+  "folder_templates": [
+    {
+      "folder": "5. Contacts",
+      "template": "Portulan/Machines/Modèles automatiques/Contact.md"
+    },
+    {
+      "folder": "1. Projets",
+      "template": "Portulan/Machines/Modèles automatiques/Projet.md"
+    },
+    {
+      "folder": "2. Dossiers",
+      "template": "Portulan/Machines/Modèles automatiques/Dossier.md"
+    },
+    {
+      "folder": "3. Ressources",
+      "template": "Portulan/Machines/Modèles automatiques/Ressource de travail.md"
+    },
+    {
+      "folder": "0. Journal",
+      "template": "Portulan/Machines/Modèles automatiques/Journal quotidien.md"
+    },
+    {
+      "folder": "3. Ressources/Idées",
+      "template": "Portulan/Machines/Modèles automatiques/Idée.md"
+    },
+    {
+      "folder": "+ À classer",
+      "template": "Portulan/Machines/Modèles automatiques/À classer.md"
+    }
+  ],
+  "startup_templates": [
+    "Portulan/Machines/Modèles automatiques/Démarrage — replier les sections.md",
+    "Portulan/Machines/Modèles automatiques/Démarrage — replier les dossiers.md",
+    "Portulan/Machines/Modèles automatiques/Démarrage — modifier une propriété.md",
+    "Portulan/Machines/Script.md"
+  ]
+}

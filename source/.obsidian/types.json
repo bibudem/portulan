@@ -1,0 +1,32 @@
+{
+  "types": {
+    "bibliothecaire_disciplinaire": "multitext",
+    "client": "multitext",
+    "code": "text",
+    "collaborateurs_rcs": "multitext",
+    "consulte": "date",
+    "courriel": "text",
+    "date": "date",
+    "demandeur": "multitext",
+    "documents": "text",
+    "dossier": "multitext",
+    "echeance": "date",
+    "etat": "text",
+    "lien": "multitext",
+    "maj": "date",
+    "objectif": "text",
+    "organisation": "text",
+    "participants": "multitext",
+    "poste": "text",
+    "priorite": "number",
+    "projet": "multitext",
+    "provenance": "multitext",
+    "responsable": "text",
+    "role": "text",
+    "taches": "text",
+    "teams": "text",
+    "type": "text",
+    "unite": "text",
+    "version": "text"
+  }
+}

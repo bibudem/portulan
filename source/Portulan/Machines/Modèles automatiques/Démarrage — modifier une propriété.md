@@ -1,0 +1,223 @@
+<%*
+/* ------------------------------------------------------------------ *
+ * Démarrage — modifier une propriété (2026-11-14)
+ * Lancé par Templater au démarrage d'Obsidian (« Startup templates »).
+ * Ajoute la commande « Modifier une propriété », offerte dans une note de projet. Le raccourci ⌥⌘P est propre au
+ * coffre de référence : produire_configuration.py le retire du paquet (2026-11-15; AltGr+P sous Windows).
+ * Deux listes : la propriété, avec sa valeur actuelle, puis les choix permis.
+ * Les choix viennent de Portulan/Commun/Réglages communs.md (états, volets, secteurs),
+ * des notes de type dossier; libellés des priorités : liste priorites des Réglages communs (sans elle, 1 à 6).
+ * Écrit avec app.fileManager.processFrontMatter, l'API publique d'Obsidian.
+ * Fonctionne aussi sur l'iPad : commande dans la palette ou dans la barre d'outils mobile.
+ * ------------------------------------------------------------------ */
+const OBS = tp.obsidian;
+const MODULE = app.plugins?.plugins?.["templater-obsidian"];
+const nfc = s => String(s ?? "").normalize("NFC");
+const ETATS_DEFAUT = ["À commencer", "En cours", "En attente", "Terminé", "Annulé"];   // sans liste etats dans les Réglages communs
+const ETATS_IDEE = ["À explorer", "En réflexion", "Retenue", "Abandonnée"];                                 // de Script.md, ETATS_IDEE (2026-11-29)
+const EVALUATIONS = ["À évaluer", "Vérifié", "Retenu", "Écarté"];                                         // de Script.md, formulaireRessource
+// Types qu'un utilisateur peut choisir (2026-11-28) : menu avec majuscule initiale, valeur en minuscules,
+// celle que lit le script. Les types internes (fiche, réunion, duo, note commune) n'ont pas de menu de type; duo et réunion ont celui des participants (2026-11-30).
+const TYPES = [["projet", "Projet"], ["dossier", "Dossier"], ["ressource de travail", "Ressource de travail"], ["référence", "Référence"],
+  ["contact", "Contact"], ["rencontre", "Rencontre"], ["évènement", "Évènement"], ["idée", "Idée"]];
+const CATEGORIES = ["formation", "atelier", "conférence", "journée d'études", "présentation", "autre"];        // de Script.md, CATEGORIES
+const reglagesCommuns = () => fmDe("Portulan/Commun/Réglages communs.md");
+const fmDe = chemin => { const f = app.vault.getAbstractFileByPath(chemin); return (f && app.metadataCache.getFileCache(f)?.frontmatter) || {}; };
+const lienEnNom = v => nfc(Array.isArray(v) ? v[0] : v).replace(/^\[\[|\]\]$/g, "").split("|")[0].trim();
+const choisir = (items, indice) => new Promise(resolve => {
+  class Choix extends OBS.FuzzySuggestModal {
+    constructor() { super(app); this.fait = false; this.setPlaceholder(indice); }
+    getItems() { return items; }
+    getItemText(i) { return i.libelle; }
+    onChooseItem(i) { this.fait = true; resolve(i); }
+    onClose() { setTimeout(() => { if (!this.fait) resolve(null); }, 0); }
+  }
+  new Choix().open();
+});
+// Propriétés modifiables, par type de note. menu: false : pas de menu dans le panneau (lien), seulement la commande.
+const proprietes = () => {
+  const L = reglagesCommuns(), R = fmDe("Portulan/Réglages.md");
+  const liste = (v, defaut = []) => (Array.isArray(v) && v.length ? v : defaut).map(nfc);
+  const valeurs = l => l.map(x => ({ valeur: x, libelle: x }));
+  const dossiers = app.vault.getMarkdownFiles().filter(f => !nfc(f.path).startsWith("Système/") && !nfc(f.path).startsWith("Portulan/")
+    && app.metadataCache.getFileCache(f)?.frontmatter?.type === "dossier").map(f => nfc(f.basename)).sort((a, b) => a.localeCompare(b, "fr"));
+  const roles = liste(R.roles);
+  return [
+    { cle: "type", libelle: "Type", types: TYPES.map(x => x[0]), choix: TYPES.map(([valeur, libelle]) => ({ valeur, libelle })), lire: v => nfc(v) || null },
+    { cle: "etat", libelle: "État", types: ["projet"], choix: valeurs(liste(L.etats, ETATS_DEFAUT)), lire: v => nfc(v) },
+    { cle: "priorite", libelle: "Priorité", types: ["projet"], choix: [1, 2, 3, 4, 5, 6].map(n => ({ valeur: n, libelle: nfc((Array.isArray(L.priorites) && L.priorites[n - 1]) || String(n)) })),
+      lire: v => (Number(v) >= 1 && Number(v) <= 6 ? Number(v) : null) },
+    { cle: "dossier", libelle: "Dossier", types: ["projet"], menu: false, choix: [{ valeur: null, libelle: "Aucun" }, ...valeurs(dossiers)],
+      lire: v => lienEnNom(v) || null, ecrire: v => (v ? ["[[" + v + "]]"] : null) },
+    { cle: "volet", libelle: "Volet", types: ["projet"], choix: [{ valeur: null, libelle: "Aucun" }, ...valeurs(liste(L.volets))], lire: v => nfc(v) || null },
+    { cle: "secteur", libelle: "Secteur", types: ["projet"], choix: [{ valeur: null, libelle: "Aucun" }, ...valeurs(liste(L.secteurs))], lire: v => nfc(v) || null },
+    // Rôle tenu dans le projet (2026-11-21) : liste roles de Réglages; vide ou absente, aucun menu.
+    ...(roles.length ? [{ cle: "role", libelle: "Rôle", types: ["projet"], choix: [{ valeur: null, libelle: "Aucun" }, ...valeurs(roles)], lire: v => nfc(v) || null }] : []),
+    // État d'une note d'idée (2026-11-29) : ses propres états.
+    { cle: "etat", libelle: "État", types: ["idée"], choix: valeurs(ETATS_IDEE), lire: v => nfc(v) || null },
+    { cle: "evaluation", libelle: "Évaluation", types: ["ressource de travail"], choix: valeurs(EVALUATIONS), lire: v => nfc(v) || null },
+    { cle: "categorie", libelle: "Catégorie", types: ["évènement"], choix: valeurs(CATEGORIES), lire: v => nfc(v) || null },
+  ];
+};
+const modifier = async note => {
+  const fm = app.metadataCache.getFileCache(note)?.frontmatter || {};
+  const props = proprietes().filter(p => p.types.includes("projet")).map(p => {
+    const actuelle = p.lire(fm[p.cle]);
+    const c = p.choix.find(x => x.valeur === actuelle);
+    return { ...p, actuelle, libelle: p.libelle + " : " + (c ? c.libelle : actuelle ?? "aucune valeur") };
+  });
+  const p = await choisir(props, "Propriété à modifier");
+  if (!p) return;
+  const choix = p.choix.map(x => ({ ...x, libelle: x.libelle + (x.valeur === p.actuelle ? " — valeur actuelle" : "") }));
+  const c = await choisir(choix, p.libelle.split(" : ")[0] + " : choisissez une valeur");
+  if (!c || c.valeur === p.actuelle) return;
+  await app.fileManager.processFrontMatter(note, f => { f[p.cle] = p.ecrire ? p.ecrire(c.valeur) : c.valeur; });
+  // Plus de notification après le choix (2026-11-29) : la valeur s'affiche déjà.
+};
+// --- Menus dans le panneau des propriétés (2026-11-21) ------------------------------------------------------
+// Case menus_proprietes de Réglages. Un clic sur la valeur d'une propriété à choix fermés ouvre la liste des choix permis
+// au lieu de la saisie libre d'Obsidian : Type (toute note d'un type choisi par l'utilisateur), État, Priorité, Volet, Secteur, Rôle et Collaborateurs RCS (projets), Participants (duos, réunions internes), Évaluation
+// (ressources de travail), Catégorie (évènements).
+// Protections, pour durer d'une version d'Obsidian à l'autre :
+// - repère : l'attribut data-property-key du panneau, celui que vise aussi l'extrait github-primer.css;
+// - aucune modification du code d'Obsidian : deux écouteurs sur la page, en phase de capture, retirés avec Templater;
+// - repli : en cas d'erreur ou de repère absent, le clic suit son cours et la saisie d'Obsidian reste disponible;
+//   la commande « Modifier une propriété » (⌥⌘P) fonctionne toujours;
+// - signal : si le panneau affiche des propriétés sans data-property-key, un message le dit une fois par session;
+// - interrupteur : décocher menus_proprietes dans Réglages.
+const typeDe = f => (f && f.extension === "md" && nfc(app.metadataCache.getFileCache(f)?.frontmatter?.type || "")) || "";
+const clesMenu = type => !type ? [] : [...proprietes().filter(p => p.menu !== false && p.types.includes(type)).map(p => p.cle),
+  ...(type === "projet" ? ["collaborateurs_rcs"] : []), ...(["rencontre en duo", "réunion interne"].includes(type) ? ["participants"] : [])];
+const menusActifs = () => fmDe("Portulan/Réglages.md").menus_proprietes === true;
+const noteDuPanneau = el => {
+  for (const leaf of app.workspace.getLeavesOfType("markdown")) if (leaf.view?.containerEl?.contains(el)) return leaf.view.file || null;
+  return el.closest('.workspace-leaf-content[data-type="file-properties"]') ? app.workspace.getActiveFile() : null;
+};
+const versListe = v => (Array.isArray(v) ? v : v ? [v] : []).map(lienEnNom).filter(Boolean);
+// Menu déroulant d'Obsidian (classe Menu de l'API publique), ouvert sous la valeur cliquée. La coche marque la valeur actuelle.
+let menuCourant = null;
+const menuDeroulant = (ancre, items) => {
+  if (menuCourant) menuCourant.hide();
+  const m = new OBS.Menu();
+  for (const it of items) m.addItem(i => { i.setTitle(it.libelle).setChecked(!!it.coche).onClick(it.action); });
+  m.onHide(() => { if (menuCourant === m) menuCourant = null; });
+  const r = ancre.getBoundingClientRect();
+  m.showAtPosition({ x: r.left, y: r.bottom + 4 });
+  menuCourant = m;
+};
+const erreurMenu = e => { console.error("Portulan, menus des propriétés", e); (window.__suiviRCS?.avis || ((m, d) => new OBS.Notice(m, d)))("menu indisponible. Utilisez ⌥⌘P."); };
+const collaborateurs = note => {
+  const moi = lienEnNom(fmDe("Portulan/Réglages.md").responsable);
+  const contacts = app.vault.getMarkdownFiles().filter(f => app.metadataCache.getFileCache(f)?.frontmatter?.type === "contact").map(f => nfc(f.basename));
+  const actuels = versListe(app.metadataCache.getFileCache(note)?.frontmatter?.collaborateurs_rcs);
+  const communs = versListe(reglagesCommuns().equipe_interne).filter(n => n !== moi);
+  const options = [...new Set([...communs, ...actuels])].sort((a, b) => a.localeCompare(b, "fr"));
+  const ecrire = noms => app.fileManager.processFrontMatter(note, f => {
+    const l = noms.map(n => contacts.includes(n) ? "[[" + n + "]]" : n);
+    f.collaborateurs_rcs = l.length ? l : null;
+  });
+  return { actuels, options, ecrire };
+};
+// Collaborateurs RCS. Menu : un clic coche ou décoche un nom, puis le menu se ferme. Repli : fenêtre avec le champ de noms.
+// Les noms déjà inscrits hors de la liste commune sont gardés.
+const modifierCollaborateurs = async (note, ancre) => {
+  const { actuels, options, ecrire } = collaborateurs(note);
+  if (ancre && OBS.Menu) return menuDeroulant(ancre, options.map(n => ({ libelle: n, coche: actuels.includes(n),
+    action: () => ecrire(actuels.includes(n) ? actuels.filter(x => x !== n) : [...actuels, n]).catch(erreurMenu) })));
+  const S = window.__suiviRCS;
+  if (!S?.dialogue) return modifier(note);
+  const v = await S.dialogue({ titre: "Collaborateurs internes", intro: "La note leur est partagée.", bouton: "Enregistrer",
+    // Champ de noms (2026-11-27) : le même que dans « Créer un projet ».
+    champs: [{ cle: "c", type: "filtre", libelle: "Collaborateurs internes", indice: "Rechercher", options: options.map(n => ({ valeur: n, libelle: n, meta: "" })), valeur: actuels }] });
+  if (v) await ecrire(v.c || []);
+};
+// Participants d'un duo ou d'une réunion interne (2026-11-30) : menu des personnes de l'équipe interne, comme les
+// collaborateurs internes d'un projet. Réunion : un clic coche ou décoche un nom. Duo : une seule personne, choisie dans l'équipe
+// sans la gestionnaire; un clic la remplace (la note part alors à la nouvelle personne). Noms déjà inscrits hors de l'équipe gardés.
+const modifierParticipants = async (note, ancre) => {
+  const fm = app.metadataCache.getFileCache(note)?.frontmatter || {};
+  const duo = nfc(fm.type) === "rencontre en duo", g = lienEnNom(fm.gestionnaire);
+  const actuels = versListe(fm.participants);
+  const equipe = versListe(reglagesCommuns().equipe_interne).filter(n => !duo || n !== g);
+  const options = [...new Set(duo ? equipe : [...equipe, ...actuels])].sort((a, b) => a.localeCompare(b, "fr"));
+  const basculer = n => duo ? [n] : actuels.includes(n) ? actuels.filter(x => x !== n) : [...actuels, n];
+  const ecrire = noms => app.fileManager.processFrontMatter(note, f => {
+    if (duo && actuels[0] && lienEnNom(f.avec) === actuels[0] && noms[0]) f.avec = noms[0];   // gestionnaire : « avec » suit le participant
+    f.participants = noms.length ? noms : null;
+  });
+  if (ancre && OBS.Menu) return menuDeroulant(ancre, options.map(n => ({ libelle: n, coche: actuels.includes(n),
+    action: () => ecrire(basculer(n)).catch(erreurMenu) })));
+  const c = await choisir(options.map(n => ({ valeur: n, libelle: n + (actuels.includes(n) ? " — inscrit" : "") })), "Participants : choisissez un nom");
+  if (c) await ecrire(basculer(c.valeur));
+};
+// Une seule propriété. Menu sous la valeur; repli : liste au centre de l'écran.
+const modifierUne = async (note, cle, ancre) => {
+  if (cle === "collaborateurs_rcs") return modifierCollaborateurs(note, ancre);
+  if (cle === "participants") return modifierParticipants(note, ancre);
+  const t = typeDe(note), p = proprietes().find(x => x.cle === cle && x.types.includes(t)) || proprietes().find(x => x.cle === cle);   // État : projet ou idée (2026-11-29)
+  if (!p) return;
+  const actuelle = p.lire((app.metadataCache.getFileCache(note)?.frontmatter || {})[cle]);
+  const ecrire = valeur => valeur === actuelle ? Promise.resolve()
+    : app.fileManager.processFrontMatter(note, f => { f[cle] = p.ecrire ? p.ecrire(valeur) : valeur; });
+  if (ancre && OBS.Menu) return menuDeroulant(ancre, p.choix.map(x => ({ libelle: x.libelle, coche: x.valeur === actuelle,
+    action: () => ecrire(x.valeur).catch(erreurMenu) })));
+  const c = await choisir(p.choix.map(x => ({ ...x, libelle: x.libelle + (x.valeur === actuelle ? " — valeur actuelle" : "") })),
+    p.libelle + " : choisissez une valeur");
+  if (c) await ecrire(c.valeur);
+};
+// Cible du clic : la valeur d'une propriété du menu, dans une note de projet. null sinon, et en cas d'erreur.
+const cibleMenu = ev => {
+  try {
+    if (!menusActifs()) return null;
+    const prop = ev.target?.closest?.(".metadata-property[data-property-key]");
+    const ancre = ev.target?.closest?.(".metadata-property-value");
+    if (!prop || !ancre) return null;
+    const cle = prop.getAttribute("data-property-key");
+    const note = noteDuPanneau(prop);
+    return clesMenu(typeDe(note)).includes(cle) ? { note, cle, ancre } : null;
+  } catch (e) { console.error("Portulan, menus des propriétés", e); return null; }
+};
+// Pointeur enfoncé : empêche le champ d'Obsidian de prendre le curseur. Clic : ouvre le menu, juste après le clic,
+// pour que la fermeture des autres menus par ce même clic ait déjà eu lieu.
+const surPointeur = ev => {
+  if (ev.button > 0 || !cibleMenu(ev)) return;
+  ev.preventDefault(); ev.stopPropagation();
+};
+const surClic = ev => {
+  if (ev.button > 0) return;
+  const c = cibleMenu(ev);
+  if (!c) return;
+  ev.preventDefault(); ev.stopPropagation();
+  setTimeout(() => { try { modifierUne(c.note, c.cle, c.ancre).catch(erreurMenu); } catch (e) { erreurMenu(e); } }, 0);
+};
+let averti = false;
+const verifierStructure = f => {
+  if (averti || !clesMenu(typeDe(f)).length || !menusActifs()) return;
+  setTimeout(() => {
+    try {
+      const props = app.workspace.getActiveViewOfType(OBS.MarkdownView)?.containerEl?.querySelectorAll(".metadata-property") || [];
+      if (props.length && ![...props].some(x => x.hasAttribute("data-property-key"))) {
+        averti = true;
+        (window.__suiviRCS?.avis || ((m, d) => new OBS.Notice(m, d)))("les menus des propriétés ne reconnaissent plus le panneau d'Obsidian. La saisie d'Obsidian et ⌥⌘P restent disponibles.");
+      }
+    } catch (e) { console.error("Portulan, menus des propriétés", e); }
+  }, 1500);
+};
+if (MODULE && !window.__portulanMenus) {
+  window.__portulanMenus = true;
+  MODULE.register(() => { delete window.__portulanMenus; });
+  MODULE.registerDomEvent(document, "pointerdown", surPointeur, { capture: true });
+  MODULE.registerDomEvent(document, "click", surClic, { capture: true });
+  MODULE.registerEvent(app.workspace.on("file-open", verifierStructure));
+}
+if (MODULE) MODULE.addCommand({
+  id: "modifier-propriete",
+  name: "Modifier une propriété",
+  checkCallback: verifier => {
+    const note = app.workspace.getActiveFile();
+    const ok = note && note.extension === "md" && app.metadataCache.getFileCache(note)?.frontmatter?.type === "projet";
+    if (ok && !verifier) modifier(note);
+    return !!ok;
+  }
+});
+-%>

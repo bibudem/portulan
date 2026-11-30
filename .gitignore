@@ -1,0 +1,10 @@
+# Exclusions du répertoire GitHub public bibudem/portulan (2026-11-30).
+# Hors du répertoire : instructions de travail (CLAUDE.md), documents internes (documents/), travail en cours et
+# archives (maintenance/), produits de chaque version (production/, publiés dans les versions immuables).
+CLAUDE.md
+documents/
+maintenance/
+production/
+.venv/
+__pycache__/
+.DS_Store
