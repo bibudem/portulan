@@ -1,0 +1,43 @@
+name: Signaler un problème
+description: Un comportement de Portulan qui ne correspond pas à la documentation.
+body:
+  - type: markdown
+    attributes:
+      value: "Les tickets sont publics : n'y inscrivez aucune donnée personnelle, aucun contenu de note ni aucun jeton. Une faille de sécurité se signale de façon privée : voir SECURITY.md."
+  - type: input
+    id: version
+    attributes:
+      label: Version de Portulan
+      description: "En bas à droite d'Obsidian, à côté du pictogramme de Portulan."
+      placeholder: "2026.11.42"
+    validations:
+      required: true
+  - type: dropdown
+    id: systeme
+    attributes:
+      label: Système
+      options:
+        - Windows
+        - macOS
+    validations:
+      required: true
+  - type: textarea
+    id: etapes
+    attributes:
+      label: Étapes
+      description: "Les actions qui reproduisent le problème, dans l'ordre."
+      placeholder: "1. Sélectionnez…"
+    validations:
+      required: true
+  - type: textarea
+    id: attendu
+    attributes:
+      label: Résultat attendu et résultat obtenu
+    validations:
+      required: true
+  - type: textarea
+    id: journal
+    attributes:
+      label: Journal d'installation
+      description: "Pour un problème d'installation : le contenu de « Portulan - journal d'installation.log », sans données personnelles."
+      render: text

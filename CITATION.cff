@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Pour citer Portulan, utilisez les renseignements ci-dessous."
+title: "Portulan pour Obsidian"
+abstract: "Configuration d'Obsidian afin de suivre et partager les projets, guider la création des notes et automatiser les flux de travail."
+type: software
+authors:
+  - name: "Les bibliothèques de l'Université de Montréal"
+    city: "Montréal"
+    country: CA
+repository-code: "https://github.com/bibudem/portulan"
+url: "https://helios.bib.umontreal.ca/books/8-experience-numerique-en-recherche/page/portulan-pour-obsidian"
+license: MIT
+keywords:
+  - Obsidian
+  - gestion de projets
+  - bibliothèques

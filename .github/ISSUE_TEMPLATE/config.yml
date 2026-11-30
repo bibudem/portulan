@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Signaler une faille de sécurité
+    url: https://github.com/bibudem/portulan/security/advisories/new
+    about: "De façon privée, jamais dans un ticket public."
+  - name: Mode d'emploi et personne-ressource
+    url: https://helios.bib.umontreal.ca/books/8-experience-numerique-en-recherche/page/portulan-pour-obsidian
+    about: "Page Hélios de Portulan."

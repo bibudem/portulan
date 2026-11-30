@@ -172,6 +172,10 @@ Les libellés suivent ces règles :
 ## Barre d'actions
 Les boutons sous les propriétés d'une note (fonction `actionsDe` du script, depuis le 2026-11-29) : un bouton paraît seulement dans le type de note et au moment où son action est possible, en variante « Default » de Primer, et remplace l'entrée de menu de la même action. Les commandes de la palette et leurs raccourcis restent. Une note à bannière n'a pas de boutons.
 
+## Signaler un problème
+
+Voir [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
 ## Sécurité
 
 Voir [`SECURITY.md`](SECURITY.md).
