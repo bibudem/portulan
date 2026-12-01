@@ -4222,14 +4222,20 @@ if (MODULE && !S.interfaceInscrite) {
   S.refs.push([app.workspace, app.workspace.on("file-open", () => setTimeout(bannieresGerees, 0))]);
   S.refs.push([app.metadataCache, app.metadataCache.on("changed", () => setTimeout(bannieresGerees, 0))]);
   app.workspace.onLayoutReady(() => setTimeout(bannieresGerees, 600));
-  // Démarrage (2026-11-29) : la note ne sert qu'à l'installation. Au démarrage d'Obsidian, si Templater
+  // Démarrage (2026-11-29) : la note ne servait qu'à l'installation; l'installateur ne l'écrit plus depuis le 2026-11-30,
+  // et ce code retire celle d'une installation antérieure. Au démarrage d'Obsidian, si Templater
   // applique les modèles aux nouvelles notes (« Trigger Templater on new file creation »), les étapes sont faites (ce
   // script tourne déjà comme modèle de démarrage) : la note va à la corbeille du système, et l'Accueil s'ouvre.
   app.workspace.onLayoutReady(() => setTimeout(async () => {
     try {
       const demarrage = trouver(DOSSIER_PORTULAN + "/Démarrage.md");
       if (!(demarrage instanceof OBS.TFile)) return;
-      if (!app.plugins?.plugins?.["templater-obsidian"]?.settings?.trigger_on_file_creation) return;
+      // Templater 2.27.0 (2026-11-30) : ce réglage est propre à l'appareil, dans le stockage local d'Obsidian (clé
+      // « templater-local-settings »), et n'est plus dans settings. Les versions antérieures le gardent dans settings.
+      const local = app.loadLocalStorage?.("templater-local-settings");
+      const declencheur = local && "trigger_on_file_creation" in local ? local.trigger_on_file_creation
+        : app.plugins?.plugins?.["templater-obsidian"]?.settings?.trigger_on_file_creation;
+      if (!declencheur) return;
       await app.vault.trash(demarrage, true);
       const accueil = trouver(CHEMIN_ACCUEIL);
       if (accueil instanceof OBS.TFile) await app.workspace.getLeaf(false).openFile(accueil);

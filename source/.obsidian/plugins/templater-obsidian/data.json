@@ -37,5 +37,10 @@
     "Portulan/Machines/Modèles automatiques/Démarrage — replier les dossiers.md",
     "Portulan/Machines/Modèles automatiques/Démarrage — modifier une propriété.md",
     "Portulan/Machines/Script.md"
+  ],
+  "ignore_folders_on_creation": [
+    {
+      "folder": "Portulan"
+    }
   ]
 }

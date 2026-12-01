@@ -293,6 +293,23 @@ if d is not None:
     apres = [x for x in avant if x and (x if isinstance(x, str) else x.get("template")) not in retirees]
     if apres != avant:
         d["enabled_templates_hotkeys"] = apres; ecrire(p, d); print("Anciennes commandes de Portulan retirées de Templater.")
+    # Dossier Portulan ignoré par Templater à la création des fichiers (2026-11-30) : un modèle déposé par Obsidian Sync
+    # sur un deuxième appareil était exécuté sur place (« Trigger Templater on new file creation »).
+    # Templater 2.27.0 attend des objets {"folder": ...} et écarte au chargement toute entrée sans « folder » :
+    # une entrée en texte (posée par la première version de ce correctif) est remplacée.
+    avant = d.get("ignore_folders_on_creation") or []
+    ignores = [x for x in avant if isinstance(x, dict) and x.get("folder")]
+    if not any(x["folder"] == "Portulan" for x in ignores):
+        ignores.append({"folder": "Portulan"})
+    if ignores != avant:
+        d["ignore_folders_on_creation"] = ignores; ecrire(p, d); print("Templater : le dossier Portulan est ignoré à la création des fichiers.")
+    # Dossier des modèles de Templater (2026-11-30) : « Portulan/Modèles », comme la configuration standard. Une autre
+    # valeur sous « Portulan » (« Portulan », « Portulan/Commun ») proposait les scripts et les données comme modèles, et
+    # Templater ignore toute nouvelle note dont le chemin contient ce texte. Une valeur hors de Portulan est gardée.
+    dossier = (d.get("templates_folder") or "").strip("/")
+    if (dossier == "Portulan" or dossier.startswith("Portulan/")) and dossier != "Portulan/Modèles" \
+            and os.path.isdir(os.path.join(coffre, "Portulan", "Modèles")):
+        d["templates_folder"] = "Portulan/Modèles"; ecrire(p, d); print("Templater : dossier des modèles réglé sur Portulan/Modèles.")
 # 2 b. Branche Git (« main ») masquée dans la barre d'état (2026-11-29) : réglage showBranchStatusBar
 #      du module Git. La configuration de Portulan le désactive déjà dans un nouveau coffre.
 #      Depuis le 2026-11-29 (menus contextuels) : aussi showFileMenu (entrées Stage, Unstage et

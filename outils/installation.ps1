@@ -75,6 +75,46 @@ function Titre($texte) {
 function Repere($texte) {
     if ($Assistant) { try { [Console]::Out.WriteLine("PORTULAN-" + $texte); [Console]::Out.Flush() } catch { } }
 }
+# Fenêtre « Connect to GitHub » au premier plan (2026-11-30) : Windows laisse derrière l'installateur une fenêtre ouverte
+# par un processus en arrière-plan. Ce script, lancé par l'installateur, qui est au premier plan, peut céder ce droit
+# (AllowSetForegroundWindow, ASFW_ANY) et amener lui-même la fenêtre de Git Credential Manager au premier plan dès
+# qu'elle paraît (SetForegroundWindow; Microsoft Learn, « SetForegroundWindow », Remarks). Windows peut refuser malgré
+# tout : l'installateur dit aussi où trouver la fenêtre. La surveillance tourne dans ce processus (runspace), pas dans
+# un processus à part, qui n'aurait pas ce droit; elle s'arrête après 5 minutes ou dès la connexion faite.
+function SurveillerConnexionGitHub {
+    if (-not $Assistant) { return }
+    try {
+        if (-not ("Portulan.Fenetre" -as [type])) {
+            Add-Type -Namespace Portulan -Name Fenetre -ErrorAction Stop -MemberDefinition @'
+[DllImport("user32.dll")] public static extern bool AllowSetForegroundWindow(int dwProcessId);
+[DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr hWnd);
+[DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
+'@
+        }
+        [void][Portulan.Fenetre]::AllowSetForegroundWindow(-1)
+        $script:SurveillanceGitHub = [powershell]::Create()
+        [void]$script:SurveillanceGitHub.AddScript({
+            $fin = (Get-Date).AddMinutes(5)
+            while ((Get-Date) -lt $fin) {
+                $p = Get-Process -Name "git-credential-manager*" -ErrorAction SilentlyContinue |
+                    Where-Object { $_.MainWindowHandle -ne [IntPtr]::Zero } | Select-Object -First 1
+                if ($p) {
+                    [void][Portulan.Fenetre]::ShowWindow($p.MainWindowHandle, 9)
+                    [void][Portulan.Fenetre]::SetForegroundWindow($p.MainWindowHandle)
+                    return
+                }
+                Start-Sleep -Milliseconds 300
+            }
+        })
+        $script:SurveillanceGitHubEtat = $script:SurveillanceGitHub.BeginInvoke()
+    } catch { }
+}
+function ArreterSurveillanceGitHub {
+    if ($script:SurveillanceGitHub) {
+        try { $script:SurveillanceGitHub.Stop(); $script:SurveillanceGitHub.Dispose() } catch { }
+        $script:SurveillanceGitHub = $null
+    }
+}
 function Arret($texte) { Write-Host ""; Write-Host $texte -ForegroundColor Red; exit 1 }
 function CodeSilencieux([scriptblock]$commande) {
     # Commande externe, sans sortie, dont seul le code de retour compte. Sous Windows PowerShell 5.1,
@@ -527,6 +567,36 @@ if ($reprise) {
         }
     }
 
+    # Dossier Portulan ignoré par Templater à la création des fichiers (2026-11-30) : un modèle déposé par Obsidian Sync
+    # sur un deuxième appareil était exécuté sur place (« Trigger Templater on new file creation »).
+    # Templater 2.27.0 attend des objets {"folder": ...} et écarte au chargement toute entrée sans « folder » :
+    # une entrée en texte (posée par la première version de ce correctif) est remplacée.
+    $chemin = Join-Path $coffre ".obsidian\plugins\templater-obsidian\data.json"
+    if (Test-Path -LiteralPath $chemin) {
+        $t = LireJson $chemin
+        Propriete $t "ignore_folders_on_creation" @()
+        $avant = @($t.ignore_folders_on_creation | Where-Object { $null -ne $_ })
+        $ignores = @($avant | Where-Object { $_ -isnot [string] -and $_.folder })
+        $manque = -not ($ignores | Where-Object { $_.folder -eq "Portulan" })
+        if ($manque) { $ignores += [PSCustomObject]@{ folder = "Portulan" } }
+        if ($manque -or $ignores.Count -ne $avant.Count) {
+            $t.ignore_folders_on_creation = @($ignores)
+            EcrireJson $chemin $t
+            Write-Host "Templater : le dossier Portulan est ignoré à la création des fichiers."
+        }
+        # Dossier des modèles de Templater (2026-11-30) : « Portulan/Modèles », comme la configuration standard. Une autre
+        # valeur sous « Portulan » (« Portulan », « Portulan/Commun ») proposait les scripts et les données comme modèles, et
+        # Templater ignore toute nouvelle note dont le chemin contient ce texte. Une valeur hors de Portulan est gardée.
+        Propriete $t "templates_folder" ""
+        $dossierModeles = "$($t.templates_folder)".Trim("/")
+        if (($dossierModeles -eq "Portulan" -or $dossierModeles.StartsWith("Portulan/")) -and $dossierModeles -ne "Portulan/Modèles" -and
+                (Test-Path -LiteralPath (Join-Path $coffre "Portulan\Modèles"))) {
+            $t.templates_folder = "Portulan/Modèles"
+            EcrireJson $chemin $t
+            Write-Host "Templater : dossier des modèles réglé sur Portulan/Modèles."
+        }
+    }
+
     # Git : régler le dossier du répertoire GitHub, l'envoi et la récupération.
     if (-not (AjouterModule $coffre $source "obsidian-git")) {
         $g = New-Object PSObject
@@ -577,10 +647,13 @@ if (Test-Path -LiteralPath (Join-Path $cible ".git")) {
         Arret "Le dossier $cible existe déjà, sans copie du répertoire GitHub. Il vient sans doute d'un service de synchronisation, comme Obsidian Sync. 1. Sur chaque appareil, exclure ce dossier de la synchronisation (Obsidian Sync : Paramètres → Sync → Dossiers exclus). 2. Déplacer le dossier hors du coffre, par exemple sur le Bureau. 3. Relancer ce script."
     }
     Repere "DETAIL github"
+    SurveillerConnexionGitHub
     Write-Host "Une fenêtre « Connect to GitHub » peut apparaître : sélectionner « Sign in with your browser »,"
     Write-Host "se connecter, puis sélectionner « Authorize git-ecosystem »."
     # Accès en lecture, vérifié avant toute copie.
-    if ((CodeSilencieux { git ls-remote $Depot HEAD }) -ne 0) {
+    $codeAcces = CodeSilencieux { git ls-remote $Depot HEAD }
+    ArreterSurveillanceGitHub
+    if ($codeAcces -ne 0) {
         Arret "Accès refusé au répertoire GitHub portulan-bibudem/commun-rcs. Vérifier que l'invitation à l'organisation portulan-bibudem est acceptée (courriel de GitHub) et que la double authentification est configurée, puis relancer ce script."
     }
     Repere "DETAIL copie"
@@ -646,7 +719,8 @@ Get-ChildItem -LiteralPath $coffre -Filter "portulan_script-installation*.zip" -
 
 # --- Suite dans Obsidian ------------------------------------------------------------
 Titre "Étapes restantes dans Obsidian"
-# Rédigées en Markdown : elles forment la note « Démarrage » (2026-11-28; Bloc-notes avant).
+# Rédigées en Markdown, affichées dans la console et le journal d'installation. Note « Démarrage » du 2026-11-28 au
+# 2026-11-30 : retirée, la page finale de l'installateur donne les mêmes étapes.
 # Dans la console, les astérisques du gras et les accents graves du code sont retirés (2026-11-15).
 $etapes = @()
 # Deuxième appareil (2026-11-24) : la clé privée ne vient pas avec la synchronisation, qui ne copie pas les
@@ -656,15 +730,12 @@ if ($deuxieme -and -not (Test-Path -LiteralPath (Join-Path $coffre "Portulan\Mac
     $etapes += ""
 }
 Set-Clipboard -Value $coffre
-# Démarrage (2026-11-28) : les étapes restantes sont une note du coffre, « Portulan/Démarrage »,
-# ouverte par Obsidian à la fin de l'installation, au lieu du Bloc-notes. Les deux cases de Templater restent à
-# l'utilisateur : Templater 2.27.0 les garde dans le stockage local d'Obsidian et demande une confirmation
-# (« I understand the risks »; LocalSettings.ts et Settings.ts de Templater).
-# Textes du 2026-11-29 (corrections après l'essai 7) : « Sélectionnez », étape de la langue retirée, documentation
-# en citation.
-$etapes += "1. Sélectionnez **Faire confiance à l'auteur et activer les modules**. Si cette fenêtre n'apparaît pas : **Paramètres** → **Modules complémentaires**, puis désactivez le **mode restreint**."
-$etapes += "2. **Paramètres** → **Templater**, en bas de la colonne de gauche : activez **Trigger Templater on new file creation**, puis **Enable startup templates**. Pour chacune, cochez **I understand the risks**, puis sélectionnez **Enable**."
-$etapes += "3. Quittez et relancez Obsidian."
+# Templater (2026-11-28) : les deux cases restent à l'utilisateur. Templater 2.27.0 les garde dans le stockage local
+# d'Obsidian et demande une confirmation (« I understand the risks »; LocalSettings.ts et Settings.ts de Templater).
+# Textes du 2026-11-30 : les mêmes que la page finale de l'installateur.
+$etapes += "1. À l'ouverture, Obsidian demande si vous faites confiance à l'auteur du coffre. Sélectionnez **Faire confiance à l'auteur et activer les modules**. Les paramètres s'ouvrent. Si la fenêtre n'apparaît pas, ouvrez les paramètres avec la roue dentée, en bas à gauche."
+$etapes += "2. Dans la colonne de gauche, sous **Modules complémentaires**, sélectionnez **Templater**. Activez **Trigger Templater on new file creation**, puis **Enable startup templates**. Chaque fois, cochez **I understand the risks**, puis sélectionnez **Enable**."
+$etapes += "3. Fermez les paramètres, puis redémarrez Obsidian."
 if ($existant) {
     $etapes += ""
     $etapes += "Ensuite, dans ce coffre existant :"
@@ -675,25 +746,16 @@ if ($existant) {
 $etapes += ""
 $etapes += "> Consultez la [documentation](https://helios.bib.umontreal.ca/books/8-experience-numerique-en-recherche/page/portulan-pour-obsidian#bkmrk-installation-premier-lancement)."
 $etapes | ForEach-Object { Write-Host (($_ -replace '\*\*|`', '') -replace '^> ', '' -replace '\[([^\]]+)\]\(([^)]+)\)', ('$1' + [char]0xA0 + ': $2')) }
-# Note « Démarrage » (nommée « Premiers pas » jusqu'au 2026-11-28) : bannière de l'Accueil en tête,
-# sans titre (Obsidian affiche le nom de la note). Les deux bannières seulement si le style de Portulan est installé,
-# qui montre l'une ou l'autre selon le mode.
-$noteDemarrage = "Portulan/Démarrage"
-try {
-    $banniere = if (Test-Path -LiteralPath (Join-Path $coffre "Portulan\Machines\portulan-banniere-clair.svg")) { "![[portulan-banniere.svg]]![[portulan-banniere-clair.svg]]" } else { "![[portulan-banniere.svg]]" }
-    # Titre « Bienvenue! » sous la bannière, version à part (2026-11-29).
-    $entete = @($banniere, "", "## Bienvenue!", "", "Portulan $versionPaquet$dateVersion est installé.", "", "Pour terminer l'installation, suivez ces étapes :", "")
-    EcrireUtf8 (Join-Path $coffre "Portulan\Démarrage.md") ((($entete + $etapes) -join "`n") + "`n")
-} catch { }
-# Nouveau coffre : disposition des onglets d'Obsidian préparée pour que « Démarrage » s'ouvre seule, en mode lecture
-# (.obsidian/workspace.json, même forme que celle qu'Obsidian écrit). Un coffre existant garde sa disposition : la note
+$noteAccueil = "Portulan/Accueil"
+# Nouveau coffre : disposition des onglets d'Obsidian préparée pour que l'Accueil s'ouvre seul, en mode lecture
+# (.obsidian/workspace.json, même forme que celle qu'Obsidian écrit). Un coffre existant garde sa disposition : l'Accueil
 # s'ouvre alors par l'adresse obsidian://, en mode d'édition.
 $disposition = Join-Path $coffre ".obsidian\workspace.json"
 $dispositionEcrite = $false
 if (-not $existant -and -not (Test-Path -LiteralPath $disposition)) {
     try {
         $feuille = [ordered]@{ id = "d1a5c0de00000003"; type = "leaf"; state = [ordered]@{ type = "markdown";
-            state = [ordered]@{ file = "$noteDemarrage.md"; mode = "preview"; source = $false }; icon = "lucide-file"; title = "Démarrage" } }
+            state = [ordered]@{ file = "$noteAccueil.md"; mode = "preview"; source = $false }; icon = "lucide-file"; title = "Accueil" } }
         $explorateur = [ordered]@{ id = "d1a5c0de00000006"; type = "leaf"; state = [ordered]@{ type = "file-explorer";
             state = [ordered]@{ sortOrder = "alphabetical"; autoReveal = $false }; icon = "lucide-folder-closed"; title = "Explorateur de fichiers" } }
         $plan = [ordered]@{
@@ -717,7 +779,7 @@ if (-not $existant -and -not (Test-Path -LiteralPath $disposition)) {
         $dispositionEcrite = $true
     } catch { }
 }
-if ($dispositionEcrite) { OuvrirObsidian $coffre | Out-Null } else { OuvrirObsidian $coffre $noteDemarrage | Out-Null }
+if ($dispositionEcrite) { OuvrirObsidian $coffre | Out-Null } else { OuvrirObsidian $coffre $noteAccueil | Out-Null }
 Write-Host ""
 Write-Host "Installation terminée. Les fichiers d'installation ont été retirés." -ForegroundColor Green
 exit 0

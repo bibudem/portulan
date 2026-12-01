@@ -291,7 +291,7 @@ def ecrire_version(sortie, version):
     d'installation pour une mise à jour. Remplacé à chaque mise à jour, contrairement à la
     note de réglages. La version identifie aussi l'archive remise aux utilisateurs."""
     with open(os.path.join(sortie, "Portulan/Machines/Version.md"), "w", encoding="utf-8") as h:
-        # date : jour de la production (2026-11-29), affichée avec la version dans la barre d'état et la note Démarrage.
+        # date : jour de la production (2026-11-29), affichée avec la version dans la barre d'état.
         h.write(f"---\ntype: version\nversion: {version}\ndate: {datetime.date.today().isoformat()}\n---\n"
                 "Version de la configuration de Portulan. "
                 "Ce fichier est remplacé à chaque mise à jour.\n")

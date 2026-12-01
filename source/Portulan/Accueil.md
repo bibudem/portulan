@@ -13,7 +13,7 @@ Portulan est une configuration d'Obsidian : suivi et partage des projets, créa
 Les types de notes offerts dépendent de la configuration choisie à l'installation.
 ## Suivre les projets
 L'icône **Tableaux** du ruban ouvre chaque tableau :
-- [[Projets.base|Projets]] : les projets en cours du propriétaire du coffre, dans l'onglet épinglé au démarrage.
+- [[Projets.base|Projets]] : les projets en cours du propriétaire du coffre.
 - [[Projets communs.base|Projets communs]] : le tableau de suivi des projets de tous les utilisateurs.
 - [[Échéances]] : les projets actifs et les tâches, avec le gestionnaire de tâches.
 - [[Idées.base|Idées]] : les idées, avec l'organisateur d'idées.

@@ -13,6 +13,7 @@
  * Depuis le 2026-11-19 : « Projets actifs » remplace Échéances dans l'onglet épinglé; le journal quotidien
  * ne s'ouvre plus si la case journal_quotidien_au_demarrage est décochée dans Réglages.
  * Depuis le 2026-11-21 : l'aide-mémoire des raccourcis s'ouvre dans la barre latérale droite, épinglé.
+ * Depuis le 2026-11-30 : le tableau des projets ne s'ouvre plus au démarrage; l'icône Tableaux du ruban l'ouvre.
  * Patron « Progressive disclosure » de Primer : visible d'un coup d'œil,
  * le détail derrière le chevron. Ne modifie jamais le texte des notes.
  * Une section dépliée reste ouverte jusqu'à ce qu'on change de note.
@@ -94,46 +95,8 @@ const traiterOuverts = () => app.workspace.iterateAllLeaves(async (leaf) => {
   await lecture(leaf);
   replier(leaf);
 });
-// Échéances ouverte au démarrage, dans un onglet épinglé (2026-11-01).
-// Remplace le module Homepage, retiré de la configuration : si la note
-// n'est ouverte dans aucun onglet, elle s'ouvre dans un nouvel onglet,
-// épinglé; la fonction « lecture » ci-dessus la met en mode lecture.
-const ouvrirEcheances = async () => {
-  try {
-    if (app.plugins && app.plugins.enabledPlugins && app.plugins.enabledPlugins.has("homepage")) return; // Homepage s'en charge
-    // 2026-11-19 : la note ouverte est « Projets actifs » (tableau des projets en cours), peu importe
-    // la case taches_actives. Échéances, sortie du coffre le 2026-11-12, n'est plus ouverte.
-    // 2026-11-26 : le tableau « Projets.base » s'ouvre directement, à la racine du coffre.
-    // 2026-11-30 : le seul emplacement est « Portulan/Tableaux/Projets.base » (anciens emplacements retirés).
-    const chemins = ["Portulan/Tableaux/Projets.base"];
-    const fichiers = app.vault.getFiles();
-    const f = chemins.map((c) => fichiers.find((x) => x.path.normalize("NFC") === c)).find((x) => x);
-    if (!f) return;
-    // Depuis Obsidian 1.7.2, les onglets restaurés au démarrage restent différés (DeferredView)
-    // tant qu'ils ne sont pas affichés : leur view.file est vide. Le fichier se lit donc dans
-    // l'état de l'onglet (getViewState), sinon un nouvel onglet s'ajoutait à chaque démarrage (2026-11-02).
-    const fichierDe = (l) => {
-      const s = l.getViewState && l.getViewState();
-      const chemin = (s && s.state && s.state.file) || (l.view && l.view.file && l.view.file.path) || "";
-      return String(chemin).normalize("NFC");
-    };
-    const cible = f.path.normalize("NFC");
-    const onglets = [];
-    app.workspace.iterateAllLeaves((l) => { if (fichierDe(l) === cible) onglets.push(l); });
-    const ouverte = onglets.find((l) => l.getViewState().pinned) || onglets[0];
-    // Doublons déjà créés : les autres onglets épinglés de la note. Un onglet non épinglé reste ouvert.
-    for (const l of onglets) if (l !== ouverte && l.getViewState().pinned) l.detach();
-    const leaf = ouverte || app.workspace.getLeaf(true);
-    if (!ouverte) await leaf.openFile(f, f.extension === "md" ? { state: { mode: "preview" } } : {});
-    leaf.setPinned(true);
-    app.workspace.setActiveLeaf(leaf, { focus: true });
-  } catch (e) {
-    console.warn("Démarrage — ouverture d'Échéances :", e);
-  }
-};
-// Journal quotidien ouvert par-dessus Échéances, au démarrage (2026-11-05). Si un onglet l'affiche déjà,
-// il est activé; sinon la commande d'Obsidian l'ouvre, et le crée au besoin avec son modèle.
-// L'onglet d'Échéances étant épinglé, le journal s'ouvre dans un nouvel onglet.
+// Journal quotidien ouvert au démarrage (2026-11-05). Si un onglet l'affiche déjà, il est activé; sinon la
+// commande d'Obsidian l'ouvre, et le crée au besoin avec son modèle.
 const ouvrirJournal = async () => {
   try {
     // Case journal_quotidien_au_demarrage décochée dans Réglages (2026-11-19) : aucun journal quotidien
@@ -210,7 +173,6 @@ const ouvrirAideMemoire = async () => {
 app.workspace.onLayoutReady(() => {
   setTimeout(allegerRuban, 100);
   setTimeout(ouvrirAideMemoire, 1800);
-  setTimeout(ouvrirEcheances, 300);
   setTimeout(ouvrirJournal, 1200);
   setTimeout(traiterOuverts, 500);
   setTimeout(traiterOuverts, 2500);

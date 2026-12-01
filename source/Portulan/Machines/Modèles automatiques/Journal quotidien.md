@@ -37,7 +37,9 @@ if (!formatJour.test(tp.file.title)) {
   }
   await tp.file.move(chemin);
 }
-const taches = window.__suiviRCS?.tachesActives ? window.__suiviRCS.tachesActives() : true;   // case taches_actives (2026-11-12)
+// Case taches_actives (2026-11-12), lue directement dans Réglages depuis le 2026-11-30 : un appareil où le script de
+// Portulan ne tourne pas (deuxième appareil, Templater pas encore prêt) respecte aussi le choix. Absente = cochée.
+const taches = (f => !f || app.metadataCache.getFileCache(f)?.frontmatter?.taches_actives !== false)(app.vault.getAbstractFileByPath("Portulan/Réglages.md"));
 -%>
 ---
 tags:

@@ -13,7 +13,9 @@
 // Le menu Créer → Projet remplit le formulaire avant de créer la note. Une note créée autrement
 // dans le dossier des projets l'ouvre ici.
 const P = window.__suiviRCS || {};
-const taches = window.__suiviRCS?.tachesActives ? window.__suiviRCS.tachesActives() : true;   // case taches_actives (2026-11-12)
+// Case taches_actives (2026-11-12), lue directement dans Réglages depuis le 2026-11-30 : un appareil où le script de
+// Portulan ne tourne pas (deuxième appareil, Templater pas encore prêt) respecte aussi le choix. Absente = cochée.
+const taches = (f => !f || app.metadataCache.getFileCache(f)?.frontmatter?.taches_actives !== false)(app.vault.getAbstractFileByPath("Portulan/Réglages.md"));
 const v = P.valeursProjet || (P.formulaireProjet ? await P.formulaireProjet() : null);
 P.valeursProjet = null;
 if (!v) { const cible = tp.config.target_file; setTimeout(() => app.fileManager.trashFile(cible).catch(() => {}), 1500); }

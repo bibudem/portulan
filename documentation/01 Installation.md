@@ -34,14 +34,14 @@ L'installateur `Portulan-‹version›.exe` est joint à la [dernière version](
 3. Suivez les étapes de l'installateur. Dans un coffre existant sans classement PARA, indiquez le dossier de vos notes de projet : toute note créée dans ce dossier devient une note de projet. La page **Modules** offre quatre fonctions : le gestionnaire de contacts, le gestionnaire de tâches, les menus des propriétés et l'organisateur d'idées.
 4. Si Windows demande d'autoriser Git pour Windows, sélectionnez **Oui**.
 5. Si la fenêtre « Connect to GitHub » apparaît, sélectionnez **Sign in with your browser**, puis connectez-vous à GitHub. Sur la page « Authorize Git Credential Manager », vérifiez que `portulan-bibudem` apparaît sous « Organization access », sélectionnez **Authorize git-ecosystem**, puis fermez l'onglet.
-6. À la page « Installation terminée », sélectionnez **Terminer**. Obsidian s'ouvre sur la note `Démarrage`.
+6. À la page « Installation terminée », sélectionnez **Terminer**. Obsidian s'ouvre.
 
 Vous pourrez ensuite modifier vos choix dans la note `Portulan/Réglages`, qui décrit chaque réglage. Si l'installation s'arrête, transmettez le journal `Portulan - journal d'installation.log`, qui s'ouvre dans le Bloc-notes, à la personne-ressource : voir [[06 Dépannage#Contact|Contact]].
 ## Premier lancement
-L'installateur ne peut pas activer les modules : effectuez ces étapes sur chaque appareil. Sans elles, les nouvelles notes restent vides et le suivi ne démarre pas. La note `Démarrage` les reprend.
-1. Sélectionnez **Faire confiance à l'auteur et activer les modules**. Si cette fenêtre n'apparaît pas : **Paramètres** → **Modules complémentaires**, puis désactivez le **mode restreint**.
-2. **Paramètres** → **Templater**, en bas de la colonne de gauche : activez **Trigger Templater on new file creation**, puis **Enable startup templates**. Pour chacune, cochez **I understand the risks**, puis sélectionnez **Enable**.
-3. Quittez et relancez Obsidian. La note `Accueil` apparaît.
+L'installateur ne peut pas activer les modules : effectuez ces étapes sur chaque appareil. Sans elles, les nouvelles notes restent vides et le suivi ne démarre pas. La page finale de l'installateur les reprend.
+1. À l'ouverture, Obsidian demande si vous faites confiance à l'auteur du coffre. Sélectionnez **Faire confiance à l'auteur et activer les modules**. Les paramètres s'ouvrent. Si la fenêtre n'apparaît pas, ouvrez les paramètres avec la roue dentée, en bas à gauche.
+2. Dans la colonne de gauche, sous **Modules complémentaires**, sélectionnez **Templater**. Activez **Trigger Templater on new file creation**, puis **Enable startup templates**. Chaque fois, cochez **I understand the risks**, puis sélectionnez **Enable**.
+3. Fermez les paramètres, puis redémarrez Obsidian. La note `Accueil` apparaît.
 
 Si Obsidian ne s'ouvre pas à la fin de l'installation, ouvrez-le et sélectionnez **Ouvrir**, à droite de « Ouvrir un dossier comme coffre ». Collez le chemin du coffre, déjà dans le presse-papiers, avec <kbd>Ctrl</kbd>+<kbd>V</kbd>, puis sélectionnez **Sélectionner un dossier**.
 > [!important] Coffre existant

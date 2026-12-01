@@ -61,7 +61,7 @@ fr.SetupWindowTitle=Installation de %1
 fr.WelcomeLabel1=Portulan {#Version}
 fr.WelcomeLabel2=Portulan est une configuration d'Obsidian : suivi et partage des projets, création guidée des notes et automatisation des flux de travail.%n%nAvant de commencer, fermez Obsidian.
 fr.FinishedHeadingLabel=Installation terminée
-fr.FinishedLabelNoIcons=Pour terminer l'installation, suivez les étapes de la note « Démarrage », qui s'ouvre dans Obsidian.%n%nSi Obsidian ne s'ouvre pas, lancez-le : la note est dans le dossier Portulan du coffre.
+fr.FinishedLabelNoIcons=Portulan est installé.%n%nSi Obsidian ne s'ouvre pas, lancez-le, puis ouvrez le coffre.
 fr.ButtonInstall=&Installer
 fr.ButtonFinish=&Terminer
 fr.InstallingLabel=Lors d'une première installation, vous serez invité à vous authentifier à l'aide de votre compte GitHub.
@@ -389,6 +389,8 @@ begin
 end;
 
 procedure CurPageChanged(CurPageID: Integer);
+var
+  Etapes: String;
 begin
   { Échec de installation.ps1 : la dernière page ne dit pas que Portulan est installé. }
   { Dernière page (2026-11-30) : les étapes
@@ -398,11 +400,24 @@ begin
     if MiseAJour then
       WizardForm.FinishedLabel.Caption := 'Portulan est à jour. Les notes et les réglages sont conservés.'
     else
-      WizardForm.FinishedLabel.Caption := 'Portulan est installé. À l''ouverture d''Obsidian :' + #13#10 + #13#10 +
-        '1. Sélectionnez « Faire confiance à l''auteur et activer les modules ».' + #13#10 +
-        '2. Dans Paramètres → Templater, activez « Trigger Templater on new file creation », puis « Enable startup templates ». Pour chacune, cochez « I understand the risks », puis sélectionnez « Enable ».' + #13#10 +
-        '3. Quittez et relancez Obsidian.' + #13#10 + #13#10 +
-        'Ces étapes restent dans la note « Démarrage ».';
+    begin
+      { Étapes du premier lancement (2026-11-30) : la note Démarrage est retirée; elles sont lues ici. Les paramètres
+        s'ouvrent d'eux-mêmes après la fenêtre de confiance : l'étape 2 s'y fait. Coffre existant : la fenêtre manque si
+        les modules y sont déjà actifs; un deuxième appareil passe toujours par « Coffre existant » (coffre reçu par Sync). }
+      Etapes := 'Portulan est installé. Dans Obsidian :' + #13#10 + #13#10 +
+        '1. À l''ouverture, Obsidian demande si vous faites confiance à l''auteur du coffre. Sélectionnez « Faire confiance à l''auteur et activer les modules ». Les paramètres s''ouvrent.';
+      if CoffreExistant() then
+        Etapes := Etapes + ' Si la fenêtre n''apparaît pas, ouvrez les paramètres avec la roue dentée, en bas à gauche.';
+      Etapes := Etapes + #13#10 +
+        '2. Dans la colonne de gauche, sous Modules complémentaires, sélectionnez Templater. Activez « Trigger Templater on new file creation », puis « Enable startup templates ». Chaque fois, cochez « I understand the risks », puis sélectionnez « Enable ».' + #13#10 +
+        '3. Fermez les paramètres, puis redémarrez Obsidian.';
+      if CoffreExistant() then
+        Etapes := Etapes + #13#10 +
+          '4. Ajoutez chaque note de projet au suivi : clic droit sur la note, puis « Ajouter au suivi ».' + #13#10 +
+          '5. Sélectionnez l''icône « Synchroniser » du ruban.' + #13#10 + #13#10 +
+          'Deuxième appareil : avant l''étape 1, copiez Portulan\Machines\.cle-privee.json du premier appareil au même endroit, par une clé USB. Ne le déposez jamais dans OneDrive, dans un courriel ni dans GitHub.';
+      WizardForm.FinishedLabel.Caption := Etapes;
+    end;
     WizardForm.AdjustLabelHeight(WizardForm.FinishedLabel);
     CaseOuvrir.Top := WizardForm.FinishedLabel.Top + WizardForm.FinishedLabel.Height + ScaleY(16);
     CaseOuvrir.Visible := AdresseObsidian <> '';
@@ -544,12 +559,13 @@ begin
   WizardForm.ProgressGauge.Position := N - 1;
 end;
 
+{ Fenêtre de GitHub (2026-11-30) : une fenêtre ouverte en arrière-plan reste derrière l'installateur; installation.ps1 l'amène devant, et le texte dit où la trouver sinon. }
 { Précision sous l'étape (2026-11-30 : l'étape 1 paraissait figée). Codes envoyés par installation.ps1. }
 function LibelleDetail(Code: String): String;
 begin
   if Code = 'git' then Result := 'Installation de Git pour Windows par WinGet. Cette étape peut prendre quelques minutes.'
   else if Code = 'obsidian' then Result := 'Installation d''Obsidian par WinGet. Cette étape peut prendre quelques minutes.'
-  else if Code = 'github' then Result := 'Connexion à GitHub : suivez les étapes dans la fenêtre du navigateur.'
+  else if Code = 'github' then Result := 'Connexion à GitHub : suivez la fenêtre « Connect to GitHub », ou son icône dans la barre des tâches.'
   else if Code = 'copie' then Result := 'Copie du répertoire GitHub commun.'
   else Result := '';
 end;

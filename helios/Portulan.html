@@ -46,7 +46,7 @@
 <li>Sélectionnez <strong>I have saved my recovery codes</strong>.</li>
 </ol>
 <h4 id="bkmrk-installation-installateur">Installateur</h4>
-<p>L'installateur <code>Portulan-‹version›.exe</code> est joint à la dernière version du répertoire GitHub <code>portulan-bibudem/installateur</code>. Il installe Obsidian et Git au besoin, puis Portulan, dans un nouveau coffre ou dans un coffre existant. Dans un coffre où Portulan est déjà installé, il fait la <a href="#bkmrk-installation-mise-a-jour">mise à jour</a>.</p>
+<p>L'installateur <code>Portulan-‹version›.exe</code> est joint à la <a href="https://github.com/bibudem/portulan/releases/latest">dernière version</a> du répertoire GitHub public <code>bibudem/portulan</code>. Il installe Obsidian et Git au besoin, puis Portulan, dans un nouveau coffre ou dans un coffre existant. Dans un coffre où Portulan est déjà installé, il fait la <a href="#bkmrk-installation-mise-a-jour">mise à jour</a>.</p>
 <table>
 <thead>
 <tr>
@@ -75,19 +75,19 @@
 </table>
 <ol>
 <li>Fermez Obsidian.</li>
-<li>Dans <code>portulan-bibudem/installateur</code>, sous <strong>Releases</strong>, téléchargez <code>Portulan-‹version›.exe</code>, puis ouvrez-le.</li>
+<li>Sur la page de la <a href="https://github.com/bibudem/portulan/releases/latest">dernière version</a>, téléchargez <code>Portulan-‹version›.exe</code>, puis ouvrez-le.</li>
 <li>Suivez les étapes de l'installateur. Dans un coffre existant sans classement PARA, indiquez le dossier de vos notes de projet : toute note créée dans ce dossier devient une note de projet. La page <strong>Modules</strong> offre quatre fonctions : le gestionnaire de contacts, le gestionnaire de tâches, les menus des propriétés et l'organisateur d'idées.</li>
 <li>Si Windows demande d'autoriser Git pour Windows, sélectionnez <strong>Oui</strong>.</li>
 <li>Si la fenêtre « Connect to GitHub » apparaît, sélectionnez <strong>Sign in with your browser</strong>, puis connectez-vous à GitHub. Sur la page « Authorize Git Credential Manager », vérifiez que <code>portulan-bibudem</code> apparaît sous « Organization access », sélectionnez <strong>Authorize git-ecosystem</strong>, puis fermez l'onglet.</li>
-<li>À la page « Installation terminée », sélectionnez <strong>Terminer</strong>. Obsidian s'ouvre sur la note <code>Démarrage</code>.</li>
+<li>À la page « Installation terminée », sélectionnez <strong>Terminer</strong>. Obsidian s'ouvre.</li>
 </ol>
 <p>Vous pourrez ensuite modifier vos choix dans la note <code>Portulan/Réglages</code>, qui décrit chaque réglage. Si l'installation s'arrête, transmettez le journal <code>Portulan - journal d'installation.log</code>, qui s'ouvre dans le Bloc-notes, à la personne-ressource : voir <a href="#bkmrk-depannage-contact">Contact</a>.</p>
 <h4 id="bkmrk-installation-premier-lancement">Premier lancement</h4>
-<p>L'installateur ne peut pas activer les modules : effectuez ces étapes sur chaque appareil. Sans elles, les nouvelles notes restent vides et le suivi ne démarre pas. La note <code>Démarrage</code> les reprend.</p>
+<p>L'installateur ne peut pas activer les modules : effectuez ces étapes sur chaque appareil. Sans elles, les nouvelles notes restent vides et le suivi ne démarre pas. La page finale de l'installateur les reprend.</p>
 <ol>
-<li>Sélectionnez <strong>Faire confiance à l'auteur et activer les modules</strong>. Si cette fenêtre n'apparaît pas : <strong>Paramètres</strong> → <strong>Modules complémentaires</strong>, puis désactivez le <strong>mode restreint</strong>.</li>
-<li><strong>Paramètres</strong> → <strong>Templater</strong>, en bas de la colonne de gauche : activez <strong>Trigger Templater on new file creation</strong>, puis <strong>Enable startup templates</strong>. Pour chacune, cochez <strong>I understand the risks</strong>, puis sélectionnez <strong>Enable</strong>.</li>
-<li>Quittez et relancez Obsidian. La note <code>Accueil</code> apparaît.</li>
+<li>À l'ouverture, Obsidian demande si vous faites confiance à l'auteur du coffre. Sélectionnez <strong>Faire confiance à l'auteur et activer les modules</strong>. Les paramètres s'ouvrent. Si la fenêtre n'apparaît pas, ouvrez les paramètres avec la roue dentée, en bas à gauche.</li>
+<li>Dans la colonne de gauche, sous <strong>Modules complémentaires</strong>, sélectionnez <strong>Templater</strong>. Activez <strong>Trigger Templater on new file creation</strong>, puis <strong>Enable startup templates</strong>. Chaque fois, cochez <strong>I understand the risks</strong>, puis sélectionnez <strong>Enable</strong>.</li>
+<li>Fermez les paramètres, puis redémarrez Obsidian. La note <code>Accueil</code> apparaît.</li>
 </ol>
 <p>Si Obsidian ne s'ouvre pas à la fin de l'installation, ouvrez-le et sélectionnez <strong>Ouvrir</strong>, à droite de « Ouvrir un dossier comme coffre ». Collez le chemin du coffre, déjà dans le presse-papiers, avec <kbd>Ctrl</kbd>+<kbd>V</kbd>, puis sélectionnez <strong>Sélectionner un dossier</strong>.</p>
 <p class="callout warning"><strong>Coffre existant.</strong> Ajoutez vos notes de projet au suivi une à une : voir <a href="#bkmrk-suivi-et-partage-notes-existantes">Notes existantes</a>.</p>
@@ -174,7 +174,7 @@
 <ul>
 <li><strong>Ruban de gauche</strong> : l'icône <strong>Créer</strong> (le pictogramme de Portulan et un +) ouvre le menu Créer; l'icône <strong>Tableaux</strong> ouvre Projets, Projets communs, Échéances et, avec l'organisateur d'idées, Idées. L'icône <strong>Synchroniser</strong> est en bas du ruban : voir <a href="#bkmrk-suivi-et-partage-synchronisation">Synchronisation</a>.</li>
 <li><strong>Barre d'état</strong>, en bas à droite : le pictogramme et le numéro de version ouvrent un menu : <strong>Accueil</strong>, <strong>Journal des modifications</strong>, <strong>Réglages</strong>, puis <strong>Afficher Portulan</strong> ou <strong>Masquer Portulan</strong>. Le dossier <code>Portulan</code> est masqué dans l'explorateur de fichiers, sauf si vous l'affichez; ce choix est gardé dans la case <strong>Dossier Portulan visible</strong> (<code>portulan_visible</code>) de <code>Portulan/Réglages</code>, masquée dans la note.</li>
-<li><strong>Titre des notes</strong> : le pictogramme de Portulan précède le titre. Une note gérée par Portulan porte plutôt une bannière, en haut : « Fichier géré par Portulan. Ne pas modifier. », ou, pour la note <code>Réglages</code>, « Fichier utilisé par Portulan. Il sert à modifier les réglages. ».</li>
+<li><strong>Titre des notes</strong> : le pictogramme de Portulan précède le titre. Une note gérée par Portulan porte plutôt une bannière, en haut : « Fichier géré par Portulan. Ne pas modifier. », ou, pour la note <code>Réglages</code>, « Fichier utilisé par Portulan. Permet de modifier les réglages. ».</li>
 <li><strong>Notifications</strong> : elles restent affichées jusqu'à ce qu'on les ferme, par le X.</li>
 <li><strong>Boutons</strong>, sous les propriétés : chaque bouton paraît seulement dans le type de note et au moment où son action est possible.</li>
 </ul>

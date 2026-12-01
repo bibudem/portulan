@@ -1,5 +1,20 @@
 Les changements de Portulan, de la version la plus récente à la plus ancienne. Cette note apparaît une fois après chaque mise à jour.
-## Prochaine version
+## 2026.11.47 (2026-11-30)
+- installation : la note Démarrage est retirée. Les étapes du premier lancement sont à la dernière page de l'installateur; les paramètres qu'ouvre Obsidian après la fenêtre de confiance servent à l'étape de Templater.
+## 2026.11.46 (2026-11-30)
+- démarrage : le tableau des projets ne s'ouvre plus dans un onglet épinglé; l'icône Tableaux du ruban l'ouvre.
+- notes de projet : un espace sépare les boutons du texte de la note.
+- premier démarrage : la note Démarrage est retirée quand Templater applique les modèles aux nouvelles notes.
+- Templater : le dossier des modèles est Portulan/Modèles.
+- deuxième appareil : Templater n'exécute plus un fichier qui arrive dans le dossier Portulan; un modèle copié par Obsidian Sync reste un modèle.
+## 2026.11.45 (2026-11-30)
+- tâches : quand le gestionnaire de tâches est désactivé dans les Réglages, le journal quotidien et la note de projet n'ont plus de sections de tâches, même sur un appareil où Portulan n'a pas encore démarré.
+## 2026.11.44 (2026-11-30)
+- premier démarrage : les paramètres d'Obsidian, ouverts dans une fenêtre à part après « Faire confiance à l'auteur et activer les modules », se referment pour laisser lire la note Démarrage.
+## 2026.11.43 (2026-11-30)
+- installateur Windows : la fenêtre « Connect to GitHub » passe devant l'installateur; sinon, l'installateur indique de la chercher dans la barre des tâches.
+## 2026.11.42 (2026-11-30)
+- premier démarrage : après « Faire confiance à l'auteur et activer les modules », les paramètres d'Obsidian se referment et la note Démarrage reste lisible.
 - installation : l'installateur se télécharge du répertoire GitHub public `bibudem/portulan`, sans compte GitHub.
 - modules et thème : leur texte de licence les accompagne.
 - code : les commentaires ne nomment plus personne; la production le vérifie.

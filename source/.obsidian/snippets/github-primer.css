@@ -2102,7 +2102,9 @@ body:is(.theme-dark, .theme-light) .portulan-avis-fermer {
   flex-wrap: wrap;
   align-self: flex-start;
   gap: 8px;
-  margin: 0;   /* 2026-11-29 : une ligne de moins avant le premier titre; l'espace qui suit est celui du titre */
+  /* 2026-11-30 : 16 px dessous (base-size-16 de Primer, comme sous le titre de la note) : dans un projet neuf, le
+     texte commençait collé aux boutons. Aucune marge du 2026-11-29 au 2026-11-30. */
+  margin: 0 0 16px;
 }
 .portulan-bouton {
   display: inline-flex;
