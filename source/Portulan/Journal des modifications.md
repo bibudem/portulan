@@ -1,5 +1,7 @@
 Les changements de Portulan, de la version la plus récente à la plus ancienne. Cette note apparaît une fois après chaque mise à jour.
-## 2026.12.0 (2026-12-01)
+## Prochaine version
+- « Créer un projet » : le champ « Collaborateurs internes » est retiré. Pour partager un projet, inscrivez vos collègues dans la propriété **Collaborateurs internes** de la note.
+- installation : la dernière page de l'installateur présente les trois étapes du premier lancement sous des titres, en paragraphes aérés.
 - rencontre et évènement : le menu Créer crée la note dans son dossier, sous son nom. La rencontre ne devient plus le journal quotidien et n'est plus mise à la corbeille. L'évènement n'ouvre plus la fenêtre « Créer une ressource ».
 - journal quotidien : les boutons **Créer une rencontre** et **Créer un évènement** apparaissent sous les propriétés. Leur fenêtre propose la date du journal.
 - journal quotidien : « Notes de la journée » devient « Activités de la journée ». Un évènement y paraît à la date de sa séance.

@@ -104,6 +104,7 @@ var
   AdresseObsidian: String;
   MiseAJour: Boolean;
   CaseOuvrir: TNewCheckBox;
+  EtapesAffichees: Boolean;
 
 { --- Outils ------------------------------------------------------------------------------- }
 
@@ -388,9 +389,68 @@ begin
   { Place prévue : page « Mode de partage » (GitHub ou Relay), si Relay est retenu. }
 end;
 
-procedure CurPageChanged(CurPageID: Integer);
+{ Dernière page, étapes du premier lancement (2026-12-01) : un bloc de texte par titre et par paragraphe, pour
+  mettre les titres en gras et aérer la page (le texte de la page est un seul bloc, d'une seule police). }
+function BlocFin(var Haut: Integer; Retrait: Integer; Texte: String; Gras: Boolean; Ecart: Integer): TNewStaticText;
+begin
+  Result := TNewStaticText.Create(WizardForm);
+  Result.Parent := WizardForm.FinishedPage;
+  Result.Left := WizardForm.FinishedLabel.Left + Retrait;
+  Result.Top := Haut;
+  Result.Width := WizardForm.FinishedLabel.Width - Retrait;
+  Result.WordWrap := True;
+  if Gras then Result.Font.Style := [fsBold];
+  Result.Caption := Texte;
+  Haut := Haut + Result.Height + Ecart;
+end;
+
+procedure AfficherEtapes();
 var
-  Etapes: String;
+  Haut, Retrait: Integer;
+  Rappel: TNewStaticText;
+  Filet: TPanel;
+  Texte: String;
+begin
+  if EtapesAffichees then Exit;
+  EtapesAffichees := True;
+  WizardForm.FinishedLabel.Visible := False;
+  Haut := WizardForm.FinishedLabel.Top;
+  Retrait := ScaleX(18);
+  { Coffre existant : un deuxième appareil passe toujours par ce choix (coffre reçu par Sync). Rappel en tête, plus
+    discret, avec un filet. }
+  if CoffreExistant() then
+  begin
+    Rappel := BlocFin(Haut, ScaleX(10), 'Deuxième appareil : copiez d''abord Portulan\Machines\.cle-privee.json du premier appareil, par une clé USB.', False, ScaleY(14));
+    Rappel.Font.Color := $595959;
+    Filet := TPanel.Create(WizardForm);
+    Filet.Parent := WizardForm.FinishedPage;
+    Filet.BevelOuter := bvNone;
+    Filet.Color := $2A38C8;
+    Filet.Left := WizardForm.FinishedLabel.Left;
+    Filet.Top := Rappel.Top;
+    Filet.Width := ScaleX(3);
+    Filet.Height := Rappel.Height;
+  end;
+  BlocFin(Haut, 0, 'Portulan est installé. Il reste trois étapes dans Obsidian.', False, ScaleY(14));
+  { Les paramètres s'ouvrent d'eux-mêmes après la fenêtre de confiance : l'étape 2 s'y fait. Coffre existant : la
+    fenêtre manque si les modules y sont déjà actifs. }
+  BlocFin(Haut, 0, '1. Faire confiance à l''auteur du coffre', True, ScaleY(2));
+  Texte := 'Sélectionnez « Faire confiance à l''auteur et activer les modules ».' + #13#10 + 'Les paramètres s''ouvrent.';
+  if CoffreExistant() then
+    Texte := Texte + #13#10 + 'Si la fenêtre n''apparaît pas, ouvrez les paramètres avec la roue dentée, en bas à gauche.';
+  BlocFin(Haut, Retrait, Texte, False, ScaleY(12));
+  BlocFin(Haut, 0, '2. Activer Templater', True, ScaleY(2));
+  BlocFin(Haut, Retrait, 'À gauche, sous Modules complémentaires, sélectionnez Templater, puis activez :', False, ScaleY(2));
+  BlocFin(Haut, Retrait * 2, '•  Trigger Templater on new file creation' + #13#10 + '•  Enable startup templates', False, ScaleY(2));
+  BlocFin(Haut, Retrait, 'Chaque fois, cochez « I understand the risks », puis sélectionnez « Enable ».', False, ScaleY(12));
+  BlocFin(Haut, 0, '3. Redémarrer Obsidian', True, ScaleY(2));
+  BlocFin(Haut, Retrait, 'Fermez les paramètres, puis redémarrez Obsidian.', False, ScaleY(12));
+  if CoffreExistant() then
+    BlocFin(Haut, 0, 'Ensuite, ajoutez vos projets au suivi : voir la documentation, section « Coffre existant ».', False, ScaleY(12));
+  CaseOuvrir.Top := Haut + ScaleY(4);
+end;
+
+procedure CurPageChanged(CurPageID: Integer);
 begin
   { Échec de installation.ps1 : la dernière page ne dit pas que Portulan est installé. }
   { Dernière page (2026-11-30) : les étapes
@@ -398,28 +458,13 @@ begin
   if (CurPageID = wpFinished) and not Echec then
   begin
     if MiseAJour then
-      WizardForm.FinishedLabel.Caption := 'Portulan est à jour. Les notes et les réglages sont conservés.'
-    else
     begin
-      { Étapes du premier lancement (2026-11-30) : la note Démarrage est retirée; elles sont lues ici. Les paramètres
-        s'ouvrent d'eux-mêmes après la fenêtre de confiance : l'étape 2 s'y fait. Coffre existant : la fenêtre manque si
-        les modules y sont déjà actifs; un deuxième appareil passe toujours par « Coffre existant » (coffre reçu par Sync). }
-      Etapes := 'Portulan est installé. Dans Obsidian :' + #13#10 + #13#10 +
-        '1. À l''ouverture, Obsidian demande si vous faites confiance à l''auteur du coffre. Sélectionnez « Faire confiance à l''auteur et activer les modules ». Les paramètres s''ouvrent.';
-      if CoffreExistant() then
-        Etapes := Etapes + ' Si la fenêtre n''apparaît pas, ouvrez les paramètres avec la roue dentée, en bas à gauche.';
-      Etapes := Etapes + #13#10 +
-        '2. Dans la colonne de gauche, sous Modules complémentaires, sélectionnez Templater. Activez « Trigger Templater on new file creation », puis « Enable startup templates ». Chaque fois, cochez « I understand the risks », puis sélectionnez « Enable ».' + #13#10 +
-        '3. Fermez les paramètres, puis redémarrez Obsidian.';
-      if CoffreExistant() then
-        Etapes := Etapes + #13#10 +
-          '4. Ajoutez chaque note de projet au suivi : clic droit sur la note, puis « Ajouter au suivi ».' + #13#10 +
-          '5. Sélectionnez l''icône « Synchroniser » du ruban.' + #13#10 + #13#10 +
-          'Deuxième appareil : avant l''étape 1, copiez Portulan\Machines\.cle-privee.json du premier appareil au même endroit, par une clé USB. Ne le déposez jamais dans OneDrive, dans un courriel ni dans GitHub.';
-      WizardForm.FinishedLabel.Caption := Etapes;
-    end;
-    WizardForm.AdjustLabelHeight(WizardForm.FinishedLabel);
-    CaseOuvrir.Top := WizardForm.FinishedLabel.Top + WizardForm.FinishedLabel.Height + ScaleY(16);
+      WizardForm.FinishedLabel.Caption := 'Portulan est à jour. Les notes et les réglages sont conservés.';
+      WizardForm.AdjustLabelHeight(WizardForm.FinishedLabel);
+      CaseOuvrir.Top := WizardForm.FinishedLabel.Top + WizardForm.FinishedLabel.Height + ScaleY(16);
+    end
+    else
+      AfficherEtapes();
     CaseOuvrir.Visible := AdresseObsidian <> '';
   end;
   if (CurPageID = wpFinished) and Echec then

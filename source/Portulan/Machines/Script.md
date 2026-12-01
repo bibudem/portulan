@@ -1896,7 +1896,7 @@ S.formulaireProjet = async ({ note = null, fm = {}, nom = "", intro = "" } = {})
           valeur: secteurs.includes(secteur0) ? secteur0 : "" } : null,
         gauche.dossier] },
       // Personnes : le responsable, puis une case par collaboration; le champ des noms paraît sous sa case cochée.
-      // Deux colonnes (2026-12-01) : Responsable et Demandeur, puis Collaborateurs internes.
+      // Deux colonnes (2026-12-01) : Responsable et Demandeur, puis Collaborateurs internes (Ajouter au suivi seulement).
       { section: "Personnes", colonnes: 2,
         champs: [
         // Responsable (2026-11-27) : la même liste que les autres champs de personnes, un seul nom.
@@ -1914,7 +1914,9 @@ S.formulaireProjet = async ({ note = null, fm = {}, nom = "", intro = "" } = {})
         // note, par « Ajouter une propriété ». Ajouter au suivi conserve une valeur déjà inscrite.
         // Équipe RCS (2026-11-27) : le même champ de noms que les autres personnes, au lieu d'une liste de
         // cases; suggestions tirées de la liste de l'équipe seulement (Listes.md), sans ajout d'un nom absent.
-        collegues.length ? { cle: "collaborateurs", type: "filtre", libelle: "Collaborateurs internes", libre: false,
+        // Collaborateurs internes dans « Ajouter au suivi » seulement (2026-12-01) : à la création, la propriété
+        // collaborateurs_rcs s'inscrit vide dans la note, et on y nomme les collègues pour partager le projet.
+        note && collegues.length ? { cle: "collaborateurs", type: "filtre", libelle: "Collaborateurs internes", libre: false,
           indice: "Rechercher", options: collegues.map(n => ({ valeur: n, libelle: n, meta: "" })), valeur: collab0 } : null] },
       // « Intégrations » (2026-12-01; « Espaces » auparavant).
       note ? null : { section: "Intégrations", colonnes: 2,

@@ -732,9 +732,9 @@ Set-Clipboard -Value $coffre
 # Templater (2026-11-28) : les deux cases restent à l'utilisateur. Templater 2.27.0 les garde dans le stockage local
 # d'Obsidian et demande une confirmation (« I understand the risks »; LocalSettings.ts et Settings.ts de Templater).
 # Textes du 2026-11-30 : les mêmes que la page finale de l'installateur.
-$etapes += "1. À l'ouverture, Obsidian demande si vous faites confiance à l'auteur du coffre. Sélectionnez **Faire confiance à l'auteur et activer les modules**. Les paramètres s'ouvrent. Si la fenêtre n'apparaît pas, ouvrez les paramètres avec la roue dentée, en bas à gauche."
-$etapes += "2. Dans la colonne de gauche, sous **Modules complémentaires**, sélectionnez **Templater**. Activez **Trigger Templater on new file creation**, puis **Enable startup templates**. Chaque fois, cochez **I understand the risks**, puis sélectionnez **Enable**."
-$etapes += "3. Fermez les paramètres, puis redémarrez Obsidian."
+$etapes += "1. **Faire confiance à l'auteur du coffre.** Sélectionnez **Faire confiance à l'auteur et activer les modules**. Les paramètres s'ouvrent. Si la fenêtre n'apparaît pas, ouvrez les paramètres avec la roue dentée, en bas à gauche."
+$etapes += "2. **Activer Templater.** À gauche, sous **Modules complémentaires**, sélectionnez **Templater**, puis activez **Trigger Templater on new file creation** et **Enable startup templates**. Chaque fois, cochez **I understand the risks**, puis sélectionnez **Enable**."
+$etapes += "3. **Redémarrer Obsidian.** Fermez les paramètres, puis redémarrez Obsidian."
 if ($existant) {
     $etapes += ""
     $etapes += "Ensuite, dans ce coffre existant :"

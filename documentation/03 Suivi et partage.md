@@ -25,9 +25,11 @@ Les notes partagées passent par le même répertoire : notes de projet, notes 
 2. Inscrivez le nom, puis remplissez les sections :
 	- **Suivi** : état, priorité et échéance, obligatoires, puis **Inclure**, sous « Statistiques », si le projet compte dans les statistiques;
 	- **Classement** : volet, secteur et dossier;
-	- **Personnes** : responsable, demandeur (obligatoire) et collaborateurs internes : voir [[#Collaboration]];
+	- **Personnes** : responsable et demandeur (obligatoire);
 	- **Intégrations** : dossier OneDrive, collection Zotero ou dossier de code, selon vos réglages : voir [[04 Automatisations]].
 3. Sélectionnez **Créer**. La note est créée dans le dossier des projets, et le script crée son fichier de métadonnées dans `Portulan/Commun/Membres/‹Prénom Nom›`.
+
+Pour partager un projet, inscrivez ensuite vos collègues dans la propriété **Collaborateurs internes** de la note : voir [[#Collaboration]].
 
 Une idée devient un projet par le bouton **Transformer en projet** de sa note : voir [[02 Création des notes#Organisateur d'idées|Organisateur d'idées]].
 ## Propriétés
@@ -91,7 +93,7 @@ Trois types de notes sont partagés : la note de projet, la note de duo et la n
 
 Dans un duo ou une réunion, un repère à droite de chaque titre indique où va la section. Les propriétés se modifient, **Participants** par son menu, mais on n'en ajoute pas.
 ### Collaboration
-Une note de projet qui a des collaborateurs internes est partagée avec eux, propriétés et texte compris, chiffrée pour eux seuls. Chaque collaborateur en reçoit une copie à la synchronisation suivante. Le projet apparaît une seule fois dans le tableau.
+Les collaborateurs s'inscrivent dans la propriété **Collaborateurs internes** de la note, ou dans la fenêtre « Ajouter au suivi ». Une note de projet qui a des collaborateurs internes est partagée avec eux, propriétés et texte compris, chiffrée pour eux seuls. Chaque collaborateur en reçoit une copie à la synchronisation suivante. Le projet apparaît une seule fois dans le tableau.
 - Seul le responsable modifie les propriétés. Dans la copie, une modification locale des propriétés serait remplacée. La ligne d'état nomme le responsable.
 - Si le collaborateur a déjà une note du même nom, un avis lui demande de la renommer.
 ### Duos

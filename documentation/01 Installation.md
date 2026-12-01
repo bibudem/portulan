@@ -39,9 +39,13 @@ L'installateur `Portulan-‹version›.exe` est joint à la [dernière version](
 Vous pourrez ensuite modifier vos choix dans la note `Portulan/Réglages`, qui décrit chaque réglage. Si l'installation s'arrête, transmettez le journal `Portulan - journal d'installation.log`, qui s'ouvre dans le Bloc-notes, à la personne-ressource : voir [[06 Dépannage#Contact|Contact]].
 ## Premier lancement
 L'installateur ne peut pas activer les modules : effectuez ces étapes sur chaque appareil. Sans elles, les nouvelles notes restent vides et le suivi ne démarre pas. La page finale de l'installateur les reprend.
-1. À l'ouverture, Obsidian demande si vous faites confiance à l'auteur du coffre. Sélectionnez **Faire confiance à l'auteur et activer les modules**. Les paramètres s'ouvrent. Si la fenêtre n'apparaît pas, ouvrez les paramètres avec la roue dentée, en bas à gauche.
-2. Dans la colonne de gauche, sous **Modules complémentaires**, sélectionnez **Templater**. Activez **Trigger Templater on new file creation**, puis **Enable startup templates**. Chaque fois, cochez **I understand the risks**, puis sélectionnez **Enable**.
-3. Fermez les paramètres, puis redémarrez Obsidian. La note `Accueil` apparaît.
+1. **Faire confiance à l'auteur du coffre.** À l'ouverture, Obsidian le demande. Sélectionnez **Faire confiance à l'auteur et activer les modules**. Les paramètres s'ouvrent. Si la fenêtre n'apparaît pas, ouvrez les paramètres avec la roue dentée, en bas à gauche.
+2. **Activer Templater.** À gauche, sous **Modules complémentaires**, sélectionnez **Templater**, puis activez :
+    - **Trigger Templater on new file creation**
+    - **Enable startup templates**
+
+    Chaque fois, cochez **I understand the risks**, puis sélectionnez **Enable**.
+3. **Redémarrer Obsidian.** Fermez les paramètres, puis redémarrez Obsidian. La note `Accueil` apparaît.
 
 Si Obsidian ne s'ouvre pas à la fin de l'installation, ouvrez-le et sélectionnez **Ouvrir**, à droite de « Ouvrir un dossier comme coffre ». Collez le chemin du coffre, déjà dans le presse-papiers, avec <kbd>Ctrl</kbd>+<kbd>V</kbd>, puis sélectionnez **Sélectionner un dossier**.
 > [!important] Coffre existant
