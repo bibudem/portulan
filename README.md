@@ -87,6 +87,12 @@ En cas d'échec, le menu ne s'ouvre plus, ou le message « les menus des propri
 Le code est dans le modèle de démarrage « Démarrage — modifier une propriété ». Il repère une propriété par les sélecteurs `.metadata-property[data-property-key]` et `.metadata-property-value`, puis ouvre le menu avec la classe `Menu` de l'API publique.
 ## Deuxième appareil
 Tout utilisateur peut avoir un deuxième appareil synchronisé par Obsidian Sync. Pour Portulan, excluez `Portulan/Commun` de Sync sur chaque appareil, et copiez `.cle-privee.json` à la main : Sync ne copie pas les fichiers dont le nom commence par un point. Le principe et ses autres conséquences sont dans la note « Instructions IA », section « Deuxième appareil ».
+### Réglages de Templater propres à l'appareil
+Templater (2.27.0) garde trois réglages sur chaque appareil, hors d'Obsidian Sync, désactivés par défaut. Sans eux, les nouvelles notes restent vides et le script de Portulan ne démarre pas.
+1. Ouvrez le coffre et laissez Obsidian Sync terminer : les réglages communs de Templater arrivent, dont le dossier exclu `Portulan`.
+2. **Paramètres** → **Templater** : activez **Trigger Templater on new file creation**, puis **Enable startup templates**. Chaque fois, cochez **I understand the risks**, puis sélectionnez **Enable**.
+3. Vérifiez que **Excluded folders** contient `Portulan` et que **Template folder location** est `Portulan/Modèles`. Si `Portulan` manque, ajoutez-le (**Add folder**) avant de continuer : sans lui, Templater exécute les modèles que Sync dépose et les met à la corbeille.
+4. Redémarrez Obsidian.
 ## Modèles de notes
 Les modèles de Portulan sont vides, à personnaliser (2026-11-27; minimalisme de Primer et de GitHub) :
 - Ne mettez sous les propriétés que ce qui a une fonction : le bouton « Créer » du journal quotidien, une bannière, et les tâches si `taches_actives` est coché (titre « Tâches » de la note de projet, listes de Tasks du journal quotidien). Aucune puce, aucun titre, aucune phrase d'avance. « Notes », « Contenu », « Description » ou « En bref » ne disent rien : toute note contient des notes.
