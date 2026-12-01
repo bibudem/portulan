@@ -85,9 +85,16 @@
 <h4 id="bkmrk-installation-premier-lancement">Premier lancement</h4>
 <p>L'installateur ne peut pas activer les modules : effectuez ces étapes sur chaque appareil. Sans elles, les nouvelles notes restent vides et le suivi ne démarre pas. La page finale de l'installateur les reprend.</p>
 <ol>
-<li>À l'ouverture, Obsidian demande si vous faites confiance à l'auteur du coffre. Sélectionnez <strong>Faire confiance à l'auteur et activer les modules</strong>. Les paramètres s'ouvrent. Si la fenêtre n'apparaît pas, ouvrez les paramètres avec la roue dentée, en bas à gauche.</li>
-<li>Dans la colonne de gauche, sous <strong>Modules complémentaires</strong>, sélectionnez <strong>Templater</strong>. Activez <strong>Trigger Templater on new file creation</strong>, puis <strong>Enable startup templates</strong>. Chaque fois, cochez <strong>I understand the risks</strong>, puis sélectionnez <strong>Enable</strong>.</li>
-<li>Fermez les paramètres, puis redémarrez Obsidian. La note <code>Accueil</code> apparaît.</li>
+<li><strong>Faire confiance à l'auteur du coffre.</strong> À l'ouverture, Obsidian le demande. Sélectionnez <strong>Faire confiance à l'auteur et activer les modules</strong>. Les paramètres s'ouvrent. Si la fenêtre n'apparaît pas, ouvrez les paramètres avec la roue dentée, en bas à gauche.</li>
+<li>
+<p><strong>Activer Templater.</strong> À gauche, sous <strong>Modules complémentaires</strong>, sélectionnez <strong>Templater</strong>, puis activez :</p>
+<ul>
+<li><strong>Trigger Templater on new file creation</strong></li>
+<li><strong>Enable startup templates</strong></li>
+</ul>
+<p>Chaque fois, cochez <strong>I understand the risks</strong>, puis sélectionnez <strong>Enable</strong>.
+3. <strong>Redémarrer Obsidian.</strong> Fermez les paramètres, puis redémarrez Obsidian. La note <code>Accueil</code> apparaît.</p>
+</li>
 </ol>
 <p>Si Obsidian ne s'ouvre pas à la fin de l'installation, ouvrez-le et sélectionnez <strong>Ouvrir</strong>, à droite de « Ouvrir un dossier comme coffre ». Collez le chemin du coffre, déjà dans le presse-papiers, avec <kbd>Ctrl</kbd>+<kbd>V</kbd>, puis sélectionnez <strong>Sélectionner un dossier</strong>.</p>
 <p class="callout warning"><strong>Coffre existant.</strong> Ajoutez vos notes de projet au suivi une à une : voir <a href="#bkmrk-suivi-et-partage-notes-existantes">Notes existantes</a>.</p>
@@ -356,12 +363,13 @@
 <li>Inscrivez le nom, puis remplissez les sections :<ul>
 <li><strong>Suivi</strong> : état, priorité et échéance, obligatoires, puis <strong>Inclure</strong>, sous « Statistiques », si le projet compte dans les statistiques;</li>
 <li><strong>Classement</strong> : volet, secteur et dossier;</li>
-<li><strong>Personnes</strong> : responsable, demandeur (obligatoire) et collaborateurs internes : voir <a href="#bkmrk-suivi-et-partage-collaboration">Collaboration</a>;</li>
+<li><strong>Personnes</strong> : responsable et demandeur (obligatoire);</li>
 <li><strong>Intégrations</strong> : dossier OneDrive, collection Zotero ou dossier de code, selon vos réglages : voir <a href="#bkmrk-automatisations">Automatisations</a>.</li>
 </ul>
 </li>
 <li>Sélectionnez <strong>Créer</strong>. La note est créée dans le dossier des projets, et le script crée son fichier de métadonnées dans <code>Portulan/Commun/Membres/‹Prénom Nom›</code>.</li>
 </ol>
+<p>Pour partager un projet, inscrivez ensuite vos collègues dans la propriété <strong>Collaborateurs internes</strong> de la note : voir <a href="#bkmrk-suivi-et-partage-collaboration">Collaboration</a>.</p>
 <p>Une idée devient un projet par le bouton <strong>Transformer en projet</strong> de sa note : voir <a href="#bkmrk-creation-des-notes-organisateur-d-idees">Organisateur d'idées</a>.</p>
 <h4 id="bkmrk-suivi-et-partage-proprietes">Propriétés</h4>
 <p>La colonne « Partagé » indique les propriétés envoyées au tableau de suivi.</p>
@@ -523,7 +531,7 @@
 </ul>
 <p>Dans un duo ou une réunion, un repère à droite de chaque titre indique où va la section. Les propriétés se modifient, <strong>Participants</strong> par son menu, mais on n'en ajoute pas.</p>
 <h5 id="bkmrk-suivi-et-partage-collaboration">Collaboration</h5>
-<p>Une note de projet qui a des collaborateurs internes est partagée avec eux, propriétés et texte compris, chiffrée pour eux seuls. Chaque collaborateur en reçoit une copie à la synchronisation suivante. Le projet apparaît une seule fois dans le tableau.</p>
+<p>Les collaborateurs s'inscrivent dans la propriété <strong>Collaborateurs internes</strong> de la note, ou dans la fenêtre « Ajouter au suivi ». Une note de projet qui a des collaborateurs internes est partagée avec eux, propriétés et texte compris, chiffrée pour eux seuls. Chaque collaborateur en reçoit une copie à la synchronisation suivante. Le projet apparaît une seule fois dans le tableau.</p>
 <ul>
 <li>Seul le responsable modifie les propriétés. Dans la copie, une modification locale des propriétés serait remplacée. La ligne d'état nomme le responsable.</li>
 <li>Si le collaborateur a déjà une note du même nom, un avis lui demande de la renommer.</li>

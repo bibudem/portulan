@@ -1,5 +1,5 @@
 Les changements de Portulan, de la version la plus récente à la plus ancienne. Cette note apparaît une fois après chaque mise à jour.
-## Prochaine version
+## 2026.12.0 (2026-12-01)
 - « Créer un projet » : le champ « Collaborateurs internes » est retiré. Pour partager un projet, inscrivez vos collègues dans la propriété **Collaborateurs internes** de la note.
 - installation : la dernière page de l'installateur présente les trois étapes du premier lancement sous des titres, en paragraphes aérés.
 - rencontre et évènement : le menu Créer crée la note dans son dossier, sous son nom. La rencontre ne devient plus le journal quotidien et n'est plus mise à la corbeille. L'évènement n'ouvre plus la fenêtre « Créer une ressource ».
