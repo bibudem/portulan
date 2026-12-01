@@ -19,9 +19,12 @@ if (!v) { const cible = tp.config.target_file; setTimeout(() => app.fileManager.
 const e = v || {};
 const nom = e.nom || "";
 // Renomme et range dans 3. Ressources, peu importe où la note a été créée
-// (⌘ I la crée dans + À classer). Un déplacement ne déclenche pas le modèle
-// de dossier de 3. Ressources : seul la création le fait.
-if (v) {
+// (⌘ I la crée dans + À classer). Le menu + la crée déjà dans 3. Ressources, sous son nom (2026-12-01) : aucun
+// déplacement. Templater applique le modèle de dossier de 3. Ressources à une note déplacée dans les 300 ms qui
+// suivent sa création.
+const cible = tp.config.target_file;
+const enPlace = cible?.parent?.path === "3. Ressources" && [nom, nom + " (2)"].includes(cible.basename);
+if (v && !enPlace) {
   try { await tp.file.move("3. Ressources/" + nom); }
   catch (err) { new Notice("Déplacement impossible : " + err.message); }
 }
@@ -38,6 +41,8 @@ const ligneFormateur = formateurs.length ? "formateur:\n" + formateurs.map(f => 
 const ligneOrganisateur = Array.isArray(e.organisateur)
   ? (e.organisateur.length ? "organisateur:\n" + e.organisateur.map(n => '  - "[[' + n + ']]"').join("\n") : "organisateur:")
   : "organisateur: " + (e.organisateur || "");
+// Une ligne vide sous les propriétés, à la fin de ce modèle (2026-12-01) : Templater applique le modèle du dossier
+// (Ressource de travail) à une note sans texte sous ses propriétés, 300 ms après sa création.
 // Propriétés vides retirées (2026-11-27).
 const entete = (P.sansVides || (x => x))(["type: évènement", "categorie: " + categorie, ligneDossier, 'seance: "' + seance + '"',
   ligneFormateur, ligneOrganisateur, "lien:", 'creation: "' + aujourdhui + '"'].join("\n"));
@@ -45,3 +50,4 @@ const entete = (P.sansVides || (x => x))(["type: évènement", "categorie: " + c
 ---
 <% entete %>
 ---
+

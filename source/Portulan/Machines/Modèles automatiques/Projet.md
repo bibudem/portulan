@@ -71,12 +71,12 @@ let entete = !v ? "type: projet" : ["type: projet",
                 "objectif:",
                 "etat: " + etat,
                 "priorite: " + priorite,
-                "echeance:",
+                "echeance: " + (p.echeance ? '"' + p.echeance + '"' : ""),   // fenêtre « Créer un projet » (2026-12-01)
                 "commentaire:",
                 ligneResponsable,
                 ligneCollaborateurs,
                 ligneBibliothecaire,
-                "demandeur:",
+                ligneListe("demandeur", p.demandeur),   // fenêtre « Créer un projet » (2026-12-01)
                 "participants:",
                 'volet: ' + (volet ? '"' + volet + '"' : ''),
                 'secteur: ' + (secteur ? '"' + secteur + '"' : ''),
@@ -86,7 +86,8 @@ let entete = !v ? "type: projet" : ["type: projet",
                 "code:",
                 "taches:",
                 'creation: "' + aujourdhui + '"'].join("\n");
-if (adresseDocuments) entete = entete.replace(/^documents:$/m, "documents: " + adresseDocuments);
+// documents en liste (2026-12-01) : le dossier OneDrive est le premier élément; d'autres documents s'ajoutent par « + ».
+if (adresseDocuments) entete = entete.replace(/^documents:$/m, "documents:\n  - " + adresseDocuments);
 if (adresseCode) entete = entete.replace(/^code:$/m, "code: " + adresseCode);
 if (lienZotero) entete = entete.replace(/^(taches:.*)$/m, "$1" + String.fromCharCode(10) + "zotero: " + lienZotero);
 if (things) entete = entete.replace(/^taches:$/m, "taches: things:///show?query=" + encodeURIComponent(nomProjet));

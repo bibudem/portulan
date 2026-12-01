@@ -203,9 +203,41 @@ const verifierStructure = f => {
     } catch (e) { console.error("Portulan, menus des propriétés", e); }
   }, 1500);
 };
+// Bouton « × » du courriel et du lien Teams d'une fiche de contact, et des liens d'un projet (2026-12-01). Obsidian affiche une adresse comme
+// un lien : un clic ouvre Mail, et la valeur ne s'efface pas. Le bouton, au bout de la ligne, vide la propriété; la
+// ligne reste, prête pour une nouvelle adresse. Même structure du panneau que les menus (data-property-key), même
+// interrupteur (menus_proprietes). Le panneau est redessiné par Obsidian à chaque changement : un observateur
+// (MutationObserver) remet le bouton, au plus une fois par image affichée.
+// Projets (2026-12-01) : code et taches, des liens remplis à la création. documents est une liste :
+// chaque pastille a déjà le × d'Obsidian.
+const CLES_EFFACABLES = { contact: ["courriel", "teams"], projet: ["code", "taches"] };
+const ajouterBoutonsEffacer = () => {
+  if (!menusActifs()) return;
+  const toutes = [...new Set(Object.values(CLES_EFFACABLES).flat())];
+  for (const prop of document.querySelectorAll(toutes.map(c => '.metadata-property[data-property-key="' + c + '"]').join(","))) {
+    const note = noteDuPanneau(prop), cle = prop.getAttribute("data-property-key");
+    const valeur = note ? app.metadataCache.getFileCache(note)?.frontmatter?.[cle] : null;
+    const bouton = prop.querySelector(":scope > .portulan-effacer");
+    if (!(CLES_EFFACABLES[typeDe(note)] || []).includes(cle) || !valeur) { if (bouton) bouton.remove(); continue; }
+    if (bouton) continue;
+    const b = prop.createEl("button", { cls: "portulan-effacer clickable-icon", attr: { "aria-label": "Effacer", type: "button" } });
+    OBS.setIcon(b, "x");
+    b.addEventListener("pointerdown", ev => { ev.preventDefault(); ev.stopPropagation(); });
+    b.addEventListener("click", ev => {
+      ev.preventDefault(); ev.stopPropagation();
+      app.fileManager.processFrontMatter(note, f => { f[cle] = null; }).catch(erreurMenu);
+    });
+  }
+};
+let imageEffacer = 0;
+const planifierBoutons = () => { if (!imageEffacer) imageEffacer = requestAnimationFrame(() => { imageEffacer = 0; try { ajouterBoutonsEffacer(); } catch (e) { console.error("Portulan, bouton effacer", e); } }); };
 if (MODULE && !window.__portulanMenus) {
   window.__portulanMenus = true;
   MODULE.register(() => { delete window.__portulanMenus; });
+  const observateur = new MutationObserver(planifierBoutons);
+  observateur.observe(app.workspace.containerEl, { childList: true, subtree: true });
+  MODULE.register(() => observateur.disconnect());
+  planifierBoutons();
   MODULE.registerDomEvent(document, "pointerdown", surPointeur, { capture: true });
   MODULE.registerDomEvent(document, "click", surClic, { capture: true });
   MODULE.registerEvent(app.workspace.on("file-open", verifierStructure));

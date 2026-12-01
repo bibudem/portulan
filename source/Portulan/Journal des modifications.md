@@ -1,4 +1,16 @@
 Les changements de Portulan, de la version la plus récente à la plus ancienne. Cette note apparaît une fois après chaque mise à jour.
+## Prochaine version
+- rencontre et évènement : le menu Créer crée la note dans son dossier, sous son nom. La rencontre ne devient plus le journal quotidien et n'est plus mise à la corbeille. L'évènement n'ouvre plus la fenêtre « Créer une ressource ».
+- journal quotidien : les boutons **Créer une rencontre** et **Créer un évènement** apparaissent sous les propriétés. Leur fenêtre propose la date du journal.
+- journal quotidien : « Notes de la journée » devient « Activités de la journée ». Un évènement y paraît à la date de sa séance.
+- journal quotidien : à l'ouverture, le haut de la note reste visible, et le bloc des activités ne s'affiche plus en code, même au lancement d'Obsidian.
+- propriétés : un **×** vide le courriel et le lien Teams d'une fiche de contact, et le code et les tâches d'un projet.
+- propriétés : `documents` devient une liste. Un projet ou un dossier peut avoir plusieurs documents. L'archivage met à jour le seul lien du dossier OneDrive.
+- deux appareils : la fiche d'un projet est envoyée dès sa modification. La récupération n'est plus refusée quand l'autre appareil envoie la même fiche.
+- contacts : `5. Contacts` a deux sous-dossiers, `Personnes` et `Organisations`. Le menu **Créer** > **Contact** propose **Personne** (⌥ ⌘ 7) et **Organisation** (⌥ ⌘ 8). Une organisation a une adresse, des responsables et des membres.
+- « Créer un projet » : aucune section repliée, deux colonnes. L'échéance et le demandeur sont obligatoires. « Statistiques » > **Inclure** est dans Suivi. « Espaces » devient « Intégrations ». Le bibliothécaire disciplinaire s'ajoute dans la note.
+- ruban : 48 px de large, icônes de 28 px, marges égales; **Synchroniser** en 20 px, en bas.
+- dates vides des fenêtres : « AAAA-MM-JJ ».
 ## 2026.11.47 (2026-11-30)
 - installation : la note Démarrage est retirée. Les étapes du premier lancement sont à la dernière page de l'installateur; les paramètres qu'ouvre Obsidian après la fenêtre de confiance servent à l'étape de Templater.
 ## 2026.11.46 (2026-11-30)

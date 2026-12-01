@@ -49,7 +49,12 @@ for (let i = 1, m = dossier.split("/"); i <= m.length; i++) {
   if (!app.vault.getAbstractFileByPath(d)) await app.vault.createFolder(d);
 }
 let nom = (date + " " + titre).replace(/[\\/:*?"<>|#^\[\]]/g, " ").replace(/\s+/g, " ").trim();
-if (app.vault.getAbstractFileByPath(dossier + "/" + nom + ".md")) nom += " (2)";
+// Déjà en place (2026-12-01) : le menu + crée la note dans son dossier, sous son nom (creerDepuisModele de Script.md).
+// Un déplacement ici ferait appliquer à la note le modèle de son nouveau dossier par Templater.
+const cible = tp.config.target_file;
+const enPlace = noteEnCours && cible?.parent?.path === dossier && [nom, nom + " (2)"].includes(cible.basename);
+if (enPlace) nom = cible.basename;
+else if (app.vault.getAbstractFileByPath(dossier + "/" + nom + ".md")) nom += " (2)";
 
 // Propriétés vides retirées (2026-11-27) : P.sansVides, appliqué plus bas.
 const note0 = ["---", "type: rencontre", "date: " + date, "projet:"]
@@ -62,7 +67,9 @@ const note0 = ["---", "type: rencontre", "date: " + date, "projet:"]
   .concat(["---",
            // Modèle vide (2026-11-27) : rien sous les propriétés. La phrase « Rencontre du … »
            // répétait la date, le titre « Notes » n'apportait rien, et la puce est retirée.
-           ""])
+           // Une ligne vide sous les propriétés (2026-12-01) : Templater applique le modèle du dossier
+           // (Journal quotidien) à une note sans texte sous ses propriétés, 300 ms après sa création.
+           "", ""])
   .join("\n");
 const note = (P.sansVides || (x => x))(note0);
 
@@ -72,7 +79,7 @@ if (!v) {
   // Annulée : rien à écrire.
 } else if (noteEnCours) {
   // Créée par le menu « créer », avec ⌘ I ou par clic droit dans Rencontres : on range la note.
-  await tp.file.move(dossier + "/" + nom);
+  if (!enPlace) await tp.file.move(dossier + "/" + nom);
   // 2026-11-05 : plus rien n'est ajouté au journal; le bouton « créer » du journal
   // quotidien affiche les notes de la journée à sa droite.
   tR += note;

@@ -45,6 +45,8 @@ Dans `source/` et dans chaque coffre :
 | `Portulan/Machines/` | Script de suivi (`Script.md`), modèles automatiques, bannière, `Version.md`, clé privée. Caché dans l'explorateur |
 | `Portulan/Commun/` | Copie du répertoire GitHub commun, `portulan-bibudem/commun-rcs` : `Membres/`, `Notes/`, `Projets/`, `Duos/`, `Réunions/`, `Réglages communs.md`. Absent de `source/` |
 
+Contacts (2026-12-01) : `5. Contacts/Personnes` (fiches de contact, `type: contact`) et `5. Contacts/Organisations` (`type: organisation`, modèle automatique `Organisation.md` : `adresse`, `responsables`, `membres`). Le lien entre une personne et une organisation est inscrit dans l'organisation seulement. Menu **Créer** > **Contact** > **Personne** (⌥ ⌘ 7) ou **Organisation** (⌥ ⌘ 8).
+
 Un coffre de l'ancienne structure (`Système/Portulan`, avant le 2026-11-28) est refusé par les scripts d'installation : sa migration est retirée depuis le 2026-11-29.
 ## Modifier Portulan
 1. Modifiez `source/`.
@@ -125,7 +127,7 @@ La taille et le style suivent ces règles :
 Le titre et les boutons suivent ces règles :
 - Nommez une fenêtre de création « Créer un… » ou « Créer une… », non « Nouveau… ».
 - Placez une ligne fine sous le titre, comme sous le titre d'une note.
-- Placez devant le titre l'icône de l'entrée du menu **Créer** qui ouvre la fenêtre, en gris (2026-11-27) : Projet `file-plus`, Rencontre `calendar`, Évènement `clock`, Ressource `bookmark`, Contact `contact`, Dossier `folder`, Journal quotidien `calendar-days`; Note commune `users`, Ajouter un jalon `milestone`.
+- Placez devant le titre l'icône de l'entrée du menu **Créer** qui ouvre la fenêtre, en gris (2026-11-27) : Projet `file-plus`, Rencontre `calendar`, Évènement `clock`, Ressource `bookmark`, Personne `contact`, Organisation `building-2`, Dossier `folder`, Journal quotidien `calendar-days`; Note commune `users`, Ajouter un jalon `milestone`.
 - Nommez le bouton de création **Créer**.
 - Ne placez aucune ligne au-dessus des boutons.
 - Colorez en rouge la phrase d'introduction et le bouton d'une fenêtre qui supprime, comme la zone de danger de GitHub. Le titre reste de la couleur habituelle. Aucune case n'y est cochée au départ.
@@ -141,16 +143,16 @@ Les champs suivent cet ordre :
 Le nom et la date restent en tête, même quand un autre champ décide des champs affichés. Exemple : « Particularité », dans « Créer une rencontre », est sous le nom et la date.
 ### Disposition
 La disposition suit ces règles :
-- Empilez les champs sur une seule colonne (2026-11-27). Primer : « Default to vertically stacked FormControls », et « Don't lay out forms that flow into columns just to reduce the vertical space used by the form ». La fenêtre défile au besoin.
+- Empilez les champs sur une seule colonne (2026-11-27). Primer : « Default to vertically stacked FormControls », et « Don't lay out forms that flow into columns just to reduce the vertical space used by the form ». La fenêtre défile au besoin. Exception (2026-12-01) : « Créer un projet » dispose chaque section sur deux colonnes (option de section `colonnes: 2`), sans section repliée.
 - Placez le nom en tête, sur toute la largeur.
-- Réunissez sous un titre de section les champs liés. Primer : « When there is a collection of closely related fields, they should be labeled and visually grouped together. » Une même sorte de champs porte le même titre dans toutes les fenêtres, même s'il n'y en a qu'un (cohérence, 2026-11-27) : les champs de personnes vont dans « Personnes ». Sections : « Créer un projet » : Suivi, Classement, Personnes, Espaces; « Créer un évènement » : Classement, Personnes; « Créer une rencontre » : Liens, Personnes.
+- Réunissez sous un titre de section les champs liés. Primer : « When there is a collection of closely related fields, they should be labeled and visually grouped together. » Une même sorte de champs porte le même titre dans toutes les fenêtres, même s'il n'y en a qu'un (cohérence, 2026-11-27) : les champs de personnes vont dans « Personnes ». Sections : « Créer un projet » : Suivi, Classement, Personnes, Intégrations (« Espaces » avant le 2026-12-01); « Créer un évènement » : Classement, Personnes; « Créer une rencontre » : Liens, Personnes.
 - Soulignez le titre de section d'une ligne fine, comme Subhead de Primer (« Use Subhead as the start of a section »). Le titre de la fenêtre est plus grand que les titres de section.
 - Donnez le même fond, la même bordure et les mêmes coins à tous les champs : listes déroulantes, textes, dates et listes de noms (Select et TextInput de Primer, 2026-11-27).
 - Donnez toute la largeur à tous les champs (Primer : « fill the width of its parent »). Des largeurs variables ont été jugées peu jolies (2026-11-27).
 - Laissez le même espace, 12 px, entre tous les champs (2026-11-27; 16 px auparavant).
 - Donnez le même titre à toutes les sections : un chevron, le titre, un filet; un clic replie ou ouvre la section, et une section repliée montre un résumé de ses valeurs (2026-11-27).
-- Ne mettez pas de case devant un champ de noms : un champ vide veut dire « aucun » (2026-11-27). Une case sert seulement à un oui ou non, comme « Statistiques internes », placée à la fin de la fenêtre, hors des sections, juste au-dessus des boutons.
-- Repliez à l'ouverture les sections facultatives d'une longue fenêtre, avec un résumé d'une ligne de leurs valeurs (Progressive disclosure de Primer, 2026-11-27) : « Classement » et « Espaces » de « Créer un projet ». Une erreur dans une section repliée l'ouvre.
+- Ne mettez pas de case devant un champ de noms : un champ vide veut dire « aucun » (2026-11-27). Une case sert seulement à un oui ou non, comme « Statistiques internes », placée à la fin de la fenêtre, hors des sections, juste au-dessus des boutons. Dans « Créer un projet », la case **Inclure**, sous le titre « Statistiques », est dans la section Suivi (2026-12-01). Dans une section sur deux colonnes, une case est à la hauteur du champ voisin, et non de son libellé.
+- Repliez à l'ouverture les sections facultatives d'une longue fenêtre, avec un résumé d'une ligne de leurs valeurs (Progressive disclosure de Primer, 2026-11-27) : « Classement » et « Espaces » de « Créer un projet ». Une erreur dans une section repliée l'ouvre. « Créer un projet » n'a plus de section repliée depuis le 2026-12-01.
 - Réunissez toutes les questions dans une seule fenêtre. Une fenêtre n'en ouvre pas une autre.
 - Laissez à sa place un champ qui ne sert pas, et le griser. Un champ ne disparaît pas selon un choix fait plus bas.
 ### Listes déroulantes
@@ -176,7 +178,7 @@ Les libellés suivent ces règles :
 - Ajoutez une ligne d'aide seulement quand le libellé ne suffit pas.
 - Employez « Nom » pour le champ du nom, et « Autre… » pour une valeur hors liste.
 ## Barre d'actions
-Les boutons sous les propriétés d'une note (fonction `actionsDe` du script, depuis le 2026-11-29) : un bouton paraît seulement dans le type de note et au moment où son action est possible, en variante « Default » de Primer, et remplace l'entrée de menu de la même action. Les commandes de la palette et leurs raccourcis restent. Une note à bannière n'a pas de boutons.
+Les boutons sous les propriétés d'une note (fonction `actionsDe` du script, depuis le 2026-11-29) : un bouton paraît seulement dans le type de note et au moment où son action est possible, en variante « Default » de Primer, et remplace l'entrée de menu de la même action. Les commandes de la palette et leurs raccourcis restent. Une note à bannière n'a pas de boutons. Exception (2026-12-01) : le journal quotidien a **Créer une rencontre** et **Créer un évènement**, à sa date. Les entrées du menu **Créer** restent : elles servent hors du journal.
 
 ## Signaler un problème
 

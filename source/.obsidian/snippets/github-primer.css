@@ -610,7 +610,7 @@ body:is(.theme-dark, .theme-light) .workspace-tab-header.is-active::after {
 }
 
 /* --- Ruban : séparé du contenu comme l'en-tête de GitHub --------------- */
-body:is(.theme-dark, .theme-light) .workspace-ribbon.mod-left {
+body:is(.theme-dark, .theme-light) .workspace-ribbon:is(.mod-primary, .mod-left) {
   border-right: 1px solid var(--gh-borderColor-muted);
 }
 /* Icônes du ruban de 20 px, ruban de 48 px (2026-11-28, à l'essai). Choix B essayé d'abord : 24 px, la grande
@@ -619,12 +619,52 @@ body:is(.theme-dark, .theme-light) .workspace-ribbon.mod-left {
    d'Obsidian. */
 /* Depuis le 2026-11-29 : ruban de 56 px, icônes de 24 px, pour l'icône Créer (pictogramme
    et grand +). Plus d'espace autour de l'icône qu'au premier essai à 24 px. */
+/* Depuis le 2026-12-01 : ruban de 48 px, pictogrammes de 28 px dans des boutons de 36 px. */
 body:is(.theme-dark, .theme-light) .side-dock-ribbon {
-  --ribbon-width: 56px;
+  --ribbon-width: 48px;
 }
-body:is(.theme-dark, .theme-light) .side-dock-ribbon svg {
-  width: 24px;
-  height: 24px;
+/* Ruban symétrique (2026-12-01) : une seule marge de 6 px, en haut, en bas, sur les côtés et entre les
+   icônes. Icônes du haut : boutons carrés de 36 px ((48 − 36) ÷ 2 = 6 px de chaque côté; 44 px dans un ruban de 56 px
+   auparavant), icône de 28 px centrée. Icône
+   Synchroniser, en bas : 20 px, la taille des icônes de la barre du haut, centrée sur l'axe des icônes du haut et
+   sur la hauteur de la barre du coffre (bouton de 32 px à 6 px du bas, barre d'environ 45 px). Icônes carrées :
+   largeur et hauteur égales, aucune déformation. Classe du ruban de gauche : mod-primary dans la version d'Obsidian
+   installée (feuille de style d'obsidian.asar); mod-left dans les versions antérieures. */
+body:is(.theme-dark, .theme-light) .workspace-ribbon:is(.mod-primary, .mod-left) {
+  /* Haut : 7 px. Distance du haut du ruban au pictogramme Créer égale à celle entre les pictogrammes Créer et Tableaux,
+     environ 15,5 px chacune : 7 + 4 + 4,75 = 4,75 + 4 + 4 + 2,75 (blanc mesuré dans les pictogrammes : ~4,75 px pour
+     Créer, ~2,75 px pour Tableaux). Droite : 5 px + filet de 1 px = 6 px visibles. */
+  padding: 7px 5px 6px 6px;
+  gap: 6px;
+}
+body:is(.theme-dark, .theme-light) .workspace-ribbon:is(.mod-primary, .mod-left) .side-dock-actions {
+  gap: 0;   /* les 4 px de chaque bouton suffisent entre deux pictogrammes */
+}
+body:is(.theme-dark, .theme-light) .workspace-ribbon:is(.mod-primary, .mod-left) .side-dock-actions .side-dock-ribbon-action {
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+body:is(.theme-dark, .theme-light) .workspace-ribbon:is(.mod-primary, .mod-left) .side-dock-actions svg {
+  width: 28px;
+  height: 28px;
+}
+body:is(.theme-dark, .theme-light) .workspace-ribbon:is(.mod-primary, .mod-left) .side-dock-settings .side-dock-ribbon-action {
+  width: 32px;
+  height: 32px;
+  margin: 0 auto;   /* centré sur l'axe des icônes du haut : dans le coin, le coin arrondi de la fenêtre le rognait */
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+body:is(.theme-dark, .theme-light) .workspace-ribbon:is(.mod-primary, .mod-left) .side-dock-settings svg {
+  width: 20px;
+  height: 20px;
 }
 /* Barre du haut : icônes de 20 px, comme le ruban (2026-11-28) : onglets des barres latérales
    (fichiers, recherche, signets, rétroliens…), boutons d'ouverture des barres, nouvel onglet et liste des onglets.
@@ -1321,12 +1361,11 @@ body:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-line.HyperM
   }
 }
 
-/* Documents et code du projet : une ligne, raccourcie d'une ellipse (Primer, Truncate); le texte complet
-   s'affiche quand on clique dans la valeur (2026-11-06). */
-.metadata-property[data-property-key="documents"] .metadata-property-value:not(:focus-within),
+/* Code et tâches du projet : une ligne, raccourcie d'une ellipse (Primer, Truncate); le texte complet
+   s'affiche quand on clique dans la valeur (2026-11-06). Documents, en liste depuis le 2026-12-01, en est retiré :
+   une ligne masquerait les pastilles suivantes. */
 .metadata-property[data-property-key="code"] .metadata-property-value:not(:focus-within),
 .metadata-property[data-property-key="taches"] .metadata-property-value:not(:focus-within),
-.metadata-property[data-property-key="documents"] .metadata-property-value:not(:focus-within) *,
 .metadata-property[data-property-key="code"] .metadata-property-value:not(:focus-within) *,
 .metadata-property[data-property-key="taches"] .metadata-property-value:not(:focus-within) *,
 .metadata-property[data-property-key="teams"] .metadata-property-value:not(:focus-within),
@@ -1346,6 +1385,25 @@ body:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-line.HyperM
   overflow-wrap: anywhere;
   overflow: visible;
   text-overflow: clip;
+}
+
+/* Bouton « × » du courriel et du lien Teams d'une fiche de contact, et de documents, code et taches d'un
+   projet (2026-12-01), ajouté par le modèle de démarrage
+   « modifier une propriété ». Comme le × d'une pastille (Primer, Token) : discret, au bout de la ligne, plus
+   visible au survol. La règle suivante masque .clickable-icon dans la valeur seulement : le bouton est hors de
+   la valeur, dans la ligne de la propriété. */
+.metadata-property > .portulan-effacer {
+  flex: 0 0 auto;
+  align-self: center;
+  padding: 2px;
+  color: var(--text-faint);
+}
+.metadata-property > .portulan-effacer:hover {
+  color: var(--text-normal);
+}
+.metadata-property > .portulan-effacer svg {
+  width: 14px;
+  height: 14px;
 }
 
 /* Propriétés sans icône de type (2026-11-06) : la valeur montre déjà le type, et une icône sert à

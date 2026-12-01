@@ -246,7 +246,7 @@ if ((Test-Path -LiteralPath $coffre) -and -not (Test-Path -LiteralPath (Join-Pat
 }
 $nouveauCoffre = -not (Test-Path -LiteralPath (Join-Path $coffre ".obsidian"))
 Write-Host "Coffre : $coffre"
-# Coffre dans OneDrive : accepté (décision de l'administrateur, 2026-11-05).
+# Coffre dans OneDrive : accepté (2026-11-05).
 if (Get-Process -Name "Obsidian" -ErrorAction SilentlyContinue) {
     Arret "Obsidian est ouvert. Le quitter complètement, puis relancer ce script."
 }
@@ -472,7 +472,7 @@ if ($reprise) {
     if ($paraExistant) {
         $tmp = Join-Path $env:TEMP ("portulan-" + [guid]::NewGuid())
         Expand-Archive -LiteralPath (Join-Path $Fichiers "configuration standard.zip") -DestinationPath $tmp -Force
-        foreach ($d in @("+ À classer", "0. Journal", "1. Projets", "2. Dossiers", "3. Ressources", "4. Archives", "5. Contacts")) {
+        foreach ($d in @("+ À classer", "0. Journal", "1. Projets", "2. Dossiers", "3. Ressources", "4. Archives", "5. Contacts\Personnes", "5. Contacts\Organisations")) {
             New-Item -ItemType Directory -Force -Path (Join-Path $coffre $d) | Out-Null
         }
         CopierDossier (Join-Path $tmp "Portulan\Machines") (Join-Path $portulan "Machines") @()

@@ -110,6 +110,13 @@ S.minuteries = S.minuteries || {};
 // --- Outils ----------------------------------------------------------
 const texte = v => (v === null || v === undefined) ? "" : String(v).trim();
 const liste = v => Array.isArray(v) ? v : (texte(v) === "" ? [] : [v]);
+// Propriété documents en liste (2026-12-01) : plusieurs documents par projet ou dossier. À
+// l'archivage et à la réactivation, seul l'élément qui mène au dossier OneDrive déplacé change. Une ancienne valeur
+// texte (une seule adresse) est lue comme une liste d'un élément, et écrite en liste si elle change.
+const remplacerDocument = (fm, ancienne, nouvelle) => {
+  const pareil = x => nfc(decoder(texte(x))) === nfc(decoder(ancienne)), l = liste(fm.documents);
+  if (l.some(pareil)) fm.documents = l.map(x => pareil(x) ? nouvelle : x);
+};
 const dateISO = v => { const m = texte(v).match(/^\d{4}-\d{2}-\d{2}/); return m ? m[0] : ""; };
 const nomSimple = v => {
   // lien interne avec alias (Dossier/Prénom Nom|Alias) → "Alias" ; lien interne simple → "Prénom Nom".
@@ -513,9 +520,7 @@ S.reactiverProjet = async f => {
           try {
             fs.renameSync(de, vers);
             const ancienne = adresseDossier(DOSSIER_ARCHIVES, nom), nouvelle = adresseDossier(DOSSIER_PROJETS, nom);
-            if (ancienne) await app.fileManager.processFrontMatter(f, fm => {
-              if (nfc(decoder(texte(fm.documents))) === nfc(decoder(ancienne))) fm.documents = nouvelle;
-            });
+            if (ancienne) await app.fileManager.processFrontMatter(f, fm => remplacerDocument(fm, ancienne, nouvelle));
           } catch (e) { avis("dossier OneDrive non déplacé. " + e.message, 10000); }
         }
       }
@@ -575,9 +580,7 @@ S.archiverProjet = async (f, etat, options = {}) => {
         try {
           fs.renameSync(de, vers);
           const ancienne = adresseDossier(DOSSIER_PROJETS, nom), nouvelle = adresseDossier(DOSSIER_ARCHIVES, nom);
-          if (ancienne) await app.fileManager.processFrontMatter(f, fm => {
-            if (nfc(decoder(texte(fm.documents))) === nfc(decoder(ancienne))) fm.documents = nouvelle;
-          });
+          if (ancienne) await app.fileManager.processFrontMatter(f, fm => remplacerDocument(fm, ancienne, nouvelle));
         } catch (e) { avis("dossier OneDrive non déplacé. " + e.message, 10000); }
       }
     }
@@ -795,7 +798,15 @@ const planifier = fichier => {
     delete S.minuteries[fichier.path];
     const cfg = reglages();
     if (!cfg) return;
-    try { await traiter(cfg, fichier); }
+    try {
+      const r = await traiter(cfg, fichier);
+      // Fiche validée et envoyée tout de suite (2026-12-01), comme les duos et les réunions. Avec deux appareils
+      // ouverts, chacun réécrit la fiche quand la note de projet arrive par Obsidian Sync. Une fiche non validée
+      // faisait refuser la récupération de celle de l'autre appareil (« Your local changes … would be overwritten
+      // by merge »), jusqu'à la validation automatique, aux dix minutes. Validée, une fiche identique fusionne.
+      if (["creee", "modifiee", "retiree"].includes(r) && app.commands?.commands?.["obsidian-git:push"])
+        app.commands.executeCommandById("obsidian-git:push");
+    }
     catch (e) { console.error("Portulan", e); avis("" + e.message, 8000); }
   }, DELAI_MS);
 };
@@ -1447,7 +1458,9 @@ const dialogue = ({ titre, intro = "", champs, bouton, verifier, danger = false,
           if (!l.length) return;
           const sec = parent.createDiv({ cls: "portulan-section" });
           const titre = sec.createDiv({ cls: "portulan-section-titre", text: ch.section });
-          const col = sec.createDiv({ cls: "portulan-pile" });
+          // colonnes: 2 (2026-12-01, pour « Créer un projet ») : les champs de la section sur deux
+          // colonnes, de gauche à droite, puis à la ligne. Les autres sections et fenêtres restent sur une colonne.
+          const col = sec.createDiv({ cls: "portulan-pile" + (ch.colonnes === 2 ? " portulan-deux-colonnes" : "") });
           l.forEach(x => dessiner(col, x));
           // Section repliable (2026-11-27; Progressive disclosure de Primer) : fermée à l'ouverture de
           // la fenêtre, avec un résumé d'une ligne de ses valeurs; un clic sur le titre l'ouvre. Une erreur dans un de ses
@@ -1836,6 +1849,7 @@ S.formulaireProjet = async ({ note = null, fm = {}, nom = "", intro = "" } = {})
   // « Autre… » deviennent la liste « Rechercher ou ajouter ». Un nom déjà inscrit sans fiche reste proposé.
   const avecContacts = S.contactsActif();
   const biblio0 = liste(fm.bibliothecaire_disciplinaire).map(n => nfc(nomSimple(n)).trim()).filter(Boolean);
+  const demandeur0 = un(fm.demandeur);
   const choixContacts = (...noms) => {
     const o = optionsContacts().filter(x => x.valeur !== moi);
     for (const n of noms) if (n && !o.some(x => pareilCasse(x.valeur, n))) o.push({ valeur: n, libelle: n, meta: "" });
@@ -1847,7 +1861,9 @@ S.formulaireProjet = async ({ note = null, fm = {}, nom = "", intro = "" } = {})
   ].filter(Boolean);
   // « Statistiques RCS » : une case (2026-11-27; auparavant liste Oui ou Non exigée). Non cochée : non.
   const gauche = {
-    stats: { cle: "stats", type: "case", libelle: "Statistiques internes", valeur: fm.stats_rcs === true },
+    // Titre « Statistiques » et case « Inclure » (2026-12-01), comme « Correspondances ».
+    stats: { cle: "stats", type: "cases", libelle: "Statistiques", colonne: true, options: [{ valeur: "inclure", libelle: "Inclure" }],
+      valeur: fm.stats_rcs === true ? ["inclure"] : [] },
     dossier: dossiers.length ? { cle: "dossier", type: "liste", libelle: "Dossier", options: [ ["", "Aucun"], ...dossiers.map(d => [d, d])],
       valeur: dossiers.includes(un(fm.dossier)) ? un(fm.dossier) : "" } : null,
     documents: !note && S.dossierOneDrive() ? { cle: "documents", type: "liste", libelle: "Répertoire", valeur: "",
@@ -1861,15 +1877,18 @@ S.formulaireProjet = async ({ note = null, fm = {}, nom = "", intro = "" } = {})
       // Sections titrées (2026-11-27), d'après « Forms » de Primer : nom, Suivi, Classement,
       // Personnes, puis Espaces (création seulement). Une colonne; chaque liste à la largeur de sa valeur.
       note ? null : { cle: "nom", type: "texte", libelle: "Nom", requis: true, indice: "Ex. Atelier ORCID", valeur: nom },
-      // Titres de section uniformes (2026-11-27) : toutes repliables; Suivi et Personnes ouvertes.
-      { section: "Suivi", replie: "ouvert",
-        resume: x => [x.etat, x.priorite ? "Priorité " + x.priorite : "Priorité à choisir"].filter(Boolean).join(" · "),
+      // Aucune section repliée, deux colonnes sauf Personnes (2026-12-01; auparavant toutes
+      // repliables, Classement et Espaces fermées). Exception aux règles des fenêtres du README, propre à cette fenêtre.
+      { section: "Suivi", colonnes: 2,
         champs: [
         { cle: "etat", type: "liste", libelle: "État", options: etats.map(e => [e, e]), valeur: etats.includes(etat0) ? etat0 : etats.includes("À commencer") ? "À commencer" : etats[0] },
         { cle: "priorite", type: "liste", libelle: "Priorité", requis: true, options: [ ["", "Choisir"], ...libellesPriorites().map((l, i) => [String(i + 1), l])],
-          valeur: [1, 2, 3, 4, 5, 6].includes(Number(fm.priorite)) ? String(Number(fm.priorite)) : "" }] },
-      { section: "Classement", replie: true,
-        resume: x => [x.volet || "Aucun volet", x.secteur || "Aucun secteur", dossiers.length ? x.dossier || "Aucun dossier" : null].filter(Boolean).join(" · "),
+          valeur: [1, 2, 3, 4, 5, 6].includes(Number(fm.priorite)) ? String(Number(fm.priorite)) : "" },
+        // Échéance (2026-12-01) : obligatoire, sous l'état.
+        { cle: "echeance", type: "date", libelle: "Échéance", requis: true, valeur: dateISO(fm.echeance) },   // obligatoire : 2026-12-01
+        // Statistiques, dans Suivi (2026-12-01; à la fin de la fenêtre auparavant).
+        gauche.stats] },
+      { section: "Classement", colonnes: 2,
         champs: [
         volets.length ? { cle: "volet", type: "liste", libelle: "Volet", options: [ ["", "Aucun"], ...volets.map(x => [x, x])],
           valeur: volets.includes(volet0) ? volet0 : note ? "" : nfc(texte(R.volet_defaut)) } : null,
@@ -1877,11 +1896,8 @@ S.formulaireProjet = async ({ note = null, fm = {}, nom = "", intro = "" } = {})
           valeur: secteurs.includes(secteur0) ? secteur0 : "" } : null,
         gauche.dossier] },
       // Personnes : le responsable, puis une case par collaboration; le champ des noms paraît sous sa case cochée.
-      { section: "Personnes", replie: "ouvert",
-        resume: x => { const r = Array.isArray(x.responsable) ? x.responsable[0] : x.responsable === "@autre" ? texte(x.responsableAutre) : texte(x.responsable);
-          const nb = l => (Array.isArray(l) ? l.length : texte(l) ? 1 : 0);
-          return [r || "Aucun responsable", nb(x.bibliothecaire) ? nb(x.bibliothecaire) + " bibl. disciplinaire" + (nb(x.bibliothecaire) > 1 ? "s" : "") : null,
-            nb(x.collaborateurs) ? nb(x.collaborateurs) + " collaborateur" + (nb(x.collaborateurs) > 1 ? "s" : "") + " interne" + (nb(x.collaborateurs) > 1 ? "s" : "") : null].filter(Boolean).join(" · "); },
+      // Deux colonnes (2026-12-01) : Responsable et Demandeur, puis Collaborateurs internes.
+      { section: "Personnes", colonnes: 2,
         champs: [
         // Responsable (2026-11-27) : la même liste que les autres champs de personnes, un seul nom.
         // Le nom de l'utilisateur vient en premier, choisi pour un nouveau projet.
@@ -1890,29 +1906,28 @@ S.formulaireProjet = async ({ note = null, fm = {}, nom = "", intro = "" } = {})
           valeur: resp === "@autre" ? [respAutre] : resp ? [resp] : [] }
         : { cle: "responsable", type: "liste", libelle: "Responsable", options: [...(moi ? [ [moi, moi] ] : []), ["@autre", "Autre…"]],
           valeur: resp, autre: "Nom du responsable", valeurAutre: respAutre },
-        // Plus de case devant les champs de noms (2026-11-27) : un champ vide veut dire « aucun ».
-        avecContacts ? { cle: "bibliothecaire", type: "filtre", libelle: "Bibliothécaire disciplinaire", libre: true,
-          indice: "Rechercher ou ajouter", options: choixContacts(...biblio0), valeur: biblio0 }
-        : { cle: "bibliothecaire", type: "texte", libelle: "Bibliothécaire disciplinaire", indice: "Prénom et nom", valeur: un(fm.bibliothecaire_disciplinaire) },
+        // Demandeur (2026-12-01) : une personne, obligatoire, dans Créer un projet et Ajouter au suivi.
+        avecContacts ? { cle: "demandeur", type: "filtre", libelle: "Demandeur", unique: true, libre: true, requis: true,
+          indice: "Rechercher ou ajouter", options: choixContacts(demandeur0), valeur: demandeur0 ? [demandeur0] : [] }
+        : { cle: "demandeur", type: "texte", libelle: "Demandeur", requis: true, indice: "Prénom et nom", valeur: demandeur0 },
+        // Bibliothécaire disciplinaire retiré de la fenêtre (2026-12-01) : la propriété s'ajoute dans la
+        // note, par « Ajouter une propriété ». Ajouter au suivi conserve une valeur déjà inscrite.
         // Équipe RCS (2026-11-27) : le même champ de noms que les autres personnes, au lieu d'une liste de
         // cases; suggestions tirées de la liste de l'équipe seulement (Listes.md), sans ajout d'un nom absent.
         collegues.length ? { cle: "collaborateurs", type: "filtre", libelle: "Collaborateurs internes", libre: false,
           indice: "Rechercher", options: collegues.map(n => ({ valeur: n, libelle: n, meta: "" })), valeur: collab0 } : null] },
-      note ? null : { section: "Espaces", replie: true,
-        resume: x => [gauche.documents ? ({ onedrive: "OneDrive", teams: "Teams" }[x.documents] || "Aucun répertoire") : null,
-          creerAussi.length ? ((x.creer || []).length ? (x.creer || []).map(c => ({ zotero: "Zotero", code: "GitHub" }[c] || c)).join(", ") : "Aucune correspondance") : null]
-          .filter(Boolean).join(" · "),
+      // « Intégrations » (2026-12-01; « Espaces » auparavant).
+      note ? null : { section: "Intégrations", colonnes: 2,
         champs: [
         gauche.documents,
         creerAussi.length ? { cle: "creer", type: "cases", libelle: "Correspondances", colonne: true, options: creerAussi, valeur: [] } : null] },
-      // « Statistiques RCS » à la fin, hors des sections (2026-11-27) : une case seule entre des listes
-      // coupait la lecture; elle reste visible au moment de créer.
-      gauche.stats
     ].filter(Boolean),
     verifier: x => {
       const sansStats = null;
       // Priorité obligatoire (2026-11-28) : « Sans échéance » existe pour les projets sans date.
       if (!x.priorite) return { cle: "priorite", message: "Choisissez la priorité." };
+      if (!dateISO(x.echeance)) return { cle: "echeance", message: "Choisissez l'échéance." };   // 2026-12-01
+      if (!nettoyer(Array.isArray(x.demandeur) ? texte(x.demandeur[0] ?? "") : texte(x.demandeur))) return { cle: "demandeur", message: "Inscrivez le demandeur." };
       if (note) return sansStats;
       const nom = nettoyer(texte(x.nom).replace(/\s+[-–—]\s+/g, " "));
       if (!nom) return { cle: "nom", message: "Inscrivez le nom." };
@@ -1927,7 +1942,8 @@ S.formulaireProjet = async ({ note = null, fm = {}, nom = "", intro = "" } = {})
   const lienToujours = n => "[" + "[" + (contacts.find(c => pareilCasse(c, n)) || n) + "]" + "]";
   const choisi = (x, a) => Array.isArray(x) ? texte(x[0] ?? "") : x === "@autre" ? texte(a) : texte(x);
   const b0 = Array.isArray(v.bibliothecaire) ? "" : nettoyer(texte(v.bibliothecaire)), r0 = nettoyer(choisi(v.responsable, v.responsableAutre)), r = contacts.find(c => pareilCasse(c, r0)) || r0, b = contacts.find(c => pareilCasse(c, b0)) || b0;
-  if (avecContacts) await S.creerFichesContacts([...(v.bibliothecaire || []), r]);
+  const d0 = nettoyer(Array.isArray(v.demandeur) ? texte(v.demandeur[0] ?? "") : texte(v.demandeur)), d = contacts.find(c => pareilCasse(c, d0)) || d0;
+  if (avecContacts) await S.creerFichesContacts([r, d]);
   return {
     nom: nettoyer(texte(v.nom).replace(/\s+[-–—]\s+/g, " ")),
     dossier: v.dossier ? "[" + "[" + v.dossier + "]" + "]" : "",
@@ -1935,10 +1951,12 @@ S.formulaireProjet = async ({ note = null, fm = {}, nom = "", intro = "" } = {})
     priorite: v.priorite ? Number(v.priorite) : "",
     responsable: r ? (r === moi ? moi : avecContacts ? lienToujours(r) : lien(r)) : "",
     collaborateurs_rcs: (v.collaborateurs || []).map(lien),
-    bibliothecaire_disciplinaire: avecContacts ? (v.bibliothecaire || []).map(n => nettoyer(n)).filter(Boolean).map(lienToujours) : b ? [lien(b)] : [],
+    demandeur: d ? [avecContacts ? lienToujours(d) : lien(d)] : [],
+    echeance: dateISO(v.echeance),
+    bibliothecaire_disciplinaire: undefined,   // hors de la fenêtre (2026-12-01) : rien n'est écrit
     volet: v.volet || "",
     secteur: v.secteur || "",
-    stats_rcs: v.stats === true,
+    stats_rcs: (v.stats || []).includes("inclure"),
     documents: v.documents || "",
     code: (v.creer || []).includes("code"),
     zotero: (v.creer || []).includes("zotero")
@@ -1968,7 +1986,8 @@ const optionsContacts = () => notesDuType("contact").map(f => {
 // Sorte de rencontre (2026-11-21) : depuis le menu +, la fenêtre commence par un choix entre Rencontre, Réunion RCS
 // et Duo, si le suivi est actif. Réunion RCS et Duo ouvrent ensuite leur propre fenêtre de date : le bouton devient
 // « Continuer ». Le modèle Rencontre appelle la fenêtre sans ce choix. Retourne { sorte, … } ou null.
-S.formulaireRencontre = async ({ sortes = false, titre = "" } = {}) => {   // titre : classement d'une note (2026-11-29)
+// date : celle du journal quotidien d'où vient le bouton « Créer une rencontre » (2026-12-01).
+S.formulaireRencontre = async ({ sortes = false, titre = "", date = "" } = {}) => {   // titre : classement d'une note (2026-11-29)
   const dossiers = optionsDossiers();
   const cfg = reglages(), avecSortes = sortes && !!cfg;
   const rencontre = x => !avecSortes || x.sorte === "rencontre";
@@ -1991,7 +2010,7 @@ S.formulaireRencontre = async ({ sortes = false, titre = "" } = {}) => {   // ti
     champs: [
       // Nom seul sur sa rangée (2026-11-27), puis la date et « Particularité » (« Aucune », « Duo », « RCS »).
       { cle: "nom", type: "texte", libelle: "Nom", requis: rencontre, inactif: x => !rencontre(x), indice: "Ex. Suivi Kerko", valeur: titre },
-      [{ cle: "date", type: "date", libelle: "Date", requis: true, valeur: aujourdhui(), aide: commencees },
+      [{ cle: "date", type: "date", libelle: "Date", requis: true, valeur: date || aujourdhui(), aide: commencees },
        avecSortes ? { cle: "sorte", type: "liste", libelle: "Particularité", valeur: "rencontre",
           options: [ ["rencontre", "Aucune"], ["duo", "Duo"], ["rcs", "Réunion interne"]] } : null],
       avecSortes ? [
@@ -2016,13 +2035,14 @@ S.formulaireRencontre = async ({ sortes = false, titre = "" } = {}) => {   // ti
   return { sorte: "rencontre", titre: nomPropre(v.nom), date: texte(v.date), projets: v.projet ? [v.projet] : [], dossiers: v.dossier ? [v.dossier] : [], participants: v.participants || [] };
 };
 const CATEGORIES = ["formation", "atelier", "conférence", "journée d'études", "présentation", "autre"];
-S.formulaireEvenement = async () => {
+// date : celle du journal quotidien d'où vient le bouton « Créer un évènement » (2026-12-01).
+S.formulaireEvenement = async ({ date = "" } = {}) => {
   const contacts = notesDuType("contact").map(f => nfc(f.basename)), dossiers = notesDuType("dossier").map(f => nfc(f.basename));
   const v = await dialogue({ titre: "Créer un évènement", icone: "clock", bouton: "Créer",
     champs: [
       // Ordre commun des fenêtres (2026-11-26) : nom, date, classement, liens, personnes, options de création.
       champNom("Nom", "Ex. Formation Python 101"),
-      { cle: "seance", type: "date", libelle: "Date", valeur: aujourdhui() },
+      { cle: "seance", type: "date", libelle: "Date", valeur: date || aujourdhui() },
       // Sections (2026-11-27) : Classement, Personnes.
       { section: "Classement", replie: "ouvert", champs: [
        { cle: "categorie", type: "liste", libelle: "Catégorie", options: CATEGORIES.map(g => [g, g.charAt(0).toUpperCase() + g.slice(1)]), valeur: CATEGORIES[0] },
@@ -2096,7 +2116,9 @@ const courrielPropose = nom => {
 // Montréal; courriel proposé d'après le nom, à vérifier (mention dans l'historique de la fiche). La propriété
 // « nouveau » marque la fiche jusqu'à sa première ouverture. Le nom de l'utilisateur (réglage responsable) est exclu.
 // Fichier écrit avec son contenu : Templater n'applique le modèle du dossier qu'à un fichier vide.
-const DOSSIER_CONTACTS = "5. Contacts";
+// Contacts en deux sous-dossiers (2026-12-01) : « Personnes » (fiches de contact, type contact) et
+// « Organisations » (type organisation : adresse, membres, responsables). Les fiches existantes vont dans « Personnes ».
+const DOSSIER_CONTACTS = "5. Contacts/Personnes", DOSSIER_ORGANISATIONS = "5. Contacts/Organisations";
 // Bannière « À vérifier » (2026-11-27) : un bloc Portulan, affiché en bannière d'avertissement de
 // Primer avec un × (Banner : dismissible quand elle ne bloque pas le travail). Le × retire le bloc et ajoute
 // « fiche vérifiée » à l'historique. Remplace l'encadré [!warning|portulan], affiché en code à l'arrivée dans la fiche;
@@ -2132,7 +2154,7 @@ S.creerFichesContacts = async noms => {
     const nom = nettoyer(texte(n));
     if (!nom || pareilCasse(nom, moi) || app.metadataCache.getFirstLinkpathDest(nom, "")) continue;
     try {
-      if (!trouver(DOSSIER_CONTACTS)) await app.vault.createFolder(DOSSIER_CONTACTS);
+      await creerDossiers(DOSSIER_CONTACTS);
       // Pas de section Tâches dans une fiche de contact (2026-11-27).
       await creerFicheContact(nom, { courriel: courrielPropose(nom), organisation: ORGANISATION_DEFAUT, bloc: BLOC_A_VERIFIER });
       creees.push(nom);
@@ -2176,7 +2198,7 @@ S.lirePersonnes = lirePersonnes;
 // Fiche de contact créée sans fenêtre : propriétés remplies seulement; bannière selon l'origine des données (courriel
 // proposé d'après le nom, ou nom tiré de l'adresse); point bleu.
 const creerFicheContact = async (nom, { courriel = "", organisation = "", bloc = "" } = {}) => {
-  if (!trouver(DOSSIER_CONTACTS)) await app.vault.createFolder(DOSSIER_CONTACTS);
+  await creerDossiers(DOSSIER_CONTACTS);
   const jour = aujourdhui();
   const entete = S.sansVides(["type: contact", "organisation: " + (organisation ? JSON.stringify(organisation) : ""), "courriel: " + courriel,
     "teams: " + (courriel ? "https://teams.microsoft.com/l/chat/0/0?users=" + courriel : ""), "creation: " + JSON.stringify(jour), "nouveau: true"].join("\n"));
@@ -2263,7 +2285,7 @@ S.importerVCard = async () => {
       .filter(Boolean).join(" · ") + ".", champs: [] });
   if (!v || (!nouveaux.length && !existants.length)) return;
   const jour = aujourdhui(), source = nettoyer(fichier.name).replace(/\s+/g, " ");
-  if (!trouver(DOSSIER_CONTACTS)) await app.vault.createFolder(DOSSIER_CONTACTS);
+  await creerDossiers(DOSSIER_CONTACTS);
   let crees = 0, completees = 0;
   for (const k of nouveaux) {
     const q = x => x ? JSON.stringify(x) : "";
@@ -2290,7 +2312,7 @@ S.formulaireContact = async ({ projet = "", rencontre = "", nom = "" } = {}) => 
   // Lien avec la note ouverte (2026-11-27 : case mal placée) : pour un projet, une seule liste « Rôle dans « … » »,
   // « Aucun » pour ne pas lier, au lieu d'une case suivie d'une liste; pour une rencontre, une case seule, à la fin.
   const lier = x => projet ? !!x.role : x.lier === true;
-  const v = await dialogue({ titre: "Créer un contact", icone: "contact", bouton: "Créer",
+  const v = await dialogue({ titre: "Créer une personne", icone: "contact", bouton: "Créer",   // « Créer un contact » avant le 2026-12-01
     champs: [{ ...champNom("Nom", "Prénom et nom", ""), valeur: nom },
       // Propriétés du contact (2026-11-26). Le courriel est proposé d'après le nom : à vérifier avant de créer.
       [{ cle: "poste", type: "texte", libelle: "Poste", indice: "Ex. Bibliothécaire" },
@@ -2303,6 +2325,26 @@ S.formulaireContact = async ({ projet = "", rencontre = "", nom = "" } = {}) => 
     verifier: verifierNom("le nom") });
   return v ? { nom: nomPropre(v.nom), lier: lier(v), role: v.role || "", poste: texte(v.poste).trim(), unite: texte(v.unite).trim(),
     organisation: texte(v.organisation).trim(), courriel: texte(v.courriel).trim() } : null;
+};
+// Organisation (2026-12-01) : nom, adresse, puis les personnes liées, comme membres ou comme
+// responsables. Le lien est inscrit dans l'organisation seulement : l'organisation paraît dans les rétroliens de la
+// fiche de la personne. Un nom sans fiche reçoit une fiche dans « Personnes » (S.creerFichesContacts).
+S.formulaireOrganisation = async ({ nom = "" } = {}) => {
+  const v = await dialogue({ titre: "Créer une organisation", icone: "building-2", bouton: "Créer",
+    champs: [{ ...champNom("Nom", "Ex. Faculté de droit"), valeur: nom },
+      { cle: "adresse", type: "texte", libelle: "Adresse", indice: "Ex. 3101, chemin de la Tour, Montréal (Québec)" },
+      // Même règle que les autres fenêtres (2026-12-01) : « Rechercher ou ajouter » si contacts_actif, sinon un champ
+      // libre, les noms séparés par des virgules.
+      { section: "Personnes", champs: ["responsables", "membres"].map(cle => {
+        const libelle = cle === "membres" ? "Membres" : "Responsables";
+        return S.contactsActif() ? { cle, type: "filtre", libelle, libre: true, indice: "Rechercher ou ajouter", options: optionsContacts(), valeur: [] }
+          : { cle, type: "texte", libelle, indice: "Prénom et nom, séparés par des virgules" };
+      }) }],
+    verifier: verifierNom("le nom") });
+  if (!v) return null;
+  const noms = l => (Array.isArray(l) ? l : texte(l).split(",")).map(n => nettoyer(texte(n))).filter(Boolean);
+  await S.creerFichesContacts([...noms(v.responsables), ...noms(v.membres)]);
+  return { nom: nomPropre(v.nom), adresse: texte(v.adresse).trim(), responsables: noms(v.responsables), membres: noms(v.membres) };
 };
 // Note ouverte (2026-11-21) : avec une note de projet ouverte, une case non cochée propose de ranger le projet dans
 // le nouveau dossier, à la place de son dossier actuel.
@@ -2341,7 +2383,9 @@ S.ajouterAuSuivi = async note => {
     mettre("priorite", v.priorite);
     mettre("responsable", v.responsable);
     mettre("collaborateurs_rcs", v.collaborateurs_rcs);
-    mettre("bibliothecaire_disciplinaire", v.bibliothecaire_disciplinaire);
+    if (v.bibliothecaire_disciplinaire !== undefined) mettre("bibliothecaire_disciplinaire", v.bibliothecaire_disciplinaire);
+    mettre("demandeur", v.demandeur);   // 2026-12-01
+    mettre("echeance", v.echeance);   // 2026-12-01
     mettre("volet", v.volet);
     mettre("secteur", v.secteur);
     fm.stats_rcs = v.stats_rcs;
@@ -2803,20 +2847,27 @@ S.refs.push([app.workspace, app.workspace.on("layout-change", () => S.afficherNo
 // L'explorateur redessine ses lignes (dossier ouvert, tri) : le marqueur est réappliqué chaque seconde et demie.
 if (S.minuterieNouveaux) clearInterval(S.minuterieNouveaux);
 S.minuterieNouveaux = setInterval(() => S.afficherNouveaux(), 1500);
-// Curseur sur un bloc ```portulan``` (le bloc s'afficherait en code) : déplacé à la fin de la note. Sert à
+// Curseur sur un bloc ```portulan``` (le bloc s'afficherait en code) : déplacé hors du bloc. Sert à
 // l'ouverture d'une note et après l'ajout d'un bouton dans la note ouverte (2026-11-05).
+// Début de la deuxième ligne sous le bloc (2026-12-01), et non plus fin de la note : l'éditeur fait défiler la vue jusqu'au
+// curseur, et un journal long s'ouvrait sur son bas. La ligne qui suit le bloc compte encore comme « sur le bloc ».
+// Fin de la note seulement si cette ligne n'existe pas ou fait partie d'un autre bloc.
 S.curseurHorsBloc = fichier => {
   const vue = app.workspace.getActiveViewOfType(OBS.MarkdownView);
   if (!vue || vue.file !== fichier || vue.getMode() !== "source") return;
-  const ed = vue.editor, ligne = ed.getCursor().line, n = ed.lineCount();
+  const ed = vue.editor, ligne = ed.getCursor().line, n = ed.lineCount(), blocs = [];
   for (let i = 0, debut = -1; i < n; i++) {
     const l = ed.getLine(i).trim();
     if (debut < 0 && /^`{3,}portulan(-recu)?$/.test(l)) debut = i;
-    else if (debut >= 0 && l.startsWith("```")) {
-      if (ligne >= debut - 1 && ligne <= i + 1) ed.setCursor({ line: n - 1, ch: ed.getLine(n - 1).length });
-      debut = -1;
-    }
+    else if (debut >= 0 && l.startsWith("```")) { blocs.push([debut, i]); debut = -1; }
   }
+  const touche = x => blocs.find(([d, f]) => x >= d - 1 && x <= f + 1);
+  const bloc = touche(ligne);
+  if (!bloc) return;
+  const cible = bloc[1] + 2;
+  // Début de la ligne : la fin d'un long paragraphe, replié sur plusieurs lignes à l'écran, faisait encore défiler la vue.
+  if (cible < n && !touche(cible)) ed.setCursor({ line: cible, ch: 0 });
+  else ed.setCursor({ line: n - 1, ch: ed.getLine(n - 1).length });
 };
 // Ligne d'état (2026-11-08) : la même dans toute note partagée, sous les propriétés. Une icône (personnes, ou un
 // cadenas pour la lecture seule), puis des compléments séparés par « · », comme les métadonnées de GitHub.
@@ -3440,6 +3491,8 @@ const CLASSEMENTS = {
   "1. Projets": { formulaire: nom => S.formulaireProjet({ nom }), valeurs: "valeursProjet", modele: "Projet.md", type: "projet ajouté" },
   "2. Dossiers": { formulaire: nom => S.formulaireDossier({ nom }), valeurs: "valeursDossier", modele: "Dossier.md", type: "dossier ajouté" },
   "3. Ressources": { formulaire: nom => S.formulaireRessource({ nom }), valeurs: "valeursRessource", modele: "Ressource de travail.md", type: "ressource ajoutée" },
+  // Organisations avant Contacts (2026-12-01) : la première clé qui correspond au chemin de la note est retenue.
+  "5. Contacts/Organisations": { formulaire: nom => S.formulaireOrganisation({ nom }), valeurs: "valeursOrganisation", modele: "Organisation.md", type: "organisation ajoutée" },
   "5. Contacts": { formulaire: nom => S.formulaireContact({ nom }), valeurs: "valeursContact", modele: "Contact.md", type: "contact ajouté" },
 };
 const ENTETE = /^---\r?\n[\s\S]*?\r?\n---\r?\n?/;
@@ -3651,23 +3704,37 @@ S.passerAuProjet = async f => {
 //   Créer (icône + du ruban, et commande « Créer une note Portulan ») : journal quotidien, rencontre (réunion RCS et duo
 //   dans sa fenêtre), évènement, projet | ressource, contact, dossier (2026-11-21)
 //   Ajouter au suivi : clic droit sur une note, dans tout coffre
-//   blocs portulan, protégés : ligne d'état, Notes de la journée, note commune en lecture seule, synchroniser (Réglages)
+//   blocs portulan, protégés : ligne d'état, Activités de la journée, note commune en lecture seule, synchroniser (Réglages)
 const MODULE = app.plugins?.plugins?.["templater-obsidian"];
 const MODELE_RENCONTRE = "Portulan/Modèles/Rencontre.md", MODELE_EVENEMENT = "Portulan/Modèles/Évènement.md";
-// Crée une note à partir d'un modèle Templater; le modèle la nomme et la range.
-const creerDepuisModele = async chemin => {
+// Crée une note à partir d'un modèle Templater, directement dans son dossier final et sous son nom (2026-12-01).
+// Templater attend 300 ms après la création d'une note, puis applique le modèle du dossier à une note vide qu'il ne
+// reconnaît pas comme « en traitement ». Il la reconnaît par son chemin de création : une note déplacée par son
+// modèle pendant ces 300 ms (rencontre vers 0. Journal, évènement vers 3. Ressources) recevait donc aussi le modèle
+// de son nouveau dossier (Journal quotidien, Ressource de travail). Créée en place, la note n'est plus déplacée.
+// Sans dossier : à la racine, et le modèle la range, comme avant.
+const creerDepuisModele = async (chemin, { dossier = "", nom = "Sans titre" } = {}) => {
   const T = MODULE?.templater, modele = trouver(chemin);
   if (!T || !(modele instanceof OBS.TFile)) { avis("modèle introuvable : " + chemin, 8000); return; }
-  return T.create_new_note_from_template(modele, app.vault.getRoot(), "Sans titre", true);
+  if (!dossier) return T.create_new_note_from_template(modele, app.vault.getRoot(), nom, true);
+  const morceaux = dossier.split("/");
+  for (let i = 1; i <= morceaux.length; i++) {
+    const d = morceaux.slice(0, i).join("/");
+    if (!app.vault.getAbstractFileByPath(d)) await app.vault.createFolder(d);
+  }
+  // Nom déjà pris : « (2) », comme le faisaient les modèles.
+  const libre = app.vault.getAbstractFileByPath(dossier + "/" + nom + ".md") ? nom + " (2)" : nom;
+  return T.create_new_note_from_template(modele, dossier, libre, true);
 };
-// Notes de la journée, à droite du bouton créer : rencontres, évènements, duos, réunion RCS (les siennes).
+// Activités de la journée, à droite du bouton créer : rencontres, évènements, duos, réunion RCS (les siennes).
 const TYPES_DU_JOUR = ["rencontre", "évènement", "formation", TYPE_DUO, TYPE_REUNION, "partie de réunion", TYPE_POINT, TYPE_COMPTE_RENDU];
 const notesDuJour = jour => {
   const moi = reglages()?.responsable || "";
   return app.vault.getMarkdownFiles().filter(f => {
     const fm = app.metadataCache.getFileCache(f)?.frontmatter;
     // Date de la rencontre (date) ou, pour un évènement, date de création (creation, 2026-11-06).
-    if (!fm || !TYPES_DU_JOUR.includes(texte(fm.type)) || (dateISO(fm.date) || dateISO(fm.creation)) !== jour) return false;
+    // Séance d'un évènement (2026-12-01) avant sa création : un évènement créé depuis le journal d'une autre date y paraît.
+    if (!fm || !TYPES_DU_JOUR.includes(texte(fm.type)) || (dateISO(fm.date) || dateISO(fm.seance) || dateISO(fm.creation)) !== jour) return false;
     if (["partie de réunion", TYPE_POINT, TYPE_COMPTE_RENDU].includes(texte(fm.type)) && nettoyer(texte(fm.auteur)) !== moi) return false;
     return true;
   }).sort((a, b) => a.stat.ctime - b.stat.ctime);
@@ -3703,7 +3770,7 @@ const blocRaccourcis = async el => {
 };
 const blocCreer = (el, ctx) => {
   // Journal quotidien (2026-11-08) : plus de bouton, la création passe par le menu Créer du ruban. Restent les
-  // liens des notes de la journée, sur une ligne : « Notes de la journée : Réunion RCS · Duo avec Prénom ».
+  // liens des activités de la journée, sur une ligne : « Activités de la journée : Réunion RCS · Duo avec Prénom ».
   const jour = (ctx.sourcePath.split("/").pop() || "").replace(/\.md$/, "");
   const liens = el.createDiv({ cls: "portulan-jour" });
   const dessiner = () => {
@@ -3711,7 +3778,7 @@ const blocCreer = (el, ctx) => {
     const notes = /^\d{4}-\d{2}-\d{2}$/.test(jour) ? notesDuJour(jour) : [];
     el.toggleClass("portulan-vide", !notes.length);
     if (!notes.length) return;
-    liens.createSpan({ text: "Notes de la journée :" });
+    liens.createSpan({ text: "Activités de la journée :" });
     const cfg = reglages();
     notes.forEach((f, k) => {
       const fm = app.metadataCache.getFileCache(f)?.frontmatter || {}, type = texte(fm.type);
@@ -3762,6 +3829,16 @@ const estNoteDeProjet = fichier => {
     // its parent »); des largeurs variables ont été jugées peu jolies. Titre de section d'après Subhead de Primer
     // (« Use Subhead as the start of a section ») : une ligne fine dessous. Le titre de la fenêtre est plus grand.
     + ".portulan-rangee{display:flex;flex-direction:column;gap:16px}"
+    // Section sur deux colonnes (2026-12-01) : grille de deux colonnes égales. L'espace de 12 px entre les champs vient
+    // de la règle commune des fenêtres, plus bas.
+    + ".portulan-dialogue .portulan-pile.portulan-deux-colonnes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}"
+    // Cases d'une section sur deux colonnes (2026-12-01) : à la hauteur du champ voisin, et non de son
+    // libellé. Une case seule descend au bas de sa rangée; un groupe de cases est centré sur 32 px, la hauteur d'un champ.
+    + ".portulan-deux-colonnes>.portulan-champ:has(>.portulan-case){align-self:end;min-height:32px;display:flex;align-items:center}"
+    + ".portulan-deux-colonnes .portulan-cases{min-height:32px;align-content:center;align-items:center}"
+    // Date vide (2026-12-01) : « AAAA-MM-JJ » en majuscules, comme la notation des dates de Portulan,
+    // au lieu de « aaaa-mm-jj », le gabarit du champ de date de Chromium en français. Les chiffres ne changent pas.
+    + ".portulan-dialogue input[type=date]::-webkit-datetime-edit{text-transform:uppercase}"
     + ".portulan-section{display:flex;flex-direction:column;gap:10px;margin-top:8px}.portulan-section-titre{font-size:var(--font-ui-medium);font-weight:600;padding-bottom:6px;border-bottom:1px solid var(--background-modifier-border)}"
     + ".portulan-dialogue{max-height:90vh;overflow-y:auto}"
     + ".portulan-libelle{font-weight:600;margin-bottom:6px}.portulan-requis{color:var(--text-error)}"
@@ -3919,6 +3996,7 @@ if (MODULE && !S.interfaceInscrite) {
     const v = await formulaire();
     if (!v) return null;
     S[cle] = v;
+    await creerDossiers(dossier);   // sous-dossiers de « 5. Contacts » (2026-12-01) : absents dans un coffre existant
     let nom = dossier + "/Sans titre.md", i = 1;
     while (trouver(nom)) nom = dossier + "/Sans titre " + (++i) + ".md";
     const f = await app.vault.create(nom, "");
@@ -3926,11 +4004,12 @@ if (MODULE && !S.interfaceInscrite) {
     curseurPourEcrire(f);
     return v;
   };
-  const avecValeurs = async (cle, formulaire, chemin) => {
+  // emplacement : valeurs → { dossier, nom } de la note (2026-12-01), voir creerDepuisModele.
+  const avecValeurs = async (cle, formulaire, chemin, emplacement = () => ({})) => {
     const v = await formulaire();
     if (!v) return;
     S[cle] = v;
-    curseurPourEcrire(await creerDepuisModele(chemin));
+    curseurPourEcrire(await creerDepuisModele(chemin, emplacement(v)));
   };
   // Note ouverte (2026-11-21) : un projet ou une rencontre, dans l'onglet actif. Les fenêtres Contact, Ressource et
   // Dossier du menu + offrent de lier la nouvelle note à la note ouverte : le menu + reste le seul point de création, et
@@ -3972,14 +4051,21 @@ if (MODULE && !S.interfaceInscrite) {
       () => S.formulaireDossier(p ? { projet: p.titre, actuel: liste(p.fm.dossier).map(sansCrochets)[0] || "" } : {}));
     if (v && p && v.ranger && await attendreNote(v.nom)) await app.fileManager.processFrontMatter(p.note, f => { f.dossier = ["[[" + v.nom + "]]"]; });
   };
+  // Évènement : menu Créer et bouton du journal quotidien (2026-12-01), créé dans 3. Ressources sous son nom.
+  const creerEvenement = (date = "") => avecValeurs("valeursEvenement", () => S.formulaireEvenement({ date }), MODELE_EVENEMENT,
+    v => ({ dossier: "3. Ressources", nom: v.nom }));
   // Rencontre, Réunion RCS ou Duo : une seule entrée du menu, la sorte se choisit dans la fenêtre (2026-11-21).
-  const creerRencontre = async () => {
-    const v = await S.formulaireRencontre({ sortes: true });
+  // date : celle du journal quotidien, pour son bouton « Créer une rencontre » (2026-12-01); sinon, aujourd'hui.
+  const creerRencontre = async (jour = "") => {
+    const v = await S.formulaireRencontre({ sortes: true, date: jour });
     if (!v) return;
     if (v.sorte === "rcs") return S.reunionRCS({ date: v.date });
     if (v.sorte === "duo") return S.nouvelleRencontre({ date: v.date, participant: v.participant });
     S.valeursRencontre = v;
-    curseurPourEcrire(await creerDepuisModele(MODELE_RENCONTRE));
+    // Dossier du journal quotidien de sa date, nom « AAAA-MM-JJ titre », comme dans le modèle Rencontre (2026-12-01).
+    const date = v.date || aujourdhui();
+    const nom = (date + " " + v.titre).replace(/[\\/:*?"<>|#^\[\]]/g, " ").replace(/\s+/g, " ").trim();
+    curseurPourEcrire(await creerDepuisModele(MODELE_RENCONTRE, { dossier: dossierDuJour(date), nom }));
   };
   // Raccourcis du menu + (2026-11-21) : chaque entrée a sa commande, nommée comme le titre de sa fenêtre, pour recevoir
   // un raccourci. Raccourcis choisis : ⌥ ⌘ et la position dans le menu (1 à 7), dans hotkeys.json; ⌥ ⌘ J reste
@@ -3995,7 +4081,7 @@ if (MODULE && !S.interfaceInscrite) {
     return [
       [ app.commands?.commands?.["daily-notes"] ? { libelle: "Journal quotidien", icone: "calendar-days", action: () => app.commands.executeCommandById("daily-notes"), commande: "daily-notes" } : null,
         ...rencontres,
-        modele(MODELE_EVENEMENT) ? { libelle: "Évènement", icone: "clock", action: () => avecValeurs("valeursEvenement", S.formulaireEvenement, MODELE_EVENEMENT), commande: idCommande("portulan-evenement") } : null,
+        modele(MODELE_EVENEMENT) ? { libelle: "Évènement", icone: "clock", action: () => creerEvenement(), commande: idCommande("portulan-evenement") } : null,
         ],
       // Second groupe (2026-11-26) : les notes classées, dans l'ordre des dossiers du coffre (1. Projets, 2. Dossiers,
       // 3. Ressources), puis Contact. Le premier groupe a les notes datées.
@@ -4004,7 +4090,13 @@ if (MODULE && !S.interfaceInscrite) {
         dRessource ? { libelle: "Ressource", icone: "bookmark", action: () => creerRessource(dRessource), commande: idCommande("portulan-ressource") } : null,
         // Idée (2026-11-29) : dans 3. Ressources/Idées, si idees_actif.
         S.ideesActif() ? { libelle: "Idée", icone: "lightbulb", action: () => S.ajouterIdee(), commande: idCommande("portulan-idee") } : null,
-        dContact ? { libelle: "Contact", icone: "contact", action: () => creerContact(dContact), commande: idCommande("portulan-contact") } : null ]
+        // Contact (2026-12-01) : une entrée qui déploie un sous-menu, Personne (⌥ ⌘ 7) et Organisation
+        // (⌥ ⌘ 8), chacune dans son sous-dossier de « 5. Contacts ». Organisation seulement si son modèle existe.
+        dContact ? { libelle: "Contact", icone: "contact", sous: [
+          { libelle: "Personne", icone: "user", action: () => creerContact(DOSSIER_CONTACTS), commande: idCommande("portulan-contact") },
+          trouver(MODELES_AUTO + "Organisation.md") instanceof OBS.TFile ? { libelle: "Organisation", icone: "building-2",
+            action: () => creerDansDossier(DOSSIER_ORGANISATIONS, "valeursOrganisation", () => S.formulaireOrganisation()).then(() => {}),
+            commande: idCommande("portulan-organisation") } : null].filter(Boolean) } : null ]
     ].map(g => g.filter(Boolean)).filter(g => g.length);
   };
   const lancer = action => Promise.resolve().then(action).catch(e => avis("" + e.message, 8000));
@@ -4048,7 +4140,16 @@ if (MODULE && !S.interfaceInscrite) {
     if (typeof m.setUseNativeMenu === "function") m.setUseNativeMenu(false);
     groupesCreer().forEach((g, n) => {
       if (n) m.addSeparator();
-      for (const x of g) m.addItem(i => i.setTitle(titreAvecTouche(x.libelle, x.commande ? toucheDe(raccourcis, x.commande) : "")).setIcon(x.icone).onClick(() => lancer(x.action)));
+      const entree = (menu, x) => menu.addItem(i => i.setTitle(titreAvecTouche(x.libelle, x.commande ? toucheDe(raccourcis, x.commande) : "")).setIcon(x.icone).onClick(() => lancer(x.action)));
+      for (const x of g) {
+        // Sous-menu (2026-12-01) : MenuItem.setSubmenu d'Obsidian. Sans cette fonction, les entrées du sous-menu
+        // prennent la place de l'entrée, dans le menu principal.
+        if (!x.sous) { entree(m, x); continue; }
+        let sous = null;
+        m.addItem(i => { i.setTitle(x.libelle).setIcon(x.icone); if (typeof i.setSubmenu === "function") sous = i.setSubmenu(); });
+        if (sous) { if (typeof sous.setUseNativeMenu === "function") sous.setUseNativeMenu(false); x.sous.forEach(y => entree(sous, y)); }
+        else { m.items?.pop?.(); x.sous.forEach(y => entree(m, y)); }
+      }
     });
     return m;
   };
@@ -4153,8 +4254,16 @@ if (MODULE && !S.interfaceInscrite) {
   //   collection Zotero reste une commande de la palette (2026-11-29) : aucun projet n'en avait, le bouton aurait
   //   paru sur tous.
   // Un projet : type projet, ou note du dossier des projets (une note créée avant Portulan n'a pas toujours son type).
+  // - journal quotidien (2026-12-01) : Créer une rencontre et Créer un évènement, à la date du journal.
+  //   Un journal : nom AAAA-MM-JJ, à l'emplacement que donne le module Notes quotidiennes (dossierDuJour). Les entrées
+  //   du menu Créer restent : elles servent hors du journal.
   const actionsDe = f => {
     if (!(f instanceof OBS.TFile) || f.extension !== "md" || horsNotes(f.path)) return [];
+    const jour = /^\d{4}-\d{2}-\d{2}$/.test(f.basename) && nfc(f.path) === nfc(dossierDuJour(f.basename) + "/" + f.basename + ".md") ? f.basename : "";
+    if (jour) return [
+      trouver(MODELE_RENCONTRE) instanceof OBS.TFile ? { titre: "Créer une rencontre", action: () => creerRencontre(jour) } : null,
+      trouver(MODELE_EVENEMENT) instanceof OBS.TFile ? { titre: "Créer un évènement", action: () => creerEvenement(jour) } : null
+    ].filter(Boolean);
     const cache = app.metadataCache.getFileCache(f), fm = cache?.frontmatter || {}, type = texte(fm.type);
     if (type === TYPE_IDEE) return S.ideesActif() && !(texte(fm.etat) === "Retenue" && fm.lien)
       ? [{ titre: "Transformer en projet", action: () => S.passerAuProjet(f) }] : [];
@@ -4290,9 +4399,10 @@ if (MODULE && !S.interfaceInscrite) {
   // Une commande par entrée du menu + (2026-11-21). L'entrée est cherchée dans groupesCreer au moment de l'appel : la
   // commande suit les mêmes conditions que le menu (modèle présent dans le coffre).
   for (const [id, nom] of [["portulan-rencontre", "Créer une rencontre"], ["portulan-evenement", "Créer un évènement"], ["portulan-projet", "Créer un projet"],
-                           ["portulan-ressource", "Créer une ressource"], ["portulan-contact", "Créer un contact"], ["portulan-dossier", "Créer un dossier"]])
+                           ["portulan-ressource", "Créer une ressource"], ["portulan-contact", "Créer une personne"], ["portulan-dossier", "Créer un dossier"],
+                           ["portulan-organisation", "Créer une organisation"]])   // personne et organisation : 2026-12-01
     MODULE.addCommand({ id, name: nom, callback: () => {
-      const x = groupesCreer().flat().find(e => e.commande === idCommande(id));
+      const x = groupesCreer().flat().flatMap(e => e.sous || [e]).find(e => e.commande === idCommande(id));   // sous-menu : 2026-12-01
       if (x) lancer(x.action); else avis("« " + nom + " » n'est pas offert dans ce coffre (modèle introuvable).", 8000);
     } });
   // Collection Zotero d'une note de projet existante (2026-11-26) : pour un projet créé sans la case « Zotero », ou
@@ -4658,10 +4768,12 @@ if (MODULE && !S.interfaceInscrite) {
     } catch (e) { console.warn("Portulan, suggestions", e); }
   });
   // À l'ouverture d'une note, l'éditeur place le curseur au début du texte : sur le bloc ```portulan``` du
-  // journal quotidien, qui s'affiche alors en code (2026-11-05). Le curseur est déplacé à la fin de la note,
-  // là où l'on écrit.
+  // journal quotidien, qui s'affiche alors en code (2026-11-05). Le curseur est déplacé hors du bloc (S.curseurHorsBloc).
   MODULE.registerEvent(app.workspace.on("file-open", fichier => setTimeout(() => S.curseurHorsBloc(fichier), 150)));
-  // Blocs portulan protégés (2026-11-08) : ligne d'état, Notes de la journée, note commune en lecture seule, texte reçu
+  // Note restée ouverte au lancement d'Obsidian (2026-12-01) : elle est ouverte avant que ce script s'inscrive, et
+  // « file-open » ne vient pas. Le curseur est déplacé une fois, quand la disposition est prête.
+  app.workspace.onLayoutReady(() => setTimeout(() => S.curseurHorsBloc(app.workspace.getActiveFile()), 500));
+  // Blocs portulan protégés (2026-11-08) : ligne d'état, Activités de la journée, note commune en lecture seule, texte reçu
   // des autres (2026-11-11). Au clavier
   // (frappe, retour arrière, suppression, couper, coller), rien ne les modifie ni ne les efface, ni les sauts de
   // ligne qui les bordent. Un déplacement de lignes qui les touche est annulé. Le reste de la note se modifie

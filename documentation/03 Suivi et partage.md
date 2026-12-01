@@ -22,13 +22,12 @@ Les notes partagées passent par le même répertoire : notes de projet, notes 
 | Personne-ressource | Assure la maintenance de Portulan, soutient les utilisateurs et gère l'organisation GitHub : voir [[06 Dépannage#Contact\|Contact]] |
 ## Créer un projet
 1. Sélectionnez **Créer** → **Projet**.
-2. Inscrivez le nom, puis remplissez les sections au besoin :
-	- **Suivi** : état et priorité, obligatoire;
+2. Inscrivez le nom, puis remplissez les sections :
+	- **Suivi** : état, priorité et échéance, obligatoires, puis **Inclure**, sous « Statistiques », si le projet compte dans les statistiques;
 	- **Classement** : volet, secteur et dossier;
-	- **Personnes** : responsable, bibliothécaire disciplinaire et collaborateurs internes : voir [[#Collaboration]];
-	- **Espaces** : dossier OneDrive, collection Zotero ou dossier de code, selon vos réglages : voir [[04 Automatisations]].
-3. Cochez **Statistiques internes** si le projet compte dans les statistiques.
-4. Sélectionnez **Créer**. La note est créée dans le dossier des projets, et le script crée son fichier de métadonnées dans `Portulan/Commun/Membres/‹Prénom Nom›`.
+	- **Personnes** : responsable, demandeur (obligatoire) et collaborateurs internes : voir [[#Collaboration]];
+	- **Intégrations** : dossier OneDrive, collection Zotero ou dossier de code, selon vos réglages : voir [[04 Automatisations]].
+3. Sélectionnez **Créer**. La note est créée dans le dossier des projets, et le script crée son fichier de métadonnées dans `Portulan/Commun/Membres/‹Prénom Nom›`.
 
 Une idée devient un projet par le bouton **Transformer en projet** de sa note : voir [[02 Création des notes#Organisateur d'idées|Organisateur d'idées]].
 ## Propriétés
@@ -110,7 +109,7 @@ Chaque utilisateur écrit dans sa propre note de réunion. Ses sections partagé
 3. Choisissez la date. Les réunions à venir déjà commencées sont proposées en premier : la même date rouvre la note, qui peut donc être préparée d'avance.
 4. Sélectionnez **Créer**.
 
-La note `AAAA-MM-JJ réunion interne` est rangée comme une note de duo. Sa propriété **Participants** (`participants`) reprend l'équipe interne; tous les utilisateurs reçoivent toutefois la note. Le jour de la réunion, son lien apparaît aussi dans « Notes de la journée », dans le journal quotidien.
+La note `AAAA-MM-JJ réunion interne` est rangée comme une note de duo. Sa propriété **Participants** (`participants`) reprend l'équipe interne; tous les utilisateurs reçoivent toutefois la note. Le jour de la réunion, son lien apparaît aussi dans « Activités de la journée », dans le journal quotidien.
 | Section | Partage | Contenu |
 | --- | --- | --- |
 | Points d'information | Partagée | Vos annonces |

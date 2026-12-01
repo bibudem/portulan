@@ -81,7 +81,7 @@ if [ -f "$coffre/$reglages" ]; then
 else
   rsync -a --exclude ".DS_Store" --exclude "/Système" "$source_portulan/" "$coffre/"
 fi
-for d in "+ À classer" "0. Journal" "1. Projets" "2. Dossiers" "3. Ressources" "4. Archives" "5. Contacts"; do
+for d in "+ À classer" "0. Journal" "1. Projets" "2. Dossiers" "3. Ressources" "4. Archives" "5. Contacts/Personnes" "5. Contacts/Organisations"; do
   mkdir -p "$coffre/$d"
 done
 # Ruban minimal (2026-11-29), comme l'installateur Windows dans un nouveau coffre : les icônes

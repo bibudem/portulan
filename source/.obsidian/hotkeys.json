@@ -115,5 +115,14 @@
       ],
       "key": "I"
     }
+  ],
+  "templater-obsidian:portulan-organisation": [
+    {
+      "modifiers": [
+        "Alt",
+        "Mod"
+      ],
+      "key": "8"
+    }
   ]
 }

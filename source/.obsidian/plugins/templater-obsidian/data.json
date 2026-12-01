@@ -8,6 +8,10 @@
       "template": "Portulan/Machines/Modèles automatiques/Contact.md"
     },
     {
+      "folder": "5. Contacts/Organisations",
+      "template": "Portulan/Machines/Modèles automatiques/Organisation.md"
+    },
+    {
       "folder": "1. Projets",
       "template": "Portulan/Machines/Modèles automatiques/Projet.md"
     },
