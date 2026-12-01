@@ -2,8 +2,7 @@
 #
 # Lancé seulement par l'installateur Windows Portulan-<version>.exe (Inno Setup), qui recueille les choix dans ses pages
 # et passe chaque réponse en paramètre. Le mode console (questions au clavier, lancé par « installer Portulan.cmd »)
-# est retiré le 2026-11-29; les lanceurs .cmd sont archivés dans
-# maintenance/archives/2026-11-29 corrections essai 7/.
+# est retiré le 2026-11-29, avec ses lanceurs .cmd.
 #
 # Deux cas, reconnus d'après le contenu du coffre :
 #  - coffre neuf (aucune note, aucun module complémentaire) : la configuration standard

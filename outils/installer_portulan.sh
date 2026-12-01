@@ -14,7 +14,7 @@
 # Échéances); les notes et les réglages d'Obsidian (.obsidian) sont conservés. Depuis le 2026-11-29, le texte de
 # Réglages.md (sous les propriétés) est remplacé par celui de la version; ses propriétés sont conservées.
 # Ancienne structure (Système/Portulan, avant le 2026-11-28) : la migration (migrer_structure.py) est retirée le
-# 2026-11-29, archivée dans maintenance/archives/2026-11-29 ménage du projet/. Un tel coffre est refusé.
+# 2026-11-29. Un tel coffre est refusé.
 # Depuis le 2026-11-27 : le style de Portulan (.obsidian/snippets/github-primer.css) est aussi remplacé, et les
 # raccourcis de Portulan absents du coffre sont ajoutés à hotkeys.json. Un raccourci du coffre n'est jamais modifié
 # ni retiré; un raccourci de Portulan dont la touche sert déjà dans le coffre est sauté et signalé.
