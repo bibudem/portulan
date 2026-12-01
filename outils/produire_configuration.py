@@ -170,12 +170,12 @@ HOTKEYS_ALLEGEE = [inserer(c) for c in COMMANDES]
 
 def reduire_modele(chemin):
     """Modèle « Projet suivi » de la configuration minimale : seulement les propriétés du suivi,
-    et un corps vide. Les propriétés de la configuration standard (dossier, objectif, demandeur,
-    participants, documents, code, taches, creation) et les sections du corps
-    supposent des dossiers et des modules complémentaires absents d'un coffre existant."""
+    et un corps vide. Les propriétés de la configuration standard (dossier, objectif, participants,
+    documents, code, taches, creation) et les sections du corps supposent des dossiers et des modules
+    complémentaires absents d'un coffre existant. Le demandeur reste depuis le 2026-12-01 : il est obligatoire
+    pour entrer au suivi, comme l'échéance."""
     s = open(chemin, encoding="utf-8").read()
-    for ligne in ("                ligneDossier,\n", '                "objectif:",\n', '                "demandeur:",\n',
-                  '                "participants:",\n'):
+    for ligne in ("                ligneDossier,\n", '                "objectif:",\n', '                "participants:",\n'):
         if s.count(ligne) != 1:
             sys.exit(f"Modèle minimal : ligne introuvable dans {chemin} : {ligne.strip()}")
         s = s.replace(ligne, "")
