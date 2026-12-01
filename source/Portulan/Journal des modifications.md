@@ -1,5 +1,5 @@
 Les changements de Portulan, de la version la plus récente à la plus ancienne. Cette note apparaît une fois après chaque mise à jour.
-## Prochaine version
+## 2026.12.0 (2026-12-01)
 - rencontre et évènement : le menu Créer crée la note dans son dossier, sous son nom. La rencontre ne devient plus le journal quotidien et n'est plus mise à la corbeille. L'évènement n'ouvre plus la fenêtre « Créer une ressource ».
 - journal quotidien : les boutons **Créer une rencontre** et **Créer un évènement** apparaissent sous les propriétés. Leur fenêtre propose la date du journal.
 - journal quotidien : « Notes de la journée » devient « Activités de la journée ». Un évènement y paraît à la date de sa séance.
