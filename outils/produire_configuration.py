@@ -35,8 +35,11 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 DOSSIERS_VIDES = ["+ À classer", "0. Journal", "1. Projets", "2. Dossiers",
-                  "3. Ressources", "3. Ressources/Idées", "4. Archives", "5. Contacts"]   # majuscule initiale dans le coffre de référence aussi (2026-11-06)
+                  "3. Ressources", "3. Ressources/Idées", "4. Archives", "5. Contacts",
+                  "5. Contacts/Personnes", "5. Contacts/Organisations"]   # majuscule initiale dans le coffre de référence aussi (2026-11-06)
 # « 3. Ressources/Idées » (2026-11-29) : dossier du modèle automatique Idée.md, exigé par la vérification des chemins.
+# « 5. Contacts/Personnes » et « 5. Contacts/Organisations » (2026-12-01) : fiches de personne et d'organisation; le
+# modèle de dossier Organisation.md exige le second, comme les installateurs, qui créent les deux.
 TABLEAU = "Portulan/Tableaux/Projets communs.base"   # tableau de suivi : « Projets suivis.base » jusqu'au 2026-11-25, puis
 # « Projets RCS.base » à la racine, puis « Projets de l'équipe.base » jusqu'au 2026-11-28 (vocabulaire « commun »)
 
