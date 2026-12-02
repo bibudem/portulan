@@ -1,6 +1,6 @@
 # Marque de Portulan
 
-Logo adopté le 2026-11-28. Il remplace la rose des vents, archivée dans `archives/logo rose des vents (avant 2026-11-28)/`.
+Logo adopté le 2026-11-28. Il remplace la rose des vents, archivée hors de GitHub (`maintenance/archives/2026-12-01 logo/`).
 
 ## Le dessin
 
@@ -34,7 +34,7 @@ Mona Sans (GitHub, licence SIL Open Font License 1.1, `police/OFL.txt`) : le nom
 | Dossier | Contenu |
 | --- | --- |
 | `pictogramme/` | clair, sombre, une couleur (`currentColor`, et encre), Obsidian (couleur du texte; voile et gomme en `var(--portulan-accent, #C8382A)`) |
-| `svg/` | logo clair, sombre, une couleur; nom seul clair et sombre; empilé clair et sombre; avatars 512 px; bannière 1280 × 640, claire et sombre (aperçu social des répertoires GitHub); bannières de l'accueil 1280 × 260, claire, sombre et transparente (page Hélios, dont Portulan ne choisit pas le fond) (1280 × 360 avant le recadrage du 2026-11-28, dans `archives/`) |
+| `svg/` | logo clair, sombre, une couleur; nom seul clair et sombre; empilé clair et sombre; avatars 512 px; bannière 1280 × 640, claire et sombre (aperçu social des répertoires GitHub); bannières de l'accueil 1280 × 260, claire, sombre et transparente (page Hélios, dont Portulan ne choisit pas le fond) (1280 × 360 avant le recadrage du 2026-11-28, dans `maintenance/archives/2026-12-01 logo/`) |
 | `png/` | bannières claire et sombre, bannières de l'accueil, avatars, logos clair et sombre (×4) |
 | `produire_logo.py` | produit tous les fichiers SVG à partir de la géométrie du pictogramme |
 | `police/` | Mona Sans (fichier variable `mona-sans-latin-normal.woff2`) et sa licence, lus par les schémas d'Hélios et les scripts de mise en page |
@@ -61,4 +61,4 @@ Mona Sans (GitHub, licence SIL Open Font License 1.1, `police/OFL.txt`) : le nom
 
 Versions sans fond (2026-11-28) : partout où le logo paraît dans une page dont Portulan ne choisit pas le fond (notes d'Obsidian, Hélios, README et profil GitHub), la bannière est sans fond, en encre foncée pour un fond clair, en encre claire pour un fond sombre (`*-transparente`, `*-transparente-sombre`), produite par `mise_en_page/sans_fond.py`. Les versions avec fond restent pour les images affichées seules : aperçu des répertoires sur les réseaux sociaux, avatars, panneau de l'installateur. Le blanc ne fait pas partie de la marque.
 
-Le bloc est centré d'après sa boîte réelle. Production : `mise_en_page/produire_slogan.py`, puis `assembler.js` et `centrer.js` (Playwright); voir l'en-tête de `produire_slogan.py`. `produire_logo.py` produit encore les pictogrammes, les avatars et les logos sans slogan. Versions précédentes : `archives/slogan « Suivi partagé des projets » (avant le 2026-11-28 soir)/` et `archives/slogan « Guidez vos notes », première mise en page (2026-11-28)/`.
+Le bloc est centré d'après sa boîte réelle. Production : `mise_en_page/produire_slogan.py`, puis `assembler.js` et `centrer.js` (Playwright); voir l'en-tête de `produire_slogan.py`. `produire_logo.py` produit encore les pictogrammes, les avatars et les logos sans slogan. Versions précédentes : `maintenance/archives/2026-12-01 logo/slogan « Suivi partagé des projets » (avant le 2026-11-28 soir)/` et `maintenance/archives/2026-12-01 logo/slogan « Guidez vos notes », première mise en page (2026-11-28)/`.

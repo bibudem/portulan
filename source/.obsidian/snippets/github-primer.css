@@ -631,14 +631,15 @@ body:is(.theme-dark, .theme-light) .side-dock-ribbon {
    largeur et hauteur égales, aucune déformation. Classe du ruban de gauche : mod-primary dans la version d'Obsidian
    installée (feuille de style d'obsidian.asar); mod-left dans les versions antérieures. */
 body:is(.theme-dark, .theme-light) .workspace-ribbon:is(.mod-primary, .mod-left) {
-  /* Haut : 7 px. Distance du haut du ruban au pictogramme Créer égale à celle entre les pictogrammes Créer et Tableaux,
-     environ 15,5 px chacune : 7 + 4 + 4,75 = 4,75 + 4 + 4 + 2,75 (blanc mesuré dans les pictogrammes : ~4,75 px pour
-     Créer, ~2,75 px pour Tableaux). Droite : 5 px + filet de 1 px = 6 px visibles. */
-  padding: 7px 5px 6px 6px;
+  /* Haut : 13 px. Distance du haut du ruban au pictogramme Créer égale à celle entre les pictogrammes Créer et Tableaux,
+     environ 21,5 px chacune : 13 + 4 + 4,75 = 4,75 + 4 + 6 + 4 + 2,75 (blanc mesuré dans les pictogrammes : ~4,75 px pour
+     Créer, ~2,75 px pour Tableaux). 7 px et 0 px entre les boutons avant le 2026-12-01 (environ 15,5 px), jugé serré.
+     Droite : 5 px + filet de 1 px = 6 px visibles. */
+  padding: 13px 5px 6px 6px;
   gap: 6px;
 }
 body:is(.theme-dark, .theme-light) .workspace-ribbon:is(.mod-primary, .mod-left) .side-dock-actions {
-  gap: 0;   /* les 4 px de chaque bouton suffisent entre deux pictogrammes */
+  gap: 6px;   /* ajouté à la marge du haut du ruban : les deux blancs restent égaux */
 }
 body:is(.theme-dark, .theme-light) .workspace-ribbon:is(.mod-primary, .mod-left) .side-dock-actions .side-dock-ribbon-action {
   width: 36px;
@@ -1006,6 +1007,84 @@ body:is(.theme-dark, .theme-light) .suggestion-container {
 body:is(.theme-dark, .theme-light) .suggestion-item.is-selected,
 body:is(.theme-dark, .theme-light) .menu-item.selected:not(.is-disabled):not(.is-label) {
   background-color: var(--gh-control-transparent-bgColor-hover);
+}
+
+/* --- Recherche Omnisearch (2026-12-01) : ouverte depuis la Passerelle, rien ne paraît par-dessus la page : le fond ne
+   s'assombrit pas, la fenêtre est transparente et son champ se pose exactement sur celui de la Passerelle (même place,
+   même largeur, même apparence : 40 px, bordure fine, texte de 12 px; loupe et X ajoutés par le script,
+   portulan-omni-champ). Les résultats se déroulent dessous, dans un menu (Overlay de Primer, comme .prompt ci-dessus),
+   à 4 px du champ, seulement quand il y en a. Sans Passerelle visible, le champ est centré à 15 % du haut. Classes
+   d'Omnisearch 1.32.0 (styles.css et main.js) : omnisearch-modal, omnisearch-input-container, omnisearch-input-field,
+   prompt-input, prompt-results, prompt-instructions, omnisearch-result__*. Les consignes en anglais sous le champ sont
+   masquées : les touches restent celles de la palette (↑ ↓, Entrée, Échap). */
+body:is(.theme-dark, .theme-light) .modal-container:has(.omnisearch-modal) {
+  align-items: flex-start;
+  justify-content: center;
+}
+body:is(.theme-dark, .theme-light) .modal-container:has(.omnisearch-modal) .modal-bg {
+  opacity: 0 !important;
+}
+body:is(.theme-dark, .theme-light) .omnisearch-modal {
+  width: min(480px, calc(100vw - 32px));
+  max-width: none;
+  margin-top: 15vh;
+  padding: 0;
+  font-size: 12px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  overflow: visible;
+}
+body:is(.theme-dark, .theme-light) .omnisearch-modal.portulan-omni-ancre {
+  position: fixed;
+  margin: 0;
+}
+body:is(.theme-dark, .theme-light) .omnisearch-modal .omnisearch-input-container {
+  padding: 0;
+  margin: 0;
+  border: none;
+  gap: 0;   /* l'espace de 5 px d'Omnisearch rétrécissait le champ */
+}
+body:is(.theme-dark, .theme-light) .omnisearch-modal .omnisearch-input-container__buttons {
+  display: none;   /* boutons « Create note » et « In-File search », en anglais */
+}
+body:is(.theme-dark, .theme-light) .omnisearch-modal .omnisearch-input-field {
+  width: 100%;
+}
+body:is(.theme-dark, .theme-light) .omnisearch-modal .prompt-input,
+body:is(.theme-dark, .theme-light) .omnisearch-modal .prompt-input:focus {
+  width: 100%;
+  height: 40px;
+  padding: 0 36px 0 38px;
+  font-size: 12px;
+  color: var(--gh-fgColor-default);
+  background: var(--gh-bgColor-default);
+  border: 1px solid var(--gh-borderColor-default);
+  border-radius: var(--gh-radius-medium);
+  box-shadow: none;
+  outline: none;
+}
+body:is(.theme-dark, .theme-light) .omnisearch-modal .prompt-instructions {
+  display: none;
+}
+body:is(.theme-dark, .theme-light) .omnisearch-modal .prompt-results {
+  margin-top: 4px;
+  padding: 8px;
+  background-color: var(--gh-overlay-bgColor);
+  border-radius: var(--gh-radius-medium);
+  box-shadow: var(--gh-shadow-floating-small);
+}
+body:is(.theme-dark, .theme-light) .omnisearch-modal .prompt-results:not(:has(.suggestion-item)) {
+  display: none;
+}
+body:is(.theme-dark, .theme-light) .omnisearch-modal .suggestion-item {
+  padding: 6px 8px;
+  font-size: 12px;
+  border-radius: var(--gh-radius-medium);
+}
+body:is(.theme-dark, .theme-light) .omnisearch-modal :is(.omnisearch-result__body, .omnisearch-result__folder-path,
+  .omnisearch-result__extension, .omnisearch-result__counter) {
+  font-size: 12px;
 }
 
 /* --- Aperçu au survol d'un lien : Overlay de Primer (2026-10-14) -------
@@ -2015,6 +2094,15 @@ body:is(.theme-dark, .theme-light) .tree-item.nav-folder > .nav-folder-title[dat
    la voile et la gomme. Barre d'état aussi, à côté de la version (2026-11-29). */
 :is(.portulan-geree-marque, .portulan-avis-marque, .portulan-etat-icone) svg path:nth-of-type(2),
 :is(.portulan-geree-marque, .portulan-avis-marque, .portulan-etat-icone) svg path:nth-of-type(5) {
+  fill: #C8382A;
+  stroke: #C8382A;
+}
+
+/* Icône Créer du ruban au survol (2026-12-01) : voile et gomme en rouge #C8382A (logo/README.md, « Couleurs »), le
+   reste en couleur de survol, comme les autres icônes. Au repos, toutes les icônes du ruban restent grises. Classe
+   ajoutée par Script.md. */
+.portulan-ruban-creer:hover svg path:nth-of-type(2),
+.portulan-ruban-creer:hover svg path:nth-of-type(5) {
   fill: #C8382A;
   stroke: #C8382A;
 }

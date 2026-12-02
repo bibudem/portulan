@@ -324,6 +324,9 @@ p = os.path.join(o, "core-plugins.json")
 c = lire(p, None)
 if isinstance(c, dict) and c.get("note-composer", True) is not False:
     c["note-composer"] = False; ecrire(p, c); print("Composeur de notes désactivé : « Fusionner » et « Extraire » quittent les menus.")
+# Recherche d'Obsidian remplacée par Omnisearch (2026-12-01), seulement si Omnisearch est dans le coffre.
+if isinstance(c, dict) and os.path.isfile(os.path.join(o, "plugins/omnisearch/main.js")) and c.get("global-search", True) is not False:
+    c["global-search"] = False; ecrire(p, c); print("Recherche d'Obsidian désactivée : Omnisearch la remplace (⇧ ⌘ O, ⇧ ⌘ F).")
 # 3. Raccourcis de Portulan absents du coffre : ajoutés (2026-11-27). Rien n'est modifié ni retiré.
 if raccourcis["ajouts"]:
     h = lire(os.path.join(o, "hotkeys.json"), {})

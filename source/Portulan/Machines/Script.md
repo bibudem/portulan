@@ -49,6 +49,50 @@ OBS.addIcon("portulan", ICONE_PORTULAN);   // inscrit dès ici : les notificatio
 const ICONE_PORTULAN_CREER = '<g transform="translate(0 23) scale(0.85)"><g transform="translate(-4 -27)">' + ICONE_PORTULAN + '</g></g>' +
   '<path d="M89 42v16M81 50h16" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>';
 OBS.addIcon("portulan-creer", ICONE_PORTULAN_CREER);
+// Icône « Explorer » (2026-12-01, « Tableaux » avant; maquette A « lunette en travers ») : la carte de l'icône map de
+// Lucide (licence ISC), avec ses plis, traversée par la longue-vue (trois tirages pleins séparés, comme le crayon du
+// pictogramme). Un masque ouvre un ajour autour de la longue-vue : les traits de la carte ne la touchent pas.
+// Grille de 24 mise à l'échelle de 100, une couleur.
+const LUNETTE_EXPLORER = (attributs) => '<g transform="translate(12 12.3) rotate(-35) scale(.78)" ' + attributs + '>' +
+  '<rect x="-10" y="-1.15" width="2.6" height="2.3" rx=".5"/><rect x="-6.6" y="-1.7" width="5" height="3.4" rx=".5"/>' +
+  '<rect x="-0.8" y="-2.6" width="10.8" height="5.2" rx=".5"/></g>';
+const ICONE_TABLEAUX = '<g transform="scale(4.1667)">' +
+  '<defs><mask id="portulan-explorer-ajour" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">' +
+  '<rect width="24" height="24" fill="#fff"/>' +
+  LUNETTE_EXPLORER('fill="#000" stroke="#000" stroke-width="3.33" stroke-linejoin="round"') + '</mask></defs>' +
+  '<g mask="url(#portulan-explorer-ajour)" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+  '<path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/>' +
+  '<path d="M15 5.764v15"/><path d="M9 3.236v15"/></g>' +
+  LUNETTE_EXPLORER('fill="currentColor"') + '</g>';
+OBS.addIcon("portulan-tableaux", ICONE_TABLEAUX);
+// Icônes « Journal quotidien » et « Accueil » (2026-12-01), dans le style du pictogramme : formes pleines posées sur sa
+// vague (le premier tracé de ICONE_PORTULAN). Journal : un soleil levant. Accueil : un phare, dessiné d'après une
+// image fournie (2026-12-01 : feux, dôme, lanterne, galerie, tour rayée, socle).
+// Grille de 24 mise à l'échelle de 100, une couleur.
+const VAGUE_PORTULAN = '<path d="M1 21C3.5 20.4 5.5 20.6 8 20.2 10.5 19.8 12.5 20.1 15 19.8 17.5 19.5 20 19.6 23 20 20.5 20.5 18 20.6 15.5 20.9 13 21.2 11 21 8.5 21.3 6 21.6 3.5 21.6 1 21Z" fill="currentColor" stroke="currentColor" stroke-width=".8"/>';
+const ICONE_JOURNAL = '<g transform="scale(4.1667)" stroke-linecap="round" stroke-linejoin="round">' +
+  '<path d="M6.2 17.2a5.8 5.8 0 0 1 11.6 0z" fill="currentColor" stroke="currentColor" stroke-width=".8"/>' +
+  '<g fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5.2v2.3"/><path d="M5.3 8.3l1.6 1.6"/>' +
+  '<path d="M18.7 8.3l-1.6 1.6"/><path d="M2.6 14.2h1.9"/><path d="M21.4 14.2h-1.9"/></g>' + VAGUE_PORTULAN + '</g>';
+OBS.addIcon("portulan-journal", ICONE_JOURNAL);
+const ICONE_PHARE = '<g transform="scale(4.1667)" stroke-linecap="round" stroke-linejoin="round">' +
+  // feux : deux traits de chaque côté; dôme et épi; lanterne à deux vitres; galerie; tour rayée; socle
+  '<g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.4 3.4L6.2 5.2"/><path d="M2.4 9.2L6.2 7.6"/>' +
+  '<path d="M21.6 3.4L17.8 5.2"/><path d="M21.6 9.2L17.8 7.6"/></g>' +
+  '<path d="M8.6 5.2a3.4 3.1 0 0 1 6.8 0z" fill="currentColor" stroke="currentColor" stroke-width=".8"/>' +
+  '<path d="M12 1.2v1" fill="none" stroke="currentColor" stroke-width="1.4"/>' +
+  '<path d="M9.4 5.2h5.2v3.4H9.4zM12 5.2v3.4" fill="none" stroke="currentColor" stroke-width="1.2"/>' +
+  '<rect x="8.2" y="8.6" width="7.6" height="2.2" rx=".4" fill="currentColor"/>' +
+  '<path d="M8.8 11.4H15.2L16.4 20.2H7.6Z" fill="none" stroke="currentColor" stroke-width="1.4"/>' +
+  '<path d="M8.36 14.6L15.46 13.3M7.93 17.8L15.87 16.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="butt"/>' +
+  '<rect x="6" y="20.2" width="12" height="2.4" rx=".7" fill="currentColor"/></g>';
+OBS.addIcon("portulan-phare", ICONE_PHARE);
+// Icône « Passerelle » (2026-12-01, variante J1 « gouvernail plein ») : anneau, moyeu plein, quatre rayons, huit poignées.
+// Grille de 24 mise à l'échelle de 100, une couleur.
+const ICONE_PASSERELLE = '<g transform="scale(4.1667)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor">' +
+  '<circle cx="12" cy="12" r="6.3" stroke-width="2"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/>' +
+  '<path d="M12.00 9.80L12.00 5.70M14.20 12.00L18.30 12.00M12.00 14.20L12.00 18.30M9.80 12.00L5.70 12.00" stroke-width="1.6"/><path d="M12.00 5.70L12.00 2.70M16.45 7.55L18.58 5.42M18.30 12.00L21.30 12.00M16.45 16.45L18.58 18.58M12.00 18.30L12.00 21.30M7.55 16.45L5.42 18.58M5.70 12.00L2.70 12.00M7.55 7.55L5.42 5.42" stroke-width="2.4"/></g>';
+OBS.addIcon("portulan-gouvernail", ICONE_PASSERELLE);   // pas « portulan-passerelle » : Obsidian donne le nom de l'icône en classe à son image, et .portulan-passerelle est la page
 // Notifications (2026-11-29) : le pictogramme de Portulan, avec sa voile et sa
 // gomme rouges (github-primer.css, .portulan-avis), remplace le préfixe « Portulan : » du message.
 // Notifications (2026-11-29) : un X ferme toute notification de Portulan. Avec une cible (chemin ou
@@ -2360,7 +2404,7 @@ S.formulaireDossier = async ({ projet = "", actuel = "", nom = "" } = {}) => {  
 };
 // Journal quotidien d'une autre date (clic droit → Nouvelle note dans le journal). Toute date, passée ou à venir.
 S.formulaireJour = async ({ bouton = "Ouvrir le journal" } = {}) => {   // bouton : classement (2026-11-29)
-  const v = await dialogue({ titre: "Journal quotidien", icone: "calendar-days", bouton,
+  const v = await dialogue({ titre: "Journal quotidien", icone: "portulan-journal", bouton,
     champs: [[{ cle: "date", type: "date", libelle: "Date", requis: true, valeur: aujourdhui() }]],
     verifier: x => window.moment(texte(x.date), "YYYY-MM-DD", true).isValid() ? null : { cle: "date", message: "Choisissez une date." } });
   return v ? texte(v.date) : null;
@@ -3821,6 +3865,38 @@ const estNoteDeProjet = fichier => {
     + ".portulan-bouton:hover{background:var(--interactive-hover)!important}"
     + ".portulan-caret{font-size:10px;color:var(--text-muted)}"
     + ".portulan-ligne{display:flex;align-items:flex-start;gap:16px;margin:4px 0}"
+    // Passerelle (2026-12-01) : colonne de 480 px (largeur de la recherche), texte de 12 px partout (celui des boutons), logo
+    // de 88 px, d'après Primer : champ de 40 px, boutons
+    // « Ajouter un jalon » (28 px) qui se partagent la largeur, liste d'éléments de 32 px, titre de groupe de 12 px.
+    + ".portulan-passerelle-hote>:not(.portulan-passerelle){display:none!important}"
+    + ".portulan-passerelle-hote{display:block!important;overflow-y:auto}"
+    + ".portulan-passerelle{width:480px;max-width:calc(100% - 32px);margin:0 auto;padding:96px 0 32px;display:flex;flex-direction:column}"
+    + ".portulan-passerelle-logo{display:flex;justify-content:center;margin-bottom:40px}.portulan-passerelle-logo img{height:88px;max-width:100%}"
+    + ".theme-dark .portulan-logo-clair,.theme-light .portulan-logo-sombre{display:none}"
+    + ".portulan-passerelle-recherche{display:flex;align-items:center;gap:10px;width:100%;height:40px;padding:0 10px 0 12px;"
+    + "border:1px solid var(--background-modifier-border)!important;border-radius:6px;background:var(--background-primary)!important;"
+    + "box-shadow:none!important;color:var(--text-muted);font-size:12px;font-weight:400;cursor:text}"
+    + ".portulan-passerelle-indice{flex:1;text-align:left}.portulan-passerelle-loupe,.portulan-passerelle-loupe svg{width:16px;height:16px;display:flex}"
+    + ".portulan-passerelle-recherche kbd{font-size:12px;line-height:18px;padding:0 6px;border:1px solid var(--background-modifier-border);"
+    + "border-radius:6px;background:transparent;box-shadow:none;color:var(--text-muted)}"
+    + ".portulan-passerelle-boutons{display:flex;gap:8px;margin-top:12px}"
+    + ".portulan-passerelle-boutons .portulan-bouton{flex:1;min-width:0;justify-content:center}"
+    + ".portulan-passerelle-titre{margin:32px 0 4px 8px;font-size:12px;font-weight:600;color:var(--text-muted)}"
+    + ".portulan-passerelle-element{display:flex;align-items:center;gap:10px;height:40px;padding:0 8px;border-radius:6px;font-size:12px;"
+    + "color:var(--text-normal);cursor:pointer}.portulan-passerelle-element:hover{background:var(--background-modifier-hover)}"
+    + ".portulan-passerelle-icone,.portulan-passerelle-icone svg{width:16px;height:16px;display:flex;color:var(--text-muted)}"
+    + ".portulan-passerelle-nom{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"
+    + ".portulan-passerelle-meta{font-size:12px;color:var(--text-muted);white-space:nowrap}"
+    // X des menus (2026-12-01) : gris, à droite du titre; plus foncé au survol.
+    + ".portulan-menu-fermer{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;"
+    + "border-radius:4px;color:var(--text-faint);cursor:pointer;pointer-events:auto}"
+    + ".portulan-menu-fermer:hover{color:var(--text-normal);background:var(--background-modifier-hover)}"
+    + ".portulan-menu-fermer svg{width:14px;height:14px}"
+    // Champ d'Omnisearch (2026-12-01) : loupe à gauche et X à droite, dans le champ, comme la Passerelle et GitHub.
+    + ".portulan-omni-champ{position:relative}"
+    + ".portulan-omni-loupe{position:absolute;left:12px;top:50%;transform:translateY(-50%);display:flex;color:var(--text-muted);pointer-events:none}"
+    + ".portulan-omni-loupe svg{width:16px;height:16px}"
+    + ".portulan-omni-fermer{position:absolute;right:10px;top:50%;transform:translateY(-50%);margin:0}"
     + ".portulan-liens{display:flex;flex-direction:column;gap:2px;font-size:var(--font-ui-small)}"
     + ".portulan-resultat{margin:4px 0 0;font-size:var(--font-ui-small);color:var(--text-muted)}"
     // Dialogues (2026-11-08), d'après Dialog et FormControl de Primer. Règles de contenu et de disposition des
@@ -4081,7 +4157,7 @@ if (MODULE && !S.interfaceInscrite) {
     const rencontres = modele(MODELE_RENCONTRE) ? [{ libelle: "Rencontre", icone: "calendar", action: creerRencontre, commande: idCommande("portulan-rencontre") }]
       : [{ libelle: "Réunion interne", icone: "users", action: () => S.reunionRCS() }, { libelle: "Duo", icone: "user", action: () => S.nouvelleRencontre() }];
     return [
-      [ app.commands?.commands?.["daily-notes"] ? { libelle: "Journal quotidien", icone: "calendar-days", action: () => app.commands.executeCommandById("daily-notes"), commande: "daily-notes" } : null,
+      [ app.commands?.commands?.["daily-notes"] ? { libelle: "Journal quotidien", icone: "portulan-journal", action: () => app.commands.executeCommandById("daily-notes"), commande: "daily-notes" } : null,
         ...rencontres,
         modele(MODELE_EVENEMENT) ? { libelle: "Évènement", icone: "clock", action: () => creerEvenement(), commande: idCommande("portulan-evenement") } : null,
         ],
@@ -4129,10 +4205,20 @@ if (MODULE && !S.interfaceInscrite) {
   // Titre des menus du ruban (2026-11-29) : le libellé de l'icône, celui qui paraît au passage de la
   // souris, en tête du menu. Entrée non cliquable (setIsLabel d'Obsidian, lu dans 1.15.1), en titre de groupe de Primer
   // (ActionList GroupHeading : 0,75 rem, semi-gras, gris; style dans github-primer.css).
+  // X gris à droite du titre (2026-12-01) : ferme le menu.
+  const boutonFermer = (i, menu) => {
+    try {
+      const x = i.dom?.createSpan?.({ cls: "portulan-menu-fermer", attr: { "aria-label": "Fermer" } });
+      if (!x) return;
+      OBS.setIcon(x, "x");
+      x.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); menu.hide(); });
+    } catch (e) { /* titre sans X */ }
+  };
   const titreMenu = (m, titre) => m.addItem(i => {
     i.setTitle(titre);
     if (typeof i.setIsLabel === "function") i.setIsLabel(true); else i.setDisabled?.(true);
     i.dom?.addClass?.("portulan-menu-titre");
+    boutonFermer(i, m);
   });
   const menuCreer = async () => {
     const m = new OBS.Menu(), raccourcis = await lireRaccourcis();
@@ -4177,7 +4263,7 @@ if (MODULE && !S.interfaceInscrite) {
     finally { enCours?.hide?.(); }
   };
   const iconeSynchroniser = MODULE.addRibbonIcon("refresh-cw", "Synchroniser", synchroniser);
-  // Tableaux (2026-11-29) : icône du ruban, sous Créer. Son menu ouvre chaque tableau de Portulan/Tableaux (.base et .md) et, si
+  // Explorer (2026-11-29; « Tableaux » jusqu'au 2026-12-01) : icône du ruban, sous Créer. Son menu ouvre chaque tableau de Portulan/Tableaux (.base et .md) et, si
   // idees_actif, la note Idées (À trier et la base des idées), dans l'ordre alphabétique.
   const menuTableaux = () => {
     const m = new OBS.Menu(), d = trouver(DOSSIER_PORTULAN + "/Tableaux");
@@ -4185,18 +4271,18 @@ if (MODULE && !S.interfaceInscrite) {
       .map(f => ({ titre: f.basename, icone: f.extension === "base" ? "table" : "file-text", ouvrir: () => ouvrirNote(f.path) }));
     if (S.ideesActif()) x.push({ titre: "Idées", icone: "lightbulb", ouvrir: () => assurerIdees().then(f => ouvrirNote(f.path)) });   // la base des idées (2026-11-29)
     x.sort((a, b) => a.titre.localeCompare(b.titre, "fr"));
-    titreMenu(m, "Tableaux");
+    titreMenu(m, "Explorer");
     // Icône des Projets communs (2026-11-29) : des personnes, pour l'équipe. Les autres tableaux gardent
     // l'icône de leur type de fichier.
     for (const e of x) if (e.titre === "Projets communs") e.icone = "users";
     for (const e of x) m.addItem(i => i.setTitle(e.titre).setIcon(e.icone).onClick(() => lancer(e.ouvrir)));
     return m;
   };
-  const iconeTableaux = MODULE.addRibbonIcon("table", "Tableaux", evt => menuTableaux().showAtMouseEvent(evt));
+  const iconeTableaux = MODULE.addRibbonIcon("portulan-tableaux", "Explorer", evt => menuTableaux().showAtMouseEvent(evt));
   MODULE.addCommand({ id: "portulan-synchroniser", name: "Synchroniser", callback: synchroniser });
   app.workspace.onLayoutReady(() => setTimeout(() => {
-    // Place des icônes de Portulan (2026-11-29) : Créer en tête, Tableaux dessous, Synchroniser en bas du ruban, dans la
-    // zone side-dock-settings d'Obsidian (sans elle, sous Tableaux). Obsidian redessine la liste du ruban quand un module
+    // Place des icônes de Portulan (2026-11-29) : Créer en tête, Explorer dessous, Synchroniser en bas du ruban, dans la
+    // zone side-dock-settings d'Obsidian (sans elle, sous Explorer). Obsidian redessine la liste du ruban quand un module
     // ajoute ou masque une icône (setChildrenInPlace dans Ribbon.onChange, lu dans 1.15.1), ce qui ramenait Synchroniser
     // en haut : un observateur replace les icônes après chaque nouveau dessin. Rien ne bouge si l'ordre est déjà bon.
     const placerRuban = () => {
@@ -4206,8 +4292,11 @@ if (MODULE && !S.interfaceInscrite) {
         const bas = ruban.querySelector(".side-dock-settings");
         if (haut.firstElementChild !== iconeCreer) haut.prepend(iconeCreer);
         if (iconeTableaux && iconeCreer.nextElementSibling !== iconeTableaux) iconeCreer.after(iconeTableaux);
+        // Passerelle sous Explorer (2026-12-01).
+        const avantPasserelle = iconeTableaux || iconeCreer;
+        if (iconePasserelle && avantPasserelle.nextElementSibling !== iconePasserelle) avantPasserelle.after(iconePasserelle);
         if (bas) { if (iconeSynchroniser.parentElement !== bas) bas.appendChild(iconeSynchroniser); }
-        else if ((iconeTableaux || iconeCreer).nextElementSibling !== iconeSynchroniser) (iconeTableaux || iconeCreer).after(iconeSynchroniser);
+        else { const d = iconePasserelle || iconeTableaux || iconeCreer; if (d.nextElementSibling !== iconeSynchroniser) d.after(iconeSynchroniser); }
       } catch (e) { /* ruban absent */ }
     };
     placerRuban();
@@ -4377,7 +4466,10 @@ if (MODULE && !S.interfaceInscrite) {
   MODULE.registerEvent(app.metadataCache.on("changed", f => { if (nfc(f.path) === nfc(CHEMIN_REGLAGES)) appliquerVisibilite(); }));
   etatPortulan.addEventListener("click", evt => {
     const m = new OBS.Menu(), visible = portulanVisible();
-    m.addItem(i => i.setTitle("Accueil").setIcon("home").onClick(() => ouvrirNote(CHEMIN_ACCUEIL)));
+    // Titre gris et menu d'Obsidian (2026-12-01), comme les menus Créer et Explorer. Accueil : le phare.
+    titreMenu(m, "Portulan");
+    if (typeof m.setUseNativeMenu === "function") m.setUseNativeMenu(false);
+    m.addItem(i => i.setTitle("Accueil").setIcon("portulan-phare").onClick(() => ouvrirNote(CHEMIN_ACCUEIL)));
     m.addItem(i => i.setTitle("Journal des modifications").setIcon("history").onClick(() => ouvrirNote(JOURNAL)));
     m.addItem(i => i.setTitle("Réglages").setIcon("settings").onClick(() => ouvrirNote(CHEMIN_REGLAGES)));
     // Séparateur, puis Afficher ou Masquer Portulan (2026-11-29).
@@ -4394,6 +4486,308 @@ if (MODULE && !S.interfaceInscrite) {
   // pictogramme entier, jugé trop réduit dans la barre latérale :
   // le petit + reste dans les fenêtres et le clic droit.
   const iconeCreer = MODULE.addRibbonIcon("portulan-creer", "Créer", evt => menuCreer().then(m => m.showAtMouseEvent(evt)));
+  // Passerelle (2026-12-01, maquette C2 revue) : la page « Nouvel onglet » d'Obsidian (vue « empty ») reçoit le logo, une
+  // recherche, trois boutons et les notes récentes, tous de la largeur de la recherche; son titre devient « Passerelle ».
+  // Obsidian n'offre pas d'API pour cette page : le script ajoute son contenu dans la vue (contentEl, structure lue dans
+  // Obsidian 1.15.1) et masque celui d'Obsidian (style portulan-style). Si la structure change, la page d'Obsidian reste.
+  // Recherche : Omnisearch s'il est actif (commande omnisearch:show-modal), sinon le sélecteur rapide d'Obsidian.
+  // Nouvel onglet à côté de l'onglet actif (2026-12-01) : getLeaf("tab") réutilise un onglet vide actif, donc la
+  // Passerelle elle-même; createLeafInParent (API d'Obsidian) crée toujours un onglet de plus, non épinglé.
+  const nouvelOnglet = () => {
+    try {
+      const actif = app.workspace.getMostRecentLeaf?.(), parent = actif?.parent;
+      if (parent && typeof app.workspace.createLeafInParent === "function") {
+        const n = Array.isArray(parent.children) ? parent.children.indexOf(actif) + 1 : 0;
+        return app.workspace.createLeafInParent(parent, Math.max(n, 0));
+      }
+    } catch (e) { /* onglet d'Obsidian */ }
+    return app.workspace.getLeaf("tab");
+  };
+  // Note déjà ouverte (2026-12-01) : son onglet est ramené devant, sans ouvrir la même note une deuxième fois.
+  const revelerSiOuvert = f => {
+    let trouve = null;
+    app.workspace.iterateRootLeaves(l => { if (!trouve && l.view?.file && nfc(l.view.file.path) === nfc(f.path)) trouve = l; });
+    if (trouve) app.workspace.setActiveLeaf(trouve, { focus: true });
+    return !!trouve;
+  };
+  const ouvrirDansNouvelOnglet = async f => {
+    if (revelerSiOuvert(f)) return;
+    const l = nouvelOnglet();
+    await l.openFile(f);
+    app.workspace.setActiveLeaf(l, { focus: true });
+  };
+  const LOGOS_PASSERELLE = [["clair", DOSSIER_PORTULAN + "/Machines/portulan-logo-clair.svg"],
+    ["sombre", DOSSIER_PORTULAN + "/Machines/portulan-logo-sombre.svg"]];
+  const ICONES_RECENTS = { "projet": "file-text", "rencontre": "calendar", "évènement": "clock", "dossier": "folder",
+    "ressource de travail": "bookmark", "référence": "bookmark", "contact": "contact", "organisation": "building-2", "idée": "lightbulb",
+    "à classer": "inbox", "rencontre en duo": "user", "réunion interne": "users", "note commune": "users", "journal": "portulan-journal" };
+  const dateRecente = ms => {
+    const jour = x => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
+    const d = new Date(ms), ecart = Math.round((jour(new Date()) - jour(d)) / 864e5);
+    return ecart === 0 ? "aujourd'hui" : ecart === 1 ? "hier" : d.toLocaleDateString("fr-CA", { day: "numeric", month: "short" });
+  };
+  const remplirPasserelle = async vue => {
+    const hote = vue?.contentEl;
+    if (!hote?.createDiv) return;
+    try {   // titre de l'onglet : getDisplayText de la vue vide (son prototype seulement)
+      const proto = Object.getPrototypeOf(vue);
+      if (!proto.getDisplayText?.portulan) { const g = function () { return "Passerelle"; }; g.portulan = true; proto.getDisplayText = g; }
+      vue.leaf?.updateHeader?.();
+      vue.titleEl?.setText?.("Passerelle");   // titre de l'en-tête de la vue (view-header-title)
+    } catch (e) { /* titre d'Obsidian */ }
+    const raccourcis = await lireRaccourcis();
+    hote.querySelectorAll(":scope > .portulan-passerelle").forEach(x => x.remove());
+    hote.addClass("portulan-passerelle-hote");
+    const p = hote.createDiv({ cls: "portulan-passerelle" });
+    const logo = p.createDiv({ cls: "portulan-passerelle-logo" });
+    for (const [theme, chemin] of LOGOS_PASSERELLE) {
+      const f = trouver(chemin);
+      if (f instanceof OBS.TFile) logo.createEl("img", { cls: "portulan-logo-" + theme, attr: { src: app.vault.getResourcePath(f), alt: "Portulan" } });
+    }
+    const omni = !!app.commands?.commands?.["omnisearch:show-modal"], cmd = omni ? "omnisearch:show-modal" : "switcher:open";
+    const rech = p.createEl("button", { cls: "portulan-passerelle-recherche" });
+    OBS.setIcon(rech.createSpan({ cls: "portulan-passerelle-loupe" }), "search");
+    rech.createSpan({ cls: "portulan-passerelle-indice", text: omni ? "Rechercher dans le coffre…" : "Aller au fichier…" });
+    const touche = toucheDe(raccourcis, cmd) || (omni ? "" : formatTouche({ modifiers: ["Mod"], key: "O" }));   // ⌘ O : raccourci par défaut d'Obsidian
+    if (touche) rech.createEl("kbd", { text: touche });
+    rech.onclick = () => {
+      if (omni) window.__portulanOmniCible = { r: rech.getBoundingClientRect(), t: Date.now() };   // fenêtre posée sur le champ
+      app.commands.executeCommandById(cmd);
+    };
+    const boutons = p.createDiv({ cls: "portulan-passerelle-boutons" });
+    const bouton = (icone, libelle, action) => {
+      const b = boutons.createEl("button", { cls: "portulan-bouton" });
+      OBS.setIcon(b.createSpan({ cls: "portulan-bouton-icone" }), icone);
+      b.createSpan({ text: libelle });
+      b.onclick = action;
+    };
+    if (app.commands?.commands?.["daily-notes"]) bouton("portulan-journal", "Journal", () => app.commands.executeCommandById("daily-notes"));
+    bouton("portulan-creer", "Projet", () => S.nouveauProjet());
+    bouton("portulan-tableaux", "Explorer", evt => menuTableaux().showAtMouseEvent(evt));
+    const dossierJournal = nfc(texte(app.internalPlugins?.getPluginById?.("daily-notes")?.instance?.options?.folder));
+    const recents = (app.workspace.getLastOpenFiles?.() || []).map(c => trouver(c))
+      .filter(f => f instanceof OBS.TFile && !nfc(f.path).startsWith(nfc(DOSSIER_PORTULAN + "/Machines/"))
+        && texte(app.metadataCache.getFileCache(f)?.frontmatter?.type) !== TYPE_FICHE).slice(0, 5);   // fiches de suivi exclues
+    if (!recents.length) return;
+    p.createDiv({ cls: "portulan-passerelle-titre", text: "Récents" });
+    const liste = p.createDiv({ cls: "portulan-passerelle-liste" });
+    for (const f of recents) {
+      let type = texte(app.metadataCache.getFileCache(f)?.frontmatter?.type).toLowerCase();
+      if (!type && dossierJournal && nfc(f.path).startsWith(dossierJournal + "/")) type = "journal";
+      const el = liste.createDiv({ cls: "portulan-passerelle-element" });
+      OBS.setIcon(el.createSpan({ cls: "portulan-passerelle-icone" }), nfc(f.path) === nfc(CHEMIN_ACCUEIL) ? "portulan-phare"
+        : ICONES_RECENTS[type] || (f.extension === "base" ? "table" : "file-text"));
+      el.createSpan({ cls: "portulan-passerelle-nom", text: f.basename });
+      el.createSpan({ cls: "portulan-passerelle-meta", text: [type ? majuscule(type) : "", dateRecente(f.stat.mtime)].filter(Boolean).join(" · ") });
+      // Passerelle épinglée (celle du démarrage) : la note s'ouvre dans un nouvel onglet, la Passerelle reste.
+      el.onclick = () => revelerSiOuvert(f) || (vue.leaf && !vue.leaf.getViewState?.()?.pinned ? vue.leaf.openFile(f) : ouvrirDansNouvelOnglet(f));
+    }
+  };
+  const passerelles = (forcer = false) => app.workspace.iterateAllLeaves(l => {
+    if (l.view?.getViewType?.() !== "empty") return;
+    if (!forcer && l.view.contentEl?.querySelector?.(":scope > .portulan-passerelle")) return;
+    remplirPasserelle(l.view).catch(e => console.error("Portulan, passerelle", e));
+  });
+  MODULE.registerEvent(app.workspace.on("layout-change", () => passerelles()));
+  // Omnisearch (2026-12-01) : sa fenêtre (omnisearch-modal, lue dans Omnisearch 1.32.0 : omnisearch-input-container >
+  // omnisearch-input-field > prompt-input) s'ouvre comme la recherche de GitHub : le champ de la Passerelle semble se
+  // déployer. La fenêtre se pose sur ce champ (son champ à la même place, même largeur) et les résultats se déroulent
+  // dessous. Sans Passerelle visible (raccourci ailleurs), elle est centrée en haut (github-primer.css). Dans le champ :
+  // la loupe à gauche, un X gris à droite qui ferme la fenêtre. La fenêtre est ajoutée au corps de la page; un
+  // observateur des enfants directs du corps la repère.
+  const champPasserelle = () => {
+    const c = window.__portulanOmniCible;
+    window.__portulanOmniCible = null;
+    if (c && Date.now() - c.t < 2000) return c.r;
+    const el = app.workspace.getMostRecentLeaf?.()?.view?.contentEl?.querySelector?.(".portulan-passerelle-recherche");
+    const r = el?.getBoundingClientRect?.();
+    return r && r.width ? r : null;
+  };
+  const amenagerOmni = fen => {
+    const champ = fen.querySelector(".prompt-input");
+    if (!champ) return false;
+    champ.setAttribute("placeholder", "Rechercher dans le coffre…");
+    const boite = champ.closest(".omnisearch-input-field") || champ.parentElement;
+    if (boite && !boite.querySelector(":scope > .portulan-omni-loupe")) {
+      boite.addClass("portulan-omni-champ");
+      OBS.setIcon(boite.createSpan({ cls: "portulan-omni-loupe" }), "search");
+      const x = boite.createSpan({ cls: "portulan-menu-fermer portulan-omni-fermer", attr: { "aria-label": "Fermer" } });
+      OBS.setIcon(x, "x");
+      x.addEventListener("mousedown", e => e.preventDefault());   // le champ garde le curseur
+      x.addEventListener("click", e => {
+        e.preventDefault(); e.stopPropagation();
+        const fond = fen.closest(".modal-container")?.querySelector(".modal-bg");
+        if (fond) fond.click(); else champ.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+      });
+    }
+    const r = champPasserelle();
+    if (r) {
+      fen.addClass("portulan-omni-ancre");
+      const f = fen.getBoundingClientRect(), i = champ.getBoundingClientRect();
+      const dx = i.left - f.left, dy = i.top - f.top;
+      Object.assign(fen.style, { left: (r.left - dx) + "px", top: (r.top - dy) + "px", width: (r.width + 2 * dx) + "px" });
+      // Correction mesurée (2026-12-01) : le champ d'Omnisearch couvre exactement celui de la Passerelle, au pixel près.
+      for (let n = 0; n < 2; n++) {
+        const c = champ.getBoundingClientRect();
+        if (Math.abs(c.width - r.width) < 0.5 && Math.abs(c.left - r.left) < 0.5 && Math.abs(c.top - r.top) < 0.5) break;
+        fen.style.width = (parseFloat(fen.style.width) + r.width - c.width) + "px";
+        fen.style.left = (parseFloat(fen.style.left) + r.left - c.left) + "px";
+        fen.style.top = (parseFloat(fen.style.top) + r.top - c.top) + "px";
+      }
+    }
+    return true;
+  };
+  window.__portulanOmni?.disconnect?.();
+  const omniObs = window.__portulanOmni = new MutationObserver(ms => {
+    for (const m of ms) for (const n of m.addedNodes) {
+      if (!n?.classList?.contains?.("modal-container")) continue;
+      let essais = 0;
+      const essayer = () => {
+        const fen = n.querySelector(".omnisearch-modal");
+        if (fen && amenagerOmni(fen)) return;
+        if (++essais < 10) setTimeout(essayer, 20);
+      };
+      essayer();
+    }
+  });
+  omniObs.observe(document.body, { childList: true });
+  MODULE.register?.(() => omniObs.disconnect());
+  // Recherche d'Obsidian retirée (2026-12-01) : Omnisearch la remplace (⇧ ⌘ O et ⇧ ⌘ F). Le module de base « Recherche »
+  // (global-search) est désactivé dans core-plugins.json; ses onglets restés dans la disposition sont fermés.
+  app.workspace.onLayoutReady(() => {
+    try {
+      if (app.internalPlugins?.getPluginById?.("global-search")?.enabled === false && app.commands?.commands?.["omnisearch:show-modal"])
+        app.workspace.getLeavesOfType("search").forEach(l => l.detach());
+    } catch (e) { /* disposition inchangée */ }
+  });
+  MODULE.registerEvent(app.workspace.on("active-leaf-change", l => {   // notes récentes à jour à chaque retour sur la page
+    if (l?.view?.getViewType?.() === "empty") remplirPasserelle(l.view).catch(e => console.error("Portulan, passerelle", e));
+  }));
+  app.workspace.onLayoutReady(() => passerelles(true));
+  // Bouton + des onglets (2026-12-01) : crée une note rapide dans « + À classer » (le modèle du dossier s'applique) et
+  // l'ouvre dans un nouvel onglet. ⌘ T ouvre toujours un onglet vide, la Passerelle. Sans ce dossier, le + garde son
+  // rôle d'Obsidian. Le clic est intercepté avant Obsidian : écouteur du document en phase de capture, sur le bouton
+  // workspace-tab-header-new-tab (lu dans Obsidian 1.15.1). Infobulle : « Nouvelle note à classer ».
+  const noteRapide = async () => {
+    const d = trouver(DOSSIER_A_CLASSER);
+    if (!(d instanceof OBS.TFolder)) return;
+    const f = await app.fileManager.createNewMarkdownFile(d, "Sans titre");
+    await ouvrirDansNouvelOnglet(f);
+  };
+  MODULE.registerDomEvent(document, "click", evt => {
+    if (!evt.target?.closest?.(".workspace-tab-header-new-tab") || !(trouver(DOSSIER_A_CLASSER) instanceof OBS.TFolder)) return;
+    evt.preventDefault(); evt.stopImmediatePropagation();
+    noteRapide().catch(e => console.error("Portulan, note rapide", e));
+  }, { capture: true });
+  const infobullesPlus = () => {
+    if (trouver(DOSSIER_A_CLASSER) instanceof OBS.TFolder)
+      document.querySelectorAll(".workspace-tab-header-new-tab").forEach(b => b.setAttribute("aria-label", "Nouvelle note à classer"));
+  };
+  MODULE.registerEvent(app.workspace.on("layout-change", infobullesPlus));
+  app.workspace.onLayoutReady(infobullesPlus);
+  // Passerelle au démarrage (2026-12-01) : un onglet Passerelle est ouvert et affiché à chaque lancement, sans épingle
+  // (une Passerelle épinglée par une version d'essai est désépinglée). S'il en existe déjà un
+  // (disposition restaurée), il est seulement ramené devant. L'icône du ruban et ⌥ ⌘ 0 (commande « Passerelle »,
+  // hotkeys.json) y ramènent aussi.
+  // Note du jour : réglages du module Note quotidienne (dossier et format).
+  const journalDuJour = () => {
+    try {
+      const o = app.internalPlugins?.getPluginById?.("daily-notes")?.instance?.options || {};
+      const f = trouver(OBS.normalizePath((o.folder ? o.folder + "/" : "") + window.moment().format(o.format || "YYYY-MM-DD") + ".md"));
+      return f instanceof OBS.TFile ? f : null;
+    } catch (e) { return null; }
+  };
+  const allerPasserelle = () => {
+    try {
+      const vides = [];
+      app.workspace.iterateRootLeaves(l => { if (l.view?.getViewType?.() === "empty") vides.push(l); });
+      vides.forEach(x => { if (x.getViewState?.()?.pinned) x.setPinned?.(false); });
+      const l = vides[0] || nouvelOnglet();
+      app.workspace.setActiveLeaf(l, { focus: true });
+      if (l.view?.getViewType?.() === "empty") remplirPasserelle(l.view).catch(e => console.error("Portulan, passerelle", e));
+    } catch (e) { console.error("Portulan, passerelle", e); }
+  };
+  S.allerPasserelle = allerPasserelle;
+  // Une note n'est ouverte qu'une fois (2026-12-01) : quelle que soit la façon de l'ouvrir (explorateur, lien, « Ouvrir
+  // dans un nouvel onglet », recherche, Passerelle, raccourci), si la note est déjà ouverte dans un onglet de la zone
+  // principale, cet onglet revient devant; un onglet vide créé pour l'ouvrir est refermé (sauf la Passerelle épinglée).
+  // Exception : les options choisies dans un menu, « Ouvrir dans un nouvel onglet », « Ouvrir vers la droite »,
+  // « Ouvrir dans une nouvelle fenêtre » (clic droit sur une note ou un lien) ouvrent la note une deuxième fois, comme
+  // dans Obsidian. Le clic sur l'une d'elles est repéré avant Obsidian (écouteur du document, phase de capture) et
+  // laisse passer l'ouverture qui suit (S.ouvertureChoisie, 1,5 s).
+  // Pas au lancement : la disposition restaurée reste telle quelle (S.unSeulOnglet, actif 1,5 s après l'ouverture).
+  // Passe par openFile de WorkspaceLeaf (API d'Obsidian), remplacé; un module qui l'appelle autrement n'est pas touché.
+  {
+    const proto = OBS.WorkspaceLeaf?.prototype, ouvrir = proto?.openFile;
+    if (typeof ouvrir === "function" && !ouvrir.portulan) {
+      const g = async function (f, etat, ...a) {
+        try {
+          if (S.unSeulOnglet && f?.path && this.getRoot?.() === app.workspace.rootSplit && Date.now() - (S.ouvertureChoisie || 0) > 1500) {
+            let deja = null;
+            app.workspace.iterateRootLeaves(l => { if (!deja && l !== this && l.view?.file && nfc(l.view.file.path) === nfc(f.path)) deja = l; });
+            if (deja) {
+              if (this.view?.getViewType?.() === "empty" && !this.getViewState?.()?.pinned) this.detach();
+              app.workspace.setActiveLeaf(deja, { focus: true });
+              if (etat?.eState) deja.setEphemeralState?.(etat.eState);   // lien vers un titre ou une ligne
+              return;
+            }
+          }
+        } catch (e) { /* ouverture d'Obsidian */ }
+        return ouvrir.call(this, f, etat, ...a);
+      };
+      g.portulan = true;
+      proto.openFile = g;
+      MODULE.register?.(() => { if (proto.openFile === g) proto.openFile = ouvrir; });
+    }
+    app.workspace.onLayoutReady(() => setTimeout(() => { S.unSeulOnglet = true; }, 1500));
+    const OPTIONS_OUVERTURE = new Set(["Ouvrir dans un nouvel onglet", "Ouvrir vers la droite", "Ouvrir dans une nouvelle fenêtre",
+      "Open in new tab", "Open to the right", "Open in new window"]);
+    MODULE.registerDomEvent(document, "click", evt => {
+      const item = evt.target?.closest?.(".menu-item");
+      const t = item?.querySelector?.(".menu-item-title")?.textContent;
+      if (t && OPTIONS_OUVERTURE.has(nfc(t).trim())) S.ouvertureChoisie = Date.now();
+    }, { capture: true });
+  }
+  // Au démarrage (2026-12-01) : la Passerelle passe devant le journal du jour. Si la case journal_quotidien_au_demarrage
+  // n'est pas décochée, le modèle « Démarrage — replier les sections » ouvre le journal; la Passerelle attend qu'il soit
+  // ouvert (3 s au plus), puis s'ouvre dans un onglet à côté, devant lui.
+  app.workspace.onLayoutReady(() => setTimeout(async () => {
+    try {
+      const reg = trouver(CHEMIN_REGLAGES);
+      const avecJournal = app.internalPlugins?.getPluginById?.("daily-notes")?.enabled
+        && (reg ? app.metadataCache.getFileCache(reg)?.frontmatter?.journal_quotidien_au_demarrage !== false : true);
+      for (let n = 0; avecJournal && n < 30; n++) {
+        const f = journalDuJour();
+        let ouvert = false;
+        if (f) app.workspace.iterateRootLeaves(l => { if (l.view?.file && nfc(l.view.file.path) === nfc(f.path)) ouvert = true; });
+        if (ouvert) break;
+        await new Promise(r => setTimeout(r, 100));
+      }
+    } catch (e) { /* Passerelle sans attente */ }
+    allerPasserelle();
+  }, 300));
+  MODULE.addCommand({ id: "portulan-passerelle", name: "Passerelle", icon: "portulan-gouvernail", callback: allerPasserelle });
+  // Icône Passerelle du ruban (2026-12-01) : le gouvernail, sous Explorer (placerRuban).
+  const iconePasserelle = MODULE.addRibbonIcon("portulan-gouvernail", "Passerelle", () => allerPasserelle());
+  // Journal quotidien sans doublon (2026-12-01) : si la note du jour est déjà ouverte, la commande d'Obsidian
+  // (daily-notes : bouton Journal, menu Créer, ⌥ ⌘ 1) ramène son onglet devant au lieu d'en ouvrir un autre. Chemin du
+  // jour : réglages du module Note quotidienne (dossier et format). Commande absente ou changée : rien ne change.
+  {
+    const cmd = app.commands?.commands?.["daily-notes"];
+    const noteDuJour = journalDuJour;
+    for (const cle of ["callback", "checkCallback"]) {
+      const cb = cmd?.[cle];
+      if (typeof cb !== "function" || cb.portulan) continue;
+      const g = cle === "callback"
+        ? function (...a) { const f = noteDuJour(); if (f && revelerSiOuvert(f)) return; return cb.apply(this, a); }
+        : function (verif, ...a) { if (verif) return cb.call(this, verif, ...a); const f = noteDuJour(); if (f && revelerSiOuvert(f)) return true; return cb.call(this, verif, ...a); };
+      g.portulan = true;
+      cmd[cle] = g;
+      MODULE.register?.(() => { if (cmd[cle] === g) cmd[cle] = cb; });
+    }
+  }
+  // Au survol, le pictogramme de Créer prend les couleurs du logo (2026-12-01) : classe lue par github-primer.css.
+  iconeCreer?.classList?.add("portulan-ruban-creer");
   MODULE.addCommand({ id: "portulan-creer", name: "Créer une note Portulan", callback: async () => {
     const b = iconeCreer?.getBoundingClientRect?.();
     (await menuCreer()).showAtPosition(b && b.width ? { x: b.right + 4, y: b.top } : { x: Math.round(window.innerWidth / 2) - 110, y: Math.round(window.innerHeight / 4) });
@@ -4604,7 +4998,28 @@ if (MODULE && !S.interfaceInscrite) {
   };
   // Titres en français et en anglais; Linter n'a pas de traduction française.
   const MENU_RETIREES = new Set(["Lier avec l'onglet...", "Link with tab...", "Ajouter des propriétés de fichier", "Add file property",
-    "Ouvrir avec l'application par défaut", "Open in default app", "Lint file", "Ignore file in Linter"]);
+    "Ouvrir avec l'application par défaut", "Open in default app", "Lint file", "Ignore file in Linter",
+    "Create new note from template"]);   // Templater, sans traduction française (2026-12-01)
+  // Titre des menus du clic droit sur un fichier ou un dossier (2026-12-01) : le nom de l'élément en titre gris, comme
+  // les menus Créer et Explorer; plusieurs éléments : leur nombre. Groupe placé en tête de la liste sections du menu
+  // (structure interne lue dans Obsidian 1.15.1, comme enTete). Si elle change, le titre va à la fin du menu.
+  const SECTION_TITRE = "portulan-titre";
+  const titreContexte = (menu, libelle) => {
+    try { if (Array.isArray(menu.sections) && !menu.sections.includes(SECTION_TITRE)) menu.sections.unshift(SECTION_TITRE); }
+    catch (e) { /* structure changée */ }
+    menu.addItem(i => {
+      i.setSection(SECTION_TITRE).setTitle(libelle);
+      if (typeof i.setIsLabel === "function") i.setIsLabel(true); else i.setDisabled?.(true);
+      i.dom?.addClass?.("portulan-menu-titre");
+      boutonFermer(i, menu);
+    });
+  };
+  MODULE.registerEvent(app.workspace.on("file-menu", (menu, f) => {
+    if (f && f.path !== "/" && f.name) titreContexte(menu, f instanceof OBS.TFile ? f.basename : f.name);
+  }));
+  MODULE.registerEvent(app.workspace.on("files-menu", (menu, fichiers) => {
+    if (Array.isArray(fichiers) && fichiers.length > 1) titreContexte(menu, fichiers.length + " éléments");
+  }));
   const titreEntree = i => { try { return nfc(String(i?.titleEl?.getText?.() ?? "")).replace(/…/g, "...").trim(); } catch (e) { return ""; } };
   const entreeRetiree = i => MENU_RETIREES.has(titreEntree(i)) || /^view\.linked(\.|$)/.test(String(i?.section ?? ""));
   {

@@ -484,7 +484,7 @@ if ($reprise) {
         $accueil = [System.IO.File]::ReadAllText((Join-Path $tmp "Portulan\Accueil.md"), [System.Text.Encoding]::UTF8)
         EcrireUtf8 (Join-Path $portulan "Accueil.md") ($accueil.Replace("![[portulan-banniere-clair.svg]]", ""))
         # Module Tasks (Échéances), s'il manque. Dataview retiré de Portulan le 2026-11-29 : aucun bloc ne s'en sert.
-        foreach ($m in @("obsidian-tasks-plugin")) {
+        foreach ($m in @("obsidian-tasks-plugin", "omnisearch")) {   # Omnisearch : recherche de la Passerelle (2026-12-01)
             $de = Join-Path $tmp ".obsidian\plugins\$m"
             $vers = Join-Path $coffre ".obsidian\plugins\$m"
             if ((Test-Path -LiteralPath $de) -and -not (Test-Path -LiteralPath (Join-Path $vers "main.js"))) {
@@ -663,7 +663,7 @@ if (Test-Path -LiteralPath (Join-Path $cible ".git")) {
 }
 
 # Accès en écriture : un envoi à blanc, sans rien envoyer. Sans ce droit, les fichiers de
-# métadonnées ne partiraient pas; l'installation continue, mais l'administrateur doit corriger l'accès.
+# métadonnées ne partiraient pas; l'installation continue, mais la personne-ressource doit corriger l'accès.
 if ((CodeSilencieux { git -C "$cible" push --dry-run --quiet origin HEAD }) -ne 0) {
     Write-Host "Attention : le compte GitHub n'a pas le droit d'écriture sur portulan-bibudem/commun-rcs. Les projets de ce coffre n'apparaîtront pas au tableau des autres utilisateurs. Écrivez à Hugo Bernier (hugo.bernier@umontreal.ca) : le compte doit être dans l'équipe GitHub RCS." -ForegroundColor Yellow
 }
@@ -762,7 +762,7 @@ if (-not $existant -and -not (Test-Path -LiteralPath $disposition)) {
                 children = @([ordered]@{ id = "d1a5c0de00000002"; type = "tabs"; children = @($feuille) }) }
             left = [ordered]@{ id = "d1a5c0de00000004"; type = "split"; direction = "horizontal"; width = 300;
                 children = @([ordered]@{ id = "d1a5c0de00000005"; type = "tabs"; children = @($explorateur) }) }
-            # Ruban minimal (2026-11-29) : seules les icônes de Portulan restent (Créer, Tableaux,
+            # Ruban minimal (2026-11-29) : seules les icônes de Portulan restent (Créer, Explorer,
             # Synchroniser). Les icônes d'Obsidian et des modules sont masquées, en français et en anglais (l'identifiant
             # contient le titre, traduit). Leurs commandes restent dans la palette.
             "left-ribbon" = [ordered]@{ hiddenItems = [ordered]@{

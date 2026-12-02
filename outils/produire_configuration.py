@@ -196,7 +196,8 @@ def produire_allegee(complete, sortie):
     os.makedirs(os.path.join(sortie, "Portulan/Machines"), exist_ok=True)
     os.makedirs(os.path.join(sortie, "Portulan/Tableaux"), exist_ok=True)
     for rel in ("Portulan/Réglages.md", "Portulan/Journal des modifications.md", "Portulan/Machines/Script.md",
-                "Portulan/Machines/Version.md", "Portulan/Machines/portulan-banniere.svg", TABLEAU):
+                "Portulan/Machines/Version.md", "Portulan/Machines/portulan-banniere.svg",
+                "Portulan/Machines/portulan-logo-clair.svg", "Portulan/Machines/portulan-logo-sombre.svg", TABLEAU):   # logos de la Passerelle (2026-12-01)
         shutil.copy2(os.path.join(complete, rel), os.path.join(sortie, rel))
     ecrire_accueil_minimal(sortie)
     # Le modèle Projet, rangé avec le script de suivi : dans un coffre existant, il se lance par la

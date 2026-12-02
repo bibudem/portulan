@@ -10,5 +10,6 @@
   "templates": false,
   "word-count": false,
   "sync": false,
-  "note-composer": false
+  "note-composer": false,
+  "global-search": false
 }

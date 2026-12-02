@@ -41,7 +41,7 @@ DisableWelcomePage=no
 DisableReadyPage=no
 ; Images et mode (2026-11-28) : logo, nom et phrase sur les pages d'accueil et de fin; pictogramme seul,
 ; transparent, dans le coin des autres pages, en version sombre si Windows est en mode sombre (« dynamic »,
-; WizardSmallImageFileDynamicDark). Anciennes images : images\archives\.
+; WizardSmallImageFileDynamicDark). Anciennes images : maintenance\archives\2026-12-01 images de l'installateur\, hors de GitHub.
 WizardStyle=modern dynamic
 WizardSizePercent=120
 SetupIconFile=images\portulan.ico

@@ -132,7 +132,8 @@ const allegerRuban = async () => {
     if ((app.loadLocalStorage ? app.loadLocalStorage(cle) : null) === "1") return;
     if (!["templater-obsidian", "obsidian-git"].every((m) => app.plugins?.enabledPlugins?.has(m))) return;
     // Icônes de Portulan gardées (2026-11-30 : Tableaux et Synchroniser manquaient, la liste datait d'avant le 2026-11-29).
-    const garder = (k) => ["templater-obsidian:Créer", "templater-obsidian:Tableaux", "templater-obsidian:Synchroniser"].includes(k);
+    // Explorer (2026-12-01) : nouveau nom de Tableaux; l'ancienne clé reste pour les coffres qui l'ont encore.
+    const garder = (k) => ["templater-obsidian:Passerelle", "templater-obsidian:Créer", "templater-obsidian:Explorer", "templater-obsidian:Tableaux", "templater-obsidian:Synchroniser"].includes(k);
     const disposition = app.workspace.getLayout();
     const ruban = disposition["left-ribbon"] = disposition["left-ribbon"] || {};
     const caches = Object.assign({}, ruban.hiddenItems || {},

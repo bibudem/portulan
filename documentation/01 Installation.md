@@ -45,7 +45,7 @@ L'installateur ne peut pas activer les modules : effectuez ces étapes sur chaq
     - **Enable startup templates**
 
     Chaque fois, cochez **I understand the risks**, puis sélectionnez **Enable**.
-3. **Redémarrer Obsidian.** Fermez les paramètres, puis redémarrez Obsidian. La note `Accueil` apparaît.
+3. **Redémarrer Obsidian.** Fermez les paramètres, puis redémarrez Obsidian. La Passerelle apparaît : voir [[02 Création des notes#Passerelle|Passerelle]].
 
 Si Obsidian ne s'ouvre pas à la fin de l'installation, ouvrez-le et sélectionnez **Ouvrir**, à droite de « Ouvrir un dossier comme coffre ». Collez le chemin du coffre, déjà dans le presse-papiers, avec <kbd>Ctrl</kbd>+<kbd>V</kbd>, puis sélectionnez **Sélectionner un dossier**.
 > [!important] Coffre existant

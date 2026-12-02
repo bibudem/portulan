@@ -5,14 +5,17 @@
 Portulan est une configuration d'Obsidian : suivi et partage des projets, création guidée des notes et automatisation des flux de travail.
 
 *Portulan est un projet développé à l'interne par l'équipe Recherche et communication savante (Direction de la recherche et des initiatives numériques) des Bibliothèques de l'Université de Montréal.*
+## Passerelle
+La Passerelle s'ouvre au démarrage et dans tout nouvel onglet : recherche dans le nom et le contenu des notes, boutons **Journal**, **Projet** et **Explorer**, notes récentes. L'icône **Passerelle** du ruban, le gouvernail, y ramène.
 ## Créer une note
 - **Ruban de gauche** : icône **Créer** (le pictogramme de Portulan et un +), puis le type de note.
 - **Clic droit sur un dossier** : **Nouvelle note**, avec le modèle du dossier.
+- **Bouton +**, à droite des onglets : une note rapide dans `+ À classer`.
 - **Boutons**, sous les propriétés : l'action utile au bon moment, comme **Ajouter un jalon** dans une note de projet.
 
 Les types de notes offerts dépendent de la configuration choisie à l'installation.
 ## Suivre les projets
-L'icône **Tableaux** du ruban ouvre chaque tableau :
+L'icône **Explorer** du ruban ouvre chaque tableau :
 - [[Projets.base|Projets]] : les projets en cours du propriétaire du coffre.
 - [[Projets communs.base|Projets communs]] : le tableau de suivi des projets de tous les utilisateurs.
 - [[Échéances]] : les projets actifs et les tâches, avec le gestionnaire de tâches.
