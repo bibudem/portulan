@@ -46,6 +46,9 @@ WizardStyle=modern dynamic
 WizardSizePercent=120
 SetupIconFile=images\portulan.ico
 WizardImageFile=images\assistant-202x386.png,images\assistant-430x824.png
+; Mode sombre (2026-12-02) : la même image, aussi en version sombre. Sans cette directive, la VM en mode sombre montrait
+; l'image intégrée d'Inno Setup (boîte et disque) à la page d'accueil.
+WizardImageFileDynamicDark=images\assistant-202x386.png,images\assistant-430x824.png
 WizardSmallImageFile=images\pictogramme-clair-55.png,images\pictogramme-clair-110.png
 WizardSmallImageFileDynamicDark=images\pictogramme-sombre-55.png,images\pictogramme-sombre-110.png
 Compression=lzma2
@@ -431,7 +434,7 @@ begin
     Filet.Width := ScaleX(3);
     Filet.Height := Rappel.Height;
   end;
-  BlocFin(Haut, 0, 'Portulan est installé. Il reste trois étapes dans Obsidian.', False, ScaleY(14));
+  BlocFin(Haut, 0, 'Portulan est installé. Veuillez suivre les étapes afin de terminer la configuration.', False, ScaleY(14));
   { Les paramètres s'ouvrent d'eux-mêmes après la fenêtre de confiance : l'étape 2 s'y fait. Coffre existant : la
     fenêtre manque si les modules y sont déjà actifs. }
   BlocFin(Haut, 0, '1. Faire confiance à l''auteur du coffre', True, ScaleY(2));
