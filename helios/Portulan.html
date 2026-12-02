@@ -93,7 +93,7 @@
 <li><strong>Enable startup templates</strong></li>
 </ul>
 <p>Chaque fois, cochez <strong>I understand the risks</strong>, puis sélectionnez <strong>Enable</strong>.
-3. <strong>Redémarrer Obsidian.</strong> Fermez les paramètres, puis redémarrez Obsidian. La note <code>Accueil</code> apparaît.</p>
+3. <strong>Redémarrer Obsidian.</strong> Fermez les paramètres, puis redémarrez Obsidian. La Passerelle apparaît : voir <a href="#bkmrk-creation-des-notes-passerelle">Passerelle</a>.</p>
 </li>
 </ol>
 <p>Si Obsidian ne s'ouvre pas à la fin de l'installation, ouvrez-le et sélectionnez <strong>Ouvrir</strong>, à droite de « Ouvrir un dossier comme coffre ». Collez le chemin du coffre, déjà dans le presse-papiers, avec <kbd>Ctrl</kbd>+<kbd>V</kbd>, puis sélectionnez <strong>Sélectionner un dossier</strong>.</p>
@@ -123,6 +123,21 @@
 <li>Effectuez les étapes du <a href="#bkmrk-installation-premier-lancement">premier lancement</a>.</li>
 </ol>
 <h3 id="bkmrk-creation-des-notes">Création des notes</h3>
+<h4 id="bkmrk-creation-des-notes-passerelle">Passerelle</h4>
+<p>La Passerelle est la page d'accueil de Portulan. Elle s'ouvre au démarrage d'Obsidian, devant le journal du jour, et dans tout nouvel onglet (<kbd>Ctrl</kbd>+<kbd>T</kbd>). Pour y revenir, sélectionnez l'icône <strong>Passerelle</strong> du ruban, le gouvernail, ou appuyez sur <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>0</kbd>. Elle offre :</p>
+<ul>
+<li>la recherche dans le coffre : voir <a href="#bkmrk-creation-des-notes-recherche">Recherche</a>;</li>
+<li>les boutons <strong>Journal</strong>, <strong>Projet</strong> et <strong>Explorer</strong>;</li>
+<li>les cinq dernières notes ouvertes, avec leur type et leur date de modification.</li>
+</ul>
+<h4 id="bkmrk-creation-des-notes-recherche">Recherche</h4>
+<p>Le module Omnisearch cherche dans le nom et le contenu des notes, et classe les résultats par pertinence. Il remplace la recherche d'Obsidian.</p>
+<ol>
+<li>Dans la Passerelle, sélectionnez le champ de recherche. Ailleurs, appuyez sur <kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>O</kbd> ou <kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>F</kbd>.</li>
+<li>Tapez votre recherche : les résultats se déroulent sous le champ.</li>
+<li>Choisissez une note avec ↑ et ↓, puis appuyez sur <kbd>Entrée</kbd>. <kbd>Échap</kbd> ou le <strong>×</strong> ferme la recherche.</li>
+</ol>
+<p><kbd>Ctrl</kbd>+<kbd>O</kbd> ouvre toujours le sélecteur rapide d'Obsidian, qui cherche dans le nom des notes seulement.</p>
 <h4 id="bkmrk-creation-des-notes-menu-creer">Menu Créer</h4>
 <p>Créez vos notes à l'aide du menu <strong>Créer</strong> : l'icône du ruban qui montre le pictogramme de Portulan et un +. Chaque entrée ouvre une seule fenêtre, puis crée la note; <strong>Annuler</strong> n'en crée aucune. Une entrée apparaît seulement si son modèle existe dans le coffre.</p>
 <table>
@@ -137,7 +152,7 @@
 <tr>
 <td style="hyphens: manual; -webkit-hyphens: manual;">Journal quotidien</td>
 <td style="hyphens: manual; -webkit-hyphens: manual;"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>1</kbd></td>
-<td style="hyphens: manual; -webkit-hyphens: manual;">Ouvre celui d'aujourd'hui. Il s'ouvre aussi au démarrage d'Obsidian, sauf si la case <strong>Journal quotidien au démarrage</strong> (<code>journal_quotidien_au_demarrage</code>) de <code>Portulan/Réglages</code> est décochée</td>
+<td style="hyphens: manual; -webkit-hyphens: manual;">Ouvre celui d'aujourd'hui. Il s'ouvre aussi au démarrage d'Obsidian, derrière la Passerelle, sauf si la case <strong>Journal quotidien au démarrage</strong> (<code>journal_quotidien_au_demarrage</code>) de <code>Portulan/Réglages</code> est décochée</td>
 </tr>
 <tr>
 <td style="hyphens: manual; -webkit-hyphens: manual;">Rencontre</td>
@@ -166,8 +181,8 @@
 </tr>
 <tr>
 <td style="hyphens: manual; -webkit-hyphens: manual;">Contact</td>
-<td style="hyphens: manual; -webkit-hyphens: manual;"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>7</kbd></td>
-<td style="hyphens: manual; -webkit-hyphens: manual;">Avec une note de projet ouverte, propose d'ajouter le contact au projet, avec son rôle; avec une rencontre ouverte, aux participants</td>
+<td style="hyphens: manual; -webkit-hyphens: manual;"><strong>Personne</strong> : <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>7</kbd><br><strong>Organisation</strong> : <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>8</kbd></td>
+<td style="hyphens: manual; -webkit-hyphens: manual;">Sous-menu <strong>Personne</strong> ou <strong>Organisation</strong>. Avec une note de projet ouverte, propose d'ajouter la personne au projet, avec son rôle; avec une rencontre ouverte, aux participants</td>
 </tr>
 <tr>
 <td style="hyphens: manual; -webkit-hyphens: manual;">Idée</td>
@@ -179,10 +194,12 @@
 <p>La commande « Créer une note Portulan » ouvre le même menu. La palette de commandes, <kbd>Ctrl</kbd>+<kbd>P</kbd>, permet de trouver toute commande par son nom. Un clic droit sur un dossier → <strong>Nouvelle note</strong> ouvre la fenêtre du modèle de ce dossier. Dans les fenêtres, un champ obligatoire porte un astérisque rouge.</p>
 <h4 id="bkmrk-creation-des-notes-reperes-de-portulan">Repères de Portulan</h4>
 <ul>
-<li><strong>Ruban de gauche</strong> : l'icône <strong>Créer</strong> (le pictogramme de Portulan et un +) ouvre le menu Créer; l'icône <strong>Tableaux</strong> ouvre Projets, Projets communs, Échéances et, avec l'organisateur d'idées, Idées. L'icône <strong>Synchroniser</strong> est en bas du ruban : voir <a href="#bkmrk-suivi-et-partage-synchronisation">Synchronisation</a>.</li>
+<li><strong>Ruban de gauche</strong> : l'icône <strong>Créer</strong> (le pictogramme de Portulan et un +) ouvre le menu Créer; l'icône <strong>Explorer</strong> (une longue-vue sur une carte) ouvre Projets, Projets communs, Échéances et, avec l'organisateur d'idées, Idées; l'icône <strong>Passerelle</strong> (un gouvernail) ramène la Passerelle. L'icône <strong>Synchroniser</strong> est en bas du ruban : voir <a href="#bkmrk-suivi-et-partage-synchronisation">Synchronisation</a>.</li>
 <li><strong>Barre d'état</strong>, en bas à droite : le pictogramme et le numéro de version ouvrent un menu : <strong>Accueil</strong>, <strong>Journal des modifications</strong>, <strong>Réglages</strong>, puis <strong>Afficher Portulan</strong> ou <strong>Masquer Portulan</strong>. Le dossier <code>Portulan</code> est masqué dans l'explorateur de fichiers, sauf si vous l'affichez; ce choix est gardé dans la case <strong>Dossier Portulan visible</strong> (<code>portulan_visible</code>) de <code>Portulan/Réglages</code>, masquée dans la note.</li>
 <li><strong>Titre des notes</strong> : le pictogramme de Portulan précède le titre. Une note gérée par Portulan porte plutôt une bannière, en haut : « Fichier géré par Portulan. Ne pas modifier. », ou, pour la note <code>Réglages</code>, « Fichier utilisé par Portulan. Permet de modifier les réglages. ».</li>
-<li><strong>Notifications</strong> : elles restent affichées jusqu'à ce qu'on les ferme, par le X.</li>
+<li><strong>Menus</strong> : chaque menu a un titre gris et un <strong>×</strong> qui le ferme. Au clic droit sur une note ou un dossier, le titre est son nom.</li>
+<li><strong>Onglets</strong> : une note déjà ouverte n'est pas ouverte une deuxième fois : son onglet revient devant. Les options du clic droit <strong>Ouvrir dans un nouvel onglet</strong>, <strong>Ouvrir vers la droite</strong> et <strong>Ouvrir dans une nouvelle fenêtre</strong> l'ouvrent quand même. Le <strong>+</strong>, à droite des onglets, crée une note rapide dans <code>+ À classer</code>.</li>
+<li><strong>Notifications</strong> : elles restent affichées jusqu'à ce qu'on les ferme, par le <strong>×</strong>.</li>
 <li><strong>Boutons</strong>, sous les propriétés : chaque bouton paraît seulement dans le type de note et au moment où son action est possible.</li>
 </ul>
 <table>
@@ -259,7 +276,7 @@
 </tr>
 <tr>
 <td style="hyphens: manual; -webkit-hyphens: manual;"><code>5. Contacts</code></td>
-<td style="hyphens: manual; -webkit-hyphens: manual;">Une note par personne</td>
+<td style="hyphens: manual; -webkit-hyphens: manual;">Une fiche par personne, dans <code>Personnes</code>, et par organisation, dans <code>Organisations</code></td>
 <td style="hyphens: manual; -webkit-hyphens: manual;"></td>
 </tr>
 <tr>
@@ -270,7 +287,7 @@
 </tbody>
 </table>
 <p>Un projet vise un résultat et a une fin prévue, par exemple « passage de Circé à OJS 3.5 » : il apparaît dans le tableau de suivi. Un dossier est une responsabilité sans fin prévue, par exemple « CoP droit d'auteur » : il n'apparaît pas dans le tableau. En cas de doute, créez la note dans <code>+ À classer</code> et classez-la plus tard.</p>
-<p>Une note créée par <strong>Nouvelle note</strong> arrive dans <code>+ À classer</code>, avec sa date de création et le type « à classer ». Déposez-la ensuite dans <code>0. Journal</code>, <code>1. Projets</code>, <code>2. Dossiers</code>, <code>3. Ressources</code> ou <code>5. Contacts</code> : la fenêtre de création du type s'ouvre, préremplie avec son nom, et la note reçoit les propriétés et les sections du dossier. Son texte est conservé, sous les propriétés. Une note à classer n'offre ni le bouton <strong>Ajouter une propriété</strong> ni la commande du même nom : le modèle du dossier fixe ses propriétés au classement. Dans <code>0. Journal</code>, une fenêtre demande d'abord si la note devient une rencontre ou du contenu à ajouter au journal d'une date; dans le second cas, la note vidée est mise à la corbeille. <strong>Annuler</strong> la renvoie dans <code>+ À classer</code>.</p>
+<p>Une note créée par <strong>Nouvelle note</strong> ou par le <strong>+</strong> des onglets arrive dans <code>+ À classer</code>, avec sa date de création et le type « à classer ». Déposez-la ensuite dans <code>0. Journal</code>, <code>1. Projets</code>, <code>2. Dossiers</code>, <code>3. Ressources</code> ou <code>5. Contacts</code> : la fenêtre de création du type s'ouvre, préremplie avec son nom, et la note reçoit les propriétés et les sections du dossier. Son texte est conservé, sous les propriétés. Une note à classer n'offre ni le bouton <strong>Ajouter une propriété</strong> ni la commande du même nom : le modèle du dossier fixe ses propriétés au classement. Dans <code>0. Journal</code>, une fenêtre demande d'abord si la note devient une rencontre ou du contenu à ajouter au journal d'une date; dans le second cas, la note vidée est mise à la corbeille. <strong>Annuler</strong> la renvoie dans <code>+ À classer</code>.</p>
 <h4 id="bkmrk-creation-des-notes-nommage">Nommage</h4>
 <ul>
 <li>Donnez un nom court, avec une majuscule initiale, sans tiret ni deux-points. Placez le mot principal d'abord, par exemple <code>Atelier de transcription</code> ou <code>Intégration Kerko</code>.</li>
@@ -301,7 +318,7 @@
 <ol>
 <li>Sélectionnez <strong>Créer</strong> → <strong>Idée</strong>, ou appuyez sur <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>I</kbd>. Pour partir d'un texte, sélectionnez-le, puis faites un clic droit → <strong>Ajouter une idée</strong> : le texte préremplit l'intitulé.</li>
 <li>Inscrivez l'intitulé, choisissez l'état et, au besoin, une description, puis sélectionnez <strong>Ajouter</strong>. La note d'idée est créée sans quitter la note ouverte.</li>
-<li>Pour voir vos idées, sélectionnez l'icône <strong>Tableaux</strong> du ruban, puis <strong>Idées</strong>.</li>
+<li>Pour voir vos idées, sélectionnez l'icône <strong>Explorer</strong> du ruban, puis <strong>Idées</strong>.</li>
 <li>Quand une idée devient un projet, ouvrez sa note, puis sélectionnez <strong>Transformer en projet</strong>, sous les propriétés. Le projet est créé avec le nom de l'idée, et l'idée reste, renommée « nom (idée) », à l'état Retenue, avec le lien vers le projet. Si vous donnez un autre nom au projet, l'idée garde le sien. Une idée abandonnée se supprime.</li>
 </ol>
 <h4 id="bkmrk-creation-des-notes-taches">Tâches</h4>
@@ -706,7 +723,7 @@
 </tbody>
 </table>
 <h4 id="bkmrk-automatisations-creation">Création</h4>
-<p>Dans la fenêtre « Créer un projet », la section <strong>Espaces</strong> offre les automatisations activées.</p>
+<p>Dans la fenêtre « Créer un projet », la section <strong>Intégrations</strong> offre les automatisations activées.</p>
 <ul>
 <li><strong>Répertoire</strong> : <strong>OneDrive</strong> crée le dossier du projet, du même nom, dans le dossier PARA correspondant de OneDrive. <strong>Teams</strong> et <strong>Aucun</strong> n'en créent aucun. Si le réglage <strong>Adresse OneDrive</strong> (<code>adresse_onedrive</code>) est rempli, la propriété <code>documents</code> reçoit l'adresse web du dossier; le lien fonctionne une fois le dossier envoyé par OneDrive, quelques secondes à quelques minutes plus tard. Une note de dossier reçoit aussi son dossier OneDrive.</li>
 <li><strong>Zotero</strong> : la case crée la collection du projet sous la collection « 1. Projets » et remplit la propriété <code>zotero</code>. Zotero 10 ou plus récent est requis. Sous Windows, Zotero doit être ouvert; sur Mac, Portulan l'ouvre au besoin.</li>
@@ -744,7 +761,7 @@
 <li>Si vous supprimez plusieurs notes à la fois, aucune fenêtre ne s'ouvre.</li>
 </ul>
 <h4 id="bkmrk-automatisations-fonctions-de-developpement">Fonctions de développement</h4>
-<p>Pour l'administrateur de Portulan, sur Mac. Les installateurs ne les offrent pas, et la case <strong>Mode développeur</strong> (<code>dev</code>) de <code>Portulan/Réglages</code> est décochée par défaut. Tant qu'elle l'est, les réglages <strong>Dossier de développement</strong> et <strong>Compte GitHub</strong> sont masqués dans la note et n'ont aucun effet.</p>
+<p>Sur Mac seulement. Les installateurs ne les offrent pas, et la case <strong>Mode développeur</strong> (<code>dev</code>) de <code>Portulan/Réglages</code> est décochée par défaut. Tant qu'elle l'est, les réglages <strong>Dossier de développement</strong> et <strong>Compte GitHub</strong> sont masqués dans la note et n'ont aucun effet.</p>
 <ol>
 <li>Dans <code>Portulan/Réglages</code>, cochez <strong>Mode développeur</strong>.</li>
 <li>Remplissez <strong>Dossier de développement</strong> (<code>dossier_developer</code>) avec le dossier des projets de code, par exemple <code>~/Developer</code>.</li>
@@ -781,10 +798,11 @@
 <h3 id="bkmrk-depannage">Dépannage</h3>
 <p>Redémarrez d'abord Obsidian : plusieurs réglages prennent effet seulement au lancement.</p>
 <h4 id="bkmrk-depannage-modules-complementaires">Modules complémentaires</h4>
-<p>Vous pouvez ajouter d'autres modules complémentaires et changer le thème et les raccourcis. Deux modules font fonctionner Portulan : ne modifiez pas leurs réglages.</p>
+<p>Vous pouvez ajouter d'autres modules complémentaires et changer le thème et les raccourcis. Trois modules font fonctionner Portulan : ne modifiez pas leurs réglages.</p>
 <ul>
 <li>Templater : exécute les modèles de note et le script de suivi, dont le menu <strong>Créer</strong>.</li>
 <li>Git : envoie et récupère les fichiers du dossier <code>Portulan/Commun</code>.</li>
+<li>Omnisearch : recherche dans le coffre, depuis la Passerelle ou au clavier.</li>
 </ul>
 <p>Dans le dossier <code>Portulan</code>, modifiez seulement la note <code>Réglages</code>. Le dossier est masqué dans l'explorateur de fichiers : ouvrez <code>Réglages</code> par le menu de la version, en bas à droite, ou sélectionnez <strong>Afficher Portulan</strong> dans ce menu.</p>
 <h4 id="bkmrk-depannage-note-vide">Note vide</h4>

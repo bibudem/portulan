@@ -1,5 +1,5 @@
 Les changements de Portulan, de la version la plus récente à la plus ancienne. Cette note apparaît une fois après chaque mise à jour.
-## Prochaine version
+## 2026.12.0 (2026-12-02)
 - Passerelle : la page « Nouvel onglet » devient la Passerelle : logo, recherche, boutons **Journal**, **Projet** et **Explorer**, notes récentes. Elle s'ouvre à chaque démarrage, devant le journal du jour. L'icône **Passerelle** du ruban (un gouvernail) et ⌥ ⌘ 0 y ramènent.
 - recherche : le module Omnisearch (1.32.0) remplace la recherche d'Obsidian, retirée de la barre latérale. Il cherche dans le nom et le contenu des notes, classés par pertinence. Dans la Passerelle, les résultats se déroulent sous son champ; ailleurs : ⇧ ⌘ O ou ⇧ ⌘ F.
 - onglets : une note déjà ouverte n'est plus ouverte une deuxième fois : son onglet revient devant. Les options du clic droit **Ouvrir dans un nouvel onglet**, **Ouvrir vers la droite** et **Ouvrir dans une nouvelle fenêtre** l'ouvrent quand même. Le bouton **+** des onglets crée une note rapide dans « + À classer ».
