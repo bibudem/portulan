@@ -25,7 +25,7 @@ Les notes partagées passent par le même répertoire : notes de projet, notes 
 2. Inscrivez le nom, puis remplissez les sections :
 	- **Suivi** : état, priorité et échéance, obligatoires, puis **Inclure**, sous « Statistiques », si le projet compte dans les statistiques;
 	- **Classement** : volet, secteur et dossier;
-	- **Personnes** : responsable et demandeur (obligatoire);
+	- **Contacts** : responsable et demandeur (obligatoire);
 	- **Intégrations** : dossier OneDrive, collection Zotero ou dossier de code, selon vos réglages : voir [[04 Automatisations]].
 3. Sélectionnez **Créer**. La note est créée dans le dossier des projets, et le script crée son fichier de métadonnées dans `Portulan/Commun/Membres/‹Prénom Nom›`.
 
@@ -88,7 +88,7 @@ Supprimer une note de projet met son fichier de métadonnées à la corbeille :
 Trois types de notes sont partagés : la note de projet, la note de duo et la note de réunion interne. Dans les trois cas :
 - chaque modification est envoyée quelques secondes plus tard, sans intervention de votre part;
 - le texte des autres apparaît dans vos sections, sous le vôtre, précédé d'une étiquette à leur prénom. Il n'est pas modifiable;
-- un point de couleur, dans l'explorateur de fichiers, signale le nouveau texte, jusqu'à l'ouverture de la note;
+- un point, dans l'explorateur de fichiers, signale le nouveau texte, jusqu'à l'ouverture de la note;
 - une ligne d'état, sous les propriétés, indique avec qui la note est partagée et qui n'a pas encore d'accès.
 
 Dans un duo ou une réunion, un repère à droite de chaque titre indique où va la section. Les propriétés se modifient, **Participants** par son menu, mais on n'en ajoute pas.
@@ -103,7 +103,7 @@ Un duo est une rencontre entre la personne gestionnaire, nommée dans les régla
 3. Choisissez la date. Une date passée est refusée. Gestionnaire seulement : choisissez le participant.
 4. Sélectionnez **Créer**, puis écrivez sous « Agenda ».
 
-La note `AAAA-MM-JJ duo avec ‹Prénom›` est rangée avec le journal quotidien de sa date; sans journal quotidien, dans le dossier `Rencontres`. Elle a trois sections, toutes partagées : « Agenda », « Projets en cours » et « Notes ». Dans la note du participant, « Projets en cours » a un titre par projet en cours; dans celle de la gestionnaire, la section est vide. Changer le participant envoie la note à la nouvelle personne.
+La note `AAAA-MM-JJ duo avec ‹Prénom›` est rangée avec la note du jour de sa date; sans note du jour, dans le dossier `Rencontres`. Elle a trois sections, toutes partagées : « Agenda », « Projets en cours » et « Notes ». Dans la note du participant, « Projets en cours » a un titre par projet en cours; dans celle de la gestionnaire, la section est vide. Changer le participant envoie la note à la nouvelle personne.
 ### Réunion interne
 Chaque utilisateur écrit dans sa propre note de réunion. Ses sections partagées sont lisibles par tous, en clair.
 1. Sélectionnez **Créer** → **Rencontre**.
@@ -111,7 +111,7 @@ Chaque utilisateur écrit dans sa propre note de réunion. Ses sections partagé
 3. Choisissez la date. Les réunions à venir déjà commencées sont proposées en premier : la même date rouvre la note, qui peut donc être préparée d'avance.
 4. Sélectionnez **Créer**.
 
-La note `AAAA-MM-JJ réunion interne` est rangée comme une note de duo. Sa propriété **Participants** (`participants`) reprend l'équipe interne; tous les utilisateurs reçoivent toutefois la note. Le jour de la réunion, son lien apparaît aussi dans « Activités de la journée », dans le journal quotidien.
+La note `AAAA-MM-JJ réunion interne` est rangée comme une note de duo. Sa propriété **Participants** (`participants`) reprend l'équipe interne; tous les utilisateurs reçoivent toutefois la note. Le jour de la réunion, son lien apparaît aussi dans « Activités de la journée », dans la note du jour.
 | Section | Partage | Contenu |
 | --- | --- | --- |
 | Points d'information | Partagée | Vos annonces |

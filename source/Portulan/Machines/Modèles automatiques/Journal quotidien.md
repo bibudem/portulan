@@ -1,8 +1,8 @@
 <%*
 /* ------------------------------------------------------------------ *
- * Journal quotidien (bloc ajouté le 2026-10-20)
+ * Note du jour (bloc ajouté le 2026-10-20)
  * - ⌥ ⌘ J : le journal porte déjà sa date, ce bloc ne fait rien.
- * - Clic droit sur 0. Journal → Nouvelle note : la fenêtre « Journal quotidien »
+ * - Clic droit sur 0. Journal → Nouvelle note : la fenêtre « Note du jour »
  *   de Portulan demande la date (aujourd'hui par défaut, 2026-11-11) et le
  *   journal est renommé AAAA-MM-JJ, parce que les requêtes Tasks lisent la
  *   date dans le nom du fichier.
@@ -17,7 +17,7 @@ if (!formatJour.test(tp.file.title)) {
   const enCreation = tp.config.run_mode === 2;
   if (!jour) {
     if (enCreation) await app.fileManager.trashFile(tp.config.target_file);
-    throw new Error("Journal quotidien annulé.");
+    throw new Error("Note du jour annulée.");
   }
   // Emplacement selon le format du module Notes quotidiennes (2026-11-05) : AAAA/AAAA-MM/AAAA-MM-JJ
   // dans un nouveau coffre; un coffre mis à jour garde son format, et ses notes restent à plat.

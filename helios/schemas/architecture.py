@@ -1,5 +1,5 @@
 from commun import Schema, rendre
-# Architecture, version du 2026-11-28 : dossier Portulan (Machines, Commun, Tableaux; Équipe avant le 2026-11-28), production à partir de source/
+# Architecture, version du 2026-12-03 : dossier Portulan (Machines, Commun, Tableaux; Équipe avant le 2026-11-28), production à partir de source/
 # et installateur Windows (Portulan-‹version›.exe).
 s = Schema(1720, 1040)
 def coffre(x, titre, sous, modules, modeles, notes, tableaux):
@@ -8,7 +8,7 @@ def coffre(x, titre, sous, modules, modeles, notes, tableaux):
     s.boite(bx, 80, 214, 92, "Obsidian et modules", modules)
     s.boite(bx + 226, 80, 214, 92, *modeles, "p")
     s.boite(bx, 190, 440, 70, "Notes de l'utilisateur", notes)
-    s.boite(bx, 320, 440, 84, "Script de suivi", "<code>Portulan/Machines/Script.md</code>, lancé par Templater au démarrage : menu +, fenêtres, partage, chiffrement", "p")
+    s.boite(bx, 320, 440, 84, "Script de suivi", "<code>Portulan/Machines/Script.md</code>, lancé par Templater au démarrage : menu Créer, fenêtres, partage, chiffrement", "p")
     s.boite(bx, 466, 440, 70, "Dossier Commun", "<code>Portulan/Commun</code> : copie locale du répertoire GitHub commun", "p")
     s.boite(bx, 598, 440, 98, "Tableaux", tableaux, "p")
     m = bx + 220
@@ -19,12 +19,12 @@ def coffre(x, titre, sous, modules, modeles, notes, tableaux):
     s.fleche(m, 536, m, 598); s.texte(m + 8, 557, "lu par les tableaux")
 coffre(20, "Nouveau coffre", "configuration complète",
        "Templater, Git, Tasks",
-       ("Modèles", "journal, projet, rencontre, évènement, contact, dossier, ressource"),
+       ("Modèles", "note du jour, projet, rencontre, évènement, contact, dossier, ressource"),
        "Classement PARA, s'il est choisi : <code>0. Journal</code> à <code>5. Contacts</code>",
-       "Projets, Projets communs et Échéances, dans <code>Portulan/Tableaux</code>")
+       "Projets, Projets communs, Échéances, Journal et Idées, dans <code>Portulan/Tableaux</code>")
 coffre(1220, "Coffre existant", "configuration minimale",
        "ceux de l'utilisateur, plus Templater et Git",
-       ("Modèle Projet suivi", "dans <code>Portulan/Machines</code>, lancé par le menu +"),
+       ("Modèle Projet suivi", "dans <code>Portulan/Machines</code>, lancé par le menu Créer"),
        "dossiers, notes et réglages de l'utilisateur, conservés",
        "Projets communs, dans <code>Portulan/Tableaux</code>")
 # GitHub
@@ -46,7 +46,7 @@ s.zone(20, 800, 1680, 220, "Production et installation", "par l'administrateur")
 xs = [40, 360, 680, 1000]
 items = [("Source", "dossier <code>source/</code> du répertoire <code>developpement</code>"),
          ("produire_tout.sh", "configurations, schémas et page Hélios"),
-         ("Installateur", "<code>Portulan-‹version›.exe</code>, dans le dossier OneDrive partagé"),
+         ("Installateur", "<code>Portulan-‹version›.exe</code>, joint à chaque version de <code>bibudem/portulan</code>"),
          ("Poste Windows", "l'installateur crée le coffre ou le met à jour")]
 for x, (t, d) in zip(xs, items):
     s.boite(x, 870, 280, 92, t, d, "p" if t != "Poste Windows" else "")

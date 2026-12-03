@@ -332,13 +332,13 @@ begin
   PageIdentite.Add('Prénom et nom :', False);
   PageIdentite.Add('Adresse courriel :', False);
 
-  { Organisation : PARA et journal du jour. }
+  { Organisation : PARA et note du jour. }
   PageOrganisation := CreateCustomPage(PageIdentite.ID, 'Organisation', 'Choisissez le classement des notes.');
   Haut := 0;
   CasePara := NouvelleCase(PageOrganisation, Haut, 0, 'Classement PARA', True);
   CasePara.OnClick := @ClicPara;
   NouvelleDescription(PageOrganisation, Haut, 'Les notes sont classées en journal, projets, dossiers, ressources et archives.');
-  CaseJournal := NouvelleCase(PageOrganisation, Haut, 0, 'Journal quotidien', False);
+  CaseJournal := NouvelleCase(PageOrganisation, Haut, 0, 'Note du jour', False);
   NouvelleDescription(PageOrganisation, Haut, 'La note du jour s''ouvre au démarrage d''Obsidian.');
   { Coffre existant sans PARA : dossier des notes de projet. }
   EtiquetteDossierProjets := TNewStaticText.Create(PageOrganisation);
@@ -566,7 +566,7 @@ begin
     Space + 'Adresse courriel : ' + Trim(PageIdentite.Values[1]);
   Result := Result + NewLine + NewLine + 'Organisation :' + NewLine +
     Space + 'Classement PARA : ' + OuiNon(CasePara.Checked) + NewLine +
-    Space + 'Journal quotidien : ' + OuiNon(CaseJournal.Checked);
+    Space + 'Note du jour : ' + OuiNon(CaseJournal.Checked);
   if (not CasePara.Checked) and CoffreExistant() and (Trim(ChampDossierProjets.Text) <> '') then
     Result := Result + NewLine + Space + 'Dossier des notes de projet : ' + ChampDossierProjets.Text;
   Result := Result + NewLine + NewLine + 'Modules :' + NewLine +

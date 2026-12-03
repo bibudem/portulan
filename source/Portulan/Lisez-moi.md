@@ -5,21 +5,28 @@
 Portulan est une configuration d'Obsidian : suivi et partage des projets, création guidée des notes et automatisation des flux de travail.
 
 *Portulan est un projet développé à l'interne par l'équipe Recherche et communication savante (Direction de la recherche et des initiatives numériques) des Bibliothèques de l'Université de Montréal.*
-## Passerelle
-La Passerelle s'ouvre au démarrage et dans tout nouvel onglet : recherche dans le nom et le contenu des notes, boutons **Journal**, **Projet** et **Explorer**, notes récentes. L'icône **Passerelle** du ruban, le gouvernail, y ramène.
+## Accueil
+L'Accueil s'ouvre au démarrage et dans tout nouvel onglet : recherche dans le nom et le contenu des notes, notes récentes. <kbd>⌥ ⌘ 0</kbd> y ramène aussi.
+## Ruban de gauche
+- **Créer** (une page avec un +) : le menu de création des notes. Au-dessus, le logo de Portulan, en couleur, n'est pas un bouton.
+- **Suivre** : les tableaux de suivi.
+- **Idées** (une ampoule), avec l'organisateur d'idées : un menu pour **Créer** une idée ou ouvrir la **Liste** des idées.
+- **Synchroniser**, en bas.
+## Explorateur de fichiers
+- **Rechercher**, en haut : la recherche dans le nom et le contenu des notes.
+- **Journal** (un calendrier), à droite du champ : la page Journal, par laquelle on retrouve les notes du jour, les rencontres, les duos et les réunions internes.
 ## Créer une note
-- **Ruban de gauche** : icône **Créer** (le pictogramme de Portulan et un +), puis le type de note.
+- **Ruban de gauche** : icône **Créer**, puis le type de note.
 - **Clic droit sur un dossier** : **Nouvelle note**, avec le modèle du dossier.
-- **Bouton +**, à droite des onglets : une note rapide dans `+ À classer`.
+- **Bouton +**, à droite des onglets : une note rapide dans `À classer`.
 - **Boutons**, sous les propriétés : l'action utile au bon moment, comme **Ajouter un jalon** dans une note de projet.
 
 Les types de notes offerts dépendent de la configuration choisie à l'installation.
 ## Suivre les projets
-L'icône **Explorer** du ruban ouvre chaque tableau :
+L'icône **Suivre** du ruban ouvre chaque tableau :
 - [[Projets.base|Projets]] : les projets en cours du propriétaire du coffre.
 - [[Projets communs.base|Projets communs]] : le tableau de suivi des projets de tous les utilisateurs.
 - [[Échéances]] : les projets actifs et les tâches, avec le gestionnaire de tâches.
-- [[Idées.base|Idées]] : les idées, avec l'organisateur d'idées.
 ## Fonctionnement
 Les notes restent dans le coffre de leur auteur. Le tableau de suivi reçoit seulement les propriétés de suivi des notes de projet. Un projet clos reste dans le tableau de suivi.
 
@@ -30,7 +37,7 @@ Trois types de notes partagent aussi leur contenu :
 
 Chaque personne rédige son contenu. La note combine le contenu de chacun au sein de blocs, avec un libellé identifiant leurs auteurs.
 
-Un indicateur (point bleu), dans l'explorateur de fichiers, signale que des changements ont été apportés à la note.
+Un indicateur (un point), dans l'explorateur de fichiers, signale que des changements ont été apportés à la note.
 
 Le dossier `Commun` est géré automatiquement par Portulan et ne doit pas être modifié manuellement.
 ### Confidentialité

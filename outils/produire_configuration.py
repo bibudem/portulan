@@ -10,15 +10,15 @@ Depuis le 2026-11-26, la source est source/, et aucun coffre n'est lu ni modifi�
 les réglages dont Portulan a besoin; le reste prend la valeur d'Obsidian.
 
 Le dossier de sortie doit être absent ou vide. Le script :
- 1. copie tout source/ (réglages .obsidian, modules, dossier Portulan : Accueil, Réglages, Modèles, Tableaux, Machines), puis crée
+ 1. copie tout source/ (réglages .obsidian, modules, dossier Portulan : Lisez-moi, Réglages, Modèles, Tableaux, Machines), puis crée
     les dossiers vides;
  2. (majuscules de majuscules_configuration.py : étape retirée le 2026-11-29, elle n'avait plus d'effet sur source/);
  3. inscrit la version dans Portulan/Machines/Version.md, au format AAAA.M.CORRECTIF
     (calendrier, https://calver.org) : le correctif augmente de 1 à chaque production
     dans le même mois et revient à 0 au mois suivant, d'après derniere_version.txt;
     un 2e argument impose la version;
- 4. l'Accueil (Portulan/Accueil.md, LISEZ-MOI avant le 2026-11-28) vient de source/; seule la configuration minimale
-    reçoit un Accueil écrit ici (voir ecrire_accueil_minimal);
+ 4. le Lisez-moi (Portulan/Lisez-moi.md; Accueil.md du 2026-11-28 au 2026-12-02, LISEZ-MOI avant) vient de source/; seule la
+    configuration minimale reçoit un Lisez-moi écrit ici (voir ecrire_accueil_minimal);
  5. vérifie la configuration (voir verifier) : fichiers JSON valides, chemins des réglages présents, aucune valeur
     propre à un poste dans Réglages.md, aucun fichier propre à un poste, modules annoncés et présents.
     Un problème arrête la production : il se corrige dans source/;
@@ -34,7 +34,7 @@ import datetime, json, os, re, shutil, sys, zipfile
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-DOSSIERS_VIDES = ["+ À classer", "0. Journal", "1. Projets", "2. Dossiers",
+DOSSIERS_VIDES = ["À classer", "0. Journal", "1. Projets", "2. Dossiers",
                   "3. Ressources", "3. Ressources/Idées", "4. Archives", "5. Contacts",
                   "5. Contacts/Personnes", "5. Contacts/Organisations"]   # majuscule initiale dans le coffre de référence aussi (2026-11-06)
 # « 3. Ressources/Idées » (2026-11-29) : dossier du modèle automatique Idée.md, exigé par la vérification des chemins.
@@ -247,7 +247,7 @@ def produire_paquet(sortie, allegee, version):
 HELIOS = "https://helios.bib.umontreal.ca/books/8-experience-numerique-en-recherche/page/portulan-pour-obsidian"
 
 def ecrire_accueil_minimal(sortie):
-    """Portulan/Accueil.md de la configuration minimale (coffre existant) : l'Accueil de source/ suppose les dossiers,
+    """Portulan/Lisez-moi.md de la configuration minimale (coffre existant) : le Lisez-moi de source/ suppose les dossiers,
     les modèles et les tableaux de la configuration standard. Même ordre et mêmes formulations (2026-11-29 : exergue
     sous la bannière, ton neutre, sous-titres Confidentialité et Synchronisation)."""
     n = "\u00a0"   # espace insécable avant le deux-points (Guide de rédaction)
@@ -261,7 +261,7 @@ def ecrire_accueil_minimal(sortie):
              "Les notes, les dossiers et les réglages du coffre sont conservés. Tout ce qui vient de Portulan est dans le "
              "dossier `Portulan`.\n"
              "## Créer une note\n"
-             f"- **Ruban de gauche**{n}: icône **Créer** (le pictogramme de Portulan et un +), puis projet, réunion interne ou duo.\n"
+             f"- **Ruban de gauche**{n}: icône **Créer**, puis projet, réunion interne ou duo.\n"
              f"- **Clic droit sur une note de projet existante**{n}: **Ajouter au suivi**.\n"
              "## Suivre les projets\n"
              f"- [[Projets communs.base|Projets communs]]{n}: le tableau de suivi des projets de tous les utilisateurs.\n"
@@ -287,7 +287,7 @@ def ecrire_accueil_minimal(sortie):
              f"- [[Réglages]]{n}: les fonctionnalités activées.\n"
              f"- [[Journal des modifications]]{n}: les changements de chaque version.\n"
              f"- [Documentation]({HELIOS}){n}: le mode d'emploi complet, dans Hélios.\n")
-    with open(os.path.join(sortie, "Portulan/Accueil.md"), "w", encoding="utf-8") as h:
+    with open(os.path.join(sortie, "Portulan/Lisez-moi.md"), "w", encoding="utf-8") as h:
         h.write(texte)
 
 def ecrire_version(sortie, version):

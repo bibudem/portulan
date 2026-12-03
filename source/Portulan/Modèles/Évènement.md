@@ -3,14 +3,14 @@
  * Gabarit : Évènement (2026-11-05, remplace Formation)
  * Une formation, un atelier, une conférence, une journée d'études ou une
  * présentation à laquelle j'ai assisté. Créé par le menu « créer » du
- * journal quotidien.
+ * note du jour.
  * La note vit dans `3. Ressources` : son contenu me sert après la séance.
- * Le journal du jour garde seulement un lien vers elle.
+ * La note du jour garde seulement un lien vers elle.
  * ------------------------------------------------------------------ */
 
 // --- Valeurs (2026-11-11) -------------------------------------------
 // Une seule fenêtre de Portulan, « Créer un évènement » : nom, catégorie, date de la séance, formateur,
-// organisateur, dossier de rattachement. Le menu + l'ouvre avant de créer la note; sinon, le modèle
+// organisateur, dossier de rattachement. Le menu Créer l'ouvre avant de créer la note; sinon, le modèle
 // l'ouvre. Annuler : la note est mise à la corbeille.
 const P = window.__suiviRCS || {};
 const v = P.valeursEvenement || (P.formulaireEvenement ? await P.formulaireEvenement() : null);
@@ -19,7 +19,7 @@ if (!v) { const cible = tp.config.target_file; setTimeout(() => app.fileManager.
 const e = v || {};
 const nom = e.nom || "";
 // Renomme et range dans 3. Ressources, peu importe où la note a été créée
-// (⌘ I la crée dans + À classer). Le menu + la crée déjà dans 3. Ressources, sous son nom (2026-12-01) : aucun
+// (⌘ I la crée dans À classer). Le menu Créer la crée déjà dans 3. Ressources, sous son nom (2026-12-01) : aucun
 // déplacement. Templater applique le modèle de dossier de 3. Ressources à une note déplacée dans les 300 ms qui
 // suivent sa création.
 const cible = tp.config.target_file;

@@ -15,7 +15,7 @@
 # Une installation réussie retire les fichiers d'installation du coffre.
 # Un coffre déjà relié au répertoire GitHub est mis à jour plutôt qu'installé (voir « Mise à jour »).
 #
-# Nouvelle structure (2026-11-28) : tout Portulan est dans le dossier « Portulan » du coffre (Accueil, Réglages,
+# Nouvelle structure (2026-11-28) : tout Portulan est dans le dossier « Portulan » du coffre (Lisez-moi, Réglages,
 # Journal des modifications, Tableaux, Modèles, Machines, Commun). Aucun coffre Windows n'a l'ancienne structure (Système/Portulan) :
 # Un seul utilisateur, sur Mac. Aucune migration n'est donc faite ici.
 #
@@ -452,7 +452,7 @@ if ($reprise) {
     $portulan = Join-Path $coffre "Portulan"
     CopierDossier (Join-Path $source "Portulan\Machines") (Join-Path $portulan "Machines") @()
     Copy-Item -LiteralPath (Join-Path $source "Portulan\Journal des modifications.md") -Destination $portulan -Force
-    Copy-Item -LiteralPath (Join-Path $source "Portulan\Accueil.md") -Destination $portulan -Force
+    Copy-Item -LiteralPath (Join-Path $source "Portulan\Lisez-moi.md") -Destination $portulan -Force
     if (-not (Test-Path -LiteralPath (Join-Path $portulan "Réglages.md"))) {
         Copy-Item -LiteralPath (Join-Path $source "Portulan\Réglages.md") -Destination $portulan
     }
@@ -472,7 +472,7 @@ if ($reprise) {
     if ($paraExistant) {
         $tmp = Join-Path $env:TEMP ("portulan-" + [guid]::NewGuid())
         Expand-Archive -LiteralPath (Join-Path $Fichiers "configuration standard.zip") -DestinationPath $tmp -Force
-        foreach ($d in @("+ À classer", "0. Journal", "1. Projets", "2. Dossiers", "3. Ressources", "4. Archives", "5. Contacts\Personnes", "5. Contacts\Organisations")) {
+        foreach ($d in @("À classer", "0. Journal", "1. Projets", "2. Dossiers", "3. Ressources", "4. Archives", "5. Contacts\Personnes", "5. Contacts\Organisations")) {
             New-Item -ItemType Directory -Force -Path (Join-Path $coffre $d) | Out-Null
         }
         CopierDossier (Join-Path $tmp "Portulan\Machines") (Join-Path $portulan "Machines") @()
@@ -480,9 +480,9 @@ if ($reprise) {
         foreach ($f in @("Projets.base", "Échéances.md")) {
             if (-not (Test-Path -LiteralPath (Join-Path $tableaux $f))) { Copy-Item -LiteralPath (Join-Path $tmp "Portulan\Tableaux\$f") -Destination $tableaux }
         }
-        # Accueil complet, avec la seule bannière sombre : sans le style de Portulan, rien ne cacherait la claire.
-        $accueil = [System.IO.File]::ReadAllText((Join-Path $tmp "Portulan\Accueil.md"), [System.Text.Encoding]::UTF8)
-        EcrireUtf8 (Join-Path $portulan "Accueil.md") ($accueil.Replace("![[portulan-banniere-clair.svg]]", ""))
+        # Lisez-moi complet (Accueil.md avant le 2026-12-02), avec la seule bannière sombre : sans le style de Portulan, rien ne cacherait la claire.
+        $accueil = [System.IO.File]::ReadAllText((Join-Path $tmp "Portulan\Lisez-moi.md"), [System.Text.Encoding]::UTF8)
+        EcrireUtf8 (Join-Path $portulan "Lisez-moi.md") ($accueil.Replace("![[portulan-banniere-clair.svg]]", ""))
         # Module Tasks (Échéances), s'il manque. Dataview retiré de Portulan le 2026-11-29 : aucun bloc ne s'en sert.
         foreach ($m in @("obsidian-tasks-plugin", "omnisearch")) {   # Omnisearch : recherche de la Passerelle (2026-12-01)
             $de = Join-Path $tmp ".obsidian\plugins\$m"
@@ -497,7 +497,7 @@ if ($reprise) {
         }
         $modeleTemplater = LireJson (Join-Path $tmp ".obsidian\plugins\templater-obsidian\data.json")
         Remove-Item -LiteralPath $tmp -Recurse -Force -ErrorAction SilentlyContinue
-        Write-Host "Classement PARA ajouté : dossiers « + À classer » à « 5. Contacts », modèles, Projets et Échéances."
+        Write-Host "Classement PARA ajouté : dossiers « À classer » à « 5. Contacts », modèles, Projets et Échéances."
     }
 
     # Templater : ajouter le script de démarrage et les deux commandes, sans toucher au reste.
@@ -745,16 +745,16 @@ if ($existant) {
 $etapes += ""
 $etapes += "> Consultez la [documentation](https://helios.bib.umontreal.ca/books/8-experience-numerique-en-recherche/page/portulan-pour-obsidian#bkmrk-installation-premier-lancement)."
 $etapes | ForEach-Object { Write-Host (($_ -replace '\*\*|`', '') -replace '^> ', '' -replace '\[([^\]]+)\]\(([^)]+)\)', ('$1' + [char]0xA0 + ': $2')) }
-$noteAccueil = "Portulan/Accueil"
-# Nouveau coffre : disposition des onglets d'Obsidian préparée pour que l'Accueil s'ouvre seul, en mode lecture
-# (.obsidian/workspace.json, même forme que celle qu'Obsidian écrit). Un coffre existant garde sa disposition : l'Accueil
+$noteAccueil = "Portulan/Lisez-moi"
+# Nouveau coffre : disposition des onglets d'Obsidian préparée pour que le Lisez-moi s'ouvre seul, en mode lecture
+# (.obsidian/workspace.json, même forme que celle qu'Obsidian écrit). Un coffre existant garde sa disposition : le Lisez-moi
 # s'ouvre alors par l'adresse obsidian://, en mode d'édition.
 $disposition = Join-Path $coffre ".obsidian\workspace.json"
 $dispositionEcrite = $false
 if (-not $existant -and -not (Test-Path -LiteralPath $disposition)) {
     try {
         $feuille = [ordered]@{ id = "d1a5c0de00000003"; type = "leaf"; state = [ordered]@{ type = "markdown";
-            state = [ordered]@{ file = "$noteAccueil.md"; mode = "preview"; source = $false }; icon = "lucide-file"; title = "Accueil" } }
+            state = [ordered]@{ file = "$noteAccueil.md"; mode = "preview"; source = $false }; icon = "lucide-file"; title = "Lisez-moi" } }
         $explorateur = [ordered]@{ id = "d1a5c0de00000006"; type = "leaf"; state = [ordered]@{ type = "file-explorer";
             state = [ordered]@{ sortOrder = "alphabetical"; autoReveal = $false }; icon = "lucide-folder-closed"; title = "Explorateur de fichiers" } }
         $plan = [ordered]@{

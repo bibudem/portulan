@@ -5,16 +5,16 @@ description: Automatisations à la création, à la clôture, à la reprise et �
 Portulan relie une note de projet à ses espaces de travail : dossier OneDrive, collection Zotero et, sur Mac, projet Things et dossier de code. Chaque automatisation s'active dans la note `Portulan/Réglages`; l'installateur règle les principales. Une automatisation désactivée ne crée, ne déplace ni ne supprime rien.
 | Moment | Automatisation | Réglage |
 | --- | --- | --- |
-| Création | Dossier OneDrive du projet | **Dossier OneDrive** (`dossier_onedrive`), et **Adresse OneDrive** (`adresse_onedrive`) pour le lien |
+| Création | Dossier OneDrive du projet | **OneDrive** (`onedrive_actif`), avec **Dossier OneDrive sur cet ordinateur** (`dossier_onedrive`) et **Adresse web des Documents OneDrive** (`adresse_onedrive`) pour le lien |
 | Création | Collection Zotero du projet | **Zotero** (`zotero_actif`) |
 | Création, sur Mac | Projet Things | **Things** (`things_actif`) |
-| Création, sur Mac | Dossier de code et répertoire GitHub | **Mode développeur** (`dev`) : voir [[#Fonctions de développement]] |
+| Création, sur Mac | Dossier de code et répertoire GitHub | **Développement** (`dev`) : voir [[#Fonctions de développement]] |
 | Clôture | Archivage du projet et de ses espaces | **Archivage** (`archivage_actif`) |
 | Reprise | Réactivation du projet et de ses espaces | **Archivage** (`archivage_actif`) |
 | Suppression | Suppression des espaces du projet | **Suppression OneDrive** (`suppression_onedrive`), **Suppression Zotero** (`suppression_zotero`), et **Suppression des espaces** (`suppression_active`) sur Mac |
 ## Création
 Dans la fenêtre « Créer un projet », la section **Intégrations** offre les automatisations activées.
-- **Répertoire** : **OneDrive** crée le dossier du projet, du même nom, dans le dossier PARA correspondant de OneDrive. **Teams** et **Aucun** n'en créent aucun. Si le réglage **Adresse OneDrive** (`adresse_onedrive`) est rempli, la propriété `documents` reçoit l'adresse web du dossier; le lien fonctionne une fois le dossier envoyé par OneDrive, quelques secondes à quelques minutes plus tard. Une note de dossier reçoit aussi son dossier OneDrive.
+- **Répertoire** : **OneDrive** crée le dossier du projet, du même nom, dans le dossier PARA correspondant de OneDrive. **Teams** et **Aucun** n'en créent aucun. Si le réglage **Adresse web des Documents OneDrive** (`adresse_onedrive`) est rempli, la propriété `documents` reçoit l'adresse web du dossier; le lien fonctionne une fois le dossier envoyé par OneDrive, quelques secondes à quelques minutes plus tard. Une note de dossier reçoit aussi son dossier OneDrive.
 - **Zotero** : la case crée la collection du projet sous la collection « 1. Projets » et remplit la propriété `zotero`. Zotero 10 ou plus récent est requis. Sous Windows, Zotero doit être ouvert; sur Mac, Portulan l'ouvre au besoin.
 - **Things**, sur Mac : le projet Things, du même nom, est créé dans le domaine de son dossier; la propriété `taches` y mène.
 - **GitHub**, sur Mac, en mode développeur : la case crée le dossier de code du projet dans le **Dossier de développement** (`dossier_developer`) et, si le **Compte GitHub** (`github_proprietaire`) est rempli, un répertoire GitHub privé. Voir [[#Fonctions de développement]]. L'outil `gh` de GitHub doit être installé et connecté.
@@ -43,10 +43,11 @@ Après la suppression d'une note de projet, la fenêtre « Suppression des espa
 - Sur Mac, en mode développeur, seul un répertoire GitHub du **Compte GitHub** (`github_proprietaire`) est offert. Sa suppression demande une autorisation, à donner une fois par poste dans le Terminal : `gh auth refresh -s delete_repo`. GitHub conserve un répertoire supprimé pendant 90 jours : **Settings**, **Repositories**, **Deleted repositories**.
 - Si vous supprimez plusieurs notes à la fois, aucune fenêtre ne s'ouvre.
 ## Fonctions de développement
-Sur Mac seulement. Les installateurs ne les offrent pas, et la case **Mode développeur** (`dev`) de `Portulan/Réglages` est décochée par défaut. Tant qu'elle l'est, les réglages **Dossier de développement** et **Compte GitHub** sont masqués dans la note et n'ont aucun effet.
+Sur Mac seulement. Les installateurs ne les offrent pas, et la case **Développement** (`dev`) de `Portulan/Réglages` est décochée par défaut. Tant qu'elle l'est, les réglages **Dossier de développement** et **Compte GitHub** sont masqués dans la note et n'ont aucun effet.
 
-1. Dans `Portulan/Réglages`, cochez **Mode développeur**.
-2. Remplissez **Dossier de développement** (`dossier_developer`) avec le dossier des projets de code, par exemple `~/Developer`.
-3. Pour les répertoires GitHub, remplissez **Compte GitHub** (`github_proprietaire`) avec le compte ou l'organisation qui les reçoit. L'outil `gh` de GitHub doit être installé et connecté.
+1. Dans `Portulan/Réglages`, sous « Fonctionnalités », cochez **Développement**. La fenêtre « Configurer le développement » s'ouvre.
+2. Inscrivez le **Dossier de développement**, le dossier des projets de code, par exemple `~/Developer`.
+3. Pour les répertoires GitHub, inscrivez le **Compte GitHub**, le compte ou l'organisation qui les reçoit. L'outil `gh` de GitHub doit être installé et connecté.
+4. Sélectionnez **Activer**. **Annuler** décoche la case.
 
-En mode développeur, la fenêtre « Créer un projet » offre la case **GitHub**; l'archivage déplace le dossier de code dans `_archives` et offre d'archiver le répertoire GitHub; la réactivation les ramène; la suppression d'un projet les offre aussi.
+Avec le développement activé, la fenêtre « Créer un projet » offre la case **GitHub**; l'archivage déplace le dossier de code dans `_archives` et offre d'archiver le répertoire GitHub; la réactivation les ramène; la suppression d'un projet les offre aussi.

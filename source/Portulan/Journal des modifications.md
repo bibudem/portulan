@@ -1,4 +1,48 @@
 Les changements de Portulan, de la version la plus récente à la plus ancienne. Cette note apparaît une fois après chaque mise à jour.
+## 2026.12.1 (2026-12-03)
+- fenêtres et menus : tout le texte en 14 px, comme le reste de l'interface : titres, sections, libellés, champs, boutons, clic droit et menus du ruban.
+- ruban : le logo est aligné sur le champ de recherche de l'explorateur, et les boutons commencent à la hauteur de la première ligne des dossiers.
+- interface sans filets : plus de traits sous les onglets, à droite du ruban, au-dessus du nom du coffre ni autour de la barre d'état. Seul reste le trait entre l'explorateur et la note.
+- explorateur : le dossier « + À classer » devient « À classer », toujours en tête de l'explorateur. Au premier démarrage, il est renommé avec ses liens; le dossier des nouvelles notes et son modèle suivent.
+- explorateur : plus de lignes verticales sous un dossier ouvert.
+- recherche : plus de points de suspension dans les champs « Rechercher » et « Rechercher dans le coffre ». L'indice est en gris; la loupe, le texte tapé et les résultats restent dans la couleur du texte.
+- fenêtres : plus de filets, sauf le contour. Les titres de section sont en gris, comme le titre d'un menu; les noms des champs restent dans la couleur du texte.
+- ruban : plus d'espace entre les icônes. L'icône de projet est une pièce de casse-tête.
+- couleurs : la pastille de la note ouverte, dans l'explorateur, est orange comme le trait de l'onglet actif.
+- sans bleu : l'accent bleu devient gris partout, en thème sombre comme en thème clair : texte « Ajouter… » des listes, contour du champ actif, case cochée, sélection du texte, jour choisi du calendrier. Tous les liens restent bleus, où qu'ils soient : notes, tableaux, propriétés, chemin au-dessus de la note; la coloration du code aussi.
+- nouveau coffre : les icônes **Suivre** et **Idées** du ruban ne sont plus masquées au premier démarrage.
+- explorateur : la pastille orange de la note ouverte a la hauteur de la ligne, même sur deux lignes.
+- menu **Créer** : **Idée** en sort (elle se crée par le menu **Idées** du ruban); un espace remplace le filet entre les groupes.
+- idées : la fenêtre devient « Créer une idée », sans texte d'introduction, avec les sections Suivi (État) et Classement (Type).
+- fenêtres : plus de « facultatif » dans les champs : un champ sans astérisque rouge est facultatif.
+- fenêtres : la barre du titre prend le fond le plus foncé, celui de la barre des onglets, et le corps celui des notes. En thème clair, même principe : barre gris pâle, corps blanc.
+- idées : l'icône **Idées** du ruban ouvre un menu : **Créer** une idée ou la **Liste** des idées. La liste, semblable à la page Journal mais sans sections, montre chaque idée avec son type, son état et sa date de modification, de la plus récente à la plus ancienne.
+- idées : le dossier « 3. Ressources/Idées » est masqué dans l'explorateur; la liste des idées y mène.
+- pages Journal et Idées : le clic droit sur une ligne offre les choix d'un lien (nouvel onglet, vers la droite, nouvelle fenêtre, **Renommer**, **Supprimer**); ⌘ clic ou le clic du milieu ouvre la note dans un nouvel onglet.
+- Journal : l'icône du calendrier quitte le ruban; elle est à droite du champ « Rechercher », en haut de l'explorateur de fichiers.
+- Accueil : la Passerelle devient l'Accueil; ses boutons sont retirés. Il s'ouvre toujours au démarrage, dans un nouvel onglet et par ⌥ ⌘ 0. L'ancienne note Accueil devient Lisez-moi, dans le menu de la version.
+- ruban : de haut en bas, **Créer**, **Suivre** (« Explorer » avant) et **Idées** (une ampoule, avec l'organisateur d'idées). Le menu **Suivre** n'offre plus Idées ni Journal.
+- pictogrammes : ceux d'Iconoir, simples et épurés, un seul par notion et partout le même : calendrier pour la note du jour et le Journal (réservé), bulle de conversation pour une rencontre, boussole pour Suivre, livre ouvert pour Lisez-moi. Dans le ruban, le logo de Portulan, en couleur, est en haut, fixe : ce n'est pas un bouton. Dessous, toutes les icônes ont la même taille; **Créer** est une page avec un +.
+- Journal : nouvelle page Journal, ouverte par l'icône en forme de calendrier, en haut de l'explorateur. Les années sont des onglets et les mois des sections; chaque ligne montre le type et la date de la note. Le dossier « 0. Journal » est masqué dans l'explorateur. 
+- explorateur de fichiers : seule l'icône **Tout replier** reste en haut.
+- « Journal quotidien » devient « Note du jour » partout : menu **Créer**, fenêtres, Réglages, documentation.
+- contacts : la case **Gestionnaire de contacts** règle tout. Décochée, le dossier « 5. Contacts » est masqué et le menu **Créer** n'offre pas **Contact**.
+- police : Mona Sans, la police du logo, partout : interface, notes, fenêtres, menus, infobulles. Elle est incluse dans Portulan et s'affiche même où elle n'est pas installée. Le code garde une police à chasse fixe.
+- texte de l'interface : 14 px partout, y compris l'Accueil, la recherche, les aides des fenêtres et les infobulles.
+- explorateur de fichiers : la rangée d'icônes du haut est plus basse.
+- recherche : un seul clic suffit pour passer du champ de la barre latérale à celui de l'Accueil, et l'inverse.
+- Réglages : une seule colonne, en groupes titrés : Identité, Fonctionnalités, Listes personnalisables, Intégrations, Clôture des projets. Les réglages qui dépendent d'une case sont en retrait sous elle et ne paraissent que si elle est cochée. Une propriété que Portulan ne connaît pas est masquée.
+- OneDrive : nouvelle case **OneDrive**. La cocher ouvre la fenêtre « Configurer OneDrive », qui demande le dossier OneDrive de l'ordinateur (proposé s'il est trouvé) et l'adresse web des Documents. Un coffre dont le dossier OneDrive est déjà rempli reçoit la case cochée.
+- développement : **Mode développeur** devient **Développement**, dans « Fonctionnalités ». La case ouvre la fenêtre « Configurer le développement ».
+- ruban : 40 px de large; icônes de 20 px, dans des boutons de 28 px.
+- « Créer une rencontre » : « Particularité » se choisit par trois boutons ronds sur une ligne : Aucune, Duo, Réunion interne.
+- fenêtres : aucune section ne se replie; la section « Personnes » devient « Contacts ».
+- idées : le tableau présente l'idée, son type, son état, sa date de modification, puis le projet ou dossier lié (« Projet/Dossier », au bout). La colonne Idée est plus large.
+- idées : une idée peut avoir un type, facultatif. La fenêtre « Créer une idée » propose les types de la liste `types_idees` des Réglages et accepte un nouveau type, qui s'y ajoute. Dans une note d'idée, un clic sur le type (`categorie`) ou sur le projet ou dossier (`lien`) ouvre la liste des choix.
+- clic droit : **Supprimer** paraît dans le menu de toute note, par exemple au clic droit sur un lien dans une note ou dans un tableau.
+- fenêtres : la description d'une idée, le jalon et l'adresse d'une organisation s'agrandissent vers le bas avec le texte; <kbd>Maj</kbd>+<kbd>Entrée</kbd> passe à la ligne. Les messages sont à l'infinitif (« Inscrire le demandeur. ») et disparaissent dès que le champ est rempli, y compris un champ de noms ou une liste.
+- recherche : un champ **Rechercher** en haut de l'explorateur de fichiers ouvre Omnisearch; les résultats se déroulent sous le champ, plus larges que la barre latérale. « Aucun résultat » et la préparation de la recherche s'affichent maintenant.
+- recherche : les résultats d'Omnisearch paraissent de nouveau sous le champ. Depuis la version 2026.12.0, une règle d'affichage les masquait avant qu'ils soient chargés, et aucune recherche ne montrait de résultat.
 ## 2026.12.0 (2026-12-02)
 - Passerelle : la page « Nouvel onglet » devient la Passerelle : logo, recherche, boutons **Journal**, **Projet** et **Explorer**, notes récentes. Elle s'ouvre à chaque démarrage, devant le journal du jour. L'icône **Passerelle** du ruban (un gouvernail) et ⌥ ⌘ 0 y ramènent.
 - recherche : le module Omnisearch (1.32.0) remplace la recherche d'Obsidian, retirée de la barre latérale. Il cherche dans le nom et le contenu des notes, classés par pertinence. Dans la Passerelle, les résultats se déroulent sous son champ; ailleurs : ⇧ ⌘ O ou ⇧ ⌘ F.

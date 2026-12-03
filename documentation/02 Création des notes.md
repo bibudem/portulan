@@ -1,38 +1,37 @@
 ---
-description: Passerelle, recherche, création guidée des notes, repères de Portulan (ruban, barre d'état, menus, onglets, boutons), classement PARA, nommage, menus des propriétés, jalons, contacts, organisateur d'idées et tâches.
+description: Accueil, journal, recherche, création guidée des notes, repères de Portulan (ruban, barre d'état, menus, onglets, boutons), classement PARA, nommage, menus des propriétés, jalons, contacts, organisateur d'idées et tâches.
 ---
-## Passerelle
-La Passerelle est la page d'accueil de Portulan. Elle s'ouvre au démarrage d'Obsidian, devant le journal du jour, et dans tout nouvel onglet (<kbd>Ctrl</kbd>+<kbd>T</kbd>). Pour y revenir, sélectionnez l'icône **Passerelle** du ruban, le gouvernail, ou appuyez sur <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>0</kbd>. Elle offre :
+## Accueil
+L'Accueil est la première page de Portulan (« Passerelle » avant la version 2026.12.1). Il s'ouvre au démarrage d'Obsidian, devant la note du jour, et dans tout nouvel onglet (<kbd>Ctrl</kbd>+<kbd>T</kbd>). Pour y revenir, appuyez sur <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>0</kbd>, ou ouvrez un nouvel onglet. Il offre :
 - la recherche dans le coffre : voir [[#Recherche]];
-- les boutons **Journal**, **Projet** et **Explorer**;
 - les cinq dernières notes ouvertes, avec leur type et leur date de modification.
 ## Recherche
 Le module Omnisearch cherche dans le nom et le contenu des notes, et classe les résultats par pertinence. Il remplace la recherche d'Obsidian.
-1. Dans la Passerelle, sélectionnez le champ de recherche. Ailleurs, appuyez sur <kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>O</kbd> ou <kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>F</kbd>.
-2. Tapez votre recherche : les résultats se déroulent sous le champ.
+1. Dans l'Accueil, sélectionnez le champ de recherche. Dans la barre latérale, sélectionnez le champ **Rechercher**, en haut de l'explorateur de fichiers. Ailleurs, appuyez sur <kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>O</kbd> ou <kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>F</kbd>.
+2. Tapez votre recherche : les résultats se déroulent sous le champ. « Aucun résultat » paraît si rien ne correspond.
 3. Choisissez une note avec ↑ et ↓, puis appuyez sur <kbd>Entrée</kbd>. <kbd>Échap</kbd> ou le **×** ferme la recherche.
 
 <kbd>Ctrl</kbd>+<kbd>O</kbd> ouvre toujours le sélecteur rapide d'Obsidian, qui cherche dans le nom des notes seulement.
 ## Menu Créer
-Créez vos notes à l'aide du menu **Créer** : l'icône du ruban qui montre le pictogramme de Portulan et un +. Chaque entrée ouvre une seule fenêtre, puis crée la note; **Annuler** n'en crée aucune. Une entrée apparaît seulement si son modèle existe dans le coffre.
+Créez vos notes à l'aide du menu **Créer** : l'icône du ruban qui montre une page avec un +. Chaque entrée ouvre une seule fenêtre, puis crée la note; **Annuler** n'en crée aucune. Une entrée apparaît seulement si son modèle existe dans le coffre.
 | Entrée | Raccourci | Remarque |
 | --- | --- | --- |
-| Journal quotidien | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>1</kbd> | Ouvre celui d'aujourd'hui. Il s'ouvre aussi au démarrage d'Obsidian, derrière la Passerelle, sauf si la case **Journal quotidien au démarrage** (`journal_quotidien_au_demarrage`) de `Portulan/Réglages` est décochée |
+| Note du jour | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>1</kbd> | Ouvre celle d'aujourd'hui. Elle s'ouvre aussi au démarrage d'Obsidian, derrière l'Accueil, sauf si la case **Note du jour au démarrage** (`journal_quotidien_au_demarrage`) de `Portulan/Réglages` est décochée |
 | Rencontre | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>2</kbd> | Sert aussi au duo et à la réunion interne, au moyen du champ « Particularité » : voir [[03 Suivi et partage#Notes partagées\|Notes partagées]] |
 | Évènement | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>3</kbd> | |
 | Projet | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>4</kbd> | Voir [[03 Suivi et partage#Créer un projet\|Créer un projet]] |
 | Dossier | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>5</kbd> | Avec une note de projet ouverte, propose d'y ranger le projet |
 | Ressource | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>6</kbd> | Avec une note de projet ouverte, le projet est prérempli |
 | Contact | **Personne** : <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>7</kbd><br>**Organisation** : <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>8</kbd> | Sous-menu **Personne** ou **Organisation**. Avec une note de projet ouverte, propose d'ajouter la personne au projet, avec son rôle; avec une rencontre ouverte, aux participants |
-| Idée | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>I</kbd> | Avec l'organisateur d'idées : voir [[#Organisateur d'idées]] |
 
-La commande « Créer une note Portulan » ouvre le même menu. La palette de commandes, <kbd>Ctrl</kbd>+<kbd>P</kbd>, permet de trouver toute commande par son nom. Un clic droit sur un dossier → **Nouvelle note** ouvre la fenêtre du modèle de ce dossier. Dans les fenêtres, un champ obligatoire porte un astérisque rouge.
+La commande « Créer une note Portulan » ouvre le même menu. La palette de commandes, <kbd>Ctrl</kbd>+<kbd>P</kbd>, permet de trouver toute commande par son nom. Un clic droit sur un dossier → **Nouvelle note** ouvre la fenêtre du modèle de ce dossier. Dans les fenêtres, un champ obligatoire porte un astérisque rouge; les autres sont facultatifs. Les idées se créent par l'icône **Idées** du ruban : voir [[#Organisateur d'idées]].
 ## Repères de Portulan
-- **Ruban de gauche** : l'icône **Créer** (le pictogramme de Portulan et un +) ouvre le menu Créer; l'icône **Explorer** (une longue-vue sur une carte) ouvre Projets, Projets communs, Échéances et, avec l'organisateur d'idées, Idées; l'icône **Passerelle** (un gouvernail) ramène la Passerelle. L'icône **Synchroniser** est en bas du ruban : voir [[03 Suivi et partage#Synchronisation|Synchronisation]].
-- **Barre d'état**, en bas à droite : le pictogramme et le numéro de version ouvrent un menu : **Accueil**, **Journal des modifications**, **Réglages**, puis **Afficher Portulan** ou **Masquer Portulan**. Le dossier `Portulan` est masqué dans l'explorateur de fichiers, sauf si vous l'affichez; ce choix est gardé dans la case **Dossier Portulan visible** (`portulan_visible`) de `Portulan/Réglages`, masquée dans la note.
+- **Explorateur de fichiers**, en haut : le champ **Rechercher** (voir [[#Recherche]]) et, à sa droite, l'icône **Journal**, un calendrier, qui ouvre la page Journal : voir [[#Journal]].
+- **Ruban de gauche** : en haut, le logo de Portulan, en couleur (ce n'est pas un bouton); dessous, **Créer** (une page avec un +) ouvre le menu Créer; **Suivre** ouvre Projets, Projets communs et Échéances; **Idées** (une ampoule), avec l'organisateur d'idées, ouvre un menu : **Créer** une idée ou la **Liste** des idées. L'icône **Synchroniser** est en bas du ruban : voir [[03 Suivi et partage#Synchronisation|Synchronisation]].
+- **Barre d'état**, en bas à droite : le pictogramme et le numéro de version ouvrent un menu : **Lisez-moi**, **Journal des modifications**, **Réglages**, puis **Afficher Portulan** ou **Masquer Portulan**. Le dossier `Portulan` est masqué dans l'explorateur de fichiers, sauf si vous l'affichez; ce choix est gardé dans la case **Dossier Portulan visible** (`portulan_visible`) de `Portulan/Réglages`, masquée dans la note.
 - **Titre des notes** : le pictogramme de Portulan précède le titre. Une note gérée par Portulan porte plutôt une bannière, en haut : « Fichier géré par Portulan. Ne pas modifier. », ou, pour la note `Réglages`, « Fichier utilisé par Portulan. Permet de modifier les réglages. ».
-- **Menus** : chaque menu a un titre gris et un **×** qui le ferme. Au clic droit sur une note ou un dossier, le titre est son nom.
-- **Onglets** : une note déjà ouverte n'est pas ouverte une deuxième fois : son onglet revient devant. Les options du clic droit **Ouvrir dans un nouvel onglet**, **Ouvrir vers la droite** et **Ouvrir dans une nouvelle fenêtre** l'ouvrent quand même. Le **+**, à droite des onglets, crée une note rapide dans `+ À classer`.
+- **Menus** : chaque menu a un titre gris et un **×** qui le ferme. Au clic droit sur une note ou un dossier, le titre est son nom. Le clic droit sur une note, ou sur un lien vers elle, offre toujours **Supprimer**.
+- **Onglets** : une note déjà ouverte n'est pas ouverte une deuxième fois : son onglet revient devant. Les options du clic droit **Ouvrir dans un nouvel onglet**, **Ouvrir vers la droite** et **Ouvrir dans une nouvelle fenêtre** l'ouvrent quand même. Le **+**, à droite des onglets, crée une note rapide dans `À classer`.
 - **Notifications** : elles restent affichées jusqu'à ce qu'on les ferme, par le **×**.
 - **Boutons**, sous les propriétés : chaque bouton paraît seulement dans le type de note et au moment où son action est possible.
 
@@ -46,24 +45,31 @@ La commande « Créer une note Portulan » ouvre le même menu. La palette de 
 Si le classement PARA est choisi à l'installation, le coffre suit cette méthode, qui range les notes selon l'action à faire, et non selon leur sujet ([Forte Labs, « The PARA Method »](https://fortelabs.com/blog/para/)). PARA est l'acronyme de « Projects », « Areas », « Resources » et « Archives »; « Areas » devient ici « dossiers ». Ne renommez pas les dossiers : les modèles en dépendent.
 | Dossier | Contenu | Exemple |
 | --- | --- | --- |
-| `+ À classer` | Notes pas encore classées | |
-| `0. Journal` | Journaux quotidiens et rencontres | |
+| `À classer` | Notes pas encore classées | |
+| `0. Journal` | Notes du jour et rencontres. Masqué dans l'explorateur : la page Journal y mène | |
 | `1. Projets` | Travail avec une fin prévue | `Rapport d'impact psychiatrie` |
 | `2. Dossiers` | Responsabilité continue, sans fin prévue | `CoP droit d'auteur` |
-| `3. Ressources` | Documentation et sujets d'intérêt | `Guide outils visualisation` |
+| `3. Ressources` | Documentation et sujets d'intérêt. Le sous-dossier `Idées` est masqué dans l'explorateur : la liste des idées y mène | `Guide outils visualisation` |
 | `4. Archives` | Terminé, annulé ou mis de côté | `Affiches guerre` |
 | `5. Contacts` | Une fiche par personne, dans `Personnes`, et par organisation, dans `Organisations` | |
-| `Portulan` | Accueil, réglages, tableaux, modèles et script de suivi. Masqué dans l'explorateur : le menu de la version, dans la barre d'état, l'affiche | |
+| `Portulan` | Lisez-moi, réglages, tableaux, modèles et script de suivi. Masqué dans l'explorateur : le menu de la version, dans la barre d'état, l'affiche | |
 
-Un projet vise un résultat et a une fin prévue, par exemple « passage de Circé à OJS 3.5 » : il apparaît dans le tableau de suivi. Un dossier est une responsabilité sans fin prévue, par exemple « CoP droit d'auteur » : il n'apparaît pas dans le tableau. En cas de doute, créez la note dans `+ À classer` et classez-la plus tard.
-Une note créée par **Nouvelle note** ou par le **+** des onglets arrive dans `+ À classer`, avec sa date de création et le type « à classer ». Déposez-la ensuite dans `0. Journal`, `1. Projets`, `2. Dossiers`, `3. Ressources` ou `5. Contacts` : la fenêtre de création du type s'ouvre, préremplie avec son nom, et la note reçoit les propriétés et les sections du dossier. Son texte est conservé, sous les propriétés. Une note à classer n'offre ni le bouton **Ajouter une propriété** ni la commande du même nom : le modèle du dossier fixe ses propriétés au classement. Dans `0. Journal`, une fenêtre demande d'abord si la note devient une rencontre ou du contenu à ajouter au journal d'une date; dans le second cas, la note vidée est mise à la corbeille. **Annuler** la renvoie dans `+ À classer`.
+Un projet vise un résultat et a une fin prévue, par exemple « passage de Circé à OJS 3.5 » : il apparaît dans le tableau de suivi. Un dossier est une responsabilité sans fin prévue, par exemple « CoP droit d'auteur » : il n'apparaît pas dans le tableau. En cas de doute, créez la note dans `À classer` et classez-la plus tard.
+Une note créée par **Nouvelle note** ou par le **+** des onglets arrive dans `À classer`, avec sa date de création et le type « à classer ». Déposez-la ensuite dans `0. Journal`, `1. Projets`, `2. Dossiers`, `3. Ressources` ou `5. Contacts` : la fenêtre de création du type s'ouvre, préremplie avec son nom, et la note reçoit les propriétés et les sections du dossier. Son texte est conservé, sous les propriétés. Une note à classer n'offre ni le bouton **Ajouter une propriété** ni la commande du même nom : le modèle du dossier fixe ses propriétés au classement. Dans `0. Journal`, une fenêtre demande d'abord si la note devient une rencontre ou du contenu à ajouter au journal d'une date; dans le second cas, la note vidée est mise à la corbeille. **Annuler** la renvoie dans `À classer`.
+## Journal
+L'icône **Journal**, un calendrier, à droite du champ **Rechercher**, en haut de l'explorateur de fichiers, ouvre la page Journal. C'est par elle qu'on retrouve les notes du jour, les rencontres, les duos et les réunions internes; le dossier `0. Journal` est masqué dans l'explorateur.
+- Les années sont des onglets, avec leur nombre de notes. L'année en cours est sélectionnée à l'ouverture.
+- Les mois sont des sections, du plus récent au plus ancien. Un mois de plus de huit notes en montre huit; **Afficher les autres notes** montre le reste.
+- Chaque ligne montre le type de la note et sa date. Sélectionnez-la pour ouvrir la note; <kbd>Ctrl</kbd>+clic l'ouvre dans un nouvel onglet. Le clic droit offre les mêmes choix que sur un lien : nouvel onglet, vers la droite, nouvelle fenêtre, **Renommer** et **Supprimer**.
+
+La page se met à jour dès qu'une note du journal est créée, renommée ou supprimée.
 ## Nommage
 - Donnez un nom court, avec une majuscule initiale, sans tiret ni deux-points. Placez le mot principal d'abord, par exemple `Atelier de transcription` ou `Intégration Kerko`.
 - Commencez le nom d'une rencontre par sa date, au format `AAAA-MM-JJ`.
 - Ne donnez jamais le même nom à deux notes, même dans des dossiers différents.
 - Renommez ou déplacez une note dans Obsidian seulement, par un clic droit → **Renommer**. Un renommage fait hors d'Obsidian brise les liens vers la note.
 ## Menus des propriétés
-Dans le panneau des propriétés, un clic sur la valeur du type, de l'état, de la priorité, du volet, du secteur, des collaborateurs internes ou, dans un duo ou une réunion interne, des participants ouvre un menu, avec une coche devant la valeur actuelle. Ce menu exige que la case **Menus des propriétés** (`menus_proprietes`) de `Portulan/Réglages` soit cochée, ce qu'elle est par défaut. Le rôle d'une note de projet a aussi son menu, avec la liste **Rôle de projet** (`roles`) des Réglages. La commande « Modifier une propriété » offre les mêmes choix. Le nom d'une personne qui a une fiche de contact devient un lien.
+Dans le panneau des propriétés, un clic sur la valeur du type, de l'état, de la priorité, du volet, du secteur, des collaborateurs internes des participants, dans un duo ou une réunion interne, ou du type et du projet ou dossier, dans une idée, ouvre un menu, avec une coche devant la valeur actuelle. Ce menu exige que la case **Menus des propriétés** (`menus_proprietes`) de `Portulan/Réglages` soit cochée, ce qu'elle est par défaut. Le rôle d'une note de projet a aussi son menu, avec la liste **Rôle de projet** (`roles`) des Réglages. La commande « Modifier une propriété » offre les mêmes choix. Le nom d'une personne qui a une fiche de contact devient un lien.
 ## Jalons
 La section « Historique » d'une note de projet est un tableau « Date | Jalon ». Elle est créée au premier jalon.
 1. Dans la note de projet, sélectionnez **Ajouter un jalon**, sous les propriétés. Vous pouvez aussi appuyer sur <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>H</kbd>, ou lancer « Ajouter un jalon » dans la palette de commandes.
@@ -80,12 +86,12 @@ Avec le gestionnaire de contacts, case **Gestionnaire de contacts** (`contacts_a
 Sans le gestionnaire de contacts, le nom d'une personne s'inscrit dans un champ libre.
 ## Organisateur d'idées
 L'organisateur d'idées garde vos idées dans `3. Ressources/Idées`, une note par idée. Il s'active par la case **Organisateur d'idées** (`idees_actif`) de `Portulan/Réglages`.
-1. Sélectionnez **Créer** → **Idée**, ou appuyez sur <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>I</kbd>. Pour partir d'un texte, sélectionnez-le, puis faites un clic droit → **Ajouter une idée** : le texte préremplit l'intitulé.
-2. Inscrivez l'intitulé, choisissez l'état et, au besoin, une description, puis sélectionnez **Ajouter**. La note d'idée est créée sans quitter la note ouverte.
-3. Pour voir vos idées, sélectionnez l'icône **Explorer** du ruban, puis **Idées**.
+1. Sélectionnez l'icône **Idées** du ruban, puis **Créer**, ou appuyez sur <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>I</kbd>. Pour partir d'un texte, sélectionnez-le, puis faites un clic droit → **Créer une idée** : le texte préremplit l'intitulé.
+2. Inscrivez l'intitulé, choisissez l'état et, au besoin, un type et une description, puis sélectionnez **Créer**. Le champ **Type** propose la liste **Types d'idées** (`types_idees`) des Réglages; un nouveau type s'y ajoute. La description s'agrandit vers le bas; <kbd>Maj</kbd>+<kbd>Entrée</kbd> passe à la ligne. La note d'idée est créée sans quitter la note ouverte.
+3. Pour voir vos idées, sélectionnez l'icône **Idées** du ruban, une ampoule, puis **Liste**. La liste présente chaque idée, de la plus récemment modifiée à la plus ancienne, avec son type, son état et sa date de modification. Le clic droit sur une idée offre les mêmes choix que dans la page Journal. Le dossier `3. Ressources/Idées` est masqué dans l'explorateur; le tableau des idées, `Idées.base`, avec le projet ou le dossier lié, s'ouvre par le sélecteur rapide (<kbd>Ctrl</kbd>+<kbd>O</kbd>). Pour lier une idée à un projet ou à un dossier, ou changer son type, ouvrez sa note et cliquez sur la valeur de **categorie** ou de **lien**, dans les propriétés.
 4. Quand une idée devient un projet, ouvrez sa note, puis sélectionnez **Transformer en projet**, sous les propriétés. Le projet est créé avec le nom de l'idée, et l'idée reste, renommée « nom (idée) », à l'état Retenue, avec le lien vers le projet. Si vous donnez un autre nom au projet, l'idée garde le sien. Une idée abandonnée se supprime.
 ## Tâches
-Avec le gestionnaire de tâches, case **Gestionnaire de tâches** (`taches_actives`) de `Portulan/Réglages`, les nouvelles notes de projet ont une section « Tâches » et les journaux quotidiens, leurs listes de tâches, gérées par le module Tasks. La note `Échéances`, dans `Portulan/Tableaux`, réunit vos projets actifs et vos tâches.
+Avec le gestionnaire de tâches, case **Gestionnaire de tâches** (`taches_actives`) de `Portulan/Réglages`, les nouvelles notes de projet ont une section « Tâches » et les notes du jour, leurs listes de tâches, gérées par le module Tasks. La note `Échéances`, dans `Portulan/Tableaux`, réunit vos projets actifs et vos tâches.
 - <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd> : modifier une tâche.
 - <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd> : marquer une tâche comme faite.
 

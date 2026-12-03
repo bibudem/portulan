@@ -7,7 +7,7 @@ Redémarrez d'abord Obsidian : plusieurs réglages prennent effet seulement au 
 Vous pouvez ajouter d'autres modules complémentaires et changer le thème et les raccourcis. Trois modules font fonctionner Portulan : ne modifiez pas leurs réglages.
 - Templater : exécute les modèles de note et le script de suivi, dont le menu **Créer**.
 - Git : envoie et récupère les fichiers du dossier `Portulan/Commun`.
-- Omnisearch : recherche dans le coffre, depuis la Passerelle ou au clavier.
+- Omnisearch : recherche dans le coffre, depuis l'Accueil, le champ en haut de l'explorateur de fichiers ou au clavier.
 
 Dans le dossier `Portulan`, modifiez seulement la note `Réglages`. Le dossier est masqué dans l'explorateur de fichiers : ouvrez `Réglages` par le menu de la version, en bas à droite, ou sélectionnez **Afficher Portulan** dans ce menu.
 ## Note vide

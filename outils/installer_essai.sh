@@ -81,12 +81,12 @@ if [ -f "$coffre/$reglages" ]; then
 else
   rsync -a --exclude ".DS_Store" --exclude "/Système" "$source_portulan/" "$coffre/"
 fi
-for d in "+ À classer" "0. Journal" "1. Projets" "2. Dossiers" "3. Ressources" "4. Archives" "5. Contacts/Personnes" "5. Contacts/Organisations"; do
+for d in "À classer" "0. Journal" "1. Projets" "2. Dossiers" "3. Ressources" "4. Archives" "5. Contacts/Personnes" "5. Contacts/Organisations"; do
   mkdir -p "$coffre/$d"
 done
 # Ruban minimal (2026-11-29), comme l'installateur Windows dans un nouveau coffre : les icônes
 # d'Obsidian et des modules sont masquées, en français et en anglais. Coffre sans workspace.json seulement (neuf) :
-# la disposition s'ouvre sur l'Accueil. Un coffre d'essai déjà ouvert garde son ruban.
+# la disposition s'ouvre sur le Lisez-moi. Un coffre d'essai déjà ouvert garde son ruban.
 if [ ! -f "$coffre/.obsidian/workspace.json" ]; then
   python3 - "$coffre/.obsidian/workspace.json" <<'PY'
 import json, sys
@@ -96,7 +96,7 @@ masques = ["switcher:Ouvrir le sélecteur rapide", "switcher:Open quick switcher
            "bases:Créer une nouvelle base", "bases:Create new base",
            "templater-obsidian:Templater", "obsidian-git:Open Git source control"]
 feuille = {"id": "e55a1c0de0000003", "type": "leaf", "state": {"type": "markdown",
-           "state": {"file": "Portulan/Accueil.md", "mode": "preview", "source": False}, "icon": "lucide-file", "title": "Accueil"}}
+           "state": {"file": "Portulan/Lisez-moi.md", "mode": "preview", "source": False}, "icon": "lucide-file", "title": "Lisez-moi"}}
 explorateur = {"id": "e55a1c0de0000006", "type": "leaf", "state": {"type": "file-explorer",
                "state": {"sortOrder": "alphabetical", "autoReveal": False}, "icon": "lucide-folder-closed", "title": "Explorateur de fichiers"}}
 plan = {"main": {"id": "e55a1c0de0000001", "type": "split", "direction": "vertical",

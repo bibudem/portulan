@@ -42,6 +42,10 @@ const proprietes = () => {
   const dossiers = app.vault.getMarkdownFiles().filter(f => !nfc(f.path).startsWith("Système/") && !nfc(f.path).startsWith("Portulan/")
     && app.metadataCache.getFileCache(f)?.frontmatter?.type === "dossier").map(f => nfc(f.basename)).sort((a, b) => a.localeCompare(b, "fr"));
   const roles = liste(R.roles);
+  // Projets et dossiers (2026-12-02), pour lier une idée : notes de type projet, puis de type dossier.
+  const notesDuType = t => app.vault.getMarkdownFiles().filter(f => !nfc(f.path).startsWith("Système/") && !nfc(f.path).startsWith("Portulan/")
+    && app.metadataCache.getFileCache(f)?.frontmatter?.type === t).map(f => nfc(f.basename)).sort((a, b) => a.localeCompare(b, "fr"));
+  const typesIdees = liste(R.types_idees).sort((a, b) => a.localeCompare(b, "fr"));
   return [
     { cle: "type", libelle: "Type", types: TYPES.map(x => x[0]), choix: TYPES.map(([valeur, libelle]) => ({ valeur, libelle })), lire: v => nfc(v) || null },
     { cle: "etat", libelle: "État", types: ["projet"], choix: valeurs(liste(L.etats, ETATS_DEFAUT)), lire: v => nfc(v) },
@@ -55,6 +59,15 @@ const proprietes = () => {
     ...(roles.length ? [{ cle: "role", libelle: "Rôle", types: ["projet"], choix: [{ valeur: null, libelle: "Aucun" }, ...valeurs(roles)], lire: v => nfc(v) || null }] : []),
     // État d'une note d'idée (2026-11-29) : ses propres états.
     { cle: "etat", libelle: "État", types: ["idée"], choix: valeurs(ETATS_IDEE), lire: v => nfc(v) || null },
+    // Type d'une idée (2026-12-02) : liste types_idees de Réglages, et « Nouveau type… », qui l'y ajoute.
+    { cle: "categorie", libelle: "Type", types: ["idée"], nouveau: "type", choix: [{ valeur: null, libelle: "Aucun" }, ...valeurs(typesIdees)],
+      lire: v => nfc(v) || null },
+    // Projet ou dossier lié à une idée (2026-12-02), écrit en lien, comme « Transformer en projet ». Le menu offre aussi
+    // d'ouvrir la note liée, puisque le clic sur la valeur ouvre le menu plutôt que le lien.
+    { cle: "lien", libelle: "Projet/Dossier", types: ["idée"], ouvrir: true,
+      choix: [{ valeur: null, libelle: "Aucun" }, ...notesDuType("projet").map(n => ({ valeur: n, libelle: n + " — projet" })),
+        ...notesDuType("dossier").map(n => ({ valeur: n, libelle: n + " — dossier" }))],
+      lire: v => lienEnNom(v) || null, ecrire: v => (v ? "[[" + v + "]]" : null) },
     { cle: "evaluation", libelle: "Évaluation", types: ["ressource de travail"], choix: valeurs(EVALUATIONS), lire: v => nfc(v) || null },
     { cle: "categorie", libelle: "Catégorie", types: ["évènement"], choix: valeurs(CATEGORIES), lire: v => nfc(v) || null },
   ];
@@ -69,7 +82,7 @@ const modifier = async note => {
   const p = await choisir(props, "Propriété à modifier");
   if (!p) return;
   const choix = p.choix.map(x => ({ ...x, libelle: x.libelle + (x.valeur === p.actuelle ? " — valeur actuelle" : "") }));
-  const c = await choisir(choix, p.libelle.split(" : ")[0] + " : choisissez une valeur");
+  const c = await choisir(choix, p.libelle.split(" : ")[0] + " : choisir une valeur");
   if (!c || c.valeur === p.actuelle) return;
   await app.fileManager.processFrontMatter(note, f => { f[p.cle] = p.ecrire ? p.ecrire(c.valeur) : c.valeur; });
   // Plus de notification après le choix (2026-11-29) : la valeur s'affiche déjà.
@@ -77,7 +90,7 @@ const modifier = async note => {
 // --- Menus dans le panneau des propriétés (2026-11-21) ------------------------------------------------------
 // Case menus_proprietes de Réglages. Un clic sur la valeur d'une propriété à choix fermés ouvre la liste des choix permis
 // au lieu de la saisie libre d'Obsidian : Type (toute note d'un type choisi par l'utilisateur), État, Priorité, Volet, Secteur, Rôle et Collaborateurs RCS (projets), Participants (duos, réunions internes), Évaluation
-// (ressources de travail), Catégorie (évènements).
+// (ressources de travail), Catégorie (évènements), Type et Projet/Dossier (idées, 2026-12-02).
 // Protections, pour durer d'une version d'Obsidian à l'autre :
 // - repère : l'attribut data-property-key du panneau, celui que vise aussi l'extrait github-primer.css;
 // - aucune modification du code d'Obsidian : deux écouteurs sur la page, en phase de capture, retirés avec Templater;
@@ -105,7 +118,7 @@ const menuDeroulant = (ancre, items) => {
   m.showAtPosition({ x: r.left, y: r.bottom + 4 });
   menuCourant = m;
 };
-const erreurMenu = e => { console.error("Portulan, menus des propriétés", e); (window.__suiviRCS?.avis || ((m, d) => new OBS.Notice(m, d)))("menu indisponible. Utilisez ⌥⌘P."); };
+const erreurMenu = e => { console.error("Portulan, menus des propriétés", e); (window.__suiviRCS?.avis || ((m, d) => new OBS.Notice(m, d)))("menu indisponible. Utiliser ⌥⌘P."); };
 const collaborateurs = note => {
   const moi = lienEnNom(fmDe("Portulan/Réglages.md").responsable);
   const contacts = app.vault.getMarkdownFiles().filter(f => app.metadataCache.getFileCache(f)?.frontmatter?.type === "contact").map(f => nfc(f.basename));
@@ -147,7 +160,7 @@ const modifierParticipants = async (note, ancre) => {
   });
   if (ancre && OBS.Menu) return menuDeroulant(ancre, options.map(n => ({ libelle: n, coche: actuels.includes(n),
     action: () => ecrire(basculer(n)).catch(erreurMenu) })));
-  const c = await choisir(options.map(n => ({ valeur: n, libelle: n + (actuels.includes(n) ? " — inscrit" : "") })), "Participants : choisissez un nom");
+  const c = await choisir(options.map(n => ({ valeur: n, libelle: n + (actuels.includes(n) ? " — inscrit" : "") })), "Participants : choisir un nom");
   if (c) await ecrire(basculer(c.valeur));
 };
 // Une seule propriété. Menu sous la valeur; repli : liste au centre de l'écran.
@@ -159,11 +172,30 @@ const modifierUne = async (note, cle, ancre) => {
   const actuelle = p.lire((app.metadataCache.getFileCache(note)?.frontmatter || {})[cle]);
   const ecrire = valeur => valeur === actuelle ? Promise.resolve()
     : app.fileManager.processFrontMatter(note, f => { f[cle] = p.ecrire ? p.ecrire(valeur) : valeur; });
-  if (ancre && OBS.Menu) return menuDeroulant(ancre, p.choix.map(x => ({ libelle: x.libelle, coche: x.valeur === actuelle,
-    action: () => ecrire(x.valeur).catch(erreurMenu) })));
-  const c = await choisir(p.choix.map(x => ({ ...x, libelle: x.libelle + (x.valeur === actuelle ? " — valeur actuelle" : "") })),
-    p.libelle + " : choisissez une valeur");
-  if (c) await ecrire(c.valeur);
+  // Entrées de plus (2026-12-02) : « Ouvrir … » pour une propriété en lien, « Nouveau type… » pour une liste que
+  // l'utilisateur enrichit (fenêtre de Portulan, puis ajout à Réglages).
+  const extras = [];
+  if (p.ouvrir && actuelle) extras.push({ valeur: "@ouvrir", libelle: "Ouvrir « " + actuelle + " »" });
+  const S = window.__suiviRCS;
+  if (p.nouveau && S?.dialogue && S?.ajouterTypeIdee) extras.push({ valeur: "@nouveau", libelle: "Nouveau " + p.nouveau + "…" });
+  const agir = async valeur => {
+    if (valeur === "@ouvrir") return app.workspace.openLinkText(actuelle, note.path, false);
+    if (valeur === "@nouveau") {
+      const v = await S.dialogue({ titre: "Nouveau " + p.nouveau, icone: "lightbulb", bouton: "Ajouter",
+        champs: [{ cle: "nom", type: "texte", libelle: p.libelle, requis: true }],
+        verifier: x => String(x.nom || "").trim() ? null : { cle: "nom", message: "Inscrire le " + p.nouveau + "." } });
+      const n = v ? nfc(String(v.nom).trim().replace(/\s+/g, " ")) : "";
+      if (!n) return;
+      await S.ajouterTypeIdee(n);
+      return ecrire(n);
+    }
+    return ecrire(valeur);
+  };
+  if (ancre && OBS.Menu) return menuDeroulant(ancre, [...extras, ...p.choix].map(x => ({ libelle: x.libelle, coche: x.valeur === actuelle,
+    action: () => agir(x.valeur).catch(erreurMenu) })));
+  const c = await choisir([...extras, ...p.choix].map(x => ({ ...x, libelle: x.libelle + (x.valeur === actuelle ? " — valeur actuelle" : "") })),
+    p.libelle + " : choisir une valeur");
+  if (c) await agir(c.valeur);
 };
 // Cible du clic : la valeur d'une propriété du menu, dans une note de projet. null sinon, et en cas d'erreur.
 const cibleMenu = ev => {

@@ -36,13 +36,13 @@ gh release verify-asset v‹version› Portulan-‹version›.exe --repo bibudem
 Dans `source/` et dans chaque coffre :
 | Élément | Contenu |
 | --- | --- |
-| `Portulan/Accueil.md` | Page d'accueil, ouverte par le menu de la version, dans la barre d'état |
+| `Portulan/Lisez-moi.md` | Présentation de Portulan (« Accueil.md » avant le 2026-12-02), ouverte par le menu de la version, dans la barre d'état |
 | `Portulan/Réglages.md` | Réglages de l'utilisateur, jamais remplacés par une mise à jour |
 | `Portulan/Journal des modifications.md` | Changements de chaque version |
-| `Portulan/Tableaux/` | `Projets.base`, `Projets communs.base`, `Échéances.md` |
-| `Portulan/Machines/Modèles automatiques/Idée.md` | Note d'idée créée à la main dans `3. Ressources/Idées`; « Ajouter une idée » écrit la note elle-même |
+| `Portulan/Tableaux/` | `Projets.base`, `Projets communs.base`, `Échéances.md`, `Journal.md` et `Idées.md` (pages ouvertes par le ruban) |
+| `Portulan/Machines/Modèles automatiques/Idée.md` | Note d'idée créée à la main dans `3. Ressources/Idées`; « Créer une idée » écrit la note elle-même |
 | `Portulan/Modèles/` | Modèles insérés à la main (rencontre, évènement) |
-| `Portulan/Machines/` | Script de suivi (`Script.md`), modèles automatiques, bannières, logos de la Passerelle, `Version.md`, clé privée. Caché dans l'explorateur |
+| `Portulan/Machines/` | Script de suivi (`Script.md`), modèles automatiques, bannières, logos de l'Accueil, `Version.md`, clé privée. Caché dans l'explorateur |
 | `Portulan/Commun/` | Copie du répertoire GitHub commun, `portulan-bibudem/commun-rcs` : `Membres/`, `Notes/`, `Projets/`, `Duos/`, `Réunions/`, `Réglages communs.md`. Absent de `source/` |
 
 Contacts (2026-12-01) : `5. Contacts/Personnes` (fiches de contact, `type: contact`) et `5. Contacts/Organisations` (`type: organisation`, modèle automatique `Organisation.md` : `adresse`, `responsables`, `membres`). Le lien entre une personne et une organisation est inscrit dans l'organisation seulement. Menu **Créer** > **Contact** > **Personne** (⌥ ⌘ 7) ou **Organisation** (⌥ ⌘ 8).
@@ -97,7 +97,7 @@ Templater (2.27.0) garde trois réglages sur chaque appareil, hors d'Obsidian Sy
 4. Redémarrez Obsidian.
 ## Modèles de notes
 Les modèles de Portulan sont vides, à personnaliser (2026-11-27; minimalisme de Primer et de GitHub) :
-- Ne mettez sous les propriétés que ce qui a une fonction : le bouton « Créer » du journal quotidien, une bannière, et les tâches si `taches_actives` est coché (titre « Tâches » de la note de projet, listes de Tasks du journal quotidien). Aucune puce, aucun titre, aucune phrase d'avance. « Notes », « Contenu », « Description » ou « En bref » ne disent rien : toute note contient des notes.
+- Ne mettez sous les propriétés que ce qui a une fonction : le bouton « Créer » de la note du jour, une bannière, et les tâches si `taches_actives` est coché (titre « Tâches » de la note de projet, listes de Tasks de la note du jour). Aucune puce, aucun titre, aucune phrase d'avance. « Notes », « Contenu », « Description » ou « En bref » ne disent rien : toute note contient des notes.
 - Ne répétez pas une propriété dans le texte, par exemple la date.
 - Placez le curseur sur la première ligne libre sous les propriétés, jamais dans les propriétés.
 - N'écrivez que les propriétés remplies (fonction `sansVides` de `Script.md`); les autres s'ajoutent par « Ajouter une propriété ». Exception : `mois`, masquée et lue par le tableau de suivi. `metadonnees_partagees` est masquée.
@@ -106,7 +106,8 @@ Les modèles de Portulan sont vides, à personnaliser (2026-11-27; minimalisme d
 - Propriétés compactes : libellés de 7 rem, rangées de 24 px, titre « Propriétés » masqué, « Ajouter une propriété » visible au survol; un filet fin sépare les propriétés du texte.
 - Créez la section « Historique » au premier jalon seulement (projet archivé, fiche vérifiée), sous forme de tableau « Date | Jalon »; une ancienne liste y est convertie.
 - Titres des notes avec les seuls styles de Primer, jamais sous la taille du texte : titre de la note et H1 en Title medium (20 px, semi-gras), H2 en Subtitle (20 px, normal), H3 à H6 en Title small (16 px, semi-gras); H1 et H2 avec leur filet, H6 en gris; le texte, 16 px (Body large, contenu Markdown), suit le réglage « Taille de police » d'Obsidian.
-- Liens soulignés au survol seulement, comme sur GitHub.
+- Liens soulignés au survol seulement, comme sur GitHub, et en bleu partout : texte, tableaux, propriétés, chemin de l'en-tête (2026-12-03).
+- Couleurs (2026-12-03) : le bleu est réservé aux liens. L'accent de l'interface est gris (contour du champ actif, case cochée, sélection, points « nouveau »); l'orange marque l'onglet actif et la note ouverte dans l'explorateur. Variables dans le bloc « Sans bleu » de `github-primer.css`.
 - Affichez un avertissement par un bloc Portulan rendu en bannière (Banner de Primer), non par un encadré : un encadré placé en tête s'affiche en code quand le curseur y arrive.
 - Une note qui a la bannière de Portulan n'a pas d'encadré qui redit son message (2026-11-29) : les fichiers de métadonnées n'ont plus d'encadré « Note ».
 - Exceptions : les notes de réunion interne, de duo et les notes communes gardent leurs titres, qui servent au partage.
@@ -118,7 +119,7 @@ La taille et le style suivent ces règles :
 - Donnez la même largeur à toutes les fenêtres : 600 px.
 - Employez la même typographie dans toutes les fenêtres, d'après l'échelle de Primer, en rem (2026-11-27) :
   - titre de la fenêtre : Title medium, 1,25 rem, semi-gras;
-  - titre de section : Title small, 1 rem, semi-gras, couleur normale, avec une ligne fine dessous;
+  - titre de section : 0,875 rem, semi-gras, gris, sans ligne, comme le titre d'un menu (2026-12-03);
   - libellé : Body medium, 0,875 rem, semi-gras;
   - texte saisi, choix d'une liste, pastilles : Body medium, 0,875 rem, normal;
   - aide et messages : Caption, 0,75 rem.
@@ -126,8 +127,9 @@ La taille et le style suivent ces règles :
 ### Titre et boutons
 Le titre et les boutons suivent ces règles :
 - Nommez une fenêtre de création « Créer un… » ou « Créer une… », non « Nouveau… ».
-- Placez une ligne fine sous le titre, comme sous le titre d'une note.
-- Placez devant le titre l'icône de l'entrée du menu **Créer** qui ouvre la fenêtre, en gris (2026-11-27) : Projet `file-plus`, Rencontre `calendar`, Évènement `clock`, Ressource `bookmark`, Personne `contact`, Organisation `building-2`, Dossier `folder`, Journal quotidien `portulan-journal` (soleil levant); Note commune `users`, Ajouter un jalon `milestone`.
+- Barre du titre sur le fond le plus foncé (bgColor-inset, celui de la barre des onglets), corps sur le fond des notes (bgColor-default), en thème sombre comme en thème clair; aucune ligne dans la fenêtre, sauf son contour (2026-12-03).
+- Placez devant le titre le pictogramme de Portulan, avec un petit + pour une fenêtre « Créer… », « Ajouter… » ou « Importer… », en gris (fonction `dialogue`).
+- Pictogrammes (2026-12-02) : ceux d'Iconoir 7.12.2 (iconoir.com, licence MIT), style simple et épuré, contours de 1,5; un seul par notion, objet `IC` de `Script.md` (ajoutés par `addIcon`, sous le nom `iconoir-…`) : note du jour et Journal `calendar` (réservé), rencontre `chat-lines`, duo `user-plus`, réunion interne `group`, note commune `share-android`, projet `puzzle`, dossier `folder`, ressource `bookmark`, évènement `presentation`, personne `user`, contact `user-circle`, organisation `building`, idée `light-bulb`, liste `list`, jalon `triangle-flag`, à classer `mail-in`, Suivre `compass`, Lisez-moi `open-book`, Synchroniser `refresh-double`, fermer `xmark`. Créer : `page-plus`. Ruban : le logo de Portulan, en couleur et fixe (pas un bouton, `.portulan-ruban-logo`), en haut, 28 px; dessous, toutes les icônes en 20 px. Pour un nouveau pictogramme, prendre le SVG d'Iconoir (dossier `icons/regular` du paquet npm `iconoir`) et l'ajouter à l'objet `ICONOIR`.
 - Nommez le bouton de création **Créer**.
 - Ne placez aucune ligne au-dessus des boutons.
 - Colorez en rouge la phrase d'introduction et le bouton d'une fenêtre qui supprime, comme la zone de danger de GitHub. Le titre reste de la couleur habituelle. Aucune case n'y est cochée au départ.
@@ -137,7 +139,7 @@ Les champs suivent cet ordre :
 2. Date.
 3. Classement : type, origine, catégorie, état, priorité, volet, secteur.
 4. Liens : projet, dossier.
-5. Personnes.
+5. Contacts.
 6. Options de création.
 
 Le nom et la date restent en tête, même quand un autre champ décide des champs affichés. Exemple : « Particularité », dans « Créer une rencontre », est sous le nom et la date.
@@ -145,14 +147,13 @@ Le nom et la date restent en tête, même quand un autre champ décide des champ
 La disposition suit ces règles :
 - Empilez les champs sur une seule colonne (2026-11-27). Primer : « Default to vertically stacked FormControls », et « Don't lay out forms that flow into columns just to reduce the vertical space used by the form ». La fenêtre défile au besoin. Exception (2026-12-01) : « Créer un projet » dispose chaque section sur deux colonnes (option de section `colonnes: 2`), sans section repliée.
 - Placez le nom en tête, sur toute la largeur.
-- Réunissez sous un titre de section les champs liés. Primer : « When there is a collection of closely related fields, they should be labeled and visually grouped together. » Une même sorte de champs porte le même titre dans toutes les fenêtres, même s'il n'y en a qu'un (cohérence, 2026-11-27) : les champs de personnes vont dans « Personnes ». Sections : « Créer un projet » : Suivi, Classement, Personnes, Intégrations; « Créer un évènement » : Classement, Personnes; « Créer une rencontre » : Liens, Personnes.
-- Soulignez le titre de section d'une ligne fine, comme Subhead de Primer (« Use Subhead as the start of a section »). Le titre de la fenêtre est plus grand que les titres de section.
+- Réunissez sous un titre de section les champs liés. Primer : « When there is a collection of closely related fields, they should be labeled and visually grouped together. » Une même sorte de champs porte le même titre dans toutes les fenêtres, même s'il n'y en a qu'un (cohérence, 2026-11-27) : les champs de personnes vont dans « Contacts ». Sections : « Créer un projet » : Suivi, Classement, Contacts, Intégrations; « Créer un évènement » : Classement, Contacts; « Créer une rencontre » : Liens, Contacts; « Créer une idée » : Suivi, Classement.
+- Titre de section en gris, sans ligne (2026-12-03) : un espace de 12 px le sépare de la section précédente. Le titre de la fenêtre est plus grand que les titres de section.
 - Donnez le même fond, la même bordure et les mêmes coins à tous les champs : listes déroulantes, textes, dates et listes de noms (Select et TextInput de Primer, 2026-11-27).
 - Donnez toute la largeur à tous les champs (Primer : « fill the width of its parent »). Des largeurs variables ont été jugées peu jolies (2026-11-27).
 - Laissez le même espace, 12 px, entre tous les champs (2026-11-27; 16 px auparavant).
-- Donnez le même titre à toutes les sections : un chevron, le titre, un filet; un clic replie ou ouvre la section, et une section repliée montre un résumé de ses valeurs (2026-11-27).
 - Ne mettez pas de case devant un champ de noms : un champ vide veut dire « aucun » (2026-11-27). Une case sert seulement à un oui ou non, comme « Statistiques internes », placée à la fin de la fenêtre, hors des sections, juste au-dessus des boutons. Dans « Créer un projet », la case **Inclure**, sous le titre « Statistiques », est dans la section Suivi (2026-12-01). Dans une section sur deux colonnes, une case est à la hauteur du champ voisin, et non de son libellé.
-- Repliez à l'ouverture les sections facultatives d'une longue fenêtre, avec un résumé d'une ligne de leurs valeurs (Progressive disclosure de Primer, 2026-11-27). Une erreur dans une section repliée l'ouvre. Exception : « Créer un projet », sur deux colonnes, n'a aucune section repliée (2026-12-01).
+- Aucune section repliée dans les fenêtres (2026-12-02) : toutes les sections sont ouvertes, sans chevron. Les sections de personnes s'appellent « Contacts ». Un choix unique parmi peu d'options se fait par boutons ronds sur une ligne (« Particularité » de « Créer une rencontre »).
 - Réunissez toutes les questions dans une seule fenêtre. Une fenêtre n'en ouvre pas une autre.
 - Laissez à sa place un champ qui ne sert pas, et le griser. Un champ ne disparaît pas selon un choix fait plus bas.
 ### Listes déroulantes
@@ -162,7 +163,8 @@ Les listes déroulantes suivent ces règles :
 - Placez « Oui » avant « Non ».
 - Affichez « Choisir » au départ dans la liste d'un champ obligatoire.
 - Affichez « Aucun » ou « Aucune » au départ dans la liste d'un champ facultatif. « Non précisée » et « Non définie » sont proscrits.
-- Champs de personnes, module Contacts actif (réglage `contacts_actif`, 2026-11-27) : le champ « Rechercher ou ajouter » partout, sauf « Origine ». Chaque nom choisi est une pastille avec un ×, d'après TextInputWithTokens de Primer; les suggestions paraissent pendant la saisie; un nom absent s'ajoute par « Ajouter « … » ». Toutes les pastilles sont pareilles. Plusieurs noms, sauf « Responsable » (un seul). « Collaborateurs internes » a le même champ, avec les seuls noms de la liste **Équipe interne** de `Réglages communs.md`, sans ajout (2026-11-27). Liste collée (Teams, Outlook), puis ⌥ ⌘ C : « Nom <adresse> », adresses seules ou noms seuls, aperçu avec une case par personne; une fiche existante reçoit seulement le courriel qui lui manque. Import vCard : commande « Importer des contacts (vCard) »; une fiche existante est seulement complétée; une fiche importée porte une bannière verte de provenance, fermée par son ×. Chaque nom est inscrit en lien; un nom sans note reçoit une fiche dans `5. Contacts`, créée sans fenêtre, marquée d'un point bleu jusqu'à son ouverture et d'un encadré « À vérifier » jusqu'à ce que sa case soit cochée.
+- N'écrivez pas « facultatif » dans un champ (2026-12-03) : un champ sans astérisque rouge est facultatif.
+- Champs de personnes, module Contacts actif (réglage `contacts_actif`, 2026-11-27) : le champ « Rechercher ou ajouter » partout, sauf « Origine ». Chaque nom choisi est une pastille avec un ×, d'après TextInputWithTokens de Primer; les suggestions paraissent pendant la saisie; un nom absent s'ajoute par « Ajouter « … » ». Toutes les pastilles sont pareilles. Plusieurs noms, sauf « Responsable » (un seul). « Collaborateurs internes » a le même champ, avec les seuls noms de la liste **Équipe interne** de `Réglages communs.md`, sans ajout (2026-11-27). Liste collée (Teams, Outlook), puis ⌥ ⌘ C : « Nom <adresse> », adresses seules ou noms seuls, aperçu avec une case par personne; une fiche existante reçoit seulement le courriel qui lui manque. Import vCard : commande « Importer des contacts (vCard) »; une fiche existante est seulement complétée; une fiche importée porte une bannière verte de provenance, fermée par son ×. Chaque nom est inscrit en lien; un nom sans note reçoit une fiche dans `5. Contacts`, créée sans fenêtre, marquée d'un point jusqu'à son ouverture et d'un encadré « À vérifier » jusqu'à ce que sa case soit cochée.
 - Champs de personnes, module Contacts inactif : n'offrez pas la liste de tous les contacts. Le nom d'une personne est inscrit dans un champ libre. Un nom qui a une note de contact est inscrit en lien.
 ### Cases
 Les cases suivent ces règles :
@@ -178,14 +180,17 @@ Les libellés suivent ces règles :
 - Ajoutez une ligne d'aide seulement quand le libellé ne suffit pas.
 - Employez « Nom » pour le champ du nom, et « Autre… » pour une valeur hors liste.
 ## Barre d'actions
-Les boutons sous les propriétés d'une note (fonction `actionsDe` du script, depuis le 2026-11-29) : un bouton paraît seulement dans le type de note et au moment où son action est possible, en variante « Default » de Primer, et remplace l'entrée de menu de la même action. Les commandes de la palette et leurs raccourcis restent. Une note à bannière n'a pas de boutons. Exception (2026-12-01) : le journal quotidien a **Créer une rencontre** et **Créer un évènement**, à sa date. Les entrées du menu **Créer** restent : elles servent hors du journal.
+Les boutons sous les propriétés d'une note (fonction `actionsDe` du script, depuis le 2026-11-29) : un bouton paraît seulement dans le type de note et au moment où son action est possible, en variante « Default » de Primer, et remplace l'entrée de menu de la même action. Les commandes de la palette et leurs raccourcis restent. Une note à bannière n'a pas de boutons. Exception (2026-12-01) : la note du jour a **Créer une rencontre** et **Créer un évènement**, à sa date. Les entrées du menu **Créer** restent : elles servent hors du journal.
 
 ## Interface (2026-12-01)
-- **Ruban** : **Créer**, **Explorer** et **Passerelle** en haut, **Synchroniser** en bas. Icônes de 28 px, grises au repos, blanches au survol; au survol, **Créer** prend les couleurs du logo (voile et gomme rouges). Les icônes de Portulan sont dessinées dans `Script.md` (`addIcon`), dans le style du pictogramme. Obsidian donne le nom d'une icône en classe CSS à son image : ce nom ne doit jamais être celui d'une classe de Portulan.
-- **Passerelle** : la vue « empty » d'Obsidian (« Nouvel onglet ») reçoit le contenu de Portulan. Elle s'ouvre à chaque démarrage, devant le journal du jour; icône du ruban et ⌥ ⌘ 0. Comme les menus des propriétés, elle repose sur la structure interne d'Obsidian (1.15.1) : vérifiez-la après chaque mise à jour d'Obsidian.
-- **Recherche** : Omnisearch (⇧ ⌘ O, ⇧ ⌘ F). Le module de base « Recherche » est désactivé (`core-plugins.json`); ⌘ O reste le sélecteur rapide. Depuis la Passerelle, la fenêtre d'Omnisearch se pose sur le champ de la page, sans fond assombri.
+- **Ruban** : **Créer**, **Suivre** (« Explorer » avant le 2026-12-02) et **Idées** (si `idees_actif`) en haut, **Synchroniser** en bas. **Journal** (calendrier) n'est plus dans le ruban depuis le 2026-12-03 : il est à droite du champ « Rechercher » de l'explorateur (`champsExplorateur`, classe `portulan-explorateur-journal`). **Idées** ouvre un menu : **Créer**, **Liste** (page `Portulan/Tableaux/Idées.md`, bloc `portulan idées`, créée au besoin; exclue du menu **Suivre**). Ruban de 40 px; boutons de 28 px espacés de 10 px, icônes de 20 px, grises au repos, blanches au survol (2026-12-03). Le logo, 28 px, est aligné sur le champ « Rechercher » de l'explorateur, et **Créer**, sur la première ligne de l'arborescence (fonction `alignerRuban`). Le menu **Créer** n'a pas de filet : un espace sépare ses groupes. Les icônes viennent d'Iconoir (`addIcon`). Obsidian donne le nom d'une icône en classe CSS à son image : ce nom ne doit jamais être celui d'une classe de Portulan.
+- **Accueil** (« Passerelle » avant le 2026-12-02; classes et fonctions `passerelle` gardées) : la vue « empty » d'Obsidian (« Nouvel onglet ») reçoit le contenu de Portulan. Il s'ouvre à chaque démarrage, devant la note du jour, et par ⌥ ⌘ 0. Comme les menus des propriétés, il repose sur la structure interne d'Obsidian (1.15.1) : vérifiez-la après chaque mise à jour d'Obsidian.
+- **Idées** : page `Portulan/Tableaux/Idées.md`, bloc `portulan` qui contient la ligne `idées` (fonction `blocIdees`) : une ligne par idée, la plus récemment modifiée d'abord, sans sections.
+- **Journal** : page `Portulan/Tableaux/Journal.md`, bloc `portulan` qui contient la ligne `journal` (fonction `blocJournal`). Années en onglets (UnderlineNav de Primer), mois en sections, huit notes par mois avant « Afficher les autres notes ». Le dossier `0. Journal` est masqué dans l'explorateur (`github-primer.css`).
+- **Recherche** : Omnisearch (⇧ ⌘ O, ⇧ ⌘ F). Le module de base « Recherche » est désactivé (`core-plugins.json`); ⌘ O reste le sélecteur rapide. Depuis l'Accueil, la fenêtre d'Omnisearch se pose sur le champ de la page, sans fond assombri. Le champ « Rechercher » en haut de l'explorateur de fichiers fait de même, avec des résultats plus larges que la barre (560 px au plus, 2026-12-02).
 - **Menus** : titre gris et **×** (fonctions `titreMenu` et `titreContexte`); « Create new note from template », de Templater, est retiré du clic droit.
-- **Onglets** : une note n'est ouverte qu'une fois (`openFile` de `WorkspaceLeaf`, remplacé par le script), sauf par les options du clic droit. Le **+** des onglets crée une note rapide dans `+ À classer`.
+- **Explorateur** : « À classer » (« + À classer » avant le 2026-12-03, renommé au démarrage) est placé en tête par `order`, dans `github-primer.css`; dossiers `0. Journal` et `3. Ressources/Idées` masqués (pages Journal et Idées, dont chaque ligne a le clic droit d'un lien : fonction `ligneFichier`); aucune ligne d'indentation; pastille orange, à la hauteur de la ligne, devant la note ouverte.
+- **Onglets** : une note n'est ouverte qu'une fois (`openFile` de `WorkspaceLeaf`, remplacé par le script), sauf par les options du clic droit. Le **+** des onglets crée une note rapide dans `À classer`.
 
 ## Signaler un problème
 

@@ -9,8 +9,8 @@
  *   Échéances.md → ## Plus tard, ## Sans échéance, ## Fait (2026-10-21)
  *   0. Journal   → ## tâches complétées (2026-11-05)
  *   toutes les notes → ## Historique (2026-11-06)
- * Au démarrage : Échéances dans un onglet épinglé, puis le journal quotidien par-dessus (2026-11-05).
- * Depuis le 2026-11-19 : « Projets actifs » remplace Échéances dans l'onglet épinglé; le journal quotidien
+ * Au démarrage : Échéances dans un onglet épinglé, puis la note du jour par-dessus (2026-11-05).
+ * Depuis le 2026-11-19 : « Projets actifs » remplace Échéances dans l'onglet épinglé; la note du jour
  * ne s'ouvre plus si la case journal_quotidien_au_demarrage est décochée dans Réglages.
  * Depuis le 2026-11-21 : l'aide-mémoire des raccourcis s'ouvre dans la barre latérale droite, épinglé.
  * Depuis le 2026-11-30 : le tableau des projets ne s'ouvre plus au démarrage; l'icône Tableaux du ruban l'ouvre.
@@ -72,7 +72,7 @@ const lecture = async (leaf) => {
     if (!view || view.getViewType() !== "markdown" || !view.file) return;
     // 2026-11-26 : la note « Projets actifs » est retirée; le tableau des projets s'ouvre directement.
     // 2026-11-28 : l'accueil de Portulan s'ouvre aussi en mode lecture.
-    if (!["Portulan/Tableaux/Échéances.md", "Portulan/Accueil.md"].includes(view.file.path.normalize("NFC"))) return;
+    if (!["Portulan/Tableaux/Échéances.md", "Portulan/Lisez-moi.md"].includes(view.file.path.normalize("NFC"))) return;
     const etat = leaf.getViewState();
     if (etat.state && etat.state.mode === "preview") return;
     etat.state = Object.assign({}, etat.state, { mode: "preview" });
@@ -95,11 +95,11 @@ const traiterOuverts = () => app.workspace.iterateAllLeaves(async (leaf) => {
   await lecture(leaf);
   replier(leaf);
 });
-// Journal quotidien ouvert au démarrage (2026-11-05). Si un onglet l'affiche déjà, il est activé; sinon la
+// Note du jour ouverte au démarrage (2026-11-05). Si un onglet l'affiche déjà, il est activé; sinon la
 // commande d'Obsidian l'ouvre, et le crée au besoin avec son modèle.
 const ouvrirJournal = async () => {
   try {
-    // Case journal_quotidien_au_demarrage décochée dans Réglages (2026-11-19) : aucun journal quotidien
+    // Case journal_quotidien_au_demarrage décochée dans Réglages (2026-11-19) : aucune note du jour
     // n'est ouvert ni créé au démarrage.
     const reg = app.vault.getAbstractFileByPath("Portulan/Réglages.md");
     if (reg && app.metadataCache.getFileCache(reg)?.frontmatter?.journal_quotidien_au_demarrage === false) return;
@@ -115,7 +115,7 @@ const ouvrirJournal = async () => {
     if (onglet) app.workspace.setActiveLeaf(onglet, { focus: true });
     else app.commands.executeCommandById("daily-notes");
   } catch (e) {
-    console.warn("Démarrage — journal quotidien :", e);
+    console.warn("Démarrage — note du jour :", e);
   }
 };
 // Ruban allégé, une seule fois par coffre (2026-11-05). Le script attend le premier démarrage où Templater et Git
@@ -133,7 +133,9 @@ const allegerRuban = async () => {
     if (!["templater-obsidian", "obsidian-git"].every((m) => app.plugins?.enabledPlugins?.has(m))) return;
     // Icônes de Portulan gardées (2026-11-30 : Tableaux et Synchroniser manquaient, la liste datait d'avant le 2026-11-29).
     // Explorer (2026-12-01) : nouveau nom de Tableaux; l'ancienne clé reste pour les coffres qui l'ont encore.
-    const garder = (k) => ["templater-obsidian:Passerelle", "templater-obsidian:Créer", "templater-obsidian:Explorer", "templater-obsidian:Tableaux", "templater-obsidian:Synchroniser"].includes(k);
+    // Journal, Suivre et Idées (2026-12-03) : icônes du ruban depuis le 2026-12-02; sans elles, un nouveau coffre les masquait.
+    const garder = (k) => ["templater-obsidian:Passerelle", "templater-obsidian:Créer", "templater-obsidian:Explorer", "templater-obsidian:Tableaux", "templater-obsidian:Synchroniser",
+      "templater-obsidian:Journal", "templater-obsidian:Suivre", "templater-obsidian:Idées"].includes(k);
     const disposition = app.workspace.getLayout();
     const ruban = disposition["left-ribbon"] = disposition["left-ribbon"] || {};
     const caches = Object.assign({}, ruban.hiddenItems || {},
