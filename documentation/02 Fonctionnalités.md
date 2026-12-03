@@ -1,5 +1,5 @@
 ---
-description: Accueil, journal, recherche, création guidée des notes, repères de Portulan (ruban, barre d'état, menus, onglets, boutons), classement PARA, nommage, menus des propriétés, jalons, contacts, organisateur d'idées et tâches.
+description: Accueil, journal, recherche, création guidée des notes, interface (ruban, barre d'état, menus, onglets, boutons), classement PARA, nommage, menus des propriétés, jalons, contacts, organisateur d'idées et tâches.
 ---
 ## Accueil
 L'Accueil est la première page de Portulan (« Passerelle » avant la version 2026.12.1). Il s'ouvre au démarrage d'Obsidian, devant la note du jour, et dans tout nouvel onglet (<kbd>Ctrl</kbd>+<kbd>T</kbd>). Pour y revenir, appuyez sur <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>0</kbd>, ou ouvrez un nouvel onglet. Il offre :
@@ -25,7 +25,7 @@ Créez vos notes à l'aide du menu **Créer** : l'icône du ruban qui montre un
 | Contact | **Personne** : <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>7</kbd><br>**Organisation** : <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>8</kbd> | Sous-menu **Personne** ou **Organisation**. Avec une note de projet ouverte, propose d'ajouter la personne au projet, avec son rôle; avec une rencontre ouverte, aux participants |
 
 La commande « Créer une note Portulan » ouvre le même menu. La palette de commandes, <kbd>Ctrl</kbd>+<kbd>P</kbd>, permet de trouver toute commande par son nom. Un clic droit sur un dossier → **Nouvelle note** ouvre la fenêtre du modèle de ce dossier. Dans les fenêtres, un champ obligatoire porte un astérisque rouge; les autres sont facultatifs. Les idées se créent par l'icône **Idées** du ruban : voir [[#Organisateur d'idées]].
-## Repères de Portulan
+## Interface
 - **Explorateur de fichiers**, en haut : le champ **Rechercher** (voir [[#Recherche]]) et, à sa droite, deux icônes. La première ouvre la note du jour, ou la crée : un calendrier avec un + tant qu'elle n'existe pas, avec un crochet ensuite. La seconde, **Journal**, un livre ouvert, ouvre la page Journal : voir [[#Journal]].
 - **Ruban de gauche** : en haut, le logo de Portulan, en couleur (ce n'est pas un bouton); dessous, **Créer** (une page avec un crayon) ouvre le menu Créer; **Consulter** (un œil) ouvre les tableaux Projets, Projets communs et Échéances; **Idées** (une ampoule), avec l'organisateur d'idées, ouvre un menu : **Créer** une idée ou la **Liste** des idées. L'icône **Synchroniser** est en bas du ruban : voir [[03 Suivi et partage#Synchronisation|Synchronisation]].
 - **Barre d'état**, en bas à droite : le pictogramme et le numéro de version ouvrent un menu : **Lisez-moi**, **Journal des modifications**, **Réglages**, puis **Afficher Portulan** ou **Masquer Portulan**. Le dossier `Portulan` est masqué dans l'explorateur de fichiers, sauf si vous l'affichez; ce choix est gardé dans la case **Dossier Portulan visible** (`portulan_visible`) de `Portulan/Réglages`, masquée dans la note.

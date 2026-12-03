@@ -31,7 +31,7 @@ Les notes partagées passent par le même répertoire : notes de projet, notes 
 
 Pour partager un projet, inscrivez ensuite vos collègues dans la propriété **Collaborateurs internes** de la note : voir [[#Collaboration]].
 
-Une idée devient un projet par le bouton **Transformer en projet** de sa note : voir [[02 Création des notes#Organisateur d'idées|Organisateur d'idées]].
+Une idée devient un projet par le bouton **Transformer en projet** de sa note : voir [[02 Fonctionnalités#Organisateur d'idées|Organisateur d'idées]].
 ## Propriétés
 La colonne « Partagé » indique les propriétés envoyées au tableau de suivi.
 | Propriété | Contenu | Partagé |
@@ -53,7 +53,7 @@ La colonne « Partagé » indique les propriétés envoyées au tableau de sui
 | `documents`, `zotero`, `code`, `taches` | Liens vers les espaces du projet, remplis à la création | Non |
 | `metadonnees_partagees` | Case cochée : le projet apparaît au tableau de suivi | Non |
 
-Pour modifier une propriété, utilisez son menu : voir [[02 Création des notes#Menus des propriétés|Menus des propriétés]].
+Pour modifier une propriété, utilisez son menu : voir [[02 Fonctionnalités#Menus des propriétés|Menus des propriétés]].
 ### Valeurs communes
 Les états, les libellés des priorités, les volets et les secteurs sont propres à chaque équipe. Ils se trouvent dans la note `Portulan/Commun/Réglages communs`, et leur sens, dans le README du répertoire GitHub commun. Toute note de projet a une priorité, de 1 à 6.
 
