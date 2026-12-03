@@ -130,7 +130,7 @@ Une note de projet créée avant l'installation n'apparaît pas dans le tableau.
 2. Vérifiez les valeurs, préremplies avec celles de la note, puis sélectionnez **Ajouter au suivi**.
 3. Refaites ces étapes pour chaque note de projet, puis sélectionnez l'icône **Synchroniser** du ruban de gauche.
 ## Tableau
-Le tableau de suivi, `Projets communs`, est dans `Portulan/Tableaux`.
+Le tableau de suivi, `Projets communs`, s'ouvre par l'icône **Consulter** du ruban.
 - Sélectionnez le nom de la vue, en haut à gauche, pour afficher la liste des vues.
 - Un clic sur un projet ouvre sa note, si elle est dans votre coffre; sinon, son fichier de métadonnées.
 - Une échéance dépassée apparaît en rouge, avec « en retard »; celle du jour en jaune, avec « aujourd'hui ».

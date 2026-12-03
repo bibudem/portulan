@@ -1,8 +1,9 @@
 Les changements de Portulan, de la version la plus récente à la plus ancienne. Cette note apparaît une fois après chaque mise à jour.
-## Prochaine version
+## 2026.12.2 (2026-12-03)
+- ruban : **Suivre** devient **Consulter**.
 - explorateur : à gauche du livre ouvert de Journal, une icône ouvre la note du jour, ou la crée si elle n'existe pas encore : un calendrier avec un + tant qu'elle n'existe pas, avec un crochet ensuite.
 - Journal et Idées : la page s'ouvre en haut, et non plus à la dernière position de défilement.
-- pictogrammes : **Créer**, une page avec un crayon; **Suivre**, un œil; dans le menu **Suivre**, Projets est une règle et Échéances un chronomètre; dans le menu **Créer**, Projet est une règle avec un + et Note du jour un calendrier avec un +. La note du jour est un calendrier avec un crochet. Journal est un livre ouvert; Lisez-moi, un i dans un cercle; **Idées › Créer**, une ampoule allumée.
+- pictogrammes : **Créer**, une page avec un crayon; **Consulter**, un œil; dans son menu, Projets est une règle et Échéances un chronomètre; dans le menu **Créer**, Projet est une règle avec un + et Note du jour un calendrier avec un +. La note du jour est un calendrier avec un crochet. Journal est un livre ouvert; Lisez-moi, un i dans un cercle; **Idées › Créer**, une ampoule allumée.
 
 ## 2026.12.1 (2026-12-03)
 - fenêtres et menus : tout le texte en 14 px, comme le reste de l'interface : titres, sections, libellés, champs, boutons, clic droit et menus du ruban.

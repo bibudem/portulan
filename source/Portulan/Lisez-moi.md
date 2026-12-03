@@ -9,7 +9,7 @@ Portulan est une configuration d'Obsidian : suivi et partage des projets, créa
 L'Accueil s'ouvre au démarrage et dans tout nouvel onglet : recherche dans le nom et le contenu des notes, notes récentes. <kbd>⌥ ⌘ 0</kbd> y ramène aussi.
 ## Ruban de gauche
 - **Créer** (une page avec un crayon) : le menu de création des notes. Au-dessus, le logo de Portulan, en couleur, n'est pas un bouton.
-- **Suivre** : les tableaux de suivi.
+- **Consulter** (un œil) : les tableaux de suivi.
 - **Idées** (une ampoule), avec l'organisateur d'idées : un menu pour **Créer** une idée ou ouvrir la **Liste** des idées.
 - **Synchroniser**, en bas.
 ## Explorateur de fichiers
@@ -23,8 +23,8 @@ L'Accueil s'ouvre au démarrage et dans tout nouvel onglet : recherche dans le 
 - **Boutons**, sous les propriétés : l'action utile au bon moment, comme **Ajouter un jalon** dans une note de projet.
 
 Les types de notes offerts dépendent de la configuration choisie à l'installation.
-## Suivre les projets
-L'icône **Suivre** du ruban ouvre chaque tableau :
+## Tableaux
+L'icône **Consulter** du ruban ouvre chaque tableau :
 - [[Projets.base|Projets]] : les projets en cours du propriétaire du coffre.
 - [[Projets communs.base|Projets communs]] : le tableau de suivi des projets de tous les utilisateurs.
 - [[Échéances]] : les projets actifs et les tâches, avec le gestionnaire de tâches.

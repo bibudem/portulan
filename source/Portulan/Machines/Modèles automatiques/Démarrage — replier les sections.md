@@ -134,8 +134,9 @@ const allegerRuban = async () => {
     // Icônes de Portulan gardées (2026-11-30 : Tableaux et Synchroniser manquaient, la liste datait d'avant le 2026-11-29).
     // Explorer (2026-12-01) : nouveau nom de Tableaux; l'ancienne clé reste pour les coffres qui l'ont encore.
     // Journal, Suivre et Idées (2026-12-03) : icônes du ruban depuis le 2026-12-02; sans elles, un nouveau coffre les masquait.
+    // Consulter (2026-12-03) : nouveau nom de Suivre.
     const garder = (k) => ["templater-obsidian:Passerelle", "templater-obsidian:Créer", "templater-obsidian:Explorer", "templater-obsidian:Tableaux", "templater-obsidian:Synchroniser",
-      "templater-obsidian:Journal", "templater-obsidian:Suivre", "templater-obsidian:Idées"].includes(k);
+      "templater-obsidian:Journal", "templater-obsidian:Suivre", "templater-obsidian:Consulter", "templater-obsidian:Idées"].includes(k);
     const disposition = app.workspace.getLayout();
     const ruban = disposition["left-ribbon"] = disposition["left-ribbon"] || {};
     const caches = Object.assign({}, ruban.hiddenItems || {},

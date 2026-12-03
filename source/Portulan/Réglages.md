@@ -77,7 +77,7 @@ Les réglages sont en cinq groupes, dans cet ordre dans les propriétés. Les r�
 ### Masqué dans la note
 | Nom | Effet |
 | --- | --- |
-| Dossier Portulan visible (`portulan_visible`) | Masqué dans les propriétés de cette note : **Afficher Portulan** et **Masquer Portulan**, dans le menu de la version de la barre d'état, cochent ou décochent cette case. Case cochée : le dossier `Portulan` paraît dans l'explorateur de fichiers. Case décochée ou absente : il est masqué; ses notes s'ouvrent par le menu de la version et par les icônes **Suivre** et **Idées** du ruban et par l'icône **Journal**, en haut de l'explorateur |
+| Dossier Portulan visible (`portulan_visible`) | Masqué dans les propriétés de cette note : **Afficher Portulan** et **Masquer Portulan**, dans le menu de la version de la barre d'état, cochent ou décochent cette case. Case cochée : le dossier `Portulan` paraît dans l'explorateur de fichiers. Case décochée ou absente : il est masqué; ses notes s'ouvrent par le menu de la version et par les icônes **Consulter** et **Idées** du ruban et par l'icône **Journal**, en haut de l'explorateur |
 ## Réglages communs
 Certains réglages sont communs à tous les utilisateurs : les volets, les secteurs, les états et les priorités des projets, l'équipe interne, dans l'ordre de la prise de notes, la gestionnaire des duos, les personnes hors rotation et les organisations associées aux adresses courriel. Ils sont dans la note [[Réglages communs]], dans le dossier `Commun`. Seule la personne-ressource les modifie, pour qu'ils restent les mêmes chez tous les utilisateurs.
 ## Synchronisation

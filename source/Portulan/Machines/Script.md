@@ -144,7 +144,7 @@ for (const [nom, contenu] of Object.entries(ICONOIR))
 const IC = { creer: "iconoir-page-edit", jour: "iconoir-open-book", rencontre: "iconoir-chat-lines", duo: "iconoir-user-plus", reunion: "iconoir-group",
   commune: "iconoir-share-android", projet: "iconoir-ruler-combine", projetCreer: "iconoir-ruler-plus", noteJour: "iconoir-calendar-check", noteJourCreer: "iconoir-calendar-plus", echeances: "iconoir-timer", dossier: "iconoir-folder", ressource: "iconoir-bookmark",
   evenement: "iconoir-presentation", personne: "iconoir-user", contact: "iconoir-user-circle", organisation: "iconoir-building",
-  idee: "iconoir-light-bulb", ideeCreer: "iconoir-light-bulb-on", aClasser: "iconoir-mail-in", suivre: "iconoir-eye", lisezMoi: "iconoir-info-circle",
+  idee: "iconoir-light-bulb", ideeCreer: "iconoir-light-bulb-on", aClasser: "iconoir-mail-in", consulter: "iconoir-eye", lisezMoi: "iconoir-info-circle",
   synchroniser: "iconoir-refresh-double", reglages: "iconoir-settings", historique: "iconoir-clock-rotate-right",
   fermer: "iconoir-xmark", chercher: "iconoir-search", supprimer: "iconoir-trash", jalon: "iconoir-triangle-flag",
   verrou: "iconoir-lock", ok: "iconoir-check-circle", attention: "iconoir-warning-triangle", nuage: "iconoir-cloud",
@@ -4549,26 +4549,26 @@ if (MODULE && !S.interfaceInscrite) {
     finally { enCours?.hide?.(); }
   };
   const iconeSynchroniser = MODULE.addRibbonIcon(IC.synchroniser, "Synchroniser", synchroniser);
-  // Explorer (2026-11-29; « Tableaux » jusqu'au 2026-12-01) : icône du ruban, sous Créer. Son menu ouvre chaque tableau de Portulan/Tableaux (.base et .md) et, si
+  // Consulter (2026-12-03; Suivre, Explorer et Tableaux avant) : icône du ruban, sous Créer. Son menu ouvre chaque tableau de Portulan/Tableaux (.base et .md) et, si
   // idees_actif, la note Idées (À trier et la base des idées), dans l'ordre alphabétique.
   const menuTableaux = () => {
     const m = new OBS.Menu(), d = trouver(DOSSIER_PORTULAN + "/Tableaux");
     const x = (d instanceof OBS.TFolder ? d.children : []).filter(f => f instanceof OBS.TFile && ["base", "md"].includes(f.extension))
       .map(f => ({ titre: f.basename, icone: ({ "Projets": IC.projet, "Échéances": IC.echeances })[nfc(f.basename)] || (f.extension === "base" ? IC.tableau : IC.page), ouvrir: () => ouvrirNote(f.path) }));
-    // Icônes du menu Suivre (2026-12-03) : Projets, une règle (ruler-combine); Échéances, un chronomètre (timer); les autres
+    // Icônes du menu Consulter (2026-12-03) : Projets, une règle (ruler-combine); Échéances, un chronomètre (timer); les autres
     // tableaux, un tableau ou une page.
-    // Suivre (2026-12-02; « Explorer » avant) : Idées et Journal ont leur icône dans le ruban et sortent de ce menu.
+    // Depuis le 2026-12-02 : Idées et Journal ont leur icône dans le ruban et sortent de ce menu.
     x.splice(0, x.length, ...x.filter(e => !["Journal", "Idées"].includes(nfc(e.titre))));
     x.sort((a, b) => a.titre.localeCompare(b.titre, "fr"));
-    titreMenu(m, "Suivre");
+    titreMenu(m, "Consulter");
     // Icône des Projets communs (2026-11-29) : des personnes, pour l'équipe. Les autres tableaux gardent
     // l'icône de leur type de fichier.
     for (const e of x) if (e.titre === "Projets communs") e.icone = IC.reunion;
     for (const e of x) m.addItem(i => i.setTitle(e.titre).setIcon(e.icone).onClick(() => lancer(e.ouvrir)));
     return m;
   };
-  const iconeTableaux = MODULE.addRibbonIcon(IC.suivre, "Suivre", evt => menuTableaux().showAtMouseEvent(evt));
-  // Idées (2026-12-02) : icône du ruban, sous Suivre, si idees_actif. Depuis le 2026-12-03, elle ouvre un menu : Créer
+  const iconeTableaux = MODULE.addRibbonIcon(IC.consulter, "Consulter", evt => menuTableaux().showAtMouseEvent(evt));
+  // Idées (2026-12-02) : icône du ruban, sous Consulter, si idees_actif. Depuis le 2026-12-03, elle ouvre un menu : Créer
   // (la fenêtre Créer une idée) et Liste (la page Idées, créée au besoin). Le tableau Idées.base reste dans le dossier
   // des idées.
   const menuIdees = async () => {
@@ -4585,8 +4585,8 @@ if (MODULE && !S.interfaceInscrite) {
   MODULE.registerEvent(app.metadataCache.on("changed", f => { if (nfc(f.path) === nfc(CHEMIN_REGLAGES)) afficherIdees(); }));
   MODULE.addCommand({ id: "portulan-synchroniser", name: "Synchroniser", callback: synchroniser });
   app.workspace.onLayoutReady(() => setTimeout(() => {
-    // Place des icônes de Portulan (2026-11-29) : Créer en tête, Explorer dessous, Synchroniser en bas du ruban, dans la
-    // zone side-dock-settings d'Obsidian (sans elle, sous Explorer). Obsidian redessine la liste du ruban quand un module
+    // Place des icônes de Portulan (2026-11-29) : Créer en tête, Consulter dessous, Synchroniser en bas du ruban, dans la
+    // zone side-dock-settings d'Obsidian (sans elle, sous Consulter). Obsidian redessine la liste du ruban quand un module
     // ajoute ou masque une icône (setChildrenInPlace dans Ribbon.onChange, lu dans 1.15.1), ce qui ramenait Synchroniser
     // en haut : un observateur replace les icônes après chaque nouveau dessin. Rien ne bouge si l'ordre est déjà bon.
     const placerRuban = () => {
@@ -4604,7 +4604,7 @@ if (MODULE && !S.interfaceInscrite) {
           ruban.insertBefore(logo, haut);
         }
         if (haut.firstElementChild !== iconeCreer) haut.prepend(iconeCreer);
-        // Ordre (2026-12-02) : Créer, Journal (variable iconePasserelle, gardée; null depuis le 2026-12-03), Suivre, Idées.
+        // Ordre (2026-12-02) : Créer, Journal (variable iconePasserelle, gardée; null depuis le 2026-12-03), Consulter, Idées.
         const ordre = [iconeCreer, iconePasserelle, iconeTableaux, iconeIdees].filter(Boolean);
         for (let k = 1; k < ordre.length; k++) if (ordre[k - 1].nextElementSibling !== ordre[k]) ordre[k - 1].after(ordre[k]);
         if (bas) { if (iconeSynchroniser.parentElement !== bas) bas.appendChild(iconeSynchroniser); }

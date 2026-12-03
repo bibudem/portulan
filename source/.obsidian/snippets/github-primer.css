@@ -2467,7 +2467,7 @@ body:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="file-explo
 
 /* Une seule taille de texte dans les fenêtres et les menus (2026-12-02) : 14 px, comme le reste de l'interface, pour
    tout le texte des fenêtres (titre, sections, libellés, champs, listes, boutons, aides), des menus (clic droit, Créer,
-   Suivre, version), des listes de suggestions, de la recherche et des notifications. Les titres gardent leur
+   Consulter, version), des listes de suggestions, de la recherche et des notifications. Les titres gardent leur
    semi-gras. Remplace les tailles en rem des fenêtres (1,25 rem pour le titre, 1 rem pour les sections). */
 body:is(.theme-dark, .theme-light) :is(.modal, .menu, .suggestion-container, .prompt, .notice) :where(:not(svg, svg *)) {
   font-size: 14px;
