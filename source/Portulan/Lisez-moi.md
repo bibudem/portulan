@@ -8,13 +8,14 @@ Portulan est une configuration d'Obsidian : suivi et partage des projets, créa
 ## Accueil
 L'Accueil s'ouvre au démarrage et dans tout nouvel onglet : recherche dans le nom et le contenu des notes, notes récentes. <kbd>⌥ ⌘ 0</kbd> y ramène aussi.
 ## Ruban de gauche
-- **Créer** (une page avec un +) : le menu de création des notes. Au-dessus, le logo de Portulan, en couleur, n'est pas un bouton.
+- **Créer** (une page avec un crayon) : le menu de création des notes. Au-dessus, le logo de Portulan, en couleur, n'est pas un bouton.
 - **Suivre** : les tableaux de suivi.
 - **Idées** (une ampoule), avec l'organisateur d'idées : un menu pour **Créer** une idée ou ouvrir la **Liste** des idées.
 - **Synchroniser**, en bas.
 ## Explorateur de fichiers
 - **Rechercher**, en haut : la recherche dans le nom et le contenu des notes.
-- **Journal** (un calendrier), à droite du champ : la page Journal, par laquelle on retrouve les notes du jour, les rencontres, les duos et les réunions internes.
+- **Note du jour** (un calendrier avec un + ou un crochet), à droite du champ : la note du jour, créée au besoin.
+- **Journal** (un livre ouvert), à sa droite : la page Journal, par laquelle on retrouve les notes du jour, les rencontres, les duos et les réunions internes.
 ## Créer une note
 - **Ruban de gauche** : icône **Créer**, puis le type de note.
 - **Clic droit sur un dossier** : **Nouvelle note**, avec le modèle du dossier.

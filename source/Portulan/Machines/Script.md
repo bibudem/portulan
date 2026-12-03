@@ -99,23 +99,27 @@ OBS.addIcon("portulan-gouvernail", ICONE_PASSERELLE);
 // dessin de Portulan, la marque. Noms « iconoir-… » : Obsidian donne le nom de l'icône en classe à son image, et aucune
 // classe de Portulan ne commence ainsi.
 const ICONOIR = {
-  "page-plus": '<path d="M4 12V2.6C4 2.26863 4.26863 2 4.6 2H16.2515C16.4106 2 16.5632 2.06321 16.6757 2.17574L19.8243 5.32426C19.9368 5.43679 20 5.5894 20 5.74853V21.4C20 21.7314 19.7314 22 19.4 22H11" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 2V5.4C16 5.73137 16.2686 6 16.6 6H20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M1.99219 19H4.99219M7.99219 19H4.99219M4.99219 19V16M4.99219 19V22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>',
-  "calendar": '<path d="M15 4V2M15 4V6M15 4H10.5M3 10V19C3 20.1046 3.89543 21 5 21H19C20.1046 21 21 20.1046 21 19V10H3Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 10V6C3 4.89543 3.89543 4 5 4H7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 2V6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 10V6C21 4.89543 20.1046 4 19 4H18.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>',
+  "page-edit": '<path d="M20 12V5.74853C20 5.5894 19.9368 5.43679 19.8243 5.32426L16.6757 2.17574C16.5632 2.06321 16.4106 2 16.2515 2H4.6C4.26863 2 4 2.26863 4 2.6V21.4C4 21.7314 4.26863 22 4.6 22H11" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10H16M8 6H12M8 14H11" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.9541 16.9394L18.9541 15.9394C19.392 15.5015 20.102 15.5015 20.5399 15.9394V15.9394C20.9778 16.3773 20.9778 17.0873 20.5399 17.5252L19.5399 18.5252M17.9541 16.9394L14.963 19.9305C14.8131 20.0804 14.7147 20.2741 14.6821 20.4835L14.4394 22.0399L15.9957 21.7973C16.2052 21.7646 16.3988 21.6662 16.5487 21.5163L19.5399 18.5252M17.9541 16.9394L19.5399 18.5252" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 2V5.4C16 5.73137 16.2686 6 16.6 6H20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>',
+  "calendar-plus": '<path d="M13 21H5C3.89543 21 3 20.1046 3 19V10H21V13M15 4V2M15 4V6M15 4H10.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 10V6C3 4.89543 3.89543 4 5 4H7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 2V6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 10V6C21 4.89543 20.1046 4 19 4H18.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.9922 19H18.9922M22 19H18.9922M18.9922 19V16M18.9922 19V22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>',
+  "calendar-check": '<path d="M13 21H5C3.89543 21 3 20.1046 3 19V10H21V15M15 4V2M15 4V6M15 4H10.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 10V6C3 4.89543 3.89543 4 5 4H7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 2V6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 10V6C21 4.89543 20.1046 4 19 4H18.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 20L18 22L22 18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>',
+  "ruler-plus": '<path d="M15 5H18M21 5H18M18 5V2M18 5V8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 7V2.6C11 2.26863 10.7314 2 10.4 2H3.6C3.26863 2 3 2.26863 3 2.6V21.4C3 21.7314 3.26863 22 3.6 22H10.4C10.7314 22 11 21.7314 11 21.4V17M11 7H8M11 7V12M11 12H8M11 12V17M11 17H8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>',
+  "timer": '<path d="M9 2L15 2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 10L12 14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 22C16.4183 22 20 18.4183 20 14C20 9.58172 16.4183 6 12 6C7.58172 6 4 9.58172 4 14C4 18.4183 7.58172 22 12 22Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>',
   "chat-lines": '<path d="M8 10L12 10L16 10" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 14L10 14L12 14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 13.8214 2.48697 15.5291 3.33782 17L2.5 21.5L7 20.6622C8.47087 21.513 10.1786 22 12 22Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>',
   "user-plus": '<path d="M17 10H20M23 10H20M20 10V7M20 10V13" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M1 20V19C1 15.134 4.13401 12 8 12V12C11.866 12 15 15.134 15 19V20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 12C10.2091 12 12 10.2091 12 8C12 5.79086 10.2091 4 8 4C5.79086 4 4 5.79086 4 8C4 10.2091 5.79086 12 8 12Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>',
   "group": '<path d="M1 20V19C1 15.134 4.13401 12 8 12V12C11.866 12 15 15.134 15 19V20" stroke="currentColor" stroke-linecap="round"/><path d="M13 14V14C13 11.2386 15.2386 9 18 9V9C20.7614 9 23 11.2386 23 14V14.5" stroke="currentColor" stroke-linecap="round"/><path d="M8 12C10.2091 12 12 10.2091 12 8C12 5.79086 10.2091 4 8 4C5.79086 4 4 5.79086 4 8C4 10.2091 5.79086 12 8 12Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 9C19.6569 9 21 7.65685 21 6C21 4.34315 19.6569 3 18 3C16.3431 3 15 4.34315 15 6C15 7.65685 16.3431 9 18 9Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>',
   "share-android": '<path d="M18 22C19.6569 22 21 20.6569 21 19C21 17.3431 19.6569 16 18 16C16.3431 16 15 17.3431 15 19C15 20.6569 16.3431 22 18 22Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 8C19.6569 8 21 6.65685 21 5C21 3.34315 19.6569 2 18 2C16.3431 2 15 3.34315 15 5C15 6.65685 16.3431 8 18 8Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 15C7.65685 15 9 13.6569 9 12C9 10.3431 7.65685 9 6 9C4.34315 9 3 10.3431 3 12C3 13.6569 4.34315 15 6 15Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 6.5L8.5 10.5" stroke="currentColor" stroke-width="1.5"/><path d="M8.5 13.5L15.5 17.5" stroke="currentColor" stroke-width="1.5"/>',
   "list": '<path d="M8 6L20 6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 6.01L4.01 5.99889" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 12.01L4.01 11.9989" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 18.01L4.01 17.9989" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 12L20 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 18L20 18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>',
-  "puzzle": '<path d="M4 14V18.4C4 18.7314 4.26863 19 4.6 19H10" stroke="currentColor"   stroke-linecap="round" stroke-linejoin="round"/><path d="M19 14V18.4C19 18.7314 18.7314 19 18.4 19H14" stroke="currentColor"   stroke-linecap="round" stroke-linejoin="round"/><path d="M14 5H18.4C18.7314 5 19 5.26863 19 5.6V10" stroke="currentColor"   stroke-linecap="round" stroke-linejoin="round"/><path d="M4 10V5.6C4 5.26863 4.26863 5 4.6 5H10" stroke="currentColor"   stroke-linecap="round" stroke-linejoin="round"/><path d="M14 19V20C14 21.1046 13.1046 22 12 22C10.8954 22 10 21.1046 10 20V19" stroke="currentColor"   stroke-linecap="round" stroke-linejoin="round"/><path d="M4 10H5C6.10457 10 7 10.8954 7 12C7 13.1046 6.10457 14 5 14H4" stroke="currentColor"   stroke-linecap="round" stroke-linejoin="round"/><path d="M19 10H20C21.1046 10 22 10.8954 22 12C22 13.1046 21.1046 14 20 14H19" stroke="currentColor"   stroke-linecap="round" stroke-linejoin="round"/><path d="M14 5V4C14 2.89543 13.1046 2 12 2C10.8954 2 10 2.89543 10 4V5" stroke="currentColor"   stroke-linecap="round" stroke-linejoin="round"/>',
+  "ruler-combine": '<path d="M2 21.4V2.6C2 2.26863 2.26863 2 2.6 2H21.4C21.7314 2 22 2.26863 22 2.6V9.4C22 9.73137 21.7314 10 21.4 10H10.6C10.2686 10 10 10.2686 10 10.6V21.4C10 21.7314 9.73137 22 9.4 22H2.6C2.26863 22 2 21.7314 2 21.4Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 10V7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 10V7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 16H7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 10H7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>',
   "folder": '<path d="M2 11V4.6C2 4.26863 2.26863 4 2.6 4H8.77805C8.92127 4 9.05977 4.05124 9.16852 4.14445L12.3315 6.85555C12.4402 6.94876 12.5787 7 12.722 7H21.4C21.7314 7 22 7.26863 22 7.6V11M2 11V19.4C2 19.7314 2.26863 20 2.6 20H21.4C21.7314 20 22 19.7314 22 19.4V11M2 11H22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>',
   "bookmark": '<path d="M5 21V5C5 3.89543 5.89543 3 7 3H17C18.1046 3 19 3.89543 19 5V21L13.0815 17.1953C12.4227 16.7717 11.5773 16.7717 10.9185 17.1953L5 21Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>',
   "presentation": '<path d="M22 4.6V17.4C22 17.7314 21.7314 18 21.4 18H2.6C2.26863 18 2 17.7314 2 17.4V4.6C2 4.26863 2.26863 4 2.6 4H21.4C21.7314 4 22 4.26863 22 4.6Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 21.5L12 18L15.5 21.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2V4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 12V14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 10V14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 8V14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>',
   "user": '<path d="M5 20V19C5 15.134 8.13401 12 12 12V12C15.866 12 19 15.134 19 19V20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12C14.2091 12 16 10.2091 16 8C16 5.79086 14.2091 4 12 4C9.79086 4 8 5.79086 8 8C8 10.2091 9.79086 12 12 12Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>',
   "user-circle": '<path d="M7 18V17C7 14.2386 9.23858 12 12 12V12C14.7614 12 17 14.2386 17 17V18" stroke="currentColor" stroke-linecap="round"/><path d="M12 12C13.6569 12 15 10.6569 15 9C15 7.34315 13.6569 6 12 6C10.3431 6 9 7.34315 9 9C9 10.6569 10.3431 12 12 12Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/>',
   "building": '<path d="M10 9.01L10.01 8.99889" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 9.01L14.01 8.99889" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 13.01L10.01 12.9989" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 13.01L14.01 12.9989" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 17.01L10.01 16.9989" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 17.01L14.01 16.9989" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 20.4V5.6C6 5.26863 6.26863 5 6.6 5H12V3.6C12 3.26863 12.2686 3 12.6 3H17.4C17.7314 3 18 3.26863 18 3.6V20.4C18 20.7314 17.7314 21 17.4 21H6.6C6.26863 21 6 20.7314 6 20.4Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>',
+  "light-bulb-on": '<path d="M21 2L20 3" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 2L4 3" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 16L20 15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 16L4 15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 18H15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 21H14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.9998 3C7.9997 3 5.95186 4.95029 5.99985 8C6.02324 9.48689 6.4997 10.5 7.49985 11.5C8.5 12.5 9 13 8.99985 15H14.9998C15 13.0001 15.5 12.5 16.4997 11.5001L16.4998 11.5C17.4997 10.5 17.9765 9.48689 17.9998 8C18.0478 4.95029 16 3 11.9998 3Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>',
   "light-bulb": '<path d="M9 18H15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 21H14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.00082 15C9.00098 13 8.50098 12.5 7.50082 11.5C6.50067 10.5 6.02422 9.48689 6.00082 8C5.95284 4.95029 8.00067 3 12.0008 3C16.001 3 18.0488 4.95029 18.0008 8C17.9774 9.48689 17.5007 10.5 16.5008 11.5C15.501 12.5 15.001 13 15.0008 15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>',
   "mail-in": '<path d="M5 9L9.5 12L14 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 19H3C1.89543 19 1 18.1046 1 17V7C1 5.89543 1.89543 5 3 5H16C17.1046 5 18 5.89543 18 7V9" stroke="currentColor" stroke-linecap="round"/><path d="M23 14H17M17 14L20 11M17 14L20 17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>',
-  "compass": '<path d="M10.5857 10.5857L16.9496 7.0502L13.4141 13.4142L7.05012 16.9497L10.5857 10.5857Z" stroke="currentColor"  stroke-linecap="round" stroke-linejoin="round"/><path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor"  stroke-linecap="round" stroke-linejoin="round"/>',
+  "eye": '<path d="M3 13C6.6 5 17.4 5 21 13" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 17C10.3431 17 9 15.6569 9 14C9 12.3431 10.3431 11 12 11C13.6569 11 15 12.3431 15 14C15 15.6569 13.6569 17 12 17Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>',
   "open-book": '<path d="M12 21V7C12 5.89543 12.8954 5 14 5H21.4C21.7314 5 22 5.26863 22 5.6V18.7143" stroke="currentColor"   stroke-linecap="round"/><path d="M12 21V7C12 5.89543 11.1046 5 10 5H2.6C2.26863 5 2 5.26863 2 5.6V18.7143" stroke="currentColor"   stroke-linecap="round"/><path d="M14 19L22 19" stroke="currentColor"   stroke-linecap="round"/><path d="M10 19L2 19" stroke="currentColor"   stroke-linecap="round"/><path d="M12 21C12 19.8954 12.8954 19 14 19" stroke="currentColor"   stroke-linecap="round" stroke-linejoin="round"/><path d="M12 21C12 19.8954 11.1046 19 10 19" stroke="currentColor"   stroke-linecap="round" stroke-linejoin="round"/>',
   "refresh-double": '<path d="M21.1679 8C19.6247 4.46819 16.1006 2 11.9999 2C6.81459 2 2.55104 5.94668 2.04932 11" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 8H21.4C21.7314 8 22 7.73137 22 7.4V3" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.88146 16C4.42458 19.5318 7.94874 22 12.0494 22C17.2347 22 21.4983 18.0533 22 13" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.04932 16H2.64932C2.31795 16 2.04932 16.2686 2.04932 16.6V21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>',
   "settings": '<path d="M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.6224 10.3954L18.5247 7.7448L20 6L18 4L16.2647 5.48295L13.5578 4.36974L12.9353 2H10.981L10.3491 4.40113L7.70441 5.51596L6 4L4 6L5.45337 7.78885L4.3725 10.4463L2 11V13L4.40111 13.6555L5.51575 16.2997L4 18L6 20L7.79116 18.5403L10.397 19.6123L11 22H13L13.6045 19.6132L16.2551 18.5155C16.6969 18.8313 18 20 18 20L20 18L18.5159 16.2494L19.6139 13.598L21.9999 12.9772L22 11L19.6224 10.3954Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>',
@@ -136,10 +140,10 @@ const ICONOIR = {
 };
 for (const [nom, contenu] of Object.entries(ICONOIR))
   OBS.addIcon("iconoir-" + nom, '<g transform="scale(4.1667)" fill="none" stroke-width="1.5">' + contenu + '</g>');
-const IC = { creer: "iconoir-page-plus", jour: "iconoir-calendar", rencontre: "iconoir-chat-lines", duo: "iconoir-user-plus", reunion: "iconoir-group",
-  commune: "iconoir-share-android", projet: "iconoir-puzzle", dossier: "iconoir-folder", ressource: "iconoir-bookmark",
+const IC = { creer: "iconoir-page-edit", jour: "iconoir-open-book", rencontre: "iconoir-chat-lines", duo: "iconoir-user-plus", reunion: "iconoir-group",
+  commune: "iconoir-share-android", projet: "iconoir-ruler-combine", projetCreer: "iconoir-ruler-plus", noteJour: "iconoir-calendar-check", noteJourCreer: "iconoir-calendar-plus", echeances: "iconoir-timer", dossier: "iconoir-folder", ressource: "iconoir-bookmark",
   evenement: "iconoir-presentation", personne: "iconoir-user", contact: "iconoir-user-circle", organisation: "iconoir-building",
-  idee: "iconoir-light-bulb", aClasser: "iconoir-mail-in", suivre: "iconoir-compass", lisezMoi: "iconoir-open-book",
+  idee: "iconoir-light-bulb", ideeCreer: "iconoir-light-bulb-on", aClasser: "iconoir-mail-in", suivre: "iconoir-eye", lisezMoi: "iconoir-open-book",
   synchroniser: "iconoir-refresh-double", reglages: "iconoir-settings", historique: "iconoir-clock-rotate-right",
   fermer: "iconoir-xmark", chercher: "iconoir-search", supprimer: "iconoir-trash", jalon: "iconoir-triangle-flag",
   verrou: "iconoir-lock", ok: "iconoir-check-circle", attention: "iconoir-warning-triangle", nuage: "iconoir-cloud",
@@ -2479,7 +2483,7 @@ S.formulaireDossier = async ({ projet = "", actuel = "", nom = "" } = {}) => {  
 };
 // Note du jour d'une autre date (clic droit → Nouvelle note dans le journal). Toute date, passée ou à venir.
 S.formulaireJour = async ({ bouton = "Ouvrir le journal" } = {}) => {   // bouton : classement (2026-11-29)
-  const v = await dialogue({ titre: "Note du jour", icone: IC.jour, bouton,
+  const v = await dialogue({ titre: "Note du jour", icone: IC.noteJourCreer, bouton,
     champs: [[{ cle: "date", type: "date", libelle: "Date", requis: true, valeur: aujourdhui() }]],
     verifier: x => window.moment(texte(x.date), "YYYY-MM-DD", true).isValid() ? null : { cle: "date", message: "Choisir une date." } });
   return v ? texte(v.date) : null;
@@ -3898,7 +3902,7 @@ const notesDuJour = jour => {
 // (« Décembre 2026 »), de la plus récente à la plus ancienne. Un mois de plus de huit notes en montre huit, puis
 // « Afficher les N autres notes ». Chaque ligne : le pictogramme du type, celui de la Passerelle (Récents), le nom, puis
 // le type et la date. La page se redessine quand une note du dossier est créée, supprimée ou renommée.
-const TYPES_JOURNAL = { "": ["Note du jour", IC.jour], "rencontre": ["Rencontre", IC.rencontre], "rencontre en duo": ["Duo", IC.duo],
+const TYPES_JOURNAL = { "": ["Note du jour", IC.noteJour], "rencontre": ["Rencontre", IC.rencontre], "rencontre en duo": ["Duo", IC.duo],
   "réunion interne": ["Réunion interne", IC.reunion], "évènement": ["Évènement", IC.evenement] };
 // Abréviations des mois : celles de la Banque de dépannage linguistique de l'Office québécois de la langue française.
 const MOIS_COURTS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juill.", "août", "sept.", "oct.", "nov.", "déc."];
@@ -4435,13 +4439,13 @@ if (MODULE && !S.interfaceInscrite) {
     const rencontres = modele(MODELE_RENCONTRE) ? [{ libelle: "Rencontre", icone: IC.rencontre, action: creerRencontre, commande: idCommande("portulan-rencontre") }]
       : [{ libelle: "Réunion interne", icone: IC.reunion, action: () => S.reunionRCS() }, { libelle: "Duo", icone: IC.duo, action: () => S.nouvelleRencontre() }];
     return [
-      [ app.commands?.commands?.["daily-notes"] ? { libelle: "Note du jour", icone: IC.jour, action: () => app.commands.executeCommandById("daily-notes"), commande: "daily-notes" } : null,
+      [ app.commands?.commands?.["daily-notes"] ? { libelle: "Note du jour", icone: IC.noteJourCreer, action: () => app.commands.executeCommandById("daily-notes"), commande: "daily-notes" } : null,
         ...rencontres,
         modele(MODELE_EVENEMENT) ? { libelle: "Évènement", icone: IC.evenement, action: () => creerEvenement(), commande: idCommande("portulan-evenement") } : null,
         ],
       // Second groupe (2026-11-26) : les notes classées, dans l'ordre des dossiers du coffre (1. Projets, 2. Dossiers,
       // 3. Ressources), puis Contact. Le premier groupe a les notes datées.
-      [ { libelle: "Projet", icone: IC.projet, action: () => S.nouveauProjet(), commande: idCommande("portulan-projet") },
+      [ { libelle: "Projet", icone: IC.projetCreer, action: () => S.nouveauProjet(), commande: idCommande("portulan-projet") },
         dDossier ? { libelle: "Dossier", icone: IC.dossier, action: () => creerDossier(dDossier), commande: idCommande("portulan-dossier") } : null,
         dRessource ? { libelle: "Ressource", icone: IC.ressource, action: () => creerRessource(dRessource), commande: idCommande("portulan-ressource") } : null,
         // Idée (2026-11-29) : retirée du menu Créer le 2026-12-03; elle se crée par le menu Idées du ruban et ⌃ ⌥ I.
@@ -4549,7 +4553,9 @@ if (MODULE && !S.interfaceInscrite) {
   const menuTableaux = () => {
     const m = new OBS.Menu(), d = trouver(DOSSIER_PORTULAN + "/Tableaux");
     const x = (d instanceof OBS.TFolder ? d.children : []).filter(f => f instanceof OBS.TFile && ["base", "md"].includes(f.extension))
-      .map(f => ({ titre: f.basename, icone: f.extension === "base" ? IC.tableau : IC.page, ouvrir: () => ouvrirNote(f.path) }));
+      .map(f => ({ titre: f.basename, icone: ({ "Projets": IC.projet, "Échéances": IC.echeances })[nfc(f.basename)] || (f.extension === "base" ? IC.tableau : IC.page), ouvrir: () => ouvrirNote(f.path) }));
+    // Icônes du menu Suivre (2026-12-03) : Projets, une règle (ruler-combine); Échéances, un chronomètre (timer); les autres
+    // tableaux, un tableau ou une page.
     // Suivre (2026-12-02; « Explorer » avant) : Idées et Journal ont leur icône dans le ruban et sortent de ce menu.
     x.splice(0, x.length, ...x.filter(e => !["Journal", "Idées"].includes(nfc(e.titre))));
     x.sort((a, b) => a.titre.localeCompare(b.titre, "fr"));
@@ -4568,8 +4574,8 @@ if (MODULE && !S.interfaceInscrite) {
     const m = new OBS.Menu(), raccourcis = await lireRaccourcis();
     if (typeof m.setUseNativeMenu === "function") m.setUseNativeMenu(false);
     titreMenu(m, "Idées");
-    m.addItem(i => i.setTitle(titreAvecTouche("Créer", toucheDe(raccourcis, idCommande("portulan-idee")))).setIcon(IC.creer).onClick(() => lancer(() => S.ajouterIdee())));
-    m.addItem(i => i.setTitle("Liste").setIcon(IC.liste).onClick(() => lancer(async () => { const f = await assurerPageIdees(); await ouvrirNote(f.path); })));
+    m.addItem(i => i.setTitle(titreAvecTouche("Créer", toucheDe(raccourcis, idCommande("portulan-idee")))).setIcon(IC.ideeCreer).onClick(() => lancer(() => S.ajouterIdee())));
+    m.addItem(i => i.setTitle("Liste").setIcon(IC.liste).onClick(() => lancer(async () => { const f = await assurerPageIdees(); await ouvrirEnHaut(f); })));
     return m;
   };
   const iconeIdees = MODULE.addRibbonIcon(IC.idee, "Idées", evt => menuIdees().then(m => m.showAtMouseEvent(evt)).catch(e => avis("" + e.message, 8000)));
@@ -4982,7 +4988,7 @@ if (MODULE && !S.interfaceInscrite) {
   // Calendrier réservé à la note du jour (2026-12-02); une rencontre : deux bulles de conversation.
   const ICONES_RECENTS = { "projet": IC.projet, "rencontre": IC.rencontre, "évènement": IC.evenement, "dossier": IC.dossier,
     "ressource de travail": IC.ressource, "référence": IC.ressource, "contact": IC.personne, "organisation": IC.organisation, "idée": IC.idee,
-    "à classer": IC.aClasser, "rencontre en duo": IC.duo, "réunion interne": IC.reunion, "note commune": IC.commune, "journal": IC.jour };
+    "à classer": IC.aClasser, "rencontre en duo": IC.duo, "réunion interne": IC.reunion, "note commune": IC.commune, "journal": IC.noteJour };
   const dateRecente = ms => {
     const jour = x => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
     const d = new Date(ms), ecart = Math.round((jour(new Date()) - jour(d)) / 864e5);
@@ -5119,6 +5125,31 @@ if (MODULE && !S.interfaceInscrite) {
   // dossiers, avec l'apparence du champ de la Passerelle, en 28 px. Un clic ouvre Omnisearch : son champ se pose sur
   // celui-ci et les résultats se déroulent dessous, plus larges que la barre (560 px au plus). Remis à chaque
   // changement de disposition (l'explorateur peut être fermé puis rouvert). Sans Omnisearch, aucun champ.
+  // Page ouverte en haut (2026-12-03) : la page Journal ou Idées s'ouvrait à la position de défilement gardée par Obsidian,
+  // souvent en bas. Ouverture en mode lecture, défilement à 0, puis de nouveau une fois le bloc dessiné.
+  const ouvrirEnHaut = async f => {
+    const l = app.workspace.getLeaf(false);
+    await l.openFile(f, { state: { mode: "preview" }, eState: { scroll: 0 } });
+    const haut = () => { try { l.view?.previewMode?.applyScroll?.(0); l.view?.setEphemeralState?.({ scroll: 0 }); } catch (e) { /* vue d'un autre type */ } };
+    haut(); setTimeout(haut, 80); setTimeout(haut, 400);
+  };
+  // Icône de la note du jour, dans l'explorateur : calendar-check si la note du jour existe, calendar-plus sinon. Chemin du
+  // jour : réglages du module Note quotidienne (dossier et format), comme journalDuJour.
+  const majNoteDuJour = () => {
+    let existe = false;
+    try {
+      const o = app.internalPlugins?.getPluginById?.("daily-notes")?.instance?.options || {};
+      existe = trouver(OBS.normalizePath((o.folder ? o.folder + "/" : "") + window.moment().format(o.format || "YYYY-MM-DD") + ".md")) instanceof OBS.TFile;
+    } catch (e) { /* module absent */ }
+    for (const b of document.querySelectorAll(".portulan-explorateur-jour")) {
+      if (b.dataset.existe === String(existe)) continue;
+      b.dataset.existe = String(existe);
+      b.empty(); OBS.setIcon(b, existe ? IC.noteJour : IC.noteJourCreer);
+      b.setAttribute("aria-label", existe ? "Note du jour" : "Créer la note du jour");
+    }
+  };
+  for (const ev of ["create", "delete", "rename"]) MODULE.registerEvent(app.vault.on(ev, () => setTimeout(majNoteDuJour, 50)));
+  MODULE.registerInterval?.(window.setInterval(majNoteDuJour, 60000));
   const champsExplorateur = () => {
     if (!app.commands?.commands?.["omnisearch:show-modal"]) return;
     for (const l of app.workspace.getLeavesOfType("file-explorer")) {
@@ -5136,11 +5167,18 @@ if (MODULE && !S.interfaceInscrite) {
       };
       // Journal (2026-12-03) : l'icône du calendrier, à droite du champ, remplace celle du ruban. Elle ouvre la page Journal;
       // sans cette page (configuration minimale), pas d'icône.
+      // Note du jour (2026-12-03), à gauche de Journal : la commande d'Obsidian (daily-notes) l'ouvre ou la crée. Icône
+      // calendar-plus tant que la note du jour n'existe pas, calendar-check ensuite (mise à jour par majNoteDuJour).
+      if (app.commands?.commands?.["daily-notes"]) {
+        const nj = boite.createEl("button", { cls: "portulan-explorateur-journal portulan-explorateur-jour clickable-icon", attr: { type: "button" } });
+        nj.onclick = () => app.commands.executeCommandById("daily-notes");
+        majNoteDuJour();
+      }
       const cheminJournal = DOSSIER_PORTULAN + "/Tableaux/Journal.md";
       if (trouver(cheminJournal) instanceof OBS.TFile) {
         const j = boite.createEl("button", { cls: "portulan-explorateur-journal clickable-icon", attr: { "aria-label": "Journal", type: "button" } });
         OBS.setIcon(j, IC.jour);
-        j.onclick = () => { const f = trouver(cheminJournal); if (f instanceof OBS.TFile) app.workspace.getLeaf(false).openFile(f); else avis("page Journal introuvable.", 6000); };
+        j.onclick = () => { const f = trouver(cheminJournal); if (f instanceof OBS.TFile) ouvrirEnHaut(f); else avis("page Journal introuvable.", 6000); };
       }
     }
   };
