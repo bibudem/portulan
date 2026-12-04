@@ -53,6 +53,6 @@ Le module Récupération de fichier conserve les versions antérieures de chaque
 - le résultat obtenu;
 - le texte exact du message d'erreur.
 ## Déclaration de l'utilisation de l'IAg
-L'équipe Recherche et communication savante a conçu et testé Portulan. Elle déclare avoir utilisé Claude Opus 5.5, d'Anthropic ([claude.ai](https://claude.ai/)), comme assistant pour rédiger le code des scripts, réviser la documentation et concevoir le logo.
+L'équipe Recherche et communication savante a conçu et testé Portulan. Elle déclare avoir utilisé Claude Opus 5.5, d'Anthropic ([claude.ai](https://claude.ai/)), comme assistant pour rédiger le code et la documentation, et produire les schémas.
 ## Licence
 Sauf mention contraire, le contenu de cette documentation est mis à disposition selon les termes de la [Licence Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.fr).
