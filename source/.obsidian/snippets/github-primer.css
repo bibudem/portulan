@@ -400,25 +400,19 @@ body:is(.theme-dark, .theme-light) {
   --h4-color: var(--gh-fgColor-default);
   --h5-color: var(--gh-fgColor-default);
   --h6-color: var(--gh-fgColor-muted);
-  /* Titres à l'échelle de Primer (2026-11-27), la même que celle des fenêtres de Portulan, pour un
-     texte de 16 px : titre de la note et H1 Title medium (20 px), H2 Title small (16 px, avec son filet), H3 et H4
-     Body medium semi-gras (14 px), H5 et H6 Body small (12 px). Les tailles des README de GitHub (32, 24, 20 px) ont
-     été jugées trop grosses. Le texte suit le réglage « Taille de police » d'Obsidian. */
-  /* Titres (2026-11-27, choix C) : styles de Primer seulement
-     (@primer/primitives 11.10.0), jamais sous la taille du texte (16 px).
-     Titre de la note et H1 : Title medium (20 px, semi-gras, « Default page
-     title »); H2 : Subtitle (20 px, normal, « Page sections/sub headings »);
-     H3 à H6 : Title small (16 px, semi-gras). Filets sous H1 et H2, H6 en gris
-     comme github-markdown-css. Remplace l'échelle de github-markdown-css
-     (essai B, jugée trop grosse; 24 et 13,6 px absents de Primer). */
-  --h1-size: 1.25em;
-  --h2-size: 1.25em;
-  --h3-size: 1em;
+  /* Titres (2026-12-05) : ceux de Primer pour le Markdown (@primer/css, src/markdown/headings.scss, les mêmes que
+     github-markdown-css), en em du texte (16 px) : H1 2em (32 px), H2 1,5em (24 px), H3 1,25em (20 px), H4 1em,
+     H5 0,875em, H6 0,85em en gris; tous semi-gras, interlignage 1,25; filet sous H1 et H2. Comme GitHub Docs (« the
+     headers must start with an H2 level header »), les sections des notes sont en H2 : le titre de la note tient lieu de
+     H1, avec son style. Échelles précédentes : Title medium et Subtitle (2026-11-27), Display pour le titre (2026-12-05). */
+  --h1-size: 2em;
+  --h2-size: 1.5em;
+  --h3-size: 1.25em;
   --h4-size: 1em;
-  --h5-size: 1em;
-  --h6-size: 1em;
+  --h5-size: 0.875em;
+  --h6-size: 0.85em;
   --h1-weight: 600;
-  --h2-weight: 400;
+  --h2-weight: 600;
   --h3-weight: 600;
   --h4-weight: 600;
   --h5-weight: 600;
@@ -430,7 +424,8 @@ body:is(.theme-dark, .theme-light) {
   --h5-line-height: 1.25;
   --h6-line-height: 1.25;
   --inline-title-color: var(--gh-fgColor-default);
-  --inline-title-size: 1.25em;
+  /* Titre de la note (2026-12-05) : le H1 de Primer, 32 px, semi-gras, avec son filet (règle .inline-title plus bas). */
+  --inline-title-size: 2em;
   --inline-title-weight: 600;
   --inline-title-line-height: 1.25;
   --inline-title-margin-bottom: 1rem;
@@ -801,9 +796,10 @@ body:is(.theme-dark, .theme-light) .tree-item-flair:not(:empty) {
 }
 
 /* --- Titres : filet sous H1 et H2 (lecture et aperçu en direct) -------- */
-/* Le titre de la note n'a plus de filet (2026-11-29) : l'encadré des propriétés le suit. */
+/* Le titre de la note a le filet du H1 de Primer (2026-12-05; sans filet du 2026-11-29 au 2026-12-04). */
 body:is(.theme-dark, .theme-light) .markdown-rendered h1,
-body:is(.theme-dark, .theme-light) .markdown-rendered h2 {
+body:is(.theme-dark, .theme-light) .markdown-rendered h2,
+body:is(.theme-dark, .theme-light) .inline-title {
   padding-bottom: 0.3em;
   border-bottom: 1px solid var(--gh-borderColor-muted);
 }
@@ -816,11 +812,11 @@ body:is(.theme-dark, .theme-light) .markdown-rendered h6 {
   margin-bottom: 1rem;
 }
 body:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-1 {
-  padding-bottom: calc(var(--font-text-size) * 1.25 * 0.3);
+  padding-bottom: 0.3em;
   border-bottom: 1px solid var(--gh-borderColor-muted);
 }
 body:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-2 {
-  padding-bottom: calc(var(--font-text-size) * 1.25 * 0.3);
+  padding-bottom: 0.3em;
   border-bottom: 1px solid var(--gh-borderColor-muted);
 }
 
@@ -1572,7 +1568,7 @@ body:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-line.HyperM
   text-overflow: clip;
 }
 
-/* Bouton « × » du courriel et du lien Teams d'une fiche de contact, et de documents, code et taches d'un
+/* Bouton « × » du courriel et du lien Teams d'une fiche de contact, et de dossiers_en_ligne, code et taches d'un
    projet (2026-12-01), ajouté par le modèle de démarrage
    « modifier une propriété ». Comme le × d'une pastille (Primer, Token) : discret, au bout de la ligne, plus
    visible au survol. La règle suivante masque .clickable-icon dans la valeur seulement : le bouton est hors de
@@ -1612,6 +1608,8 @@ body:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-line.HyperM
 .metadata-property[data-property-key="dossier"] .metadata-property-key,
 .metadata-property[data-property-key="objectif"] .metadata-property-key,
 .metadata-property[data-property-key="etat"] .metadata-property-key,
+.metadata-property[data-property-key="attentes"] .metadata-property-key,
+.metadata-property[data-property-key="attentes_recues"] .metadata-property-key,
 .metadata-property[data-property-key="priorite"] .metadata-property-key,
 .metadata-property[data-property-key="echeance"] .metadata-property-key,
 .metadata-property[data-property-key="commentaire"] .metadata-property-key,
@@ -1621,7 +1619,7 @@ body:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-line.HyperM
 .metadata-property[data-property-key="teams"] .metadata-property-key,
 .metadata-property[data-property-key="volet"] .metadata-property-key,
 .metadata-property[data-property-key="secteur"] .metadata-property-key,
-.metadata-property[data-property-key="documents"] .metadata-property-key,
+.metadata-property[data-property-key="dossiers_en_ligne"] .metadata-property-key,
 .metadata-property[data-property-key="code"] .metadata-property-key,
 .metadata-property[data-property-key="taches"] .metadata-property-key,
 .metadata-property[data-property-key="lien"] .metadata-property-key,
@@ -1659,6 +1657,8 @@ body:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-line.HyperM
 .metadata-property[data-property-key="dossier"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
 .metadata-property[data-property-key="objectif"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
 .metadata-property[data-property-key="etat"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="attentes"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="attentes_recues"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
 .metadata-property[data-property-key="priorite"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
 .metadata-property[data-property-key="echeance"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
 .metadata-property[data-property-key="commentaire"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
@@ -1668,7 +1668,7 @@ body:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-line.HyperM
 .metadata-property[data-property-key="teams"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
 .metadata-property[data-property-key="volet"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
 .metadata-property[data-property-key="secteur"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
-.metadata-property[data-property-key="documents"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="dossiers_en_ligne"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
 .metadata-property[data-property-key="code"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
 .metadata-property[data-property-key="taches"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
 .metadata-property[data-property-key="lien"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
@@ -1708,6 +1708,8 @@ body:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-line.HyperM
 .metadata-property[data-property-key="dossier"] .metadata-property-key:not(:focus-within)::after,
 .metadata-property[data-property-key="objectif"] .metadata-property-key:not(:focus-within)::after,
 .metadata-property[data-property-key="etat"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="attentes"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="attentes_recues"] .metadata-property-key:not(:focus-within)::after,
 .metadata-property[data-property-key="priorite"] .metadata-property-key:not(:focus-within)::after,
 .metadata-property[data-property-key="echeance"] .metadata-property-key:not(:focus-within)::after,
 .metadata-property[data-property-key="commentaire"] .metadata-property-key:not(:focus-within)::after,
@@ -1717,7 +1719,7 @@ body:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-line.HyperM
 .metadata-property[data-property-key="teams"] .metadata-property-key:not(:focus-within)::after,
 .metadata-property[data-property-key="volet"] .metadata-property-key:not(:focus-within)::after,
 .metadata-property[data-property-key="secteur"] .metadata-property-key:not(:focus-within)::after,
-.metadata-property[data-property-key="documents"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="dossiers_en_ligne"] .metadata-property-key:not(:focus-within)::after,
 .metadata-property[data-property-key="code"] .metadata-property-key:not(:focus-within)::after,
 .metadata-property[data-property-key="taches"] .metadata-property-key:not(:focus-within)::after,
 .metadata-property[data-property-key="lien"] .metadata-property-key:not(:focus-within)::after,
@@ -1767,6 +1769,8 @@ body:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-line.HyperM
 .metadata-property[data-property-key="dossier"] .metadata-property-key::after { content: "Dossier"; }
 .metadata-property[data-property-key="objectif"] .metadata-property-key::after { content: "Objectif"; }
 .metadata-property[data-property-key="etat"] .metadata-property-key::after { content: "État"; }
+.metadata-property[data-property-key="attentes"] .metadata-property-key::after { content: "Attendu"; }
+.metadata-property[data-property-key="attentes_recues"] .metadata-property-key::after { content: "Attendu"; }
 .metadata-property[data-property-key="priorite"] .metadata-property-key::after { content: "Priorité"; }
 .metadata-property[data-property-key="echeance"] .metadata-property-key::after { content: "Échéance"; }
 .metadata-property[data-property-key="commentaire"] .metadata-property-key::after { content: "Commentaire"; }
@@ -1776,7 +1780,7 @@ body:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-line.HyperM
 .metadata-property[data-property-key="teams"] .metadata-property-key::after { content: "Teams"; }
 .metadata-property[data-property-key="volet"] .metadata-property-key::after { content: "Volet"; }
 .metadata-property[data-property-key="secteur"] .metadata-property-key::after { content: "Secteur"; }
-.metadata-property[data-property-key="documents"] .metadata-property-key::after { content: "Documents"; }
+.metadata-property[data-property-key="dossiers_en_ligne"] .metadata-property-key::after { content: "Infonuagique"; }
 .metadata-property[data-property-key="code"] .metadata-property-key::after { content: "Code"; }
 .metadata-property[data-property-key="taches"] .metadata-property-key::after { content: "Tâches"; }
 .metadata-property[data-property-key="lien"] .metadata-property-key::after { content: "Liens"; }
@@ -2377,20 +2381,6 @@ body:is(.theme-dark, .theme-light) .portulan-avis-fermer {
   height: 16px;
 }
 
-/* Marque devant le titre de toutes les notes, sauf celles à bannière (2026-11-29) : le pictogramme en couleur du texte,
-   comme le ruban. Le script met la classe portulan-marque sur la vue et le pictogramme dans --portulan-pictogramme. */
-.portulan-marque .inline-title::before {
-  content: "";
-  display: inline-block;
-  width: 0.9em;
-  height: 0.9em;
-  margin-right: 0.35em;
-  vertical-align: -0.08em;
-  background-color: currentColor;
-  -webkit-mask: var(--portulan-pictogramme) center / contain no-repeat;
-  mask: var(--portulan-pictogramme) center / contain no-repeat;
-}
-
 /* Type en majuscule initiale (2026-11-28) : la valeur reste en minuscules, celle que lit le script;
    seul l'affichage prend la majuscule, comme dans le menu des propriétés. */
 .metadata-property[data-property-key="type"] .metadata-input-longtext::first-letter { text-transform: uppercase; }
@@ -2401,6 +2391,111 @@ body:is(.theme-dark, .theme-light) .portulan-avis-fermer {
 .portulan-masque .nav-files-container .tree-item.nav-folder:has(> .nav-folder-title[data-path="Portulan"]) {
   display: none;
 }
+
+/* Tableau de bord d'une note de projet (2026-12-04, maquette A2c) : colonnes séparées par un filet vertical, libellés en
+   gris au-dessus des valeurs, tout le texte en 14 px et en poids normal; liens en bleu, actions en texte souligné au
+   survol (bouton « invisible » de Primer). Une colonne cliquable prend le fond bgColor-muted au survol. Le panneau des
+   propriétés est masqué; « Propriétés » l'affiche (classe portulan-tdb-proprietes). Ajouté par le script à l'affichage.
+   Préfixe body et !important sur le panneau (essai du 2026-12-04) : le style des boutons d'Obsidian
+   (button:not(.clickable-icon)) l'emportait sur all: unset, et le panneau restait affiché. */
+body .portulan-tdb-actif:not(.portulan-tdb-proprietes) .metadata-container { display: none !important; }
+body .portulan-tdb {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin: 0 0 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--gh-borderColor-muted);
+  font-family: var(--font-interface);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--gh-fgColor-default);
+}
+body .portulan-tdb .portulan-tdb-colonnes { display: flex; flex-wrap: wrap; row-gap: 12px; margin-left: -8px; }
+body .portulan-tdb :is(button, div).portulan-tdb-colonne {
+  all: unset;
+  box-sizing: border-box;
+  position: relative;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+  height: auto;
+  padding: 4px 20px;
+  border-radius: 6px;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+body .portulan-tdb .portulan-tdb-colonne:first-child { padding-left: 8px; }
+body .portulan-tdb .portulan-tdb-colonne + .portulan-tdb-colonne::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 4px;
+  bottom: 4px;
+  width: 1px;
+  background: var(--gh-borderColor-muted);
+}
+body .portulan-tdb div.portulan-tdb-fixe { cursor: default; }
+body .portulan-tdb .portulan-tdb-colonne.portulan-tdb-large { flex: 1 1 0; }
+body .portulan-tdb .portulan-tdb-libelle { color: var(--gh-fgColor-muted); }
+body .portulan-tdb .portulan-tdb-valeur { display: flex; align-items: center; gap: 8px; max-width: 100%; height: 20px; white-space: nowrap; overflow: hidden; }
+body .portulan-tdb .portulan-tdb-large .portulan-tdb-valeur { display: block; text-overflow: ellipsis; }
+body .portulan-tdb .portulan-tdb-vide { color: var(--gh-fgColor-muted); }
+/* État : pictogramme d'Octicons de 16 px, couleur de StateLabel de Primer (2026-12-05; point de 8 px avant). */
+body .portulan-tdb .portulan-tdb-etat { flex: none; display: flex; width: 16px; height: 16px; color: var(--gh-fgColor-muted); }
+body .portulan-tdb .portulan-tdb-etat svg { width: 16px; height: 16px; }
+body .portulan-tdb .portulan-tdb-open { color: var(--gh-fgColor-success); }
+body .portulan-tdb .portulan-tdb-done { color: var(--gh-fgColor-done); }
+body .portulan-tdb .portulan-tdb-attention { color: var(--gh-fgColor-attention); }
+body .portulan-tdb .portulan-tdb-bas { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; }
+body .portulan-tdb :is(.portulan-tdb-liens, .portulan-tdb-actions) { display: flex; flex-wrap: wrap; gap: 16px; }
+body .portulan-tdb .portulan-tdb-actions { margin-left: auto; }
+body:is(.theme-dark, .theme-light) .portulan-tdb a.portulan-tdb-lien { color: var(--portulan-lien, var(--gh-fgColor-accent)); text-decoration: none; }
+body:is(.theme-dark, .theme-light) .portulan-tdb a.portulan-tdb-lien:hover { text-decoration: underline; }
+body .portulan-tdb button.portulan-tdb-action {
+  all: unset;
+  height: auto;
+  padding: 0;
+  font: inherit;
+  color: var(--gh-fgColor-default);
+  cursor: pointer;
+}
+body .portulan-tdb button.portulan-tdb-action:hover { text-decoration: underline; }
+body .portulan-tdb button.portulan-tdb-action:focus-visible { outline: 2px solid var(--gh-borderColor-emphasis); outline-offset: 2px; border-radius: 3px; }
+
+/* Encadré « Jalons » de la fenêtre Avancement (2026-12-04, maquette B) : filet de 1 px et coins de 6 px, comme les
+   propriétés; le prochain jalon en semi-gras, avec « Jalon atteint » en texte à droite et ses attentes dessous (cochée :
+   barrée, en gris); les jalons suivants sous un filet; une rangée pour en ajouter. */
+body .portulan-dialogue .portulan-jalons { display: flex; flex-direction: column; gap: 12px; padding: 16px; border: 1px solid var(--gh-borderColor-default); border-radius: 6px; }
+body .portulan-dialogue .portulan-jalons-titre { color: var(--gh-fgColor-muted); font-weight: 600; }
+body .portulan-dialogue .portulan-jalons-prochain { display: flex; flex-direction: column; gap: 10px; }
+body .portulan-dialogue .portulan-jalons-rangee { display: flex; align-items: baseline; gap: 16px; }
+body .portulan-dialogue .portulan-jalons-date { flex: none; width: 112px; color: var(--gh-fgColor-muted); }
+body .portulan-dialogue .portulan-jalons-nom { flex: 1; min-width: 0; }
+body .portulan-dialogue .portulan-jalons-fort { font-weight: 600; }
+body .portulan-dialogue button.portulan-jalons-action { all: unset; height: auto; padding: 0; font: inherit; color: var(--gh-fgColor-default); cursor: pointer; }
+body .portulan-dialogue button.portulan-jalons-action:hover { text-decoration: underline; }
+body .portulan-dialogue .portulan-jalons-attentes { display: flex; flex-direction: column; gap: 8px; padding-left: 128px; }
+body .portulan-dialogue .portulan-jalons-libelle, body .portulan-dialogue .portulan-jalons-vide { color: var(--gh-fgColor-muted); }
+body .portulan-dialogue .portulan-jalons-liste, body .portulan-dialogue .portulan-jalons-suivants { display: flex; flex-direction: column; gap: 8px; }
+body .portulan-dialogue .portulan-jalons-liste:empty, body .portulan-dialogue .portulan-jalons-suivants:empty { display: none; }
+body .portulan-dialogue .portulan-jalons-attente { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+body .portulan-dialogue .portulan-jalons-recue span { color: var(--gh-fgColor-muted); text-decoration: line-through; }
+body .portulan-dialogue .portulan-jalons-filet { height: 1px; background: var(--gh-borderColor-muted); }
+body .portulan-dialogue .portulan-jalons-ajout { display: flex; gap: 8px; }
+/* Date d'un nouveau jalon (2026-12-05) : dans la colonne des dates (112 px, puis 16 px jusqu'au texte; 88 px coupaient la date), comme les rangées
+   au-dessus; le champ « Ajouter » est ainsi aligné sur celui des attentes. Sans icône de calendrier, police du texte. */
+body .portulan-dialogue .portulan-jalons-ajout .portulan-jalons-champ-date { flex: none; width: 112px; margin-right: 8px; padding: 0 6px !important; font-family: inherit; }
+body .portulan-dialogue .portulan-jalons-ajout .portulan-jalons-champ-date::-webkit-calendar-picker-indicator { display: none; }
+body .portulan-dialogue .portulan-jalons-ajout input.portulan-jalons-erreur { border-color: var(--text-error); }
+body .portulan-dialogue .portulan-jalons-ajout input[type="text"] { flex: 1; min-width: 0; }
+body .portulan-dialogue button.portulan-jalons-plus { flex: none; width: 32px; height: 32px; padding: 0; display: flex; align-items: center; justify-content: center; }
 
 /* Barre d'actions sous les propriétés (2026-11-29) : boutons par défaut de Primer, taille moyenne
    (32 px, --control-medium-size de @primer/primitives), de la largeur de leur libellé, alignés à gauche, avec le
@@ -2610,3 +2705,23 @@ body:is(.theme-dark, .theme-light) .metadata-property-value .multi-select-pill.i
 .nav-files-container .tree-item.nav-folder:has(> .nav-folder-title:is([data-path="3. Ressources/Idées"], [data-path="3. Ressources/Idées"])) {
   display: none;
 }
+
+/* Titres en minuscules (2026-12-05) : titre de la note, titres de sections (H1 à H6, lecture et aperçu en direct), noms des
+   notes et des dossiers de l'explorateur, onglets, titre et chemin de l'en-tête. Affichage seulement : les fichiers et
+   leur texte ne changent pas. */
+.inline-title, .nav-files-container :is(.nav-file-title-content, .nav-folder-title-content),
+.workspace-tab-header-inner-title, .view-header-title, .view-header-breadcrumb,
+.markdown-rendered :is(h1, h2, h3, h4, h5, h6), .markdown-source-view.is-live-preview .cm-line[class*="HyperMD-header-"] { text-transform: lowercase; }
+
+/* Numéros des dossiers masqués (2026-12-05) : le script met le nom sans numéro dans data-portulan-nom; il remplace le texte,
+   sauf pendant un renommage. En ::after : ::before porte l'icône de dossier de l'explorateur. */
+:is(.nav-folder-title:not(.is-being-renamed) > .nav-folder-title-content, .view-header-breadcrumb)[data-portulan-nom]:not([contenteditable="true"]) { font-size: 0 !important; }
+:is(.nav-folder-title:not(.is-being-renamed) > .nav-folder-title-content, .view-header-breadcrumb)[data-portulan-nom]:not([contenteditable="true"])::after {
+  content: attr(data-portulan-nom);
+  font-size: var(--portulan-taille, var(--nav-item-size));
+}
+
+/* Bulle du tableau de bord (2026-12-05) : texte entier d'une valeur coupée, d'après Tooltip de Primer. */
+.portulan-bulle { position: fixed; z-index: var(--layer-tooltip, 1000); max-width: 360px; padding: 4px 8px; border-radius: 6px;
+  background: var(--gh-bgColor-emphasis); color: var(--gh-fgColor-onEmphasis); font-family: var(--font-interface); font-size: 12px;
+  line-height: 18px; white-space: pre-line; pointer-events: none; }

@@ -1,6 +1,8 @@
 {
   "types": {
     "adresse": "text",
+    "attentes": "multitext",
+    "attentes_recues": "multitext",
     "bibliothecaire_disciplinaire": "multitext",
     "client": "multitext",
     "code": "text",
@@ -9,8 +11,8 @@
     "courriel": "text",
     "date": "date",
     "demandeur": "multitext",
-    "documents": "multitext",
     "dossier": "multitext",
+    "dossiers_en_ligne": "multitext",
     "echeance": "date",
     "etat": "text",
     "lien": "multitext",

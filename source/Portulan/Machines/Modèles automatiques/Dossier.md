@@ -25,8 +25,8 @@ if (nom) {
   if (lienTaches) (window.__suiviRCS?.avis || ((m, d) => new Notice(m, d)))("Rappel : créez le domaine « " + nom + " » dans Things. Things ne permet pas de le créer automatiquement.");
 }
 // Propriétés vides retirées (2026-11-27).
-// documents en liste (2026-12-01), comme dans la note de projet.
-const entete = (P.sansVides || (x => x))(["type: dossier", "documents:" + (adresseDocuments ? "\n  - " + adresseDocuments : ""), "taches: " + lienTaches,
+// dossiers_en_ligne en liste (2026-12-01; « documents » jusqu'au 2026-12-04), comme dans la note de projet.
+const entete = (P.sansVides || (x => x))(["type: dossier", "dossiers_en_ligne:" + (adresseDocuments ? "\n  - " + adresseDocuments : ""), "taches: " + lienTaches,
   'creation: "' + tp.date.now('YYYY-MM-DD') + '"'].join("\n"));
 -%>
 ---

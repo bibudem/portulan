@@ -1,4 +1,19 @@
 Les changements de Portulan, de la version la plus récente à la plus ancienne. Cette note apparaît une fois après chaque mise à jour.
+## Prochaine version
+- notes de projet : un tableau de bord sous le titre : état, échéance, priorité, prochain jalon et attente, sur une ligne, puis les liens (Infonuagique, Things, Zotero, code) et les actions **Avancement**, **Documents** et **Propriétés**. Le panneau des propriétés est masqué; **Propriétés** l'affiche.
+- notes de projet : la section « Historique » devient « Avancement », la liste des jalons atteints (coche) et à venir, présentée comme la page Journal. Elle est convertie au démarrage.
+- notes de projet : **Avancement** (⌥ ⌘ A) ouvre une seule fenêtre : état, échéance, priorité et jalons. On y planifie les jalons, datés, on note sous le prochain ce qu'on attend des autres, et **Terminer** le coche, avec ses attentes. Le tableau de bord est verrouillé; au survol, le texte coupé s'affiche en entier.
+- notes de projet : **Documents** (⌥ ⌘ D) ajoute un document, avec sa description au besoin, à la liste de la section « Documents », créée au besoin. Un clic l'ouvre. À l'archivage et à la réactivation, les liens qui mènent au dossier OneDrive du projet suivent le dossier.
+- Things, sur Mac : l'échéance d'un projet devient la date limite du projet Things, et chaque jalon une tâche datée, marquée faite quand le jalon est atteint.
+- notes de projet : les boutons **Ajouter au suivi** et **Ajouter un jalon** sont retirés; leurs commandes restent dans la palette (« Ajouter un jalon » : ⌥ ⌘ H).
+- notes de projet : l'état a le pictogramme et la couleur de GitHub (Primer); les listes Avancement et Documents prennent les pictogrammes de GitHub; dans Avancement, un jalon atteint est violet et le prochain, vert.
+- titres : ceux de GitHub (Primer) : le titre de la note en 32 px, avec un filet, les sections (##) en 24 px, avec un filet, puis 20, 16, 14 et 13,6 px; tous semi-gras. Le titre est sans pictogramme et en minuscules, comme les titres de sections, comme les noms de l'explorateur, les onglets et l'en-tête. Les numéros des dossiers sont masqués (« projets » pour « 1. Projets »); leur ordre ne change pas.
+- toutes les notes d'un type de Portulan ont maintenant le tableau de bord des projets, sous le titre : leurs propriétés principales, leurs liens et leurs actions, puis **Propriétés**, qui affiche le panneau des propriétés. Le tableau de bord est verrouillé; on modifie dans le panneau.
+- page Journal : chaque ligne montre le nom complet de la note, avec sa date `AAAA-MM-JJ`, puis son type; les mois sont en minuscules.
+- noms des notes : une réunion interne s'appelle « AAAA-MM-JJ ‹nom de l'équipe› » (nouvelle propriété `nom_equipe` des Réglages communs), et un duo « AAAA-MM-JJ ‹Prénom› ». Le type n'est plus répété dans le nom : la page Journal l'affiche. Les notes existantes sont renommées au démarrage, et les liens suivent.
+- recherche : le **×** du champ efface le texte cherché; dans un champ vide, il ferme la recherche.
+- la propriété « documents » devient **Infonuagique** (`dossiers_en_ligne`). Elle est renommée au démarrage dans toutes les notes et dans le tableau Projets.
+
 ## 2026.12.2 (2026-12-03)
 - ruban : **Suivre** devient **Consulter**.
 - explorateur : à gauche du livre ouvert de Journal, une icône ouvre la note du jour, ou la crée si elle n'existe pas encore : un calendrier avec un + tant qu'elle n'existe pas, avec un crochet ensuite.

@@ -20,9 +20,11 @@ L'Accueil s'ouvre au démarrage et dans tout nouvel onglet : recherche dans le 
 - **Ruban de gauche** : icône **Créer**, puis le type de note.
 - **Clic droit sur un dossier** : **Nouvelle note**, avec le modèle du dossier.
 - **Bouton +**, à droite des onglets : une note rapide dans `À classer`.
-- **Boutons**, sous les propriétés : l'action utile au bon moment, comme **Ajouter un jalon** dans une note de projet.
+- **Boutons**, sous les propriétés : l'action utile au bon moment, comme **Archiver le projet** dans un projet terminé.
 
 Les types de notes offerts dépendent de la configuration choisie à l'installation.
+## Note de projet
+Sous le titre, un tableau de bord : état, échéance, priorité, prochain jalon et attente. **Avancement** les met à jour; les sections « Avancement » et « Documents » de la note listent les jalons et les documents.
 ## Tableaux
 L'icône **Consulter** du ruban ouvre chaque tableau :
 - [[Projets.base|Projets]] : les projets en cours du propriétaire du coffre.

@@ -141,13 +141,28 @@ const ICONOIR = {
 };
 for (const [nom, contenu] of Object.entries(ICONOIR))
   OBS.addIcon("iconoir-" + nom, '<g transform="scale(4.1667)" fill="none" stroke-width="1.5">' + contenu + '</g>');
+// Octicons 19.15.1 (Primer, GitHub, licence MIT; 2026-12-05) : les pictogrammes des notes, comme sur GitHub : états du
+// tableau de bord, d'après StateLabel de Primer (issue-draft, issue-opened, issue-closed, skip; clock pour En attente), et
+// lignes des listes Avancement et Documents (issue-closed, issue-opened, circle, file). Tracés de 16 px, pleins, ajoutés sous le nom
+// « octicon-… ». Pour un autre pictogramme : build/data.json du paquet npm @primer/octicons, heights › 16 › path.
+const OCTICONS = {
+  "issue-draft": '<path d="M14.307 11.655a.75.75 0 0 1 .165 1.048 8.05 8.05 0 0 1-1.769 1.77.75.75 0 0 1-.883-1.214 6.552 6.552 0 0 0 1.44-1.439.75.75 0 0 1 1.047-.165Zm-2.652-9.962a.75.75 0 0 1 1.048-.165 8.05 8.05 0 0 1 1.77 1.769.75.75 0 0 1-1.214.883 6.552 6.552 0 0 0-1.439-1.44.75.75 0 0 1-.165-1.047ZM6.749.097a8.074 8.074 0 0 1 2.502 0 .75.75 0 1 1-.233 1.482 6.558 6.558 0 0 0-2.036 0A.751.751 0 0 1 6.749.097ZM.955 6.125a.75.75 0 0 1 .624.857 6.558 6.558 0 0 0 0 2.036.75.75 0 1 1-1.482.233 8.074 8.074 0 0 1 0-2.502.75.75 0 0 1 .858-.624Zm14.09 0a.75.75 0 0 1 .858.624c.13.829.13 1.673 0 2.502a.75.75 0 1 1-1.482-.233 6.558 6.558 0 0 0 0-2.036.75.75 0 0 1 .624-.857Zm-8.92 8.92a.75.75 0 0 1 .857-.624 6.558 6.558 0 0 0 2.036 0 .75.75 0 1 1 .233 1.482c-.829.13-1.673.13-2.502 0a.75.75 0 0 1-.624-.858Zm-4.432-3.39a.75.75 0 0 1 1.048.165 6.552 6.552 0 0 0 1.439 1.44.751.751 0 0 1-.883 1.212 8.05 8.05 0 0 1-1.77-1.769.75.75 0 0 1 .166-1.048Zm2.652-9.962A.75.75 0 0 1 4.18 2.74a6.556 6.556 0 0 0-1.44 1.44.751.751 0 0 1-1.212-.883 8.05 8.05 0 0 1 1.769-1.77.75.75 0 0 1 1.048.166Z"></path>',
+  "issue-opened": '<path d="M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"></path><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Z"></path>',
+  "clock": '<path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Zm7-3.25v2.992l2.028.812a.75.75 0 0 1-.557 1.392l-2.5-1A.751.751 0 0 1 7 8.25v-3.5a.75.75 0 0 1 1.5 0Z"></path>',
+  "issue-closed": '<path d="M11.28 6.78a.75.75 0 0 0-1.06-1.06L7.25 8.69 5.78 7.22a.75.75 0 0 0-1.06 1.06l2 2a.75.75 0 0 0 1.06 0l3.5-3.5Z"></path><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0Zm-1.5 0a6.5 6.5 0 1 0-13 0 6.5 6.5 0 0 0 13 0Z"></path>',
+  "skip": '<path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Zm9.78-2.22-5.5 5.5a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734l5.5-5.5a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042Z"></path>',
+  "circle": '<path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Z"></path>',
+  "file": '<path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.062V4.25c0 .138.112.25.25.25h2.688l-.011-.013-2.914-2.914-.013-.011Z"></path>'
+};
+for (const [nom, contenu] of Object.entries(OCTICONS))
+  OBS.addIcon("octicon-" + nom, '<g transform="scale(6.25)" fill="currentColor" stroke="none">' + contenu + '</g>');
 const IC = { creer: "iconoir-page-edit", jour: "iconoir-open-book", rencontre: "iconoir-chat-lines", duo: "iconoir-user-plus", reunion: "iconoir-group",
   commune: "iconoir-share-android", projet: "iconoir-ruler-combine", projetCreer: "iconoir-ruler-plus", noteJour: "iconoir-calendar-check", noteJourCreer: "iconoir-calendar-plus", echeances: "iconoir-timer", dossier: "iconoir-folder", ressource: "iconoir-bookmark",
   evenement: "iconoir-presentation", personne: "iconoir-user", contact: "iconoir-user-circle", organisation: "iconoir-building",
   idee: "iconoir-light-bulb", ideeCreer: "iconoir-light-bulb-on", aClasser: "iconoir-mail-in", consulter: "iconoir-eye", lisezMoi: "iconoir-info-circle",
   synchroniser: "iconoir-refresh-double", reglages: "iconoir-settings", historique: "iconoir-clock-rotate-right",
   fermer: "iconoir-xmark", chercher: "iconoir-search", supprimer: "iconoir-trash", jalon: "iconoir-triangle-flag",
-  verrou: "iconoir-lock", ok: "iconoir-check-circle", attention: "iconoir-warning-triangle", nuage: "iconoir-cloud",
+  verrou: "iconoir-lock", ok: "iconoir-check-circle", aVenir: "octicon-circle", fait: "octicon-issue-closed", prochain: "octicon-issue-opened", fichier: "octicon-file", attention: "iconoir-warning-triangle", nuage: "iconoir-cloud",
   code: "iconoir-code", tableau: "iconoir-table-2-columns", page: "iconoir-page", accueil: "iconoir-home-simple",
   chevron: "iconoir-nav-arrow-right", liste: "iconoir-list" };   // pas « portulan-passerelle » : Obsidian donne le nom de l'icône en classe à son image, et .portulan-passerelle est la page
 // Notifications (2026-11-29) : le pictogramme de Portulan, avec sa voile et sa
@@ -211,12 +226,12 @@ S.minuteries = S.minuteries || {};
 // --- Outils ----------------------------------------------------------
 const texte = v => (v === null || v === undefined) ? "" : String(v).trim();
 const liste = v => Array.isArray(v) ? v : (texte(v) === "" ? [] : [v]);
-// Propriété documents en liste (2026-12-01) : plusieurs documents par projet ou dossier. À
+// Propriété dossiers_en_ligne en liste (2026-12-01; « documents » jusqu'au 2026-12-04) : plusieurs adresses par projet ou dossier. À
 // l'archivage et à la réactivation, seul l'élément qui mène au dossier OneDrive déplacé change. Une ancienne valeur
 // texte (une seule adresse) est lue comme une liste d'un élément, et écrite en liste si elle change.
 const remplacerDocument = (fm, ancienne, nouvelle) => {
-  const pareil = x => nfc(decoder(texte(x))) === nfc(decoder(ancienne)), l = liste(fm.documents);
-  if (l.some(pareil)) fm.documents = l.map(x => pareil(x) ? nouvelle : x);
+  const pareil = x => nfc(decoder(texte(x))) === nfc(decoder(ancienne)), l = liste(fm.dossiers_en_ligne);
+  if (l.some(pareil)) fm.dossiers_en_ligne = l.map(x => pareil(x) ? nouvelle : x);
 };
 const dateISO = v => { const m = texte(v).match(/^\d{4}-\d{2}-\d{2}/); return m ? m[0] : ""; };
 const nomSimple = v => {
@@ -274,6 +289,119 @@ const avecJalon = (t, texteJalon, jour = aujourdhui()) => {
   l.splice(i + 1, j - i - 1, ...ENTETE_HISTORIQUE, ...rangees, ...(j < l.length ? [""] : []));
   return l.join("\n") + "\n";
 };
+// Avancement (2026-12-04, option B; en bloc le 2026-12-05) : dans une note de projet, la section « Avancement » contient
+// un bloc ```portulan``` dont la première ligne est « avancement », puis une ligne par jalon, triée par date : « ✓ » s'il
+// est atteint, sa date (AAAA-MM-JJ) et son texte. Ex. « ✓ 2026-10-02 Demande reçue », « 2027-01-15 Dépôt du plan ».
+// Portulan le dessine en liste, comme la page Journal (blocAvancement). Le prochain jalon est le premier sans ✓.
+// Au démarrage, l'« Historique » (Date | Jalon) et le tableau « Jalon | Échéance | Terminé » (2026-12-04) d'une note de
+// projet y sont convertis; la liste de la section « Documents » devient de même un bloc « documents » (lireDocuments).
+// Une section rédigée autrement reste telle quelle. Une note partagée (partage ou collaborateurs internes) n'est pas
+// convertie : ses sections sont partagées.
+const N_ESP = " ";
+const RE_AVANCEMENT = /^## Avancement\s*$/, RE_DOCUMENTS = /^## Documents\s*$/;
+const bornesSection = (l, re) => {
+  const i = l.findIndex(x => re.test(x));
+  if (i < 0) return null;
+  const j = l.findIndex((x, k) => k > i && /^#{1,2} /.test(x));
+  return [i, j < 0 ? l.length : j];
+};
+const cellules = x => x.trim().replace(/^\|/, "").replace(/\|$/, "").split(/(?<!\\)\|/).map(c => c.trim());
+// Bloc ```portulan``` d'un genre (« avancement », « documents ») entre les lignes a et b : [ligne ```portulan, ligne ```].
+const blocDans = (l, a, b, genre) => {
+  for (let i = a; i < b; i++) {
+    if (!/^```portulan\s*$/.test(l[i]) || nfc((l[i + 1] || "").trim()) !== genre) continue;
+    const j = l.findIndex((x, k) => k > i + 1 && /^```\s*$/.test(x));
+    return [i, j < 0 || j >= b ? b - 1 : j];
+  }
+  return null;
+};
+// Lignes d'un bloc ou, à défaut, lignes anciennes (filtre ancien) de la section; null sans section.
+const lignesSection = (t, re, genre, ancien) => {
+  const l = t.split("\n"), b = bornesSection(l, re);
+  if (!b) return null;
+  const bl = blocDans(l, b[0] + 1, b[1], genre);
+  return { bloc: !!bl, lignes: bl ? l.slice(bl[0] + 2, bl[1]) : l.slice(b[0] + 1, b[1]).filter(ancien) };
+};
+// Écrit le bloc d'une section, à la place du bloc et des lignes anciennes; garde le reste du texte de la section. Sans
+// section, elle est créée avant la section avantDe, ou à la fin de la note.
+const avecBloc = (t, titre, genre, lignes, ancien, avantDe) => {
+  const l = t.replace(/\s+$/, "").split("\n"), b = bornesSection(l, new RegExp("^## " + titre + "\\s*$"));
+  const bloc = ["```portulan", genre, ...lignes, "```"];
+  if (!b) {
+    const h = avantDe ? l.findIndex(x => avantDe.test(x)) : -1;
+    if (h < 0) return l.join("\n") + "\n\n## " + titre + "\n" + bloc.join("\n") + "\n";
+    let k = h;
+    while (k > 0 && !l[k - 1].trim()) k--;
+    l.splice(k, h - k, "", "## " + titre, ...bloc, "");
+    return l.join("\n") + "\n";
+  }
+  const bl = blocDans(l, b[0] + 1, b[1], genre);
+  const garde = l.slice(b[0] + 1, b[1]).filter((x, k) => { const i = b[0] + 1 + k; return !(bl && i >= bl[0] && i <= bl[1]) && x.trim() && !ancien(x); });
+  l.splice(b[0] + 1, b[1] - b[0] - 1, ...garde, ...bloc, ...(b[1] < l.length ? [""] : []));
+  return l.join("\n") + "\n";
+};
+const ligneTableau = x => /^\s*\|/.test(x);
+const lireJalon = x => {
+  const m = x.trim().match(/^(✓\s*)?(\d{4}-\d{2}-\d{2}(?!\d))?\s*(.*)$/);
+  return { jalon: m[3].trim(), date: m[2] || "", fait: !!m[1] };
+};
+const lireAvancement = t => {
+  const s = lignesSection(t, RE_AVANCEMENT, "avancement", ligneTableau);
+  if (!s) return null;
+  if (s.bloc) return s.lignes.filter(x => x.trim()).map(lireJalon).filter(j => j.jalon);
+  return s.lignes.filter(x => !/^\s*\|\s*(Jalon\s*\||:?-{3,})/.test(x)).map(x => {
+    const [jalon = "", date = "", fait = ""] = cellules(x);
+    return { jalon: jalon.replace(/\\\|/g, "|"), date: dateISO(date), fait: !!fait };
+  }).filter(j => j.jalon);
+};
+const ligneJalon = j => (j.fait ? "✓ " : "") + (j.date ? j.date + " " : "") + majuscule(j.jalon.replace(/\s+/g, " ").trim());
+const trierJalons = l => l.map((x, i) => ({ x, i }))
+  .sort((a, b) => ((a.x.date || "9999") < (b.x.date || "9999") ? -1 : (a.x.date || "9999") > (b.x.date || "9999") ? 1 : a.i - b.i)).map(o => o.x);
+const prochainJalon = l => trierJalons(l || []).find(j => !j.fait) || null;
+const avecAvancement = (t, jalons) => avecBloc(t, "Avancement", "avancement", trierJalons(jalons).map(ligneJalon), ligneTableau, null);
+// Historique « Date | Jalon » d'une note de projet : la section devient « Avancement », à la même place; null sinon.
+const convertirHistorique = t => {
+  const l = t.split("\n"), b = bornesSection(l, /^## Historique\s*$/);
+  if (!b || lireAvancement(t)) return null;
+  const { rangees, autres } = historiqueEnTableau(l.slice(b[0] + 1, b[1]));
+  if (autres.length) return null;
+  const jalons = rangees.map(x => { const [date = "", jalon = ""] = cellules(x); return { jalon: jalon.replace(/\\\|/g, "|"), date: dateISO(date), fait: true }; })
+    .filter(x => x.jalon);
+  l.splice(b[0], b[1] - b[0], "## Avancement", "```portulan", "avancement", ...trierJalons(jalons).map(ligneJalon), "```", ...(b[1] < l.length ? [""] : []));
+  return l.join("\n");
+};
+// Tableau « Jalon | Échéance | Terminé » (2026-12-04) : devient le bloc; null s'il n'y en a pas.
+const convertirAvancement = t => {
+  const s = lignesSection(t, RE_AVANCEMENT, "avancement", ligneTableau);
+  return s && !s.bloc && s.lignes.length ? avecAvancement(t, lireAvancement(t)) : null;
+};
+// Documents : une ligne par document, « [Titre](adresse) — description » (description facultative, 2026-12-05).
+const RE_DOCUMENT = /^(?:[-*]\s+)?\[((?:\\.|[^\]\\])*)\]\(([^()\s]+)\)\s*(?:[—–-]\s*)?(.*)$/;
+const ligneListeDocument = x => /^\s*[-*]\s+\[/.test(x);
+const lireDocuments = t => {
+  const s = lignesSection(t, RE_DOCUMENTS, "documents", ligneListeDocument);
+  if (!s) return null;
+  return s.lignes.map(x => x.trim().match(RE_DOCUMENT)).filter(Boolean).map(m => ({ titre: m[1], adresse: m[2], description: m[3].trim() }));
+};
+const ligneDocument = d => "[" + d.titre + "](" + d.adresse + ")" + (d.description ? " — " + d.description : "");
+const avecDocuments = (t, docs) => avecBloc(t, "Documents", "documents", docs.map(ligneDocument), ligneListeDocument, /^## (Avancement|Historique)\s*$/);
+// Liste « - [Titre](adresse) » de la section Documents : devient le bloc, si chaque ligne de la section est un tel lien.
+const convertirDocuments = t => {
+  const l = t.split("\n"), b = bornesSection(l, RE_DOCUMENTS);
+  if (!b || blocDans(l, b[0] + 1, b[1], "documents")) return null;
+  const s = l.slice(b[0] + 1, b[1]).filter(x => x.trim());
+  if (!s.length || !s.every(x => ligneListeDocument(x) && RE_DOCUMENT.test(x.trim()))) return null;
+  return avecDocuments(t, lireDocuments(t));
+};
+// Jalon atteint d'une note de projet (archivage, réactivation, « Ajouter un jalon ») : une ligne ✓ dans Avancement,
+// créé au besoin, l'Historique converti si convertir; un Historique non converti garde l'ancien format (avecJalon).
+const jalonProjet = (t, texteJalon, jour = aujourdhui(), convertir = true) => {
+  if (convertir) t = convertirHistorique(t) ?? convertirAvancement(t) ?? t;
+  const a = lireAvancement(t);
+  if (!a && /^## Historique\s*$/m.test(t)) return avecJalon(t, texteJalon, jour);
+  return avecAvancement(t, [...(a || []), { jalon: texteJalon, date: jour, fait: true }]);
+};
+const notePartagee = f => { const fm = app.metadataCache.getFileCache(f)?.frontmatter || {}; return !!texte(fm.partage) || liste(fm.collaborateurs_rcs).length > 0; };
 
 // macOS peut écrire les accents sous forme décomposée (NFD) : « Système »
 // devient alors une autre suite d'octets. On compare toujours en NFC.
@@ -536,7 +664,7 @@ S.thingsActif = () => fmReglages().things_actif === true && !!nodeRequire && nod
 // --- Archivage à « Terminé » ou « Annulé » (2026-11-21) -------------------------------------------------------
 // Case archivage_actif de Réglages, sur ordinateur. Quand l'état d'une note de projet de « 1. Projets » devient Terminé ou
 // Annulé, une fenêtre propose l'archivage. Archiver : le dossier OneDrive du projet va dans « 4. Archives » (propriété
-// documents mise à jour), l'Historique reçoit une ligne, la note va dans « 4. Archives », et le projet Things est marqué
+// dossiers_en_ligne mise à jour), l'Historique reçoit une ligne, la note va dans « 4. Archives », et le projet Things est marqué
 // terminé ou annulé par AppleScript (macOS demande l'autorisation la première fois). Plus tard : rien ne bouge; la vue
 // « Terminés à archiver » de Projets.base garde le projet en vue.
 const ETATS_FIN = { "Terminé": "completed", "Annulé": "canceled" };
@@ -549,6 +677,26 @@ const decoder = s => { try { return decodeURIComponent(s); } catch (e) { return 
 const adresseDossier = (bloc, nom) => {
   const adresse = texte(fmReglages().adresse_onedrive).replace(/\/+$/, "");
   return adresse ? adresse + "/" + [bloc, nom].map(x => encodeURIComponent(nfc(x))).join("/") : "";
+};
+// Section « Documents » (2026-12-04) : liens ajoutés par « Ajouter un document ». À l'archivage et à la réactivation, une
+// adresse de la section qui commence par l'adresse du dossier OneDrive déplacé suit le dossier, comme la propriété
+// dossiers_en_ligne. Comparaison après décodage, en NFC; la suite de l'adresse est réencodée. Un lien de partage, qui ne
+// contient pas le chemin du dossier, ne change pas.
+const encoderChemin = s => s.split("/").map(x => encodeURIComponent(x).replace(/\(/g, "%28").replace(/\)/g, "%29")).join("/");
+const remplacerDansDocuments = (t, ancienne, nouvelle) => {
+  const l = t.split("\n"), i = l.findIndex(x => /^## Documents\s*$/.test(x));
+  if (i < 0) return t;
+  let j = l.findIndex((x, k) => k > i && /^#{1,2} /.test(x));
+  if (j < 0) j = l.length;
+  const de = nfc(decoder(ancienne)).replace(/\/+$/, ""), vers = nouvelle.replace(/\/+$/, "");
+  let change = false;
+  for (let k = i + 1; k < j; k++) l[k] = l[k].replace(/\]\(([^()\s]+)\)/g, (m, url) => {
+    const d = nfc(decoder(url));
+    if (d !== de && !d.startsWith(de + "/")) return m;
+    change = true;
+    return "](" + vers + encoderChemin(d.slice(de.length)) + ")";
+  });
+  return change ? l.join("\n") : t;
 };
 // États connus, pour repérer le passage à Terminé ou Annulé, et non chaque modification d'une note déjà terminée.
 const etatsConnus = new Map();
@@ -568,7 +716,7 @@ S.refs.push([app.metadataCache, app.metadataCache.on("changed", f => {
 // --- Réactivation d'un projet archivé (2026-11-29) ---------------------------------------------
 // L'inverse de l'archivage, par le bouton « Réactiver le projet » d'une note de projet de « 4. Archives » (archivage_actif,
 // sur ordinateur). La fenêtre demande le nouvel état (états actifs, En cours par défaut) et, si le projet a un répertoire
-// GitHub, offre de le désarchiver. Reviennent : le dossier OneDrive (et la propriété documents), le dossier de code de
+// GitHub, offre de le désarchiver. Reviennent : le dossier OneDrive (et la propriété dossiers_en_ligne), le dossier de code de
 // « _archives », la collection Zotero sous « 1. Projets », la note dans « 1. Projets ». L'Historique reçoit un jalon. Le
 // projet Things, terminé, est hors d'atteinte du script : une notification rappelle de le rouvrir. Un élément qui existe
 // déjà à destination n'est pas déplacé, et une notification le dit.
@@ -615,7 +763,7 @@ S.reactiverProjet = async f => {
       champs: [{ cle: "etat", type: "liste", libelle: "État", options: etats.map(x => [x, x]), valeur: etats.includes("En cours") ? "En cours" : etats[0] },
                ...(depot ? [{ cle: "github", type: "case", libelle: "Désarchiver GitHub", aide: depot, valeur: false }] : [])] });
     if (!v) return;
-    // 1. Dossier OneDrive, et adresse de la propriété documents si elle menait au dossier archivé.
+    // 1. Dossier OneDrive, et adresse de la propriété dossiers_en_ligne si elle menait au dossier archivé.
     if (racine) {
       const de = path.join(racine, DOSSIER_ARCHIVES, nom), vers = path.join(racine, DOSSIER_PROJETS, nom);
       if (fs.existsSync(de)) {
@@ -624,7 +772,10 @@ S.reactiverProjet = async f => {
           try {
             fs.renameSync(de, vers);
             const ancienne = adresseDossier(DOSSIER_ARCHIVES, nom), nouvelle = adresseDossier(DOSSIER_PROJETS, nom);
-            if (ancienne) await app.fileManager.processFrontMatter(f, fm => remplacerDocument(fm, ancienne, nouvelle));
+            if (ancienne) {
+              await app.fileManager.processFrontMatter(f, fm => remplacerDocument(fm, ancienne, nouvelle));
+              await app.vault.process(f, t => remplacerDansDocuments(t, ancienne, nouvelle));
+            }
           } catch (e) { avis("dossier OneDrive non déplacé. " + e.message, 10000); }
         }
       }
@@ -645,7 +796,7 @@ S.reactiverProjet = async f => {
     // 4. Collection Zotero.
     if (S.zoteroActif()) await reactiverCollectionZotero(f).catch(err => avis("collection Zotero non déplacée. " + err.message, 12000));
     // 5. Jalon et état, puis la note, avec la mise à jour des liens qui y mènent.
-    await app.vault.process(f, x => avecJalon(x, "projet réactivé"));
+    await app.vault.process(f, x => jalonProjet(x, "projet réactivé", aujourdhui(), !notePartagee(f)));
     await app.fileManager.processFrontMatter(f, fm => { fm.etat = v.etat; });
     await app.fileManager.renameFile(f, DOSSIER_PROJETS + "/" + f.name);
     avis("« " + nom + " » réactivé, à l'état " + v.etat + "." + (S.thingsActif() ? " Rouvrir son projet dans Things." : ""), 10000);
@@ -673,7 +824,7 @@ S.proposerArchivage = async (f, etat) => {
 S.archiverProjet = async (f, etat, options = {}) => {
   const nom = f.basename, cible = DOSSIER_ARCHIVES + "/" + f.name;
   if (trouver(cible)) { avis("« " + cible + " » existe déjà. Archivage annulé.", 10000); return; }
-  // 1. Dossier OneDrive, s'il existe, et adresse de la propriété documents si elle menait à ce dossier.
+  // 1. Dossier OneDrive, s'il existe, et adresse de la propriété dossiers_en_ligne si elle menait à ce dossier.
   const racine = S.dossierOneDrive();
   if (racine) {
     const path = nodeRequire("path"), fs = nodeRequire("fs");
@@ -684,7 +835,10 @@ S.archiverProjet = async (f, etat, options = {}) => {
         try {
           fs.renameSync(de, vers);
           const ancienne = adresseDossier(DOSSIER_PROJETS, nom), nouvelle = adresseDossier(DOSSIER_ARCHIVES, nom);
-          if (ancienne) await app.fileManager.processFrontMatter(f, fm => remplacerDocument(fm, ancienne, nouvelle));
+          if (ancienne) {
+            await app.fileManager.processFrontMatter(f, fm => remplacerDocument(fm, ancienne, nouvelle));
+            await app.vault.process(f, t => remplacerDansDocuments(t, ancienne, nouvelle));
+          }
         } catch (e) { avis("dossier OneDrive non déplacé. " + e.message, 10000); }
       }
     }
@@ -733,7 +887,7 @@ S.archiverProjet = async (f, etat, options = {}) => {
   // 1 quater. Collection Zotero du projet (2026-11-26) : déplacée sous « 4. Archives ».
   if (S.zoteroActif()) await S.archiverCollectionZotero(f).catch(e => avis("collection Zotero non déplacée. " + e.message, 12000));
   // 2. Une ligne à la fin de l'Historique (un jalon), créé au besoin.
-  await app.vault.process(f, t => avecJalon(t, "projet " + (etat === "Terminé" ? "terminé" : "annulé") + " et archivé"));
+  await app.vault.process(f, t => jalonProjet(t, "projet " + (etat === "Terminé" ? "terminé" : "annulé") + " et archivé", aujourdhui(), !notePartagee(f)));
   // 3. La note, avec mise à jour des liens qui y mènent.
   await app.fileManager.renameFile(f, cible);
   // 4. Le projet Things, par AppleScript, sans jeton d'autorisation. Seulement s'il est parmi les projets
@@ -1088,8 +1242,8 @@ const PROPRIETES_MASQUEES = ["mois", "partage", "partage_id", PROP_PROPRIETAIRE,
 // Ordre des propriétés, le même partout (2026-11-30) : le type, la date, les propriétés propres à la note,
 // puis les personnes et le classement (colonne de droite), creation et maj; les participants toujours en dernier, sur les deux
 // colonnes (2026-11-30).
-const ORDRE_PROJET = ["type", "date", "tags", "dossier", "objectif", "etat", "priorite", "echeance",
-  "commentaire", "*", "volet", "secteur", "documents", "code", "taches", "lien", "stats_rcs", PROP_SUIVI,
+const ORDRE_PROJET = ["type", "date", "tags", "dossier", "objectif", "etat", "attentes", "attentes_recues", "priorite", "echeance",
+  "commentaire", "*", "volet", "secteur", "dossiers_en_ligne", "code", "taches", "lien", "stats_rcs", PROP_SUIVI,
   "responsable", "collaborateurs_rcs", "bibliothecaire_disciplinaire", "demandeur", "creation", "maj", "participants", ...PROPRIETES_MASQUEES];
 const ORDRE_DUO = ["type", "date", "*", "gestionnaire", "creation", "maj", "participants", ...PROPRIETES_MASQUEES];
 const ordreVoulu = (cles, ordre) => {
@@ -1257,8 +1411,12 @@ const noteReunion = jour => app.vault.getMarkdownFiles().find(x => {
 });
 // Note de réunion : un titre par projet en cours sous « Tour de table »; sous « Compte rendu », une liste libre
 // pour la personne qui prend les notes (2026-11-08 : plus de titre par membre), rien pour les autres.
+// Nom d'une note de réunion interne (2026-12-05) : la date et le nom de l'équipe, « nom_equipe » des Réglages communs
+// (« équipe » sans réglage). Le type n'est pas répété : la page Journal et le tableau de bord le donnent. La date seule
+// serait le nom de la note du jour, dans le même dossier. Avant le 2026-12-05 : « AAAA-MM-JJ réunion interne ».
+const nomReunion = () => nettoyer(nfc(texte(listesCommunes().nom_equipe))) || "équipe";
 const creerNoteReunion = async (cfg, jour) => {
-  const ici = dossierDuJour(jour), nom = jour + " réunion interne.md";
+  const ici = dossierDuJour(jour), nom = jour + " " + nomReunion() + ".md";
   if ((trouver(ici)?.children || []).some(c => c instanceof OBS.TFile && pareilCasse(c.name, nom))) return null;   // homonyme : intouché
   const projets = projetsEnCours(cfg.responsable);
   return app.vault.create(await creerDossiers(ici) + "/" + nom, ["---", "type: " + TYPE_REUNION, "date: " + jour,
@@ -1518,7 +1676,7 @@ app.workspace.onLayoutReady(() => setTimeout(() => {
 // seulement quand si(valeurs) est vrai. Un tableau de deux champs les place côte à côte. Retourne les valeurs, ou
 // null si la fenêtre est annulée.
 // Icône du titre (2026-11-27) : la même que l'entrée du menu + qui ouvre la fenêtre.
-const dialogue = ({ titre, intro = "", champs, bouton, verifier, danger = false, icone = "" }) => new Promise(resolve => {
+const dialogue = ({ titre, intro = "", champs, bouton, verifier, danger = false, icone = "", focus = "" }) => new Promise(resolve => {
   class Dialogue extends OBS.Modal {
     onOpen() {
       this.modalEl.addClass("portulan-dialogue");
@@ -1559,6 +1717,12 @@ const dialogue = ({ titre, intro = "", champs, bouton, verifier, danger = false,
         if (ch.pile) { const col = parent.createDiv({ cls: "portulan-pile" }); return ch.pile.filter(Boolean).forEach(x => dessiner(col, x)); }
         // Section (2026-11-27, Primer : « closely related fields […] should be labeled and visually grouped together ») :
         // un titre, puis ses champs. Une section sans champ affiché est masquée.
+        // Côte à côte (2026-12-04, fenêtre Avancement) : des champs côte à côte, sur une grille dont gabarit donne les colonnes.
+        if (Array.isArray(ch.cote)) {
+          const g = parent.createDiv({ cls: "portulan-ligne" });
+          g.style.gridTemplateColumns = ch.gabarit || "repeat(" + ch.cote.length + ", minmax(0, 1fr))";
+          return ch.cote.filter(Boolean).forEach(x => dessiner(g, x));
+        }
         if (ch.section) {
           const l = ch.champs.filter(Boolean);
           if (!l.length) return;
@@ -1598,6 +1762,9 @@ const dialogue = ({ titre, intro = "", champs, bouton, verifier, danger = false,
         if (ch.type === "separateur") { parent.createDiv({ cls: "portulan-separateur" }); corps.addClass("portulan-sections"); return; }
         const bloc = blocs[ch.cle] = parent.createDiv({ cls: "portulan-champ" });
         if (ch.si) conditions.push([bloc, ch.si]);
+        // Champ dessiné par l'appelant (2026-12-04, encadré Jalons d'Avancement) : rendu(bloc, v, valider) remplit le bloc,
+        // tient ses valeurs dans v; valider soumet la fenêtre.
+        if (ch.type === "rendu") { bloc.addClass("portulan-rendu"); ch.rendu(bloc, v, valider); bloc.createDiv({ cls: "portulan-message" }); return; }
         if (ch.type === "case") {
           const l = bloc.createEl("label", { cls: "portulan-case" });
           const i = l.createEl("input", { type: "checkbox" });
@@ -1795,7 +1962,8 @@ const dialogue = ({ titre, intro = "", champs, bouton, verifier, danger = false,
       corps.addEventListener("input", maj);
       corps.addEventListener("change", maj);
       for (const i of saisies) i.addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing && !(e.shiftKey && i.tagName === "TEXTAREA")) { e.preventDefault(); valider(); } });
-      setTimeout(() => (saisies[0] || pied.querySelector(".mod-cta"))?.focus(), 0);
+      // focus (2026-12-04) : le champ à sélectionner à l'ouverture, par sa clé (clic sur une colonne du tableau de bord).
+      setTimeout(() => ((focus && blocs[focus]?.querySelector("input, select, textarea")) || saisies[0] || pied.querySelector(".mod-cta"))?.focus(), 0);
     }
     onClose() { this.contentEl.empty(); if (!this.fait) resolve(null); }
   }
@@ -1939,7 +2107,7 @@ S.reunionRCS = async ({ date = "" } = {}) => {
   if (!choix) return;
   const jour = choix.date;
   const note = noteReunion(jour) || await creerNoteReunion(cfg, jour);
-  if (!note) { avis("une de vos notes porte déjà le nom « " + jour + " réunion interne ». La renommer, puis recommencer.", 10000); return; }
+  if (!note) { avis("une de vos notes porte déjà le nom « " + jour + " " + nomReunion() + " ». La renommer, puis recommencer.", 10000); return; }
   await ouvrir(note);
   S.lireReunions().catch(e => console.error("Portulan, réunion RCS", e));
 };
@@ -1988,7 +2156,7 @@ S.formulaireProjet = async ({ note = null, fm = {}, nom = "", intro = "" } = {})
       valeur: fm.stats_rcs === true ? ["inclure"] : [] },
     dossier: dossiers.length ? { cle: "dossier", type: "liste", libelle: "Dossier", options: [ ["", "Aucun"], ...dossiers.map(d => [d, d])],
       valeur: dossiers.includes(un(fm.dossier)) ? un(fm.dossier) : "" } : null,
-    documents: !note && S.dossierOneDrive() ? { cle: "documents", type: "liste", libelle: "Répertoire", valeur: "",
+    dossiers_en_ligne: !note && S.dossierOneDrive() ? { cle: "dossiers_en_ligne", type: "liste", libelle: "Répertoire", valeur: "",
       options: [ ["", "Aucun"], ["onedrive", "OneDrive"], ["teams", "Teams"]] } : null
   };
   const v = await dialogue({
@@ -2043,7 +2211,7 @@ S.formulaireProjet = async ({ note = null, fm = {}, nom = "", intro = "" } = {})
       // « Intégrations » (2026-12-01; « Espaces » auparavant).
       note ? null : { section: "Intégrations", colonnes: 2,
         champs: [
-        gauche.documents,
+        gauche.dossiers_en_ligne,
         creerAussi.length ? { cle: "creer", type: "cases", libelle: "Correspondances", colonne: true, options: creerAussi, valeur: [] } : null] },
     ].filter(Boolean),
     verifier: x => {
@@ -2081,7 +2249,7 @@ S.formulaireProjet = async ({ note = null, fm = {}, nom = "", intro = "" } = {})
     volet: v.volet || "",
     secteur: v.secteur || "",
     stats_rcs: (v.stats || []).includes("inclure"),
-    documents: v.documents || "",
+    dossiers_en_ligne: v.dossiers_en_ligne || "",
     code: (v.creer || []).includes("code"),
     zotero: (v.creer || []).includes("zotero")
   };
@@ -2771,7 +2939,7 @@ const autreDe = (cfg, fm) => cfg.responsable === nfc(texte(fm.gestionnaire)) ? p
 const creerNoteDuo = async (cfg, g, participant, jour) => {
   const autre = cfg.responsable === g ? participant : g;
   const dossier = await creerDossiers(dossierDuJour(jour));   // avec les notes du jour (2026-11-11)
-  const nom = jour + " duo avec " + prenom(autre);   // « duo » : un seul terme (2026-11-06); prénom (2026-11-08)
+  const nom = jour + " " + prenom(autre);   // la date et le prénom (2026-12-05; « AAAA-MM-JJ duo avec ‹Prénom› » avant)
   const existante = trouver(dossier + "/" + nom + ".md");
   if (existante instanceof OBS.TFile) return existante;
   return await app.vault.create(dossier + "/" + nom + ".md", [
@@ -3944,7 +4112,7 @@ const blocJournal = (el, ctx) => {
       const type = nfc(texte(app.metadataCache.getFileCache(f)?.frontmatter?.type)).toLowerCase();
       const [libelle, icone] = TYPES_JOURNAL[m[4] ? (TYPES_JOURNAL[type] ? type : "rencontre") : ""];
       const jour = m[1] + "-" + m[2] + "-" + m[3];
-      return { f, jour, annee: m[1], mois: m[1] + "-" + m[2], nom: m[4] ? m[4] : majuscule(jourLong(jour)), libelle, icone, duJour: !m[4] };
+      return { f, jour, annee: m[1], mois: m[1] + "-" + m[2], nom: nfc(f.basename), libelle, icone, duJour: !m[4] };   // nom complet, date AAAA-MM-JJ comprise (2026-12-05)
     }).filter(Boolean).sort((a, b) => b.jour.localeCompare(a.jour) || (a.duJour ? -1 : b.duJour ? 1 : a.nom.localeCompare(b.nom, "fr")));
     if (!notes.length) { racine.createDiv({ cls: "portulan-journal-vide", text: "Aucune note dans le journal." }); return; }
     const annees = [...new Set(notes.map(n => n.annee))];
@@ -3968,7 +4136,7 @@ const blocJournal = (el, ctx) => {
         OBS.setIcon(ligne.createSpan({ cls: "portulan-journal-icone" }), n.icone);
         ligne.createSpan({ cls: "portulan-journal-nom", text: n.nom });
         const m = window.moment(n.jour, "YYYY-MM-DD");
-        ligne.createSpan({ cls: "portulan-journal-meta", text: n.duJour ? n.libelle : n.libelle + " · " + m.date() + "\u00a0" + MOIS_COURTS[m.month()] });
+        ligne.createSpan({ cls: "portulan-journal-meta", text: n.libelle });   // type seulement : la date est dans le nom (2026-12-05)
         ligneFichier(ligne, n.f);
       }
       if (l.length > visibles.length) {
@@ -4162,7 +4330,7 @@ const estNoteDeProjet = fichier => {
     // Une colonne et sections titrées (2026-11-27). Tous les champs sur toute la largeur (Primer : « fill the width of
     // its parent »); des largeurs variables ont été jugées peu jolies. Titre de section d'après Subhead de Primer
     // (« Use Subhead as the start of a section ») : une ligne fine dessous. Le titre de la fenêtre est plus grand.
-    + ".portulan-rangee{display:flex;flex-direction:column;gap:16px}"
+    + ".portulan-rangee{display:flex;flex-direction:column;gap:16px}.portulan-ligne{display:grid;gap:16px;align-items:start}"
     // Section sur deux colonnes (2026-12-01) : grille de deux colonnes égales. L'espace de 12 px entre les champs vient
     // de la règle commune des fenêtres, plus bas.
     + ".portulan-dialogue .portulan-pile.portulan-deux-colonnes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}"
@@ -4195,13 +4363,18 @@ const estNoteDeProjet = fichier => {
     + "background:none!important;box-shadow:none!important;color:var(--text-muted);font-size:14px;font-weight:400;cursor:pointer}"
     + ".portulan-journal-onglet.is-active{color:var(--text-normal);font-weight:600;box-shadow:inset 0 -2px 0 0 var(--gh-underlineNav-borderColor-active,var(--interactive-accent))!important}"
     + ".portulan-journal-compte{min-width:20px;padding:0 6px;border-radius:999px;background:var(--background-modifier-hover);font-size:12px;line-height:18px;text-align:center}"
-    + ".portulan-journal-mois{display:flex;align-items:center;gap:8px;margin:20px 0 4px;font-weight:600}"
+    + ".portulan-journal-mois{display:flex;align-items:center;gap:8px;margin:20px 0 4px;font-weight:600;text-transform:lowercase}"   // minuscules : 2026-12-05
     + ".portulan-journal-filet{flex:1;border-top:1px solid var(--background-modifier-border)}"
     + ".portulan-journal-ligne{display:flex;align-items:center;gap:10px;height:36px;padding:0 8px;border-radius:6px;cursor:pointer}"
     + ".portulan-journal-ligne:hover{background:var(--background-modifier-hover)}"
     + ".portulan-journal-icone,.portulan-journal-icone svg{width:16px;height:16px;display:flex;color:var(--text-muted)}"
     + ".portulan-journal-nom{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"
     + ".portulan-journal-meta{color:var(--text-muted);white-space:nowrap}"
+    // Blocs Avancement et Documents d'une note (2026-12-05) : les lignes de la page Journal, l'icône alignée sur le texte.
+    + ".portulan-bloc-liste{font-size:14px;font-family:var(--font-interface);margin:4px 0}.portulan-bloc-liste .portulan-journal-ligne{margin:0 -8px}"
+    + ".portulan-bloc-liste .portulan-bloc-inerte{cursor:default}.portulan-bloc-liste .portulan-journal-meta{max-width:50%;overflow:hidden;text-overflow:ellipsis}"
+    + ".portulan-bloc-liste .portulan-bloc-done,.portulan-bloc-liste .portulan-bloc-done svg{color:var(--gh-fgColor-done)}"
+    + ".portulan-bloc-liste .portulan-bloc-open,.portulan-bloc-liste .portulan-bloc-open svg{color:var(--gh-fgColor-success)}"
     + ".portulan-journal-plus{margin:4px 0 0 34px;padding:0;height:auto;border:0!important;background:none!important;box-shadow:none!important;"
     + "color:var(--portulan-lien,var(--text-accent));font-size:14px;cursor:pointer}.portulan-journal-vide{color:var(--text-muted)}"
     // Liste de noms en pastilles (2026-11-27), d'après TextInputWithTokens et Token de Primer.
@@ -4680,19 +4853,15 @@ if (MODULE && !S.interfaceInscrite) {
     if (NOTES_GEREES[p]) return NOTES_GEREES[p];
     return app.metadataCache.getFileCache(f)?.frontmatter?.type === TYPE_FICHE ? "fiche" : null;
   };
-  // Marque devant le titre des notes de Portulan (2026-11-29, option A) : notes créées par les modèles de Portulan
-  // (d'après leur type), notes de projet suivies et notes du jour. Depuis le 2026-11-29
-  // (« Toutes les notes ») : toutes les notes du coffre. Les notes gérées ont la bannière à la place.
-  // Le style (github-primer.css, « .portulan-marque ») lit le pictogramme dans --portulan-pictogramme.
-  document.body.style.setProperty("--portulan-pictogramme", 'url("data:image/svg+xml,' +
-    encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="black">' + ICONE_PORTULAN + '</svg>') + '")');
-  const marquable = f => f instanceof OBS.TFile && f.extension === "md";
+  // Titre sans pictogramme (2026-12-05; marque de Portulan devant le titre de toutes les notes du 2026-11-29 au 2026-12-04).
   // Actions d'une note (2026-11-29), dans l'ordre d'affichage :
   // - note d'idée (idees_actif) : Transformer en projet, tant que l'idée n'est pas passée au projet (Retenue avec un lien);
   // - projet de « 4. Archives » (archivage_actif) : Réactiver le projet seulement;
   // - projet terminé ou annulé : Archiver le projet seulement, s'il est encore dans « 1. Projets » et si archivage_actif
   //   (la même fenêtre que celle du changement d'état). Les autres actions ne servent plus à un projet clos;
-  // - autre projet : Ajouter au suivi (pas encore suivi, suivi_actif coché), Ajouter un jalon (toujours). Créer la
+  // - autre projet : Documents et Avancement (2026-12-04). Ajouter un jalon
+  //   n'est plus un bouton (2026-12-04) : Avancement inscrit les jalons. Un bouton sert à une action fréquente (2026-12-04) : Ajouter au suivi n'en est plus un, et reste une
+  //   commande de la palette. Créer la
   //   collection Zotero reste une commande de la palette (2026-11-29) : aucun projet n'en avait, le bouton aurait
   //   paru sur tous.
   // Un projet : type projet, ou note du dossier des projets (une note créée avant Portulan n'a pas toujours son type).
@@ -4716,10 +4885,155 @@ if (MODULE && !S.interfaceInscrite) {
     if (ETATS_FIN[etat]) return archivageActif() && estProjetActif(f)
       ? [{ titre: "Archiver le projet", action: () => S.proposerArchivage(f, etat) }] : [];
     return [
-      !estSuivie(cache) && fmReglages().suivi_actif === true ? { titre: "Ajouter au suivi", action: () => S.ajouterAuSuivi(f) } : null,
-      { titre: "Ajouter un jalon", action: () => S.ajouterJalon(f) }
+      { titre: "Avancement", action: () => S.avancement(f) },   // Avancement d'abord (2026-12-05)
+      { titre: "Documents", action: () => S.ajouterDocument(f) }
     ].filter(Boolean);
   };
+  // Tableau de bord d'une note de projet (2026-12-04, maquettes A2c et B) : sous le titre, des colonnes séparées par un filet
+  // vertical (État, Échéance, Priorité, Jalons, Attente), puis les liens à gauche (Infonuagique, Things, Zotero, Code, ceux
+  // qui existent) et les actions à droite, en texte (actionsDe : Avancement, Documents; puis Propriétés). Affiché seulement :
+  // rien n'est écrit dans la note. Colonnes verrouillées (2026-12-05) : sans clic; on modifie par l'action Avancement.
+  // Jalons : le prochain jalon du tableau Avancement (premier sans ✓) et le nombre des suivants (+2); au survol, si le texte
+  // est coupé ou s'il y a des suivants, la liste entière des jalons à venir, datés (de même pour Attente, 2026-12-05);
+  // « Aucun » sans jalon à venir. Attente : la première attente du prochain jalon (propriété attentes) et le nombre des
+  // autres; masquée s'il n'y en a pas. État, Échéance et Priorité sont toujours là (« Aucune » en gris). Le panneau des
+  // propriétés est masqué (classe portulan-tdb-actif, github-primer.css); Propriétés l'affiche jusqu'à l'ouverture d'une
+  // autre note dans l'onglet. Les jalons, lus dans le texte, sont gardés par note (S.jalons) : le tableau se redessine
+  // sans attendre la lecture.
+  S.jalons = S.jalons || new Map();
+  // États (2026-12-05) : pictogramme et couleur de StateLabel de Primer; un état inconnu prend circle, en gris.
+  const ETATS_TDB = { "À commencer": ["issue-draft", "neutre"], "En cours": ["issue-opened", "open"], "En attente": ["clock", "attention"],
+    "Terminé": ["issue-closed", "done"], "Annulé": ["skip", "neutre"] };
+  const resumeJalons = t => {
+    const l = lireAvancement(t);
+    if (!l) return null;
+    const p = prochainJalon(l);
+    const venir = trierJalons(l).filter(x => !x.fait);
+    return p ? { jalon: p.jalon, date: p.date, reste: venir.length - 1, liste: venir.map(x => (x.date ? x.date + " " : "") + x.jalon) } : null;
+  };
+  const estProjetTdb = f => {
+    if (!(f instanceof OBS.TFile) || f.extension !== "md" || horsNotes(f.path)) return false;
+    const type = texte(app.metadataCache.getFileCache(f)?.frontmatter?.type);
+    return type === "projet" || (type !== TYPE_IDEE && !!dossierProjets() && estNoteDeProjet(f));
+  };
+  // Tableau de bord des autres notes (2026-12-05, maquettes « Tableau de bord dans tous les types de notes ») : même
+  // disposition et même comportement que celui des projets; seules les colonnes, les liens et les actions changent.
+  // tdbDe donne, pour une note qui n'est pas un projet, ses colonnes ([libellé, valeur ou liste de valeurs, large,
+  // pictogramme d'état]) et ses liens ([titre, adresses]); null pour une note sans tableau de bord (sans type connu).
+  // Les actions viennent de actionsDe (note du jour : Créer une rencontre, Créer un évènement; idée : Transformer en
+  // projet), puis Propriétés. Une valeur [[Lien|Alias]] s'affiche sans crochets.
+  const ETATS_IDEE_TDB = { "À explorer": ["issue-draft", "neutre"], "En réflexion": ["clock", "attention"], "Retenue": ["issue-closed", "done"],
+    "Abandonnée": ["skip", "neutre"] };
+  const sansLien = x => nfc(texte(x)).replace(/^\[\[(?:[^\]|]*\/)?([^\]|]*)(?:\|([^\]]*))?\]\]$/, (m, a, b) => b || a);
+  const noms = x => liste(x).map(sansLien).filter(Boolean);
+  const tdbDe = f => {
+    if (!(f instanceof OBS.TFile) || f.extension !== "md" || horsNotes(f.path)) return null;
+    const jour = /^\d{4}-\d{2}-\d{2}$/.test(f.basename) && nfc(f.path) === nfc(dossierDuJour(f.basename) + "/" + f.basename + ".md") ? f.basename : "";
+    if (jour) return { colonnes: [["Date", jour]], liens: [] };
+    const fm = app.metadataCache.getFileCache(f)?.frontmatter || {}, type = nfc(texte(fm.type)), date = dateISO(fm.date), creation = dateISO(fm.creation);
+    switch (type) {
+      case "rencontre": return { colonnes: [["Date", date], ["Participants", noms(fm.participants), true]], liens: [] };
+      case TYPE_DUO: case TYPE_COMMUNE:
+        return { colonnes: [["Date", date], ["Avec", noms(fm.avec)], ["Partage", dateISO(fm.partage) || texte(fm.partage)]], liens: [] };
+      case TYPE_REUNION: return { colonnes: [["Date", date], ["Participants", noms(fm.participants), true]], liens: [] };
+      case "évènement": return { colonnes: [["Date", date || dateISO(fm.seance)], ["Catégorie", sansLien(fm.categorie)], ["Organisateur", noms(fm.organisateur), true]], liens: [] };
+      case "contact": return { colonnes: [["Poste", sansLien(fm.poste)], ["Unité", sansLien(fm.unite), true], ["Organisation", noms(fm.organisation), true]],
+        liens: [["Courriel", liste(fm.courriel).map(texte).filter(Boolean).map(x => /^mailto:/i.test(x) ? x : "mailto:" + x)], ["Teams", fm.teams]] };
+      case "organisation": return { colonnes: [["Adresse", texte(fm.adresse), true]], liens: [] };
+      case "dossier": return { colonnes: [["Création", creation]], liens: [["Things", fm.taches]] };
+      case "ressource de travail": return { colonnes: [["Évaluation", sansLien(fm.evaluation)], ["Création", creation]], liens: [] };
+      case TYPE_IDEE: { const etat = nfc(texte(fm.etat));
+        return { colonnes: [["Type", sansLien(fm.categorie)], ["État", etat, false, ETATS_IDEE_TDB[etat] || (etat ? ["circle", "neutre"] : null)], ["Projet", noms(fm.lien), true]], liens: [] }; }
+      case TYPE_A_CLASSER: return { colonnes: [["Création", creation]], liens: [] };
+      default: return null;
+    }
+  };
+  const ouvrirAdresse = x => window.open(/^[a-z][\w+.-]*:/i.test(x) ? x : "file://" + encodeURI(x));
+  const tableauDeBord = (v, f, actions, cfg = null) => {
+    const fm = app.metadataCache.getFileCache(f)?.frontmatter || {};
+    const tdb = createDiv({ cls: "portulan-tdb" }), cols = tdb.createDiv({ cls: "portulan-tdb-colonnes" });
+    const colonne = (libelle, large = false) => {
+      const c = cols.createDiv({ cls: "portulan-tdb-colonne portulan-tdb-fixe" + (large ? " portulan-tdb-large" : "") });
+      c.createSpan({ cls: "portulan-tdb-libelle", text: libelle });
+      return c.createSpan({ cls: "portulan-tdb-valeur" });
+    };
+    // Texte entier au survol : seulement si la valeur est coupée ou suivie d'un « +N ». Bulle de Portulan (2026-12-05),
+    // d'après Tooltip de Primer (fond bgColor-emphasis, texte blanc de 12 px, coins de 6 px), sous la colonne, une valeur
+    // par ligne. L'attribut title et l'infobulle d'Obsidian (setTooltip) ne paraissaient pas sur le tableau de bord.
+    const survol = (val, lignes) => {
+      const c = val.parentElement;
+      c.addEventListener("mouseenter", () => {
+        document.querySelectorAll(".portulan-bulle").forEach(x => x.remove());
+        if (!(lignes.length > 1 || val.scrollWidth > val.clientWidth)) return;
+        const b = document.body.createDiv({ cls: "portulan-bulle", text: lignes.join("\n") });
+        const r = c.getBoundingClientRect();
+        b.style.left = Math.max(8, Math.min(r.left, window.innerWidth - b.offsetWidth - 8)) + "px";
+        b.style.top = (r.bottom + 6) + "px";
+      });
+      c.addEventListener("mouseleave", () => document.querySelectorAll(".portulan-bulle").forEach(x => x.remove()));
+    };
+    const valeur = (val, x, vide = "Aucune") => { const s = val.createSpan({ text: x || vide }); if (!x) s.addClass("portulan-tdb-vide"); };
+    const plus = (val, n) => { if (n > 0) val.createSpan({ cls: "portulan-tdb-vide", text: " +" + n }); };
+    const pictogramme = (val, [ic, coul]) => OBS.setIcon(val.createSpan({ cls: "portulan-tdb-etat portulan-tdb-" + coul }), "octicon-" + ic);
+    if (cfg) for (const [libelle, x, large = false, picto = null] of cfg.colonnes) {
+      // Autres notes (2026-12-05) : une liste montre sa première valeur et « +N », la liste entière au survol.
+      const val = colonne(libelle, large), l = Array.isArray(x) ? x : [x].filter(Boolean);
+      if (picto && l.length) pictogramme(val, picto);
+      valeur(val, l[0] || "");
+      plus(val, l.length - 1);
+      if (l.length) survol(val, l);
+    }
+    if (!cfg) {
+    const etat = nfc(texte(fm.etat)), e = colonne("État");
+    if (etat) pictogramme(e, ETATS_TDB[etat] || ["circle", "neutre"]);
+    valeur(e, etat);
+    valeur(colonne("Échéance"), dateISO(fm.echeance));
+    valeur(colonne("Priorité"), texte(fm.priorite));
+    const jalon = S.jalons.get(f.path);
+    const cj = colonne("Jalons", true);
+    valeur(cj, jalon?.jalon || "", "Aucun");
+    if (jalon) { plus(cj, jalon.reste); survol(cj, jalon.liste || [jalon.jalon]); }
+    const attentes = liste(fm.attentes).map(texte).filter(Boolean);
+    if (attentes.length) { const ca = colonne("Attente", true); ca.createSpan({ text: attentes[0] }); plus(ca, attentes.length - 1); survol(ca, attentes); }
+    app.vault.cachedRead(f).then(t => {
+      const d = resumeJalons(t);
+      if (JSON.stringify(d) === JSON.stringify(jalon ?? null)) return;
+      if (d) S.jalons.set(f.path, d); else S.jalons.delete(f.path);
+      bannieresGerees();
+    }).catch(() => {});
+    }
+    const bas = tdb.createDiv({ cls: "portulan-tdb-bas" }), liens = bas.createDiv({ cls: "portulan-tdb-liens" });
+    const lien = (titre, adresses) => {
+      const l = liste(adresses).map(texte).filter(Boolean);
+      if (!l.length) return;
+      const a = liens.createEl("a", { cls: "portulan-tdb-lien", text: titre, href: l[0] });
+      a.addEventListener("click", ev => {
+        ev.preventDefault();
+        if (l.length === 1) return ouvrirAdresse(l[0]);
+        const m = new OBS.Menu();
+        for (const x of l) m.addItem(i => i.setTitle(decoder(x).replace(/\/+$/, "").replace(/^.*\//, "") || x).onClick(() => ouvrirAdresse(x)));
+        m.showAtMouseEvent(ev);
+      });
+    };
+    if (cfg) for (const [titre, adresses] of cfg.liens) lien(titre, adresses);
+    else {
+      lien("Infonuagique", fm.dossiers_en_ligne);
+      lien("Things", fm.taches);
+      lien("Zotero", fm.zotero);
+      lien("Code", fm.code);
+    }
+    const acts = bas.createDiv({ cls: "portulan-tdb-actions" });
+    for (const x of actions) acts.createEl("button", { cls: "portulan-tdb-action", text: x.titre, attr: { type: "button" } })
+      .addEventListener("click", () => Promise.resolve().then(x.action)
+        .catch(err => { console.error("Portulan, " + x.titre, err); avis(x.titre.toLowerCase() + " : échec. Le détail est dans la console.", 8000); }));
+    const ouvert = v.__portulanProprietes === f.path;
+    acts.createEl("button", { cls: "portulan-tdb-action", text: ouvert ? "Masquer les propriétés" : "Propriétés", attr: { type: "button" } })
+      .addEventListener("click", () => { v.__portulanProprietes = ouvert ? null : f.path; bannieresGerees(); });
+    return tdb;
+  };
+  // Panneau des propriétés modifiable (2026-12-05; verrouillé quelques heures le même jour) : seul le tableau de bord est
+  // verrouillé. Retrait de l'écouteur de ce verrou, s'il reste d'un chargement précédent du script.
+  document.removeEventListener("focusin", window.__portulanVerrou, true);
   const bannieresGerees = () => app.workspace.getLeavesOfType("markdown").forEach(l => {
     try {
       const v = l.view, genre = genreGeree(v.file);
@@ -4728,13 +5042,21 @@ if (MODULE && !S.interfaceInscrite) {
       v.containerEl.toggleClass("portulan-reglages", genre === "reglages");   // libellés et bouton masqué (github-primer.css)
       // Note à classer (2026-11-29) : pas de propriété ajoutée, le modèle du dossier PARA les remplacerait au classement.
       v.containerEl.toggleClass("portulan-a-classer", !!v.file && texte(app.metadataCache.getFileCache(v.file)?.frontmatter?.type) === TYPE_A_CLASSER);
-      v.containerEl.toggleClass("portulan-marque", !genre && marquable(v.file));
+      v.containerEl.removeClass("portulan-marque");
       // Barre d'actions sous les propriétés (2026-11-29 : « Transformer en projet », puis les boutons des
       // projets). Boutons par défaut de Primer, de taille moyenne, ajoutés à l'affichage : rien n'est écrit dans la note.
       // Un bouton paraît seulement dans le type de note et au moment où son action a du sens, et remplace l'entrée de menu
       // de la même action (les commandes de la palette et leurs raccourcis restent). actionsDe donne la logique.
-      v.containerEl.querySelectorAll(".portulan-actions").forEach(x => x.remove());
-      const actions = genre ? [] : actionsDe(v.file);
+      v.containerEl.querySelectorAll(".portulan-actions, .portulan-tdb").forEach(x => x.remove());
+      document.querySelectorAll(".portulan-bulle").forEach(x => x.remove());   // bulle d'un tableau de bord redessiné
+      // Note de projet (2026-12-04) : le tableau de bord, avec ses actions, remplace la barre de boutons.
+      // Toute note d'un type connu (2026-12-05) : son tableau de bord (tdbDe), à la place de la barre de boutons.
+      const projet = !genre && estProjetTdb(v.file), cfgTdb = !genre && !projet ? tdbDe(v.file) : null, avecTdb = projet || !!cfgTdb;
+      v.containerEl.toggleClass("portulan-tdb-actif", avecTdb);
+      v.containerEl.toggleClass("portulan-tdb-proprietes", avecTdb && v.__portulanProprietes === v.file.path);
+      if (avecTdb) v.containerEl.querySelectorAll(".inline-title").forEach(titre =>
+        (titre.parentElement?.querySelector(":scope > .metadata-container") || titre).after(tableauDeBord(v, v.file, actionsDe(v.file), cfgTdb)));
+      const actions = genre || avecTdb ? [] : actionsDe(v.file);
       if (actions.length) v.containerEl.querySelectorAll(".inline-title").forEach(titre => {
         const barre = createDiv({ cls: "portulan-actions" });
         for (const x of actions) {
@@ -4818,6 +5140,81 @@ if (MODULE && !S.interfaceInscrite) {
       }
     } catch (e) { console.warn("Portulan, dossier À classer", e); }
   }, 4000));
+  // « documents » devient « dossiers_en_ligne » (2026-12-04) : à chaque démarrage, la propriété est renommée dans les notes
+  // qui l'ont encore (hors du dossier Portulan), à la même place; une note qui a les deux garde toutes les adresses, sans
+  // doublon. La colonne note.documents de Portulan/Tableaux/Projets.base, que l'installateur conserve, suit aussi.
+  app.workspace.onLayoutReady(() => setTimeout(async () => {
+    try {
+      let n = 0;
+      for (const f of app.vault.getMarkdownFiles()) {
+        if (horsNotes(f.path)) continue;
+        const fm = app.metadataCache.getFileCache(f)?.frontmatter;
+        if (!fm || !Object.prototype.hasOwnProperty.call(fm, "documents")) continue;
+        await app.fileManager.processFrontMatter(f, x => {
+          const tous = [...new Set([...liste(x.dossiers_en_ligne), ...liste(x.documents)].map(texte).filter(Boolean))];
+          const v = { ...x };
+          for (const k of Object.keys(x)) delete x[k];
+          for (const [k, val] of Object.entries(v)) {
+            if (k === "documents") { if (!("dossiers_en_ligne" in v)) x.dossiers_en_ligne = tous.length ? tous : null; }
+            else if (k === "dossiers_en_ligne") x[k] = tous.length ? tous : null;
+            else x[k] = val;
+          }
+        });
+        n++;
+      }
+      const base = trouver(DOSSIER_PORTULAN + "/Tableaux/Projets.base");
+      if (base instanceof OBS.TFile) await app.vault.process(base, t => !/\bdocuments\b/.test(t) ? t : t
+        .replace(/displayName: Documents\b/g, "displayName: Infonuagique")
+        .replace(/\bnote\.documents\b/g, "note.dossiers_en_ligne").replace(/^(\s+- )documents\s*$/gm, "$1dossiers_en_ligne"));
+      if (n) avis("« documents » devient « Infonuagique » dans " + n + (n > 1 ? " notes." : " note."), 8000);
+    } catch (e) { console.warn("Portulan, dossiers_en_ligne", e); }
+  }, 5000));
+  // Avancement et Documents en blocs (2026-12-04, option B; blocs le 2026-12-05) : au démarrage, dans les notes de projet
+  // (hors du dossier Portulan), l'« Historique » en tableau et le tableau « Avancement » deviennent le bloc « avancement »,
+  // et la liste de liens de « Documents », le bloc « documents ». Une section rédigée autrement, ou une note partagée,
+  // reste telle quelle.
+  app.workspace.onLayoutReady(() => setTimeout(async () => {
+    try {
+      let n = 0;
+      for (const f of app.vault.getMarkdownFiles()) {
+        const cache = app.metadataCache.getFileCache(f);
+        if (horsNotes(f.path) || texte(cache?.frontmatter?.type) !== "projet" || notePartagee(f)) continue;
+        if (!(cache?.headings || []).some(h => h.level === 2 && ["Historique", "Avancement", "Documents"].includes(nfc(h.heading)))) continue;
+        let change = false;
+        await app.vault.process(f, t => {
+          let x = convertirHistorique(t) ?? convertirAvancement(t) ?? t;
+          x = convertirDocuments(x) ?? x;
+          if (x === t) return t;
+          change = true;
+          return x;
+        });
+        if (change) n++;
+      }
+      if (n) avis("Avancement et Documents : " + n + (n > 1 ? " notes de projet mises" : " note de projet mise") + " en liste.", 8000);
+    } catch (e) { console.warn("Portulan, Avancement", e); }
+  }, 6000));
+  // Noms des réunions internes et des duos (2026-12-05) : au démarrage, une note nommée à l'ancienne, « AAAA-MM-JJ réunion
+  // interne » ou « AAAA-MM-JJ duo avec ‹Prénom› », devient « AAAA-MM-JJ ‹nom de l'équipe› » ou « AAAA-MM-JJ ‹Prénom› ».
+  // Renommée par Obsidian : les liens suivent. Les notes sont retrouvées par leur type et leur date, jamais par leur nom.
+  // Un nom déjà pris laisse la note telle quelle.
+  app.workspace.onLayoutReady(() => setTimeout(async () => {
+    try {
+      let n = 0;
+      for (const f of app.vault.getMarkdownFiles()) {
+        if (horsNotes(f.path)) continue;
+        const type = texte(app.metadataCache.getFileCache(f)?.frontmatter?.type), b = nfc(f.basename);
+        let m, nouveau = "";
+        if (type === TYPE_REUNION && (m = b.match(/^(\d{4}-\d{2}-\d{2}) réunion interne$/))) nouveau = m[1] + " " + nomReunion();
+        else if (type === TYPE_DUO && (m = b.match(/^(\d{4}-\d{2}-\d{2}) duo avec (.+)$/))) nouveau = m[1] + " " + m[2];
+        if (!nouveau || nouveau === b) continue;
+        const chemin = (f.parent && f.parent.path !== "/" ? f.parent.path + "/" : "") + nouveau + ".md";
+        if (app.vault.getAbstractFileByPath(chemin)) continue;
+        await app.fileManager.renameFile(f, chemin);
+        n++;
+      }
+      if (n) avis(n + (n > 1 ? " notes de réunion interne ou de duo renommées" : " note de réunion interne ou de duo renommée") + " : la date, puis l'équipe ou le prénom.", 8000);
+    } catch (e) { console.warn("Portulan, noms des réunions et des duos", e); }
+  }, 7000));
   const etatPortulan = MODULE.addStatusBarItem();
   etatPortulan.addClass("portulan-etat");
   etatPortulan.setAttr("aria-label", "Portulan : accueil, journal des modifications et réglages");
@@ -5053,7 +5450,7 @@ if (MODULE && !S.interfaceInscrite) {
   // omnisearch-input-field > prompt-input) s'ouvre comme la recherche de GitHub : le champ de la Passerelle semble se
   // déployer. La fenêtre se pose sur ce champ (son champ à la même place, même largeur) et les résultats se déroulent
   // dessous. Sans Passerelle visible (raccourci ailleurs), elle est centrée en haut (github-primer.css). Dans le champ :
-  // la loupe à gauche, un X gris à droite qui ferme la fenêtre. La fenêtre est ajoutée au corps de la page; un
+  // la loupe à gauche, un X gris à droite qui efface le texte (2026-12-05), ou ferme la fenêtre si le champ est vide. La fenêtre est ajoutée au corps de la page; un
   // observateur des enfants directs du corps la repère.
   // Cible : { r, petit, large }. petit : champ de 28 px (barre latérale); large : largeur des résultats, plus grande
   // que celle du champ (2026-12-02).
@@ -5073,11 +5470,12 @@ if (MODULE && !S.interfaceInscrite) {
     if (boite && !boite.querySelector(":scope > .portulan-omni-loupe")) {
       boite.addClass("portulan-omni-champ");
       OBS.setIcon(boite.createSpan({ cls: "portulan-omni-loupe" }), IC.chercher);
-      const x = boite.createSpan({ cls: "portulan-menu-fermer portulan-omni-fermer", attr: { "aria-label": "Fermer" } });
+      const x = boite.createSpan({ cls: "portulan-menu-fermer portulan-omni-fermer", attr: { "aria-label": "Effacer" } });
       OBS.setIcon(x, IC.fermer);
       x.addEventListener("mousedown", e => e.preventDefault());   // le champ garde le curseur
       x.addEventListener("click", e => {
         e.preventDefault(); e.stopPropagation();
+        if (champ.value) { champ.value = ""; champ.dispatchEvent(new Event("input", { bubbles: true })); champ.focus(); return; }
         const fond = fen.closest(".modal-container")?.querySelector(".modal-bg");
         if (fond) fond.click(); else champ.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
       });
@@ -5183,6 +5581,28 @@ if (MODULE && !S.interfaceInscrite) {
       }
     }
   };
+  // Numéros des dossiers masqués (2026-12-05) : « 1. Projets » s'affiche « projets » dans l'explorateur et dans le chemin
+  // de l'en-tête; l'ordre reste celui des noms réels. Le nom sans numéro va dans data-portulan-nom, que le style affiche à
+  // la place du texte (github-primer.css), à la taille du texte (--portulan-taille). Le texte d'Obsidian ne change pas : un
+  // renommage montre et garde le nom entier.
+  const RE_NUMERO = /^\d+\.\s+(.+)$/;
+  const nomSansNumero = el => {
+    const m = (el.textContent || "").match(RE_NUMERO);
+    if (m) {
+      if (el.dataset.portulanNom === undefined) el.style.setProperty("--portulan-taille", getComputedStyle(el).fontSize);
+      if (el.dataset.portulanNom !== m[1]) el.dataset.portulanNom = m[1];
+    } else if (el.dataset.portulanNom !== undefined) delete el.dataset.portulanNom;
+  };
+  const numerosMasques = () => document.querySelectorAll(".nav-folder-title-content, .view-header-breadcrumb").forEach(nomSansNumero);
+  let numerosPrevus = false;
+  window.__portulanNumeros?.disconnect?.();
+  const numerosObs = window.__portulanNumeros = new MutationObserver(() => {
+    if (numerosPrevus) return;
+    numerosPrevus = true;
+    requestAnimationFrame(() => { numerosPrevus = false; numerosMasques(); });
+  });
+  app.workspace.onLayoutReady(() => { numerosMasques(); numerosObs.observe(app.workspace.containerEl, { childList: true, subtree: true, characterData: true }); });
+  MODULE.register?.(() => numerosObs.disconnect());
   app.workspace.onLayoutReady(champsExplorateur);
   MODULE.registerEvent(app.workspace.on("layout-change", champsExplorateur));
   MODULE.register?.(() => document.querySelectorAll(".portulan-explorateur-boite").forEach(x => x.remove()));
@@ -5461,19 +5881,223 @@ if (MODULE && !S.interfaceInscrite) {
   } });
   S.ajouterJalon = async f => {
       const v = await dialogue({ titre: "Ajouter un jalon", icone: IC.jalon, bouton: "Ajouter",
-        intro: "Le jalon s'ajoute à l'historique de « " + f.basename + " ».",
+        intro: "Le jalon atteint s'ajoute à l'avancement de « " + f.basename + " ».",
         champs: [{ cle: "jalon", type: "texte", multiligne: true, libelle: "Jalon", requis: true, indice: "Ex. Rencontre de lancement" },
                  { cle: "date", type: "date", libelle: "Date", requis: true, valeur: aujourdhui() }],
         verifier: x => !texte(x.jalon).trim() ? { cle: "jalon", message: "Inscrire le jalon." }
           : !window.moment(texte(x.date), "YYYY-MM-DD", true).isValid() ? { cle: "date", message: "Choisir une date." } : null });
       if (!v) return;
-      await app.vault.process(f, t => avecJalon(t, texte(v.jalon).trim().replace(/\s+/g, " "), texte(v.date)));
-      avis("jalon ajouté à l'historique.", 4000);
+      await app.vault.process(f, t => jalonProjet(t, texte(v.jalon).trim().replace(/\s+/g, " "), texte(v.date), !notePartagee(f)));
+      avis("jalon ajouté à l'avancement.", 4000);
   };
   MODULE.addCommand({ id: "portulan-jalon", name: "Ajouter un jalon", checkCallback: verif => {
     const f = noteJalon();
     if (!f) return false;
     if (!verif) S.ajouterJalon(f).catch(e => console.error("Portulan, ajouter un jalon", e));
+    return true;
+  } });
+  // Avancement (2026-12-04, maquette B; « Mettre à jour l'état » jusqu'au 2026-12-04) : action du tableau de bord de la
+  // note de projet (actionsDe), commande de la palette (⌥ ⌘ A) et clic sur une colonne du tableau de bord (champ). Une
+  // seule fenêtre : État, Échéance et Priorité sur une ligne, puis l'encadré « Jalons » : le prochain jalon (premier sans ✓
+  // du tableau Avancement), avec « Terminer » (« Jalon atteint » jusqu'au 2026-12-05) et ses attentes (cases; cochée = reçue, gardée barrée jusqu'au jalon
+  // atteint, + pour en ajouter); les jalons suivants; une rangée pour ajouter un jalon (date prévue obligatoire, texte, +). Mettre à jour écrit l'état,
+  // l'échéance, la priorité, maj, attentes et attentes_recues, et ajoute les nouveaux jalons au tableau. Jalon atteint fait
+  // de même, puis marque le prochain jalon ✓, avec ses attentes entre parenthèses, et vide les attentes. Un passage à
+  // Terminé ou Annulé ouvre ensuite la fenêtre d'archivage, comme une modification des propriétés.
+  // Things (things_actif, Mac) : une échéance changée devient la date limite du projet Things (AppleScript); chaque jalon
+  // ajouté devient une tâche « Jalon : … » du projet, datée (things:///add, list et deadline); Jalon atteint la marque faite.
+  const JALON_THINGS = "Jalon" + N_ESP + ": ";
+  const dateAppleScript = d => ["set d to current date", "set day of d to 1", "set year of d to " + Number(d.slice(0, 4)),
+    "set month of d to " + Number(d.slice(5, 7)), "set day of d to " + Number(d.slice(8, 10))];
+  const thingsAvancement = (nom, ancienne, nouvelle, nouveaux, atteint) => {
+    if (!S.thingsActif()) return;
+    const cp = nodeRequire("child_process"), p = projetThings(nom);
+    const as = (lignes, message) => cp.execFile("osascript", ["-e", 'tell application "Things3"', ...lignes.flatMap(x => ["-e", x]), "-e", "end tell"],
+      e => { if (e) avis(message + " " + e.message, 10000); });
+    if (ancienne !== nouvelle) as(["if exists " + p + " then", ...(nouvelle ? [...dateAppleScript(nouvelle), "set due date of " + p + " to d"] : ["set due date of " + p + " to missing value"]), "end if"],
+      "échéance Things non mise à jour.");
+    for (const j of nouveaux) cp.execFile("open", ["-g", "things:///add?title=" + encodeURIComponent(JALON_THINGS + j.jalon) + "&list=" + encodeURIComponent(nfc(nom))
+      + (j.date ? "&deadline=" + j.date : "")], e => { if (e) avis("tâche Things non créée. " + e.message, 10000); });
+    if (atteint) {
+      const td = 'to do "' + (JALON_THINGS + atteint).replace(/\\/g, "\\\\").replace(/"/g, '\\"') + '" of ' + p;
+      as(["if exists " + td + " then set status of " + td + " to completed"], "tâche Things non marquée faite.");
+    }
+  };
+  S.avancement = async (f, champ = "") => {
+    const fm = app.metadataCache.getFileCache(f)?.frontmatter || {}, L = listesCommunes();
+    const etats = (Array.isArray(L.etats) && L.etats.length ? L.etats : ["À commencer", "En cours", "En attente", "Terminé", "Annulé"])
+      .map(x => nfc(texte(x))).filter(Boolean);
+    const actuel = nfc(texte(fm.etat));
+    if (actuel && !etats.includes(actuel)) etats.unshift(actuel);
+    const libelles = libellesPriorites(), prio = texte(fm.priorite);
+    const priorites = [1, 2, 3, 4, 5, 6].map(n => [String(n), libelles[n - 1] === String(n) ? String(n) : n + " · " + libelles[n - 1]]);
+    const jalons0 = lireAvancement(await app.vault.cachedRead(f)) || [];
+    const prochain = prochainJalon(jalons0), suivants = trierJalons(jalons0).filter(j => !j.fait && j !== prochain);
+    const J = { atteint: false, nouveaux: [], attenteSaisie: "", jalonSaisi: "", dateSaisie: "",
+      attentes: [...liste(fm.attentes).map(texte).filter(Boolean).map(x => ({ texte: x, recue: false })),
+                 ...liste(fm.attentes_recues).map(texte).filter(Boolean).map(x => ({ texte: x, recue: true }))] };
+    const court = s => texte(s).replace(/\s+/g, " ").trim();
+    const rangee = (parent, j, fort = false) => {
+      const r = parent.createDiv({ cls: "portulan-jalons-rangee" });
+      r.createSpan({ cls: "portulan-jalons-date", text: j.date || "" });
+      r.createSpan({ cls: "portulan-jalons-nom" + (fort ? " portulan-jalons-fort" : ""), text: j.jalon });
+      return r;
+    };
+    const entree = (el, action) => el.addEventListener("keydown", e => {
+      if (e.key !== "Enter" || e.isComposing) return;
+      e.preventDefault(); e.stopPropagation(); action();
+    });
+    const v = await dialogue({ titre: "Avancement", icone: IC.projet, bouton: "Mettre à jour",
+      focus: ({ etat: "etat", echeance: "echeance", priorite: "priorite" })[champ] || "",
+      champs: [
+        { cote: [
+          { cle: "etat", type: "liste", libelle: "État", options: etats.map(x => [x, x]), valeur: actuel || etats[0] },
+          { cle: "echeance", type: "date", libelle: "Échéance", valeur: dateISO(fm.echeance) },
+          { cle: "priorite", type: "liste", libelle: "Priorité",
+            options: [...(/^[1-6]$/.test(prio) ? [] : [["", "Choisir"]]), ...priorites], valeur: /^[1-6]$/.test(prio) ? prio : "" }],
+          gabarit: "minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 0.7fr)" },
+        { cle: "jalons", type: "rendu", rendu: (bloc, val, valider) => {
+          val.jalons = J;
+          const boite = bloc.createDiv({ cls: "portulan-jalons" });
+          boite.createDiv({ cls: "portulan-jalons-titre", text: "Jalons" });
+          if (prochain) {
+            const p = boite.createDiv({ cls: "portulan-jalons-prochain" });
+            const atteint = rangee(p, prochain, true).createEl("button", { cls: "portulan-jalons-action", text: "Terminer", attr: { type: "button" } });
+            atteint.addEventListener("click", () => { J.atteint = true; valider(); });
+            const att = p.createDiv({ cls: "portulan-jalons-attentes" });
+            att.createDiv({ cls: "portulan-jalons-libelle", text: "Attente" });
+            const lst = att.createDiv({ cls: "portulan-jalons-liste" });
+            const dessinerAttentes = () => {
+              lst.empty();
+              for (const a of J.attentes) {
+                const l = lst.createEl("label", { cls: "portulan-jalons-attente" + (a.recue ? " portulan-jalons-recue" : "") });
+                const c = l.createEl("input", { type: "checkbox" });
+                c.checked = a.recue;
+                c.onchange = () => { a.recue = c.checked; l.toggleClass("portulan-jalons-recue", a.recue); };
+                l.createSpan({ text: a.texte });
+              }
+            };
+            dessinerAttentes();
+            // Plusieurs attentes (2026-12-05) : le champ et son +, comme la rangée des jalons.
+            const rangA = att.createDiv({ cls: "portulan-jalons-ajout" });
+            const ajout = rangA.createEl("input", { type: "text", cls: "portulan-saisie", attr: { placeholder: "Ajouter" } });
+            const plusA = rangA.createEl("button", { cls: "portulan-jalons-plus", attr: { type: "button", "aria-label": "Ajouter l'attente" } });
+            OBS.setIcon(plusA, "plus");
+            ajout.addEventListener("input", () => { J.attenteSaisie = ajout.value; });
+            const ajouterAttente = () => {
+              const x = court(ajout.value);
+              if (!x) { ajout.focus(); return; }
+              J.attentes.push({ texte: x, recue: false });
+              ajout.value = J.attenteSaisie = "";
+              dessinerAttentes();
+              ajout.focus();
+            };
+            plusA.addEventListener("click", ajouterAttente);
+            entree(ajout, ajouterAttente);
+          } else boite.createDiv({ cls: "portulan-jalons-vide", text: "Aucun jalon à venir." });
+          if (suivants.length) {
+            boite.createDiv({ cls: "portulan-jalons-filet" });
+            const s = boite.createDiv({ cls: "portulan-jalons-suivants" });
+            for (const j of suivants) rangee(s, j);
+          }
+          const ajoutes = boite.createDiv({ cls: "portulan-jalons-suivants" });
+          const ligne = boite.createDiv({ cls: "portulan-jalons-ajout" });
+          const d = ligne.createEl("input", { type: "date", cls: "portulan-saisie portulan-jalons-champ-date" });
+          const n = ligne.createEl("input", { type: "text", cls: "portulan-saisie", attr: { placeholder: "Ajouter", "aria-label": "Ajouter un jalon" } });
+          // Date étroite (2026-12-05) : la colonne des dates, sans l'icône du calendrier; un clic ouvre le calendrier.
+          d.addEventListener("click", () => { try { d.showPicker?.(); } catch (e) { /* ouverture refusée : saisie au clavier */ } });
+          const plus = ligne.createEl("button", { cls: "portulan-jalons-plus", attr: { type: "button", "aria-label": "Ajouter le jalon" } });
+          OBS.setIcon(plus, "plus");
+          // Date obligatoire (2026-12-05) : Things exige une date complète (date limite AAAA-MM-JJ).
+          for (const ev of ["input", "change"]) d.addEventListener(ev, () => { J.dateSaisie = d.value; d.removeClass("portulan-jalons-erreur"); });
+          n.addEventListener("input", () => { J.jalonSaisi = n.value; });
+          const ajouter = () => {
+            const x = court(n.value);
+            if (!x) { n.focus(); return; }
+            if (!dateISO(d.value)) { d.addClass("portulan-jalons-erreur"); d.focus(); return; }
+            const j = { jalon: x, date: dateISO(d.value), fait: false };
+            J.nouveaux.push(j);
+            rangee(ajoutes, j);
+            n.value = d.value = J.jalonSaisi = J.dateSaisie = "";
+            n.focus();
+          };
+          plus.addEventListener("click", ajouter);
+          entree(n, ajouter);
+        } }],
+      verifier: x => !/^[1-6]$/.test(texte(x.priorite)) ? { cle: "priorite", message: "Choisir la priorité." }
+        : court(J.jalonSaisi) && !dateISO(J.dateSaisie) ? { cle: "jalons", message: "Choisir la date du jalon, ou effacer son texte." } : null });
+    if (!v) return;
+    if (court(J.attenteSaisie)) J.attentes.push({ texte: court(J.attenteSaisie), recue: false });
+    if (court(J.jalonSaisi)) J.nouveaux.push({ jalon: court(J.jalonSaisi), date: dateISO(J.dateSaisie), fait: false });
+    const atteint = J.atteint && prochain ? prochain : null;
+    const ouvertes = J.attentes.filter(a => !a.recue).map(a => a.texte), recues = J.attentes.filter(a => a.recue).map(a => a.texte);
+    await app.fileManager.processFrontMatter(f, x => {
+      x.etat = v.etat;
+      if (dateISO(v.echeance)) x.echeance = dateISO(v.echeance); else delete x.echeance;
+      x.priorite = Number(v.priorite);
+      if (!atteint && ouvertes.length) x.attentes = ouvertes; else delete x.attentes;
+      if (!atteint && recues.length) x.attentes_recues = recues; else delete x.attentes_recues;
+      delete x.attendu;
+      delete x.prochaine_etape;
+      x.maj = aujourdhui();
+      ordonner(x, ORDRE_PROJET);
+    });
+    if (J.nouveaux.length || atteint) await app.vault.process(f, t => {
+      if (!notePartagee(f)) t = convertirHistorique(t) ?? convertirAvancement(t) ?? t;
+      const l = lireAvancement(t) || [];
+      if (atteint) {
+        const p = l.find(j => !j.fait && j.jalon === atteint.jalon && j.date === atteint.date);
+        if (p) {
+          p.fait = true;
+          if (J.attentes.length) p.jalon += " (attente" + N_ESP + ": " + J.attentes.map(a => a.texte).join(", ") + ")";
+        }
+      }
+      return avecAvancement(t, [...l, ...J.nouveaux]);
+    });
+    thingsAvancement(f.basename, dateISO(fm.echeance), dateISO(v.echeance), J.nouveaux, atteint ? atteint.jalon : "");
+    avis(atteint ? "jalon terminé : « " + atteint.jalon + " »." : "avancement mis à jour.", 4000);
+  };
+  MODULE.addCommand({ id: "portulan-etat", name: "Avancement", checkCallback: verif => {
+    const f = noteJalon();
+    if (!f) return false;
+    if (!verif) S.avancement(f).catch(e => console.error("Portulan, avancement", e));
+    return true;
+  } });
+  // Documents (2026-12-04; « Ajouter un document » d'abord) : action du tableau de bord (actionsDe) et commande de la
+  // palette (⌥ ⌘ D). Titre, adresse et description facultative (2026-12-05); la ligne « [Titre](adresse) — description »
+  // s'ajoute au bloc « documents » de la section « Documents », créée au besoin avant « Avancement » (à la fin de la
+  // note, sans Avancement). Une liste de liens d'avant le bloc est convertie; dans une note partagée, ou une section
+  // rédigée autrement, le document s'ajoute plutôt en élément de liste. Crochets du titre échappés; espaces et
+  // parenthèses de l'adresse encodés, pour garder le lien Markdown entier.
+  const avecDocument = (t, doc, convertir) => {
+    const l = t.split("\n"), b = bornesSection(l, RE_DOCUMENTS);
+    if (b && !blocDans(l, b[0] + 1, b[1], "documents") && (!convertir || convertirDocuments(t) === null)
+      && l.slice(b[0] + 1, b[1]).some(x => x.trim())) {
+      let k = b[1];
+      while (k > b[0] + 1 && !l[k - 1].trim()) k--;
+      l.splice(k, 0, "- " + ligneDocument(doc));
+      return l.join("\n");
+    }
+    return avecDocuments(t, [...(lireDocuments(t) || []), doc]);
+  };
+  S.ajouterDocument = async f => {
+    const v = await dialogue({ titre: "Documents", icone: IC.page, bouton: "Ajouter",
+      champs: [{ cle: "titre", type: "texte", libelle: "Titre", requis: true, indice: "Ex. Plan de projet" },
+               { cle: "adresse", type: "texte", libelle: "Adresse", requis: true, indice: "https://" },
+               { cle: "description", type: "texte", libelle: "Description", indice: "Ex. Version soumise au comité" }],
+      verifier: x => !texte(x.titre).trim() ? { cle: "titre", message: "Inscrire le titre." }
+        : !/^https?:\/\/\S/i.test(texte(x.adresse).trim()) ? { cle: "adresse", message: "Inscrire une adresse qui commence par http." } : null });
+    if (!v) return;
+    const doc = { titre: texte(v.titre).replace(/\s+/g, " ").trim().replace(/([\[\]])/g, "\\$1"),
+      adresse: texte(v.adresse).trim().replace(/ /g, "%20").replace(/\(/g, "%28").replace(/\)/g, "%29"),
+      description: texte(v.description).replace(/\s+/g, " ").trim() };
+    await app.vault.process(f, t => avecDocument(t, doc, !notePartagee(f)));
+    avis("document ajouté.", 4000);
+  };
+  MODULE.addCommand({ id: "portulan-document", name: "Documents", checkCallback: verif => {
+    const f = noteJalon();
+    if (!f) return false;
+    if (!verif) S.ajouterDocument(f).catch(e => console.error("Portulan, ajouter un document", e));
     return true;
   } });
   // Ajouter une idée (2026-11-29) : palette et ⌃ ⌥ I (hotkeys.json), si idees_actif.
@@ -5708,8 +6332,8 @@ if (MODULE && !S.interfaceInscrite) {
     } catch (e) { /* page sans corps */ }
   }
   {
-    // Ajouter au suivi et Ajouter un jalon (2026-11-29) : boutons de la note de projet (actionsDe), et
-    // non plus entrées du clic droit et du menu « ⋯ ». Ajouter au suivi reste aussi une commande de la palette, pour une
+    // Ajouter au suivi et Ajouter un jalon (2026-11-29) : boutons de la note de projet (actionsDe) jusqu'au 2026-12-04, et
+    // non plus entrées du clic droit et du menu « ⋯ ». Depuis le 2026-12-04, Ajouter au suivi n'est plus un bouton : seulement cette commande, aussi pour une
     // note de projet que le bouton ne reconnaît pas (coffre sans dossier des projets, note sans type).
     MODULE.addCommand({ id: "portulan-suivi", name: "Ajouter au suivi", checkCallback: verif => {
       const f = app.workspace.getActiveFile();
@@ -5848,6 +6472,39 @@ if (MODULE && !S.interfaceInscrite) {
     ctx.addChild(enfant);
     OBS.MarkdownRenderer.render(app, reste.join("\n"), corps, ctx.sourcePath, enfant);
   });
+  // Blocs Avancement et Documents (2026-12-05) : une ligne par élément, comme la page Journal (36 px, icône grise, texte,
+  // détail gris aligné à droite), pictogrammes d'Octicons. Avancement, aux couleurs de StateLabel de Primer (2026-12-05) :
+  // issue-closed violet pour un jalon atteint, issue-opened vert pour le prochain, circle gris pour les suivants; date à droite;
+  // un clic ouvre la fenêtre Avancement d'un projet en cours. Documents : file, titre, description à
+  // droite; un clic ouvre l'adresse, montrée au survol.
+  const ligneBloc = (racine, icone, nom, meta, action, titre = "") => {
+    const r = racine.createDiv({ cls: "portulan-journal-ligne", attr: { role: "link", tabindex: "0", ...(titre ? { title: titre } : {}) } });
+    OBS.setIcon(r.createSpan({ cls: "portulan-journal-icone" }), icone);
+    r.createSpan({ cls: "portulan-journal-nom", text: nom });
+    if (meta) r.createSpan({ cls: "portulan-journal-meta", text: meta });
+    if (action) {
+      r.addEventListener("click", action);
+      r.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); action(); } });
+    } else r.addClass("portulan-bloc-inerte");
+    return r;
+  };
+  const blocAvancement = (el, f, lignes) => {
+    const racine = el.createDiv({ cls: "portulan-bloc-liste" });
+    const jalons = trierJalons(lignes.filter(x => x.trim()).map(lireJalon).filter(j => j.jalon));
+    if (!jalons.length) return racine.createDiv({ cls: "portulan-journal-vide", text: "Aucun jalon." });
+    const action = estProjetActif(f) ? () => S.avancement(f).catch(e => console.error("Portulan, avancement", e)) : null;
+    const prochain = jalons.find(j => !j.fait);
+    for (const j of jalons) {
+      const r = ligneBloc(racine, j.fait ? IC.fait : j === prochain ? IC.prochain : IC.aVenir, j.jalon, j.date, action);
+      r.querySelector(".portulan-journal-icone")?.addClass(j.fait ? "portulan-bloc-done" : j === prochain ? "portulan-bloc-open" : "portulan-bloc-neutre");
+    }
+  };
+  const blocDocuments = (el, lignes) => {
+    const racine = el.createDiv({ cls: "portulan-bloc-liste" });
+    const docs = lignes.map(x => x.trim().match(RE_DOCUMENT)).filter(Boolean);
+    if (!docs.length) return racine.createDiv({ cls: "portulan-journal-vide", text: "Aucun document." });
+    for (const m of docs) ligneBloc(racine, IC.fichier, m[1].replace(/\\([\[\]])/g, "$1"), m[3].trim(), () => ouvrirAdresse(m[2]), decoder(m[2]));
+  };
   // Bloc ```portulan``` : « créer » (note du jour), « partager » (rencontre en duo), « synchroniser » (Réglages
   // d'avant le 2026-11-29, encore reconnu : la note Réglages d'un coffre est conservée à la mise à jour).
   MODULE.registerMarkdownCodeBlockProcessor("portulan", (source, el, ctx) => {
@@ -5856,6 +6513,11 @@ if (MODULE && !S.interfaceInscrite) {
     for (const t of ["mousedown", "pointerdown", "mouseup", "click"]) el.addEventListener(t, e => e.stopPropagation());
     const bouton = (parent, libelle, action) => { const b = parent.createEl("button", { text: libelle, cls: "portulan-bouton" }); b.onclick = action; return b; };
     const f = trouver(ctx.sourcePath);
+    // Avancement et Documents (2026-12-05) : la première ligne nomme le bloc, les suivantes sont ses données.
+    const lignesBloc = source.split("\n"), premiere = lignesBloc.findIndex(x => x.trim());
+    const genreBloc = premiere < 0 ? "" : nfc(lignesBloc[premiere].trim());
+    if (genreBloc === "avancement") return blocAvancement(el, f, lignesBloc.slice(premiere + 1));
+    if (genreBloc === "documents") return blocDocuments(el, lignesBloc.slice(premiere + 1));
     for (const ligne of source.split("\n").map(x => nfc(x.trim())).filter(Boolean)) {
       if (ligne === "créer") blocCreer(el, ctx);
       else if (ligne === "raccourcis") blocRaccourcis(el);

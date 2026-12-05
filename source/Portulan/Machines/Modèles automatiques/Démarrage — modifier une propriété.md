@@ -240,7 +240,7 @@ const verifierStructure = f => {
 // ligne reste, prête pour une nouvelle adresse. Même structure du panneau que les menus (data-property-key), même
 // interrupteur (menus_proprietes). Le panneau est redessiné par Obsidian à chaque changement : un observateur
 // (MutationObserver) remet le bouton, au plus une fois par image affichée.
-// Projets (2026-12-01) : code et taches, des liens remplis à la création. documents est une liste :
+// Projets (2026-12-01) : code et taches, des liens remplis à la création. dossiers_en_ligne est une liste :
 // chaque pastille a déjà le × d'Obsidian.
 const CLES_EFFACABLES = { contact: ["courriel", "teams"], projet: ["code", "taches"] };
 const ajouterBoutonsEffacer = () => {

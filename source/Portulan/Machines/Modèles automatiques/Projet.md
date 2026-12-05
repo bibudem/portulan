@@ -47,7 +47,7 @@ const aujourdhui = tp.date.now("YYYY-MM-DD");
 // est créé si la fenêtre a coché « OneDrive ». Le projet Things va dans le domaine du dossier de rattachement : le
 // dossier de premier niveau de « 2. Dossiers » qui contient sa note (Guide Things).
 const nomProjet = v && p.nom ? p.nom : "";
-const adresseDocuments = nomProjet && p.documents === "onedrive" && P.creerDossierDocuments
+const adresseDocuments = nomProjet && p.dossiers_en_ligne === "onedrive" && P.creerDossierDocuments
   ? (P.creerDossierDocuments("1. Projets", nomProjet) || "") : "";
 const nomDossier = (p.dossier || "").replace(/^\[\[|\]\]$/g, "");
 const noteDossier = nomDossier ? app.metadataCache.getFirstLinkpathDest(nomDossier, "") : null;
@@ -63,7 +63,7 @@ if (avisCreation) avisCreation.hide();
 // --- Construction de l'entête --------------------------------------
 // Ordre des propriétés (2026-11-05, principes Primer) : regroupées par sujet, deux par ligne dans
 // l'affichage sur deux colonnes. Le script de Portulan termine le classement à l'ouverture de la note
-// (« mois » masqué, « stats_rcs » à la fin). Garder « documents », « code », « taches » puis « creation » à la fin de la liste :
+// (« mois » masqué, « stats_rcs » à la fin). Garder « dossiers_en_ligne », « code », « taches » puis « creation » à la fin de la liste :
 // produire_configuration.py en tire le modèle de la configuration minimale.
 let entete = !v ? "type: projet" : ["type: projet",
                 "metadonnees_partagees: true",
@@ -82,12 +82,12 @@ let entete = !v ? "type: projet" : ["type: projet",
                 'secteur: ' + (secteur ? '"' + secteur + '"' : ''),
                 "stats_rcs: " + (statsRcs === "oui" ? "true" : "false"),
                 "mois:",
-                "documents:",
+                "dossiers_en_ligne:",
                 "code:",
                 "taches:",
                 'creation: "' + aujourdhui + '"'].join("\n");
-// documents en liste (2026-12-01) : le dossier OneDrive est le premier élément; d'autres documents s'ajoutent par « + ».
-if (adresseDocuments) entete = entete.replace(/^documents:$/m, "documents:\n  - " + adresseDocuments);
+// dossiers_en_ligne en liste (2026-12-01; « documents » jusqu'au 2026-12-04) : le dossier OneDrive est le premier élément; d'autres documents s'ajoutent par « + ».
+if (adresseDocuments) entete = entete.replace(/^dossiers_en_ligne:$/m, "dossiers_en_ligne:\n  - " + adresseDocuments);
 if (adresseCode) entete = entete.replace(/^code:$/m, "code: " + adresseCode);
 if (lienZotero) entete = entete.replace(/^(taches:.*)$/m, "$1" + String.fromCharCode(10) + "zotero: " + lienZotero);
 if (things) entete = entete.replace(/^taches:$/m, "taches: things:///show?query=" + encodeURIComponent(nomProjet));

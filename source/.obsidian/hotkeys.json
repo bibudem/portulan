@@ -149,5 +149,23 @@
       ],
       "key": "0"
     }
+  ],
+  "templater-obsidian:portulan-etat": [
+    {
+      "modifiers": [
+        "Alt",
+        "Mod"
+      ],
+      "key": "A"
+    }
+  ],
+  "templater-obsidian:portulan-document": [
+    {
+      "modifiers": [
+        "Alt",
+        "Mod"
+      ],
+      "key": "D"
+    }
   ]
 }

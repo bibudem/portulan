@@ -17,7 +17,7 @@ Ces composants conservent leur propre licence. Le texte de licence des modules e
 | [Omnisearch](https://github.com/scambier/obsidian-omnisearch) | 1.32.0 | GPL-3.0 | Simon Cambier | Recherche dans le coffre |
 | [GitHub Flavored Markdown](https://github.com/tofrankie/obsidian-theme-gfm) (thème) | 1.1.1 | MIT | Frankie | Thème d'Obsidian |
 | [Primer Primitives](https://github.com/primer/primitives) | — | MIT | GitHub Inc. | Couleurs et mesures du style |
-| [Octicons](https://github.com/primer/octicons) | — | MIT | GitHub Inc. | Icônes du style |
+| [Octicons](https://github.com/primer/octicons) | 19.15.1 | MIT | GitHub Inc. | Icônes du style, états et listes des notes de projet |
 | [Iconoir](https://github.com/iconoir-icons/iconoir) | 7.12.2 | MIT | Luca Burgio | Pictogrammes du ruban et des menus |
 | [github-markdown-css](https://github.com/sindresorhus/github-markdown-css) | — | MIT | Sindre Sorhus | Présentation des notes |
 | [Mona Sans](https://github.com/github/mona-sans) | — | OFL-1.1 | The Mona Sans Project Authors | Police de l'interface et du logo |

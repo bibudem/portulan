@@ -50,10 +50,10 @@ La colonne « Partagé » indique les propriétés envoyées au tableau de sui
 | `source` | Chemin de la note, ajouté par le script | Oui |
 | `dossier` | Une note de `2. Dossiers` | Non |
 | `objectif` | Texte libre | Non |
-| `documents`, `zotero`, `code`, `taches` | Liens vers les espaces du projet, remplis à la création | Non |
+| `dossiers_en_ligne`, `zotero`, `code`, `taches` | Liens vers les espaces du projet, remplis à la création | Non |
 | `metadonnees_partagees` | Case cochée : le projet apparaît au tableau de suivi | Non |
 
-Pour modifier une propriété, utilisez son menu : voir [[02 Fonctionnalités#Menus des propriétés|Menus des propriétés]].
+Pour mettre à jour l'état, l'échéance, la priorité et les jalons, sélectionnez **Avancement**, dans le tableau de bord de la note : voir [[02 Fonctionnalités#Avancement|Avancement]]. Pour modifier une autre propriété, utilisez son menu : voir [[02 Fonctionnalités#Menus des propriétés|Menus des propriétés]].
 ### Valeurs communes
 Les états, les libellés des priorités, les volets et les secteurs sont propres à chaque équipe. Ils se trouvent dans la note `Portulan/Commun/Réglages communs`, et leur sens, dans le README du répertoire GitHub commun. Toute note de projet a une priorité, de 1 à 6.
 
@@ -103,7 +103,7 @@ Un duo est une rencontre entre la personne gestionnaire, nommée dans les régla
 3. Choisissez la date. Une date passée est refusée. Gestionnaire seulement : choisissez le participant.
 4. Sélectionnez **Créer**, puis écrivez sous « Agenda ».
 
-La note `AAAA-MM-JJ duo avec ‹Prénom›` est rangée avec la note du jour de sa date; sans note du jour, dans le dossier `Rencontres`. Elle a trois sections, toutes partagées : « Agenda », « Projets en cours » et « Notes ». Dans la note du participant, « Projets en cours » a un titre par projet en cours; dans celle de la gestionnaire, la section est vide. Changer le participant envoie la note à la nouvelle personne.
+La note `AAAA-MM-JJ ‹Prénom›` est rangée avec la note du jour de sa date; sans note du jour, dans le dossier `Rencontres`. Elle a trois sections, toutes partagées : « Agenda », « Projets en cours » et « Notes ». Dans la note du participant, « Projets en cours » a un titre par projet en cours; dans celle de la gestionnaire, la section est vide. Changer le participant envoie la note à la nouvelle personne.
 ### Réunion interne
 Chaque utilisateur écrit dans sa propre note de réunion. Ses sections partagées sont lisibles par tous, en clair.
 1. Sélectionnez **Créer** → **Rencontre**.
@@ -111,7 +111,7 @@ Chaque utilisateur écrit dans sa propre note de réunion. Ses sections partagé
 3. Choisissez la date. Les réunions à venir déjà commencées sont proposées en premier : la même date rouvre la note, qui peut donc être préparée d'avance.
 4. Sélectionnez **Créer**.
 
-La note `AAAA-MM-JJ réunion interne` est rangée comme une note de duo. Sa propriété **Participants** (`participants`) reprend l'équipe interne; tous les utilisateurs reçoivent toutefois la note. Le jour de la réunion, son lien apparaît aussi dans « Activités de la journée », dans la note du jour.
+La note `AAAA-MM-JJ ‹nom de l'équipe›` est rangée comme une note de duo. Le nom de l'équipe est la propriété `nom_equipe` des Réglages communs, par exemple « RCS »; sans elle, la note s'appelle `AAAA-MM-JJ équipe`. Sa propriété **Participants** (`participants`) reprend l'équipe interne; tous les utilisateurs reçoivent toutefois la note. Le jour de la réunion, son lien apparaît aussi dans « Activités de la journée », dans la note du jour.
 | Section | Partage | Contenu |
 | --- | --- | --- |
 | Points d'information | Partagée | Vos annonces |
@@ -126,7 +126,7 @@ Le module Git envoie vos fichiers au démarrage d'Obsidian, puis toutes les dix 
 Pour lancer une synchronisation immédiate, sélectionnez l'icône **Synchroniser**, en bas du ruban de gauche, ou utilisez le raccourci <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>S</kbd> (<kbd>⌥ ⌘ S</kbd> sur Mac). Portulan met alors à jour les fichiers de métadonnées de toutes vos notes de projet, les envoie et récupère ceux des autres. Le résultat s'affiche dans une notification. Synchronisez après un changement fait hors d'Obsidian, par exemple dans l'Explorateur de fichiers.
 ## Notes existantes
 Une note de projet créée avant l'installation n'apparaît pas dans le tableau.
-1. Ouvrez la note, puis sélectionnez **Ajouter au suivi**, sous ses propriétés. Si le bouton est absent, lancez « Ajouter au suivi » dans la palette de commandes.
+1. Ouvrez la note, puis lancez « Ajouter au suivi » dans la palette de commandes (<kbd>Ctrl</kbd>+<kbd>P</kbd>).
 2. Vérifiez les valeurs, préremplies avec celles de la note, puis sélectionnez **Ajouter au suivi**.
 3. Refaites ces étapes pour chaque note de projet, puis sélectionnez l'icône **Synchroniser** du ruban de gauche.
 ## Tableau

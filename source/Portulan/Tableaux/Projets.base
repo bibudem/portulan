@@ -32,8 +32,8 @@ properties:
     displayName: Demandeur
   note.client:
     displayName: Client
-  note.documents:
-    displayName: Documents
+  note.dossiers_en_ligne:
+    displayName: Infonuagique
   note.code:
     displayName: Code
   note.objectif:

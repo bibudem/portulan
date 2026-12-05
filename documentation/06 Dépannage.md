@@ -25,7 +25,6 @@ Un projet n'apparaît pas au tableau de suivi, dans votre coffre ou dans celui d
 Le tableau affiche d'anciennes valeurs pour l'un de vos projets : sélectionnez l'icône **Synchroniser** du ruban de gauche.
 ## Bouton absent
 Un bouton paraît sous les propriétés seulement quand son action est possible : voir [[02 Fonctionnalités#Interface|Interface]].
-- **Ajouter au suivi** : la case **Suivi des projets** (`suivi_actif`) de `Portulan/Réglages` est cochée, et le projet n'est pas encore suivi. Pour une note hors du dossier des projets, lancez « Ajouter au suivi » dans la palette de commandes.
 - **Archiver le projet** et **Réactiver le projet** : la case **Archivage** (`archivage_actif`) est cochée, sur ordinateur.
 - **Transformer en projet** : la case **Organisateur d'idées** (`idees_actif`) de `Portulan/Réglages` est cochée, et l'idée n'est pas encore passée au projet.
 ## Menus après une mise à jour
