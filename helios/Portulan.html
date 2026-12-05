@@ -134,7 +134,7 @@
 <ol>
 <li>Dans l'Accueil, sélectionnez le champ de recherche. Dans la barre latérale, sélectionnez le champ <strong>Rechercher</strong>, en haut de l'explorateur de fichiers. Ailleurs, appuyez sur <kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>O</kbd> ou <kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>F</kbd>.</li>
 <li>Tapez votre recherche : les résultats se déroulent sous le champ. « Aucun résultat » paraît si rien ne correspond.</li>
-<li>Choisissez une note avec ↑ et ↓, puis appuyez sur <kbd>Entrée</kbd>. <kbd>Échap</kbd> ou le <strong>×</strong> ferme la recherche.</li>
+<li>Choisissez une note avec ↑ et ↓, puis appuyez sur <kbd>Entrée</kbd>. <kbd>Échap</kbd> ferme la recherche. Le <strong>×</strong> efface le texte cherché; dans un champ vide, il ferme la recherche.</li>
 </ol>
 <p><kbd>Ctrl</kbd>+<kbd>O</kbd> ouvre toujours le sélecteur rapide d'Obsidian, qui cherche dans le nom des notes seulement.</p>
 <h4 id="bkmrk-fonctionnalites-menu-creer">Menu Créer</h4>
@@ -195,7 +195,9 @@
 <li><strong>Menus</strong> : chaque menu a un titre gris et un <strong>×</strong> qui le ferme. Au clic droit sur une note ou un dossier, le titre est son nom. Le clic droit sur une note, ou sur un lien vers elle, offre toujours <strong>Supprimer</strong>.</li>
 <li><strong>Onglets</strong> : une note déjà ouverte n'est pas ouverte une deuxième fois : son onglet revient devant. Les options du clic droit <strong>Ouvrir dans un nouvel onglet</strong>, <strong>Ouvrir vers la droite</strong> et <strong>Ouvrir dans une nouvelle fenêtre</strong> l'ouvrent quand même. Le <strong>+</strong>, à droite des onglets, crée une note rapide dans <code>À classer</code>.</li>
 <li><strong>Notifications</strong> : elles restent affichées jusqu'à ce qu'on les ferme, par le <strong>×</strong>.</li>
-<li><strong>Boutons</strong>, sous les propriétés : chaque bouton paraît seulement dans le type de note et au moment où son action est possible.</li>
+<li><strong>Tableau de bord</strong>, sous le titre d'une note de projet : état, échéance, priorité, prochain jalon et attente, puis les liens vers Infonuagique, Things, Zotero et le code, et les actions <strong>Avancement</strong>, <strong>Documents</strong> et <strong>Propriétés</strong>. Il est verrouillé : on le met à jour par <strong>Avancement</strong> (voir <a href="#bkmrk-fonctionnalites-avancement">Avancement</a>). Au survol, une valeur coupée s'affiche en entier. L'état a le pictogramme et la couleur de GitHub : À commencer, gris; En cours, vert; En attente, jaune; Terminé, violet; Annulé, gris. Le panneau des propriétés y est masqué; <strong>Propriétés</strong> l'affiche, et on peut alors modifier les propriétés.</li>
+<li><strong>Tableau de bord des autres notes</strong> : la même disposition, sous le titre de toute note d'un type de Portulan, avec ses propriétés principales. Note du jour : la date, et <strong>Créer une rencontre</strong>, <strong>Créer un évènement</strong>. Rencontre et réunion interne : la date et les participants. Duo : la date, la personne et la date de partage. Évènement : la date, la catégorie et l'organisateur. Contact : le poste, l'unité, l'organisation, et les liens Courriel et Teams. Organisation : l'adresse. Dossier : la date de création et le lien Things. Ressource : l'évaluation et la date de création. Idée : le type, l'état et le projet lié, et <strong>Transformer en projet</strong>. Note à classer : la date de création. Toutes ont <strong>Propriétés</strong>.</li>
+<li><strong>Boutons</strong>, sous les propriétés, ou actions du tableau de bord : chaque action paraît seulement dans le type de note et au moment où elle est possible.</li>
 </ul>
 <table>
 <thead>
@@ -208,8 +210,8 @@
 <tbody>
 <tr>
 <td style="hyphens: manual; -webkit-hyphens: manual;">Projet en cours</td>
-<td style="hyphens: manual; -webkit-hyphens: manual;"><strong>Ajouter au suivi</strong>, tant que le projet n'est pas suivi; <strong>Ajouter un jalon</strong></td>
-<td style="hyphens: manual; -webkit-hyphens: manual;"><a href="#bkmrk-suivi-et-partage-notes-existantes">Notes existantes</a>, <a href="#bkmrk-fonctionnalites-jalons">Jalons</a></td>
+<td style="hyphens: manual; -webkit-hyphens: manual;"><strong>Avancement</strong> et <strong>Documents</strong></td>
+<td style="hyphens: manual; -webkit-hyphens: manual;"><a href="#bkmrk-fonctionnalites-avancement">Avancement</a>, <a href="#bkmrk-fonctionnalites-documents">Documents</a></td>
 </tr>
 <tr>
 <td style="hyphens: manual; -webkit-hyphens: manual;">Projet terminé ou annulé, encore dans <code>1. Projets</code></td>
@@ -288,7 +290,7 @@
 <ul>
 <li>Les années sont des onglets, avec leur nombre de notes. L'année en cours est sélectionnée à l'ouverture.</li>
 <li>Les mois sont des sections, du plus récent au plus ancien. Un mois de plus de huit notes en montre huit; <strong>Afficher les autres notes</strong> montre le reste.</li>
-<li>Chaque ligne montre le type de la note et sa date. Sélectionnez-la pour ouvrir la note; <kbd>Ctrl</kbd>+clic l'ouvre dans un nouvel onglet. Le clic droit offre les mêmes choix que sur un lien : nouvel onglet, vers la droite, nouvelle fenêtre, <strong>Renommer</strong> et <strong>Supprimer</strong>.</li>
+<li>Chaque ligne montre le nom complet de la note, avec sa date <code>AAAA-MM-JJ</code>, et son type. Sélectionnez-la pour ouvrir la note; <kbd>Ctrl</kbd>+clic l'ouvre dans un nouvel onglet. Le clic droit offre les mêmes choix que sur un lien : nouvel onglet, vers la droite, nouvelle fenêtre, <strong>Renommer</strong> et <strong>Supprimer</strong>.</li>
 </ul>
 <p>La page se met à jour dès qu'une note du journal est créée, renommée ou supprimée.</p>
 <h4 id="bkmrk-fonctionnalites-nommage">Nommage</h4>
@@ -300,14 +302,24 @@
 </ul>
 <h4 id="bkmrk-fonctionnalites-menus-des-proprietes">Menus des propriétés</h4>
 <p>Dans le panneau des propriétés, un clic sur la valeur du type, de l'état, de la priorité, du volet, du secteur, des collaborateurs internes des participants, dans un duo ou une réunion interne, ou du type et du projet ou dossier, dans une idée, ouvre un menu, avec une coche devant la valeur actuelle. Ce menu exige que la case <strong>Menus des propriétés</strong> (<code>menus_proprietes</code>) de <code>Portulan/Réglages</code> soit cochée, ce qu'elle est par défaut. Le rôle d'une note de projet a aussi son menu, avec la liste <strong>Rôle de projet</strong> (<code>roles</code>) des Réglages. La commande « Modifier une propriété » offre les mêmes choix. Le nom d'une personne qui a une fiche de contact devient un lien.</p>
-<h4 id="bkmrk-fonctionnalites-jalons">Jalons</h4>
-<p>La section « Historique » d'une note de projet est un tableau « Date | Jalon ». Elle est créée au premier jalon.</p>
+<h4 id="bkmrk-fonctionnalites-avancement">Avancement</h4>
+<p>La section « Avancement » d'une note de projet liste les jalons, triés par date : ceux atteints, marqués d'une coche, puis ceux à venir. Le prochain jalon est le premier sans coche; le tableau de bord le montre, avec ses attentes.</p>
 <ol>
-<li>Dans la note de projet, sélectionnez <strong>Ajouter un jalon</strong>, sous les propriétés. Vous pouvez aussi appuyer sur <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>H</kbd>, ou lancer « Ajouter un jalon » dans la palette de commandes.</li>
-<li>Inscrivez le jalon, par exemple « Rencontre de lancement ». Changez la date au besoin.</li>
-<li>Sélectionnez <strong>Ajouter</strong>.</li>
+<li>Dans la note de projet, sélectionnez <strong>Avancement</strong>, dans le tableau de bord, ou un jalon de la liste. Vous pouvez aussi appuyer sur <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>A</kbd>, ou lancer « Avancement » dans la palette de commandes.</li>
+<li>Modifiez au besoin l'état, l'échéance ou la priorité.</li>
+<li>Pour planifier un jalon, choisissez sa date, obligatoire, inscrivez-le dans <strong>Ajouter un jalon</strong>, puis appuyez sur <kbd>Entrée</kbd> ou sélectionnez <strong>+</strong>.</li>
+<li>Sous le prochain jalon, inscrivez dans <strong>Ajouter</strong> ce que vous attendez des autres, puis appuyez sur <kbd>Entrée</kbd> ou sélectionnez <strong>+</strong>. Cochez chaque attente reçue.</li>
+<li>Sélectionnez <strong>Mettre à jour</strong>. Quand le prochain jalon est franchi, sélectionnez plutôt <strong>Terminer</strong> : il reçoit une coche, avec ses attentes, et le jalon suivant devient le prochain.</li>
 </ol>
-<p>La rangée s'insère selon l'ordre chronologique. L'archivage d'un projet ajoute aussi un jalon. Pour corriger une rangée, modifiez-la dans le tableau.</p>
+<p>La date de mise à jour devient celle du jour. Un projet passé à Terminé ou Annulé peut ensuite être archivé : voir <a href="#bkmrk-automatisations-cloture">Clôture</a>. L'archivage et la réactivation ajoutent un jalon atteint. Pour inscrire après coup un jalon atteint, appuyez sur <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>H</kbd>, ou lancez « Ajouter un jalon » dans la palette de commandes.</p>
+<p>Pour corriger un jalon, modifiez sa ligne dans le bloc de la section, en mode source : « ✓ » s'il est atteint, sa date, puis son texte. Par exemple : <code>✓ 2026-10-02 Demande reçue</code>.</p>
+<p>Au démarrage, la section « Historique » et le tableau « Avancement » des notes de projet deviennent cette liste, et la liste de liens de « Documents », celle des documents. Une section rédigée autrement, ou celle d'une note partagée, reste telle quelle.</p>
+<h4 id="bkmrk-fonctionnalites-documents">Documents</h4>
+<ol>
+<li>Dans la note de projet, sélectionnez <strong>Documents</strong>, dans le tableau de bord. Vous pouvez aussi appuyer sur <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>D</kbd>, ou lancer « Documents » dans la palette de commandes.</li>
+<li>Inscrivez le titre et l'adresse du document et, au besoin, sa description, puis sélectionnez <strong>Ajouter</strong>.</li>
+</ol>
+<p>Le document s'ajoute à la liste de la section « Documents » de la note, créée au besoin avant l'Avancement : son titre à gauche, sa description à droite. Un clic l'ouvre. Le dossier OneDrive du projet est dans la propriété <strong>Infonuagique</strong> (<code>dossiers_en_ligne</code>).</p>
 <h4 id="bkmrk-fonctionnalites-contacts">Contacts</h4>
 <p>Avec le gestionnaire de contacts, case <strong>Gestionnaire de contacts</strong> (<code>contacts_actif</code>) de <code>Portulan/Réglages</code>, les champs de personnes des fenêtres proposent les fiches de <code>5. Contacts</code> pendant la saisie. Chaque nom choisi devient une pastille, et un nom absent s'ajoute par « Ajouter « … » ».</p>
 <ul>
@@ -473,7 +485,7 @@
 <td style="hyphens: manual; -webkit-hyphens: manual;">Non</td>
 </tr>
 <tr>
-<td style="hyphens: manual; -webkit-hyphens: manual;"><code>documents</code>, <code>zotero</code>, <code>code</code>, <code>taches</code></td>
+<td style="hyphens: manual; -webkit-hyphens: manual;"><code>dossiers_en_ligne</code>, <code>zotero</code>, <code>code</code>, <code>taches</code></td>
 <td style="hyphens: manual; -webkit-hyphens: manual;">Liens vers les espaces du projet, remplis à la création</td>
 <td style="hyphens: manual; -webkit-hyphens: manual;">Non</td>
 </tr>
@@ -484,7 +496,7 @@
 </tr>
 </tbody>
 </table>
-<p>Pour modifier une propriété, utilisez son menu : voir <a href="#bkmrk-fonctionnalites-menus-des-proprietes">Menus des propriétés</a>.</p>
+<p>Pour mettre à jour l'état, l'échéance, la priorité et les jalons, sélectionnez <strong>Avancement</strong>, dans le tableau de bord de la note : voir <a href="#bkmrk-fonctionnalites-avancement">Avancement</a>. Pour modifier une autre propriété, utilisez son menu : voir <a href="#bkmrk-fonctionnalites-menus-des-proprietes">Menus des propriétés</a>.</p>
 <h5 id="bkmrk-suivi-et-partage-valeurs-communes">Valeurs communes</h5>
 <p>Les états, les libellés des priorités, les volets et les secteurs sont propres à chaque équipe. Ils se trouvent dans la note <code>Portulan/Commun/Réglages communs</code>, et leur sens, dans le README du répertoire GitHub commun. Toute note de projet a une priorité, de 1 à 6.</p>
 <p>La même note nomme les personnes : <strong>Équipe interne</strong> (<code>equipe_interne</code>), dans l'ordre de la prise de notes, <strong>Gestionnaire</strong> (<code>gestionnaire</code>) et <strong>Hors rotation</strong> (<code>hors_rotation</code>). Collaborateurs internes et participants sont choisis dans l'équipe interne.</p>
@@ -564,7 +576,7 @@
 <li>Choisissez la date. Une date passée est refusée. Gestionnaire seulement : choisissez le participant.</li>
 <li>Sélectionnez <strong>Créer</strong>, puis écrivez sous « Agenda ».</li>
 </ol>
-<p>La note <code>AAAA-MM-JJ duo avec ‹Prénom›</code> est rangée avec la note du jour de sa date; sans note du jour, dans le dossier <code>Rencontres</code>. Elle a trois sections, toutes partagées : « Agenda », « Projets en cours » et « Notes ». Dans la note du participant, « Projets en cours » a un titre par projet en cours; dans celle de la gestionnaire, la section est vide. Changer le participant envoie la note à la nouvelle personne.</p>
+<p>La note <code>AAAA-MM-JJ ‹Prénom›</code> est rangée avec la note du jour de sa date; sans note du jour, dans le dossier <code>Rencontres</code>. Elle a trois sections, toutes partagées : « Agenda », « Projets en cours » et « Notes ». Dans la note du participant, « Projets en cours » a un titre par projet en cours; dans celle de la gestionnaire, la section est vide. Changer le participant envoie la note à la nouvelle personne.</p>
 <h5 id="bkmrk-suivi-et-partage-reunion-interne">Réunion interne</h5>
 <p>Chaque utilisateur écrit dans sa propre note de réunion. Ses sections partagées sont lisibles par tous, en clair.</p>
 <ol>
@@ -573,7 +585,7 @@
 <li>Choisissez la date. Les réunions à venir déjà commencées sont proposées en premier : la même date rouvre la note, qui peut donc être préparée d'avance.</li>
 <li>Sélectionnez <strong>Créer</strong>.</li>
 </ol>
-<p>La note <code>AAAA-MM-JJ réunion interne</code> est rangée comme une note de duo. Sa propriété <strong>Participants</strong> (<code>participants</code>) reprend l'équipe interne; tous les utilisateurs reçoivent toutefois la note. Le jour de la réunion, son lien apparaît aussi dans « Activités de la journée », dans la note du jour.</p>
+<p>La note <code>AAAA-MM-JJ ‹nom de l'équipe›</code> est rangée comme une note de duo. Le nom de l'équipe est la propriété <code>nom_equipe</code> des Réglages communs, par exemple « RCS »; sans elle, la note s'appelle <code>AAAA-MM-JJ équipe</code>. Sa propriété <strong>Participants</strong> (<code>participants</code>) reprend l'équipe interne; tous les utilisateurs reçoivent toutefois la note. Le jour de la réunion, son lien apparaît aussi dans « Activités de la journée », dans la note du jour.</p>
 <table>
 <thead>
 <tr>
@@ -612,7 +624,7 @@
 <h4 id="bkmrk-suivi-et-partage-notes-existantes">Notes existantes</h4>
 <p>Une note de projet créée avant l'installation n'apparaît pas dans le tableau.</p>
 <ol>
-<li>Ouvrez la note, puis sélectionnez <strong>Ajouter au suivi</strong>, sous ses propriétés. Si le bouton est absent, lancez « Ajouter au suivi » dans la palette de commandes.</li>
+<li>Ouvrez la note, puis lancez « Ajouter au suivi » dans la palette de commandes (<kbd>Ctrl</kbd>+<kbd>P</kbd>).</li>
 <li>Vérifiez les valeurs, préremplies avec celles de la note, puis sélectionnez <strong>Ajouter au suivi</strong>.</li>
 <li>Refaites ces étapes pour chaque note de projet, puis sélectionnez l'icône <strong>Synchroniser</strong> du ruban de gauche.</li>
 </ol>
@@ -728,15 +740,15 @@
 <h4 id="bkmrk-automatisations-creation">Création</h4>
 <p>Dans la fenêtre « Créer un projet », la section <strong>Intégrations</strong> offre les automatisations activées.</p>
 <ul>
-<li><strong>Répertoire</strong> : <strong>OneDrive</strong> crée le dossier du projet, du même nom, dans le dossier PARA correspondant de OneDrive. <strong>Teams</strong> et <strong>Aucun</strong> n'en créent aucun. Si le réglage <strong>Adresse web des Documents OneDrive</strong> (<code>adresse_onedrive</code>) est rempli, la propriété <code>documents</code> reçoit l'adresse web du dossier; le lien fonctionne une fois le dossier envoyé par OneDrive, quelques secondes à quelques minutes plus tard. Une note de dossier reçoit aussi son dossier OneDrive.</li>
+<li><strong>Répertoire</strong> : <strong>OneDrive</strong> crée le dossier du projet, du même nom, dans le dossier PARA correspondant de OneDrive. <strong>Teams</strong> et <strong>Aucun</strong> n'en créent aucun. Si le réglage <strong>Adresse web des Documents OneDrive</strong> (<code>adresse_onedrive</code>) est rempli, la propriété <code>dossiers_en_ligne</code> reçoit l'adresse web du dossier; le lien fonctionne une fois le dossier envoyé par OneDrive, quelques secondes à quelques minutes plus tard. Une note de dossier reçoit aussi son dossier OneDrive.</li>
 <li><strong>Zotero</strong> : la case crée la collection du projet sous la collection « 1. Projets » et remplit la propriété <code>zotero</code>. Zotero 10 ou plus récent est requis. Sous Windows, Zotero doit être ouvert; sur Mac, Portulan l'ouvre au besoin.</li>
-<li><strong>Things</strong>, sur Mac : le projet Things, du même nom, est créé dans le domaine de son dossier; la propriété <code>taches</code> y mène.</li>
+<li><strong>Things</strong>, sur Mac : le projet Things, du même nom, est créé dans le domaine de son dossier; la propriété <code>taches</code> y mène. Ensuite, dans <strong>Avancement</strong>, l'échéance du projet devient la date limite du projet Things, et chaque jalon ajouté devient une tâche datée « Jalon : … » du projet Things, marquée faite quand le jalon est atteint.</li>
 <li><strong>GitHub</strong>, sur Mac, en mode développeur : la case crée le dossier de code du projet dans le <strong>Dossier de développement</strong> (<code>dossier_developer</code>) et, si le <strong>Compte GitHub</strong> (<code>github_proprietaire</code>) est rempli, un répertoire GitHub privé. Voir <a href="#bkmrk-automatisations-fonctions-de-developpement">Fonctions de développement</a>. L'outil <code>gh</code> de GitHub doit être installé et connecté.</li>
 </ul>
 <h4 id="bkmrk-automatisations-cloture">Clôture</h4>
 <p>Quand l'état d'un projet passe à Terminé ou Annulé, la fenêtre « Archivage du projet » propose de l'archiver. <strong>Plus tard</strong> laisse la note en place, avec le bouton <strong>Archiver le projet</strong> sous ses propriétés. <strong>Archiver</strong> :</p>
 <ul>
-<li>déplace la note et son dossier OneDrive dans <code>4. Archives</code>;</li>
+<li>déplace la note et son dossier OneDrive dans <code>4. Archives</code>; l'adresse de la propriété <strong>Infonuagique</strong> et les liens de la section « Documents » qui mènent au dossier suivent;</li>
 <li>déplace la collection Zotero sous la collection « 4. Archives »;</li>
 <li>sur Mac, marque le projet Things comme terminé ou annulé, et déplace le dossier de code dans <code>_archives</code>, s'il n'a aucun fichier non validé ni aucun commit non envoyé;</li>
 <li>avec la case <strong>Archiver GitHub</strong>, met le répertoire GitHub en lecture seule. Pour annuler : <strong>Settings</strong>, section « Danger Zone », <strong>Unarchive this repository</strong>.</li>
@@ -745,7 +757,7 @@
 <h4 id="bkmrk-automatisations-reprise">Reprise</h4>
 <p>Pour reprendre un projet archivé, ouvrez sa note, dans <code>4. Archives</code>, puis sélectionnez <strong>Réactiver le projet</strong>, sous ses propriétés. Choisissez son nouvel état, puis sélectionnez <strong>Réactiver</strong> :</p>
 <ul>
-<li>la note et son dossier OneDrive reviennent dans <code>1. Projets</code>, et l'Historique reçoit un jalon;</li>
+<li>la note et son dossier OneDrive reviennent dans <code>1. Projets</code>, avec les adresses qui mènent au dossier, et l'Avancement reçoit un jalon atteint;</li>
 <li>la collection Zotero revient sous la collection « 1. Projets »;</li>
 <li>sur Mac, le dossier de code revient de <code>_archives</code>; le projet Things est à rouvrir dans Things;</li>
 <li>avec la case <strong>Désarchiver GitHub</strong>, le répertoire GitHub redevient modifiable.</li>
@@ -827,7 +839,6 @@
 <h4 id="bkmrk-depannage-bouton-absent">Bouton absent</h4>
 <p>Un bouton paraît sous les propriétés seulement quand son action est possible : voir <a href="#bkmrk-fonctionnalites-interface">Interface</a>.</p>
 <ul>
-<li><strong>Ajouter au suivi</strong> : la case <strong>Suivi des projets</strong> (<code>suivi_actif</code>) de <code>Portulan/Réglages</code> est cochée, et le projet n'est pas encore suivi. Pour une note hors du dossier des projets, lancez « Ajouter au suivi » dans la palette de commandes.</li>
 <li><strong>Archiver le projet</strong> et <strong>Réactiver le projet</strong> : la case <strong>Archivage</strong> (<code>archivage_actif</code>) est cochée, sur ordinateur.</li>
 <li><strong>Transformer en projet</strong> : la case <strong>Organisateur d'idées</strong> (<code>idees_actif</code>) de <code>Portulan/Réglages</code> est cochée, et l'idée n'est pas encore passée au projet.</li>
 </ul>

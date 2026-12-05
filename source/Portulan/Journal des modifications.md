@@ -1,5 +1,5 @@
 Les changements de Portulan, de la version la plus récente à la plus ancienne. Cette note apparaît une fois après chaque mise à jour.
-## Prochaine version
+## 2026.12.3 (2026-12-05)
 - notes de projet : un tableau de bord sous le titre : état, échéance, priorité, prochain jalon et attente, sur une ligne, puis les liens (Infonuagique, Things, Zotero, code) et les actions **Avancement**, **Documents** et **Propriétés**. Le panneau des propriétés est masqué; **Propriétés** l'affiche.
 - notes de projet : la section « Historique » devient « Avancement », la liste des jalons atteints (coche) et à venir, présentée comme la page Journal. Elle est convertie au démarrage.
 - notes de projet : **Avancement** (⌥ ⌘ A) ouvre une seule fenêtre : état, échéance, priorité et jalons. On y planifie les jalons, datés, on note sous le prochain ce qu'on attend des autres, et **Terminer** le coche, avec ses attentes. Le tableau de bord est verrouillé; au survol, le texte coupé s'affiche en entier.
