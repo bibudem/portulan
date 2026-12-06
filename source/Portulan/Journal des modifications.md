@@ -3,7 +3,17 @@ Les changements de Portulan, de la version la plus récente à la plus ancienne.
 ```portulan
 mise à jour
 ```
-> [!version]+ 2026.12.3 (2026-12-05)
+> [!version]+ 2026.12.4 (2026-12-06)
+> - **Mises à jour** : sur ordinateur, Portulan s'installe depuis Obsidian. Une notification, avec **Installer**, et un point vert après le numéro de version annoncent une version signée. **Mises à jour**, dans le menu de la version, ouvre ce journal, avec l'état en haut. Portulan vérifie la signature, fait une copie de sécurité, puis redémarre Obsidian.
+> - **Notes de projet** : l'état **En retard**, en rouge, quand l'échéance est passée. Dans **Avancement**, le menu **···** modifie, rouvre ou retire un jalon ou une attente, classés sous **Courant**, **Suivants** et **Complétés**. Dans **Documents**, le même menu, avec les encadrés **Joint** et **Ajouter**. Les listes de la note sont verrouillées; leurs liens s'ouvrent d'un clic.
+> - **Tableau de bord** : un clic sur l'état (projet, idée) ou sur l'évaluation (ressource) ouvre la liste des valeurs.
+> - **Réglages** : l'effet de chaque réglage au survol de son nom, le détail dans la documentation. **Responsable** devient **Propriétaire**; texte de la note raccourci, avec l'icône **Synchroniser**.
+> - **Dates** : toutes en AAAA-MM-JJ, en chiffres de largeur égale dans les listes.
+> - **Propriétés** : **Ajouter une propriété** est une action en texte.
+> - **Journal des modifications** : regroupé et resserré; chaque version se déplie. Le détail des anciennes versions reste dans l'historique du répertoire GitHub.
+> - **Bannières** : variante Info de Primer, en bleu, pour « Fichier géré par Portulan » et l'encadré de mise à jour; une seule bannière par note, et le journal n'a plus « Fichier géré ».
+
+> [!version]- 2026.12.3 (2026-12-05)
 > - **Notes de projet** : un tableau de bord sous le titre : état aux couleurs de GitHub, échéance, priorité, prochain jalon, attente, liens et actions **Avancement**, **Documents** et **Propriétés**. « Historique » devient la liste « Avancement », convertie au démarrage. Les fenêtres **Avancement** (⌥ ⌘ A) et **Documents** (⌥ ⌘ D) les mettent à jour.
 > - **Autres notes** : le même tableau de bord pour tous les types de Portulan.
 > - **Things**, sur Mac : l'échéance et les jalons deviennent des dates du projet Things.

@@ -81,7 +81,7 @@
 <li>Si la fenêtre « Connect to GitHub » apparaît, sélectionnez <strong>Sign in with your browser</strong>, puis connectez-vous à GitHub. Sur la page « Authorize Git Credential Manager », vérifiez que <code>portulan-bibudem</code> apparaît sous « Organization access », sélectionnez <strong>Authorize git-ecosystem</strong>, puis fermez l'onglet.</li>
 <li>À la page « Installation terminée », sélectionnez <strong>Terminer</strong>. Obsidian s'ouvre.</li>
 </ol>
-<p>Vous pourrez ensuite modifier vos choix dans la note <code>Portulan/Réglages</code>, qui décrit chaque réglage. Si l'installation s'arrête, transmettez le journal <code>Portulan - journal d'installation.log</code>, qui s'ouvre dans le Bloc-notes, à la personne-ressource : voir <a href="#bkmrk-depannage-contact">Contact</a>.</p>
+<p>Vous pourrez ensuite modifier vos choix dans la note <code>Portulan/Réglages</code> : voir <a href="#bkmrk-fonctionnalites-reglages">Réglages</a>. Si l'installation s'arrête, transmettez le journal <code>Portulan - journal d'installation.log</code>, qui s'ouvre dans le Bloc-notes, à la personne-ressource : voir <a href="#bkmrk-depannage-contact">Contact</a>.</p>
 <h4 id="bkmrk-installation-premier-lancement">Premier lancement</h4>
 <p>L'installateur ne peut pas activer les modules : effectuez ces étapes sur chaque appareil. Sans elles, les nouvelles notes restent vides et le suivi ne démarre pas. La page finale de l'installateur les reprend.</p>
 <ol>
@@ -108,11 +108,18 @@
 </ol>
 <p>En cas de problème, voir <a href="#bkmrk-depannage">Dépannage</a>.</p>
 <h4 id="bkmrk-installation-mise-a-jour">Mise à jour</h4>
-<p>La personne-ressource annonce chaque nouvelle version. La mise à jour conserve vos notes et vos réglages.</p>
+<p>La mise à jour conserve vos notes et vos réglages. Sur ordinateur, elle se fait depuis Obsidian.</p>
+<ol>
+<li>Quand une nouvelle version est publiée, une notification l'annonce, avec <strong>Installer</strong>, et un point vert suit le numéro de version, en bas à droite. Fermez d'abord Obsidian sur vos autres appareils.</li>
+<li>Sélectionnez <strong>Installer</strong>, dans la notification, ou le numéro de version, puis <strong>Installer Portulan ‹version›</strong>. Pour vérifier vous-même, sélectionnez <strong>Mises à jour</strong> : le haut du journal des modifications indique si une version est disponible, avec <strong>Installer</strong>.</li>
+<li>Lisez les notes de la version, cochez la case, puis sélectionnez <strong>Installer</strong>. Portulan vérifie la signature de la version, puis copie les fichiers qu'il remplace dans <code>Documents/Sauvegardes Obsidian</code>.</li>
+<li>Sélectionnez <strong>Redémarrer</strong>. La note <code>Journal des modifications</code> apparaît une fois. Elle reste accessible par l'Accueil ou par le numéro de version.</li>
+</ol>
+<p>Portulan n'annonce et n'installe que les versions signées par son responsable. Si la mise à jour depuis Obsidian échoue, sous Windows :</p>
 <ol>
 <li>Fermez Obsidian.</li>
 <li>Lancez le nouvel installateur, comme à l'<a href="#bkmrk-installation-installateur">installation</a>, et choisissez le même coffre.</li>
-<li>Ouvrez Obsidian. La note <code>Journal des modifications</code> apparaît une fois. Elle reste accessible par l'Accueil ou par le numéro de version, en bas à droite.</li>
+<li>Ouvrez Obsidian.</li>
 </ol>
 <h4 id="bkmrk-installation-deuxieme-appareil">Deuxième appareil</h4>
 <p>Un même coffre peut servir sur deux appareils, synchronisé par Obsidian Sync ou par un autre service. Seul le dossier <code>Portulan/Commun</code> fait exception : le module Git le synchronise sur chaque appareil.</p>
@@ -190,12 +197,12 @@
 <ul>
 <li><strong>Explorateur de fichiers</strong>, en haut : le champ <strong>Rechercher</strong> (voir <a href="#bkmrk-fonctionnalites-recherche">Recherche</a>) et, à sa droite, deux icônes. La première ouvre la note du jour, ou la crée : un calendrier avec un + tant qu'elle n'existe pas, avec un crochet ensuite. La seconde, <strong>Journal</strong>, un livre ouvert, ouvre la page Journal : voir <a href="#bkmrk-fonctionnalites-journal">Journal</a>.</li>
 <li><strong>Ruban de gauche</strong> : en haut, le logo de Portulan, en couleur (ce n'est pas un bouton); dessous, <strong>Créer</strong> (une page avec un crayon) ouvre le menu Créer; <strong>Consulter</strong> (un œil) ouvre les tableaux Projets, Projets communs et Échéances; <strong>Idées</strong> (une ampoule), avec l'organisateur d'idées, ouvre un menu : <strong>Créer</strong> une idée ou la <strong>Liste</strong> des idées. L'icône <strong>Synchroniser</strong> est en bas du ruban : voir <a href="#bkmrk-suivi-et-partage-synchronisation">Synchronisation</a>.</li>
-<li><strong>Barre d'état</strong>, en bas à droite : le pictogramme et le numéro de version ouvrent un menu : <strong>Lisez-moi</strong>, <strong>Journal des modifications</strong>, <strong>Réglages</strong>, puis <strong>Afficher Portulan</strong> ou <strong>Masquer Portulan</strong>. Le dossier <code>Portulan</code> est masqué dans l'explorateur de fichiers, sauf si vous l'affichez; ce choix est gardé dans la case <strong>Dossier Portulan visible</strong> (<code>portulan_visible</code>) de <code>Portulan/Réglages</code>, masquée dans la note.</li>
+<li><strong>Barre d'état</strong>, en bas à droite : le pictogramme et le numéro de version ouvrent un menu : <strong>Lisez-moi</strong>, <strong>Mises à jour</strong> (le journal des modifications, avec en haut l'état de la mise à jour), <strong>Réglages</strong>, puis <strong>Afficher Portulan</strong> ou <strong>Masquer Portulan</strong>. Le dossier <code>Portulan</code> est masqué dans l'explorateur de fichiers, sauf si vous l'affichez; ce choix est gardé dans la case <strong>Dossier Portulan visible</strong> (<code>portulan_visible</code>) de <code>Portulan/Réglages</code>, masquée dans la note.</li>
 <li><strong>Titre des notes</strong> : le pictogramme de Portulan précède le titre. Une note gérée par Portulan porte plutôt une bannière, en haut : « Fichier géré par Portulan. Ne pas modifier. », ou, pour la note <code>Réglages</code>, « Fichier utilisé par Portulan. Permet de modifier les réglages. ».</li>
 <li><strong>Menus</strong> : chaque menu a un titre gris et un <strong>×</strong> qui le ferme. Au clic droit sur une note ou un dossier, le titre est son nom. Le clic droit sur une note, ou sur un lien vers elle, offre toujours <strong>Supprimer</strong>.</li>
 <li><strong>Onglets</strong> : une note déjà ouverte n'est pas ouverte une deuxième fois : son onglet revient devant. Les options du clic droit <strong>Ouvrir dans un nouvel onglet</strong>, <strong>Ouvrir vers la droite</strong> et <strong>Ouvrir dans une nouvelle fenêtre</strong> l'ouvrent quand même. Le <strong>+</strong>, à droite des onglets, crée une note rapide dans <code>À classer</code>.</li>
 <li><strong>Notifications</strong> : elles restent affichées jusqu'à ce qu'on les ferme, par le <strong>×</strong>.</li>
-<li><strong>Tableau de bord</strong>, sous le titre d'une note de projet : état, échéance, priorité, prochain jalon et attente, puis les liens vers Infonuagique, Things, Zotero et le code, et les actions <strong>Avancement</strong>, <strong>Documents</strong> et <strong>Propriétés</strong>. Il est verrouillé : on le met à jour par <strong>Avancement</strong> (voir <a href="#bkmrk-fonctionnalites-avancement">Avancement</a>). Au survol, une valeur coupée s'affiche en entier. L'état a le pictogramme et la couleur de GitHub : À commencer, gris; En cours, vert; En attente, jaune; Terminé, violet; Annulé, gris. Le panneau des propriétés y est masqué; <strong>Propriétés</strong> l'affiche, et on peut alors modifier les propriétés.</li>
+<li><strong>Tableau de bord</strong>, sous le titre d'une note de projet : état, échéance, priorité, prochain jalon et attente, puis les liens vers Infonuagique, Things, Zotero et le code, et les actions <strong>Avancement</strong>, <strong>Documents</strong> et <strong>Propriétés</strong>. Il est verrouillé : on le met à jour par <strong>Avancement</strong> (voir <a href="#bkmrk-fonctionnalites-avancement">Avancement</a>). Seul l'état s'ouvre d'un clic, en liste de valeurs; de même, dans les autres notes, l'état d'une idée et l'évaluation d'une ressource. Au survol, une valeur coupée s'affiche en entier. L'état a le pictogramme et la couleur de GitHub : À commencer, gris; En cours, vert; En attente, jaune; Terminé, violet; Annulé, gris. Le panneau des propriétés y est masqué; <strong>Propriétés</strong> l'affiche, et on peut alors modifier les propriétés. Quand l'échéance est passée et que le projet n'est ni terminé ni annulé, l'état affiché devient <strong>En retard</strong>, en rouge; cet état n'est jamais inscrit dans la note.</li>
 <li><strong>Tableau de bord des autres notes</strong> : la même disposition, sous le titre de toute note d'un type de Portulan, avec ses propriétés principales. Note du jour : la date, et <strong>Créer une rencontre</strong>, <strong>Créer un évènement</strong>. Rencontre et réunion interne : la date et les participants. Duo : la date, la personne et la date de partage. Évènement : la date, la catégorie et l'organisateur. Contact : le poste, l'unité, l'organisation, et les liens Courriel et Teams. Organisation : l'adresse. Dossier : la date de création et le lien Things. Ressource : l'évaluation et la date de création. Idée : le type, l'état et le projet lié, et <strong>Transformer en projet</strong>. Note à classer : la date de création. Toutes ont <strong>Propriétés</strong>.</li>
 <li><strong>Boutons</strong>, sous les propriétés, ou actions du tableau de bord : chaque action paraît seulement dans le type de note et au moment où elle est possible.</li>
 </ul>
@@ -230,6 +237,79 @@
 </tr>
 </tbody>
 </table>
+<h4 id="bkmrk-fonctionnalites-reglages">Réglages</h4>
+<p>Vos réglages sont les propriétés de la note <code>Portulan/Réglages</code>, que l'installateur remplit. Ouvrez-la par le menu de la version, dans la barre d'état : voir <a href="#bkmrk-fonctionnalites-interface">Interface</a>. Survolez le nom d'un réglage pour lire sa description. Un réglage qui dépend d'une case paraît en retrait sous elle, seulement si elle est cochée. Une propriété que Portulan ne connaît pas est masquée.</p>
+<table>
+<thead>
+<tr>
+<th style="hyphens: manual; -webkit-hyphens: manual;">Groupe</th>
+<th style="hyphens: manual; -webkit-hyphens: manual;">Réglage</th>
+<th style="hyphens: manual; -webkit-hyphens: manual;">Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="hyphens: manual; -webkit-hyphens: manual;">Identité</td>
+<td style="hyphens: manual; -webkit-hyphens: manual;"><strong>Propriétaire</strong></td>
+<td style="hyphens: manual; -webkit-hyphens: manual;">Votre prénom et votre nom, proposés en premier comme responsable d'un nouveau projet. Ils nomment aussi votre dossier dans le répertoire commun</td>
+</tr>
+<tr>
+<td style="hyphens: manual; -webkit-hyphens: manual;">Fonctionnalités</td>
+<td style="hyphens: manual; -webkit-hyphens: manual;"><strong>Suivi des projets</strong></td>
+<td style="hyphens: manual; -webkit-hyphens: manual;">Envoie les métadonnées de vos notes de projet au tableau de suivi : voir <a href="#bkmrk-suivi-et-partage">Suivi et partage</a></td>
+</tr>
+<tr>
+<td style="hyphens: manual; -webkit-hyphens: manual;"></td>
+<td style="hyphens: manual; -webkit-hyphens: manual;"><strong>Gestionnaire de tâches</strong></td>
+<td style="hyphens: manual; -webkit-hyphens: manual;">Voir <a href="#bkmrk-fonctionnalites-taches">Tâches</a></td>
+</tr>
+<tr>
+<td style="hyphens: manual; -webkit-hyphens: manual;"></td>
+<td style="hyphens: manual; -webkit-hyphens: manual;"><strong>Gestionnaire de contacts</strong></td>
+<td style="hyphens: manual; -webkit-hyphens: manual;">Voir <a href="#bkmrk-fonctionnalites-contacts">Contacts</a></td>
+</tr>
+<tr>
+<td style="hyphens: manual; -webkit-hyphens: manual;"></td>
+<td style="hyphens: manual; -webkit-hyphens: manual;"><strong>Organisateur d'idées</strong></td>
+<td style="hyphens: manual; -webkit-hyphens: manual;">Voir <a href="#bkmrk-fonctionnalites-organisateur-d-idees">Organisateur d'idées</a></td>
+</tr>
+<tr>
+<td style="hyphens: manual; -webkit-hyphens: manual;"></td>
+<td style="hyphens: manual; -webkit-hyphens: manual;"><strong>Menus des propriétés</strong></td>
+<td style="hyphens: manual; -webkit-hyphens: manual;">Voir <a href="#bkmrk-fonctionnalites-menus-des-proprietes">Menus des propriétés</a></td>
+</tr>
+<tr>
+<td style="hyphens: manual; -webkit-hyphens: manual;"></td>
+<td style="hyphens: manual; -webkit-hyphens: manual;"><strong>Note du jour au démarrage</strong></td>
+<td style="hyphens: manual; -webkit-hyphens: manual;">Ouvre la note du jour au démarrage d'Obsidian, et la crée au besoin</td>
+</tr>
+<tr>
+<td style="hyphens: manual; -webkit-hyphens: manual;"></td>
+<td style="hyphens: manual; -webkit-hyphens: manual;"><strong>Développement</strong></td>
+<td style="hyphens: manual; -webkit-hyphens: manual;">Sur Mac, avec le <strong>Dossier de développement</strong> et le <strong>Compte GitHub</strong> : voir <a href="#bkmrk-automatisations-fonctions-de-developpement">Fonctions de développement</a></td>
+</tr>
+<tr>
+<td style="hyphens: manual; -webkit-hyphens: manual;">Listes personnalisables</td>
+<td style="hyphens: manual; -webkit-hyphens: manual;"><strong>Rôles de projet</strong></td>
+<td style="hyphens: manual; -webkit-hyphens: manual;">Rôles proposés par le menu du rôle des notes de projet, dans l'ordre de la liste</td>
+</tr>
+<tr>
+<td style="hyphens: manual; -webkit-hyphens: manual;"></td>
+<td style="hyphens: manual; -webkit-hyphens: manual;"><strong>Types d'idées</strong></td>
+<td style="hyphens: manual; -webkit-hyphens: manual;">Voir <a href="#bkmrk-fonctionnalites-organisateur-d-idees">Organisateur d'idées</a></td>
+</tr>
+<tr>
+<td style="hyphens: manual; -webkit-hyphens: manual;">Intégrations</td>
+<td style="hyphens: manual; -webkit-hyphens: manual;"><strong>OneDrive</strong>, <strong>Things</strong>, <strong>Zotero</strong></td>
+<td style="hyphens: manual; -webkit-hyphens: manual;">Voir <a href="#bkmrk-automatisations">Automatisations</a></td>
+</tr>
+<tr>
+<td style="hyphens: manual; -webkit-hyphens: manual;">Clôture des projets</td>
+<td style="hyphens: manual; -webkit-hyphens: manual;"><strong>Archivage</strong>, <strong>Suppression des espaces</strong>, <strong>Suppression OneDrive</strong>, <strong>Suppression Zotero</strong></td>
+<td style="hyphens: manual; -webkit-hyphens: manual;">Voir <a href="#bkmrk-automatisations">Automatisations</a></td>
+</tr>
+</tbody>
+</table>
 <h4 id="bkmrk-fonctionnalites-classement">Classement</h4>
 <p>Si le classement PARA est choisi à l'installation, le coffre suit cette méthode, qui range les notes selon l'action à faire, et non selon leur sujet (<a href="https://fortelabs.com/blog/para/">Forte Labs, « The PARA Method »</a>). PARA est l'acronyme de « Projects », « Areas », « Resources » et « Archives »; « Areas » devient ici « dossiers ». Ne renommez pas les dossiers : les modèles en dépendent.</p>
 <table>
@@ -248,7 +328,7 @@
 </tr>
 <tr>
 <td style="hyphens: manual; -webkit-hyphens: manual;"><code>0. Journal</code></td>
-<td style="hyphens: manual; -webkit-hyphens: manual;">Notes du jour et rencontres. Masqué dans l'explorateur : la page Journal y mène</td>
+<td style="hyphens: manual; -webkit-hyphens: manual;">Notes du jour et rencontres. Masqué dans l'explorateur : la page Journal y mène</td>
 <td style="hyphens: manual; -webkit-hyphens: manual;"></td>
 </tr>
 <tr>
@@ -284,7 +364,7 @@
 </tbody>
 </table>
 <p>Un projet vise un résultat et a une fin prévue, par exemple « passage de Circé à OJS 3.5 » : il apparaît dans le tableau de suivi. Un dossier est une responsabilité sans fin prévue, par exemple « CoP droit d'auteur » : il n'apparaît pas dans le tableau. En cas de doute, créez la note dans <code>À classer</code> et classez-la plus tard.</p>
-<p>Une note créée par <kbd>Ctrl</kbd>+<kbd>N</kbd> ou par le <strong>+</strong> des onglets arrive dans <code>À classer</code>, avec sa date de création et le type « à classer ». Déposez-la ensuite dans <code>0. Journal</code>, <code>1. Projets</code>, <code>2. Dossiers</code>, <code>3. Ressources</code> ou <code>5. Contacts</code> : la fenêtre de création du type s'ouvre, préremplie avec son nom, et la note reçoit les propriétés et les sections du dossier. Son texte est conservé, sous les propriétés. Une note à classer n'offre ni le bouton <strong>Ajouter une propriété</strong> ni la commande du même nom : le modèle du dossier fixe ses propriétés au classement. Dans <code>0. Journal</code>, une fenêtre demande d'abord si la note devient une rencontre ou du contenu à ajouter au journal d'une date; dans le second cas, la note vidée est mise à la corbeille. <strong>Annuler</strong> la renvoie dans <code>À classer</code>.</p>
+<p>Une note créée par <kbd>Ctrl</kbd>+<kbd>N</kbd> ou par le <strong>+</strong> des onglets arrive dans <code>À classer</code>, avec sa date de création et le type « à classer ». Déposez-la ensuite dans <code>0. Journal</code>, <code>1. Projets</code>, <code>2. Dossiers</code>, <code>3. Ressources</code> ou <code>5. Contacts</code> : la fenêtre de création du type s'ouvre, préremplie avec son nom, et la note reçoit les propriétés et les sections du dossier. Son texte est conservé, sous les propriétés. Une note à classer n'offre ni le bouton <strong>Ajouter une propriété</strong> ni la commande du même nom : le modèle du dossier fixe ses propriétés au classement. Dans <code>0. Journal</code>, une fenêtre demande d'abord si la note devient une rencontre ou du contenu à ajouter au journal d'une date; dans le second cas, la note vidée est mise à la corbeille. <strong>Annuler</strong> la renvoie dans <code>À classer</code>.</p>
 <h4 id="bkmrk-fonctionnalites-journal">Journal</h4>
 <p>La page Journal réunit les notes du jour, les rencontres, les duos et les réunions internes. Elle s'ouvre par l'icône <strong>Journal</strong>, un livre ouvert, à droite du champ <strong>Rechercher</strong>, en haut de l'explorateur de fichiers.</p>
 <ul>
@@ -301,23 +381,24 @@
 <li>Renommez ou déplacez une note dans Obsidian seulement, par un clic droit → <strong>Renommer</strong>. Un renommage fait hors d'Obsidian brise les liens vers la note.</li>
 </ul>
 <h4 id="bkmrk-fonctionnalites-menus-des-proprietes">Menus des propriétés</h4>
-<p>Dans le panneau des propriétés, un clic sur la valeur du type, de l'état, de la priorité, du volet, du secteur, des collaborateurs internes des participants, dans un duo ou une réunion interne, ou du type et du projet ou dossier, dans une idée, ouvre un menu, avec une coche devant la valeur actuelle. Ce menu exige que la case <strong>Menus des propriétés</strong> (<code>menus_proprietes</code>) de <code>Portulan/Réglages</code> soit cochée, ce qu'elle est par défaut. Le rôle d'une note de projet a aussi son menu, avec la liste <strong>Rôle de projet</strong> (<code>roles</code>) des Réglages. La commande « Modifier une propriété » offre les mêmes choix. Le nom d'une personne qui a une fiche de contact devient un lien.</p>
+<p>Dans le panneau des propriétés, un clic sur la valeur du type, de l'état, de la priorité, du volet, du secteur, des collaborateurs internes des participants, dans un duo ou une réunion interne, ou du type et du projet ou dossier, dans une idée, ouvre un menu, avec une coche devant la valeur actuelle. Ce menu exige que la case <strong>Menus des propriétés</strong> (<code>menus_proprietes</code>) de <code>Portulan/Réglages</code> soit cochée, ce qu'elle est par défaut. Le rôle d'une note de projet a aussi son menu, avec la liste <strong>Rôles de projet</strong> (<code>roles</code>) des Réglages. La commande « Modifier une propriété » offre les mêmes choix. Le nom d'une personne qui a une fiche de contact devient un lien.</p>
 <h4 id="bkmrk-fonctionnalites-avancement">Avancement</h4>
-<p>La section « Avancement » d'une note de projet liste les jalons, triés par date : ceux atteints, marqués d'une coche, puis ceux à venir. Le prochain jalon est le premier sans coche; le tableau de bord le montre, avec ses attentes.</p>
+<p>La section « Avancement » d'une note de projet liste les jalons, triés par date : ceux atteints, marqués d'une coche, puis ceux à venir. Le prochain jalon est le premier sans coche; le tableau de bord le montre, avec ses attentes. Dans la fenêtre, il est sous <strong>Courant</strong>, et les autres jalons à venir, sous <strong>Suivants</strong>.</p>
 <ol>
 <li>Dans la note de projet, sélectionnez <strong>Avancement</strong>, dans le tableau de bord, ou un jalon de la liste. Vous pouvez aussi appuyer sur <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>A</kbd>, ou lancer « Avancement » dans la palette de commandes.</li>
 <li>Modifiez au besoin l'état, l'échéance ou la priorité.</li>
-<li>Pour planifier un jalon, choisissez sa date, obligatoire, inscrivez-le dans <strong>Ajouter un jalon</strong>, puis appuyez sur <kbd>Entrée</kbd> ou sélectionnez <strong>+</strong>.</li>
-<li>Sous le prochain jalon, inscrivez dans <strong>Ajouter</strong> ce que vous attendez des autres, puis appuyez sur <kbd>Entrée</kbd> ou sélectionnez <strong>+</strong>. Cochez chaque attente reçue.</li>
+<li>Pour planifier un jalon, choisissez sa date, obligatoire, inscrivez-le dans <strong>Ajouter</strong>, puis appuyez sur <kbd>Entrée</kbd> ou sélectionnez <strong>+</strong>.</li>
+<li>Sous le jalon <strong>Courant</strong>, inscrivez dans <strong>Ajouter</strong> ce que vous attendez des autres, puis appuyez sur <kbd>Entrée</kbd> ou sélectionnez <strong>+</strong>. Cochez chaque attente reçue.</li>
 <li>Sélectionnez <strong>Mettre à jour</strong>. Quand le prochain jalon est franchi, sélectionnez plutôt <strong>Terminer</strong> : il reçoit une coche, avec ses attentes, et le jalon suivant devient le prochain.</li>
 </ol>
 <p>La date de mise à jour devient celle du jour. Un projet passé à Terminé ou Annulé peut ensuite être archivé : voir <a href="#bkmrk-automatisations-cloture">Clôture</a>. L'archivage et la réactivation ajoutent un jalon atteint. Pour inscrire après coup un jalon atteint, appuyez sur <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>H</kbd>, ou lancez « Ajouter un jalon » dans la palette de commandes.</p>
-<p>Pour corriger un jalon, modifiez sa ligne dans le bloc de la section, en mode source : « ✓ » s'il est atteint, sa date, puis son texte. Par exemple : <code>✓ 2026-10-02 Demande reçue</code>.</p>
+<p>Pour corriger, rouvrir ou retirer un jalon, ouvrez <strong>Avancement</strong>, sélectionnez <strong>···</strong> au bout de sa ligne, puis <strong>Modifier</strong>, <strong>Rouvrir</strong> ou <strong>Retirer</strong>. Les jalons terminés sont sous <strong>Complétés</strong>. Une attente a le même menu : <strong>Modifier</strong> ou <strong>Retirer</strong>. Les changements s'appliquent à <strong>Mettre à jour</strong>; Things n'est pas mis à jour pour un jalon modifié ou retiré. Dans la note, la liste est verrouillée : ni un clic ni le clavier n'y changent le texte. Un lien <code>[[…]]</code> dans un jalon s'ouvre d'un clic.</p>
 <p>Au démarrage, la section « Historique » et le tableau « Avancement » des notes de projet deviennent cette liste, et la liste de liens de « Documents », celle des documents. Une section rédigée autrement, ou celle d'une note partagée, reste telle quelle.</p>
 <h4 id="bkmrk-fonctionnalites-documents">Documents</h4>
 <ol>
 <li>Dans la note de projet, sélectionnez <strong>Documents</strong>, dans le tableau de bord. Vous pouvez aussi appuyer sur <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>D</kbd>, ou lancer « Documents » dans la palette de commandes.</li>
-<li>Inscrivez le titre et l'adresse du document et, au besoin, sa description, puis sélectionnez <strong>Ajouter</strong>.</li>
+<li>Dans l'encadré <strong>Ajouter</strong>, inscrivez le titre et l'adresse du document et, au besoin, sa description, puis sélectionnez <strong>Ajouter</strong>, ou <strong>Enregistrer</strong> si la note a déjà des documents.</li>
+<li>Les documents de la note sont sous <strong>Joint</strong> (<strong>Joints</strong> à partir de deux). Pour en modifier ou en retirer un, sélectionnez <strong>···</strong> au bout de sa ligne, puis <strong>Modifier</strong> ou <strong>Retirer</strong>, et enfin <strong>Enregistrer</strong>.</li>
 </ol>
 <p>Le document s'ajoute à la liste de la section « Documents » de la note, créée au besoin avant l'Avancement : son titre à gauche, sa description à droite. Un clic l'ouvre. Le dossier OneDrive du projet est dans la propriété <strong>Infonuagique</strong> (<code>dossiers_en_ligne</code>).</p>
 <h4 id="bkmrk-fonctionnalites-contacts">Contacts</h4>
@@ -393,7 +474,7 @@
 <ol>
 <li>Sélectionnez <strong>Créer</strong> → <strong>Projet</strong>.</li>
 <li>Inscrivez le nom, puis remplissez les sections :<ul>
-<li><strong>Suivi</strong> : état, priorité et échéance, obligatoires, puis <strong>Inclure</strong>, sous « Statistiques », si le projet compte dans les statistiques;</li>
+<li><strong>Suivi</strong> : état, priorité et échéance, obligatoires, puis <strong>Inclure</strong>, sous « Statistiques », si le projet compte dans les statistiques;</li>
 <li><strong>Classement</strong> : volet, secteur et dossier;</li>
 <li><strong>Contacts</strong> : responsable et demandeur (obligatoire);</li>
 <li><strong>Intégrations</strong> : dossier OneDrive, collection Zotero ou dossier de code, selon vos réglages : voir <a href="#bkmrk-automatisations">Automatisations</a>.</li>
@@ -778,7 +859,7 @@
 <h4 id="bkmrk-automatisations-fonctions-de-developpement">Fonctions de développement</h4>
 <p>Sur Mac seulement. Les installateurs ne les offrent pas, et la case <strong>Développement</strong> (<code>dev</code>) de <code>Portulan/Réglages</code> est décochée par défaut. Tant qu'elle l'est, les réglages <strong>Dossier de développement</strong> et <strong>Compte GitHub</strong> sont masqués dans la note et n'ont aucun effet.</p>
 <ol>
-<li>Dans <code>Portulan/Réglages</code>, sous « Fonctionnalités », cochez <strong>Développement</strong>. La fenêtre « Configurer le développement » s'ouvre.</li>
+<li>Dans <code>Portulan/Réglages</code>, sous « Fonctionnalités », cochez <strong>Développement</strong>. La fenêtre « Configurer le développement » s'ouvre.</li>
 <li>Inscrivez le <strong>Dossier de développement</strong>, le dossier des projets de code, par exemple <code>~/Developer</code>.</li>
 <li>Pour les répertoires GitHub, inscrivez le <strong>Compte GitHub</strong>, le compte ou l'organisation qui les reçoit. L'outil <code>gh</code> de GitHub doit être installé et connecté.</li>
 <li>Sélectionnez <strong>Activer</strong>. <strong>Annuler</strong> décoche la case.</li>
@@ -829,7 +910,7 @@
 <p>Un projet n'apparaît pas au tableau de suivi, dans votre coffre ou dans celui d'un autre utilisateur.</p>
 <ol>
 <li>Vérifiez que la propriété <code>metadonnees_partagees</code> de la note est cochée.</li>
-<li>Dans <code>Portulan/Réglages</code>, vérifiez que <strong>Suivi des projets</strong> (<code>suivi_actif</code>) est coché et que <strong>Responsable</strong> (<code>responsable</code>) contient votre nom.</li>
+<li>Dans <code>Portulan/Réglages</code>, vérifiez que <strong>Suivi des projets</strong> (<code>suivi_actif</code>) est coché et que <strong>Propriétaire</strong> (<code>responsable</code>) contient votre nom.</li>
 <li>Dans <strong>Paramètres</strong> → <strong>Templater</strong>, vérifiez que <strong>Enable startup templates</strong> est activé, puis redémarrez Obsidian.</li>
 <li>Si seul un autre utilisateur ne voit pas le projet, sélectionnez l'icône <strong>Synchroniser</strong> du ruban de gauche, puis demandez-lui d'en faire autant.</li>
 <li>Si le projet n'apparaît toujours pas, écrivez à la personne-ressource : voir <a href="#bkmrk-depannage-contact">Contact</a>.</li>
