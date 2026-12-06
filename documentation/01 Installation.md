@@ -36,7 +36,7 @@ L'installateur `Portulan-‹version›.exe` est joint à la [dernière version](
 5. Si la fenêtre « Connect to GitHub » apparaît, sélectionnez **Sign in with your browser**, puis connectez-vous à GitHub. Sur la page « Authorize Git Credential Manager », vérifiez que `portulan-bibudem` apparaît sous « Organization access », sélectionnez **Authorize git-ecosystem**, puis fermez l'onglet.
 6. À la page « Installation terminée », sélectionnez **Terminer**. Obsidian s'ouvre.
 
-Vous pourrez ensuite modifier vos choix dans la note `Portulan/Réglages`, qui décrit chaque réglage. Si l'installation s'arrête, transmettez le journal `Portulan - journal d'installation.log`, qui s'ouvre dans le Bloc-notes, à la personne-ressource : voir [[06 Dépannage#Contact|Contact]].
+Vous pourrez ensuite modifier vos choix dans la note `Portulan/Réglages` : voir [[02 Fonctionnalités#Réglages|Réglages]]. Si l'installation s'arrête, transmettez le journal `Portulan - journal d'installation.log`, qui s'ouvre dans le Bloc-notes, à la personne-ressource : voir [[06 Dépannage#Contact|Contact]].
 ## Premier lancement
 L'installateur ne peut pas activer les modules : effectuez ces étapes sur chaque appareil. Sans elles, les nouvelles notes restent vides et le suivi ne démarre pas. La page finale de l'installateur les reprend.
 1. **Faire confiance à l'auteur du coffre.** À l'ouverture, Obsidian le demande. Sélectionnez **Faire confiance à l'auteur et activer les modules**. Les paramètres s'ouvrent. Si la fenêtre n'apparaît pas, ouvrez les paramètres avec la roue dentée, en bas à gauche.
@@ -59,10 +59,16 @@ Si Obsidian ne s'ouvre pas à la fin de l'installation, ouvrez-le et sélectionn
 
 En cas de problème, voir [[06 Dépannage]].
 ## Mise à jour
-La personne-ressource annonce chaque nouvelle version. La mise à jour conserve vos notes et vos réglages.
+La mise à jour conserve vos notes et vos réglages. Sur ordinateur, elle se fait depuis Obsidian.
+1. Quand une nouvelle version est publiée, une notification l'annonce, avec **Installer**, et un point vert suit le numéro de version, en bas à droite. Fermez d'abord Obsidian sur vos autres appareils.
+2. Sélectionnez **Installer**, dans la notification, ou le numéro de version, puis **Installer Portulan ‹version›**. Pour vérifier vous-même, sélectionnez **Mises à jour** : le haut du journal des modifications indique si une version est disponible, avec **Installer**.
+3. Lisez les notes de la version, cochez la case, puis sélectionnez **Installer**. Portulan vérifie la signature de la version, puis copie les fichiers qu'il remplace dans `Documents/Sauvegardes Obsidian`.
+4. Sélectionnez **Redémarrer**. La note `Journal des modifications` apparaît une fois. Elle reste accessible par l'Accueil ou par le numéro de version.
+
+Portulan n'annonce et n'installe que les versions signées par son responsable. Si la mise à jour depuis Obsidian échoue, sous Windows :
 1. Fermez Obsidian.
 2. Lancez le nouvel installateur, comme à l'[[#Installateur|installation]], et choisissez le même coffre.
-3. Ouvrez Obsidian. La note `Journal des modifications` apparaît une fois. Elle reste accessible par l'Accueil ou par le numéro de version, en bas à droite.
+3. Ouvrez Obsidian.
 ## Deuxième appareil
 Un même coffre peut servir sur deux appareils, synchronisé par Obsidian Sync ou par un autre service. Seul le dossier `Portulan/Commun` fait exception : le module Git le synchronise sur chaque appareil.
 1. Sur chaque appareil, avant la première synchronisation du deuxième, excluez `Portulan/Commun` de la synchronisation. Avec Obsidian Sync, activez d'abord le module principal Sync, désactivé dans un nouveau coffre (**Paramètres** → **Modules principaux** → **Sync**), puis : **Paramètres** → **Sync** → **Dossiers exclus** → **Gérer**, choisissez le dossier, puis sélectionnez **Terminé**. Avec un autre service, utilisez son réglage équivalent.

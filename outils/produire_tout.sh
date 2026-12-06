@@ -13,6 +13,8 @@
 #      si le module Python « playwright » est absent.
 #   3. page Hélios (produire_helios.py).
 #   4. copie du code de la page dans le presse-papiers, pour le coller dans Hélios.
+#   5. manifeste signé (2026-12-06) : version et empreinte SHA-256 des deux configurations, signé par la clé de ce Mac
+#      (Secure Enclave, signature/signer.swift). Publié avec la version, il permet la mise à jour depuis Obsidian.
 #
 # Le script n'envoie rien sur GitHub. À la fin, il rappelle les commandes Git à lancer.
 
@@ -25,33 +27,34 @@ if [ ! -d "$racine/source/.obsidian" ]; then
   exit 1
 fi
 
-# Garde-fou (2026-11-29) : sans « ## Prochaine version » dans le journal, la production s'arrête avant de retirer les
-# produits de la version précédente (une relance les avait effacés sans en produire de nouveaux).
-journal="$racine/source/Portulan/Journal des modifications.md"
-if ! grep -q "^## Prochaine version[[:space:]]*$" "$journal"; then
-  echo "Aucune section « ## Prochaine version » dans source/Portulan/Journal des modifications.md : rien de nouveau à produire."
+# Garde-fou (2026-11-29) : sans changement inscrit, la production s'arrête avant de retirer les produits de la version
+# précédente (une relance les avait effacés sans en produire de nouveaux). Depuis le 2026-12-06, les changements sont
+# dans prochaine-version.md, sous « ## Changements », et non plus dans le journal.
+prochaine="$racine/prochaine-version.md"
+if ! sed -n '/^## Changements/,$p' "$prochaine" 2>/dev/null | grep -q "^- [^[:space:]]"; then
+  echo "Aucun changement dans prochaine-version.md, sous « ## Changements » : rien de nouveau à produire."
   echo "Les produits de la version $(cat "$ici/derniere_version.txt") sont conservés dans production/."
   exit 1
 fi
 
-echo "1/4  Configurations et paquet d'installation"
+echo "1/5  Configurations et paquet d'installation"
 production="$racine/production"
 mkdir -p "$production"
 rm -rf "$production/portulan_configuration-standard" "$production/portulan_configuration-minimale"
-rm -f "$production"/portulan_configuration-*.zip "$production"/portulan_script-installation_*.zip
+rm -f "$production"/portulan_configuration-*.zip "$production"/portulan_script-installation_*.zip "$production"/manifeste.json "$production"/manifeste.json.sig
 (cd "$ici" && python3 -B produire_configuration.py "$production/portulan_configuration-standard")
 
-echo "2/4  Schémas"
+echo "2/5  Schémas"
 if python3 -c "import playwright" 2>/dev/null; then
   (cd "$racine/helios/schemas" && python3 -B produire_schemas.py)
 else
   echo "     Étape sautée : le module playwright est absent. Voir helios/schemas/produire_schemas.py."
 fi
 
-echo "3/4  Page Hélios"
+echo "3/5  Page Hélios"
 (cd "$ici" && python3 -B produire_helios.py)
 
-echo "4/4  Presse-papiers"
+echo "4/5  Presse-papiers"
 if command -v pbcopy >/dev/null; then
   pbcopy < "$racine/helios/portulan.html"
   echo "     Le code de la page est dans le presse-papiers. Dans Hélios : Code source, tout remplacer, enregistrer."
@@ -59,6 +62,26 @@ else
   echo "     pbcopy est absent : copier helios/portulan.html à la main."
 fi
 
+echo "5/5  Manifeste signé"
+version="$(cat "$ici/derniere_version.txt")"
+python3 - "$production" "$version" <<'PY'
+import hashlib, json, os, sys
+production, version = sys.argv[1], sys.argv[2]
+paquets = {n: hashlib.sha256(open(os.path.join(production, n), "rb").read()).hexdigest()
+           for n in ("portulan_configuration-standard.zip", "portulan_configuration-minimale.zip")}
+with open(os.path.join(production, "manifeste.json"), "w", encoding="utf-8") as h:
+    json.dump({"depot": "bibudem/portulan", "version": version, "paquets": paquets}, h, ensure_ascii=False, indent=2)
+PY
+if ! command -v swift >/dev/null; then
+  echo "     swift est absent (xcode-select --install) : manifeste non signé. La version ne s'installera pas depuis Obsidian."; exit 1
+fi
+publique="$(cd "$ici" && swift signature/signer.swift cle-publique)"
+if ! grep -qF "$publique" "$racine/source/Portulan/Machines/Script.md"; then
+  echo "     La clé publique de ce Mac n'est pas dans CLES_SIGNATURE (source/Portulan/Machines/Script.md) : manifeste non signé."; exit 1
+fi
+(cd "$ici" && swift signature/signer.swift signer "$production/manifeste.json") > "$production/manifeste.json.sig"
+echo "     production/manifeste.json et manifeste.json.sig : à joindre à la version."
+
 echo
-echo "Version produite : $(cat "$ici/derniere_version.txt")"
+echo "Version produite : $version"
 echo "Reste à faire, après vérification : git status, git add -A, git commit, git push."

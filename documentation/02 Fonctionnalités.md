@@ -1,5 +1,5 @@
 ---
-description: Accueil, journal, recherche, création guidée des notes, interface (ruban, barre d'état, menus, onglets, boutons), classement PARA, nommage, menus des propriétés, avancement, documents, contacts, organisateur d'idées et tâches.
+description: Accueil, journal, recherche, création guidée des notes, interface (ruban, barre d'état, menus, onglets, boutons), réglages, classement PARA, nommage, menus des propriétés, avancement, documents, contacts, organisateur d'idées et tâches.
 ---
 ## Accueil
 L'Accueil est la première page de Portulan (« Passerelle » avant la version 2026.12.1). Il s'ouvre au démarrage d'Obsidian, devant la note du jour, et dans tout nouvel onglet (<kbd>Ctrl</kbd>+<kbd>T</kbd>). Pour y revenir, appuyez sur <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>0</kbd>, ou ouvrez un nouvel onglet. Il offre :
@@ -28,12 +28,12 @@ La commande « Créer une note Portulan » ouvre le même menu. La palette de 
 ## Interface
 - **Explorateur de fichiers**, en haut : le champ **Rechercher** (voir [[#Recherche]]) et, à sa droite, deux icônes. La première ouvre la note du jour, ou la crée : un calendrier avec un + tant qu'elle n'existe pas, avec un crochet ensuite. La seconde, **Journal**, un livre ouvert, ouvre la page Journal : voir [[#Journal]].
 - **Ruban de gauche** : en haut, le logo de Portulan, en couleur (ce n'est pas un bouton); dessous, **Créer** (une page avec un crayon) ouvre le menu Créer; **Consulter** (un œil) ouvre les tableaux Projets, Projets communs et Échéances; **Idées** (une ampoule), avec l'organisateur d'idées, ouvre un menu : **Créer** une idée ou la **Liste** des idées. L'icône **Synchroniser** est en bas du ruban : voir [[03 Suivi et partage#Synchronisation|Synchronisation]].
-- **Barre d'état**, en bas à droite : le pictogramme et le numéro de version ouvrent un menu : **Lisez-moi**, **Journal des modifications**, **Réglages**, puis **Afficher Portulan** ou **Masquer Portulan**. Le dossier `Portulan` est masqué dans l'explorateur de fichiers, sauf si vous l'affichez; ce choix est gardé dans la case **Dossier Portulan visible** (`portulan_visible`) de `Portulan/Réglages`, masquée dans la note.
+- **Barre d'état**, en bas à droite : le pictogramme et le numéro de version ouvrent un menu : **Lisez-moi**, **Mises à jour** (le journal des modifications, avec en haut l'état de la mise à jour), **Réglages**, puis **Afficher Portulan** ou **Masquer Portulan**. Le dossier `Portulan` est masqué dans l'explorateur de fichiers, sauf si vous l'affichez; ce choix est gardé dans la case **Dossier Portulan visible** (`portulan_visible`) de `Portulan/Réglages`, masquée dans la note.
 - **Titre des notes** : le pictogramme de Portulan précède le titre. Une note gérée par Portulan porte plutôt une bannière, en haut : « Fichier géré par Portulan. Ne pas modifier. », ou, pour la note `Réglages`, « Fichier utilisé par Portulan. Permet de modifier les réglages. ».
 - **Menus** : chaque menu a un titre gris et un **×** qui le ferme. Au clic droit sur une note ou un dossier, le titre est son nom. Le clic droit sur une note, ou sur un lien vers elle, offre toujours **Supprimer**.
 - **Onglets** : une note déjà ouverte n'est pas ouverte une deuxième fois : son onglet revient devant. Les options du clic droit **Ouvrir dans un nouvel onglet**, **Ouvrir vers la droite** et **Ouvrir dans une nouvelle fenêtre** l'ouvrent quand même. Le **+**, à droite des onglets, crée une note rapide dans `À classer`.
 - **Notifications** : elles restent affichées jusqu'à ce qu'on les ferme, par le **×**.
-- **Tableau de bord**, sous le titre d'une note de projet : état, échéance, priorité, prochain jalon et attente, puis les liens vers Infonuagique, Things, Zotero et le code, et les actions **Avancement**, **Documents** et **Propriétés**. Il est verrouillé : on le met à jour par **Avancement** (voir [[#Avancement]]). Au survol, une valeur coupée s'affiche en entier. L'état a le pictogramme et la couleur de GitHub : À commencer, gris; En cours, vert; En attente, jaune; Terminé, violet; Annulé, gris. Le panneau des propriétés y est masqué; **Propriétés** l'affiche, et on peut alors modifier les propriétés.
+- **Tableau de bord**, sous le titre d'une note de projet : état, échéance, priorité, prochain jalon et attente, puis les liens vers Infonuagique, Things, Zotero et le code, et les actions **Avancement**, **Documents** et **Propriétés**. Il est verrouillé : on le met à jour par **Avancement** (voir [[#Avancement]]). Seul l'état s'ouvre d'un clic, en liste de valeurs; de même, dans les autres notes, l'état d'une idée et l'évaluation d'une ressource. Au survol, une valeur coupée s'affiche en entier. L'état a le pictogramme et la couleur de GitHub : À commencer, gris; En cours, vert; En attente, jaune; Terminé, violet; Annulé, gris. Le panneau des propriétés y est masqué; **Propriétés** l'affiche, et on peut alors modifier les propriétés. Quand l'échéance est passée et que le projet n'est ni terminé ni annulé, l'état affiché devient **En retard**, en rouge; cet état n'est jamais inscrit dans la note.
 - **Tableau de bord des autres notes** : la même disposition, sous le titre de toute note d'un type de Portulan, avec ses propriétés principales. Note du jour : la date, et **Créer une rencontre**, **Créer un évènement**. Rencontre et réunion interne : la date et les participants. Duo : la date, la personne et la date de partage. Évènement : la date, la catégorie et l'organisateur. Contact : le poste, l'unité, l'organisation, et les liens Courriel et Teams. Organisation : l'adresse. Dossier : la date de création et le lien Things. Ressource : l'évaluation et la date de création. Idée : le type, l'état et le projet lié, et **Transformer en projet**. Note à classer : la date de création. Toutes ont **Propriétés**.
 - **Boutons**, sous les propriétés, ou actions du tableau de bord : chaque action paraît seulement dans le type de note et au moment où elle est possible.
 
@@ -43,12 +43,28 @@ La commande « Créer une note Portulan » ouvre le même menu. La palette de 
 | Projet terminé ou annulé, encore dans `1. Projets` | **Archiver le projet** | [[04 Automatisations#Clôture\|Clôture]] |
 | Projet de `4. Archives` | **Réactiver le projet** | [[04 Automatisations#Reprise\|Reprise]] |
 | Idée | **Transformer en projet** | [[#Organisateur d'idées]] |
+## Réglages
+Vos réglages sont les propriétés de la note `Portulan/Réglages`, que l'installateur remplit. Ouvrez-la par le menu de la version, dans la barre d'état : voir [[#Interface]]. Survolez le nom d'un réglage pour lire sa description. Un réglage qui dépend d'une case paraît en retrait sous elle, seulement si elle est cochée. Une propriété que Portulan ne connaît pas est masquée.
+| Groupe | Réglage | Effet |
+| --- | --- | --- |
+| Identité | **Propriétaire** | Votre prénom et votre nom, proposés en premier comme responsable d'un nouveau projet. Ils nomment aussi votre dossier dans le répertoire commun |
+| Fonctionnalités | **Suivi des projets** | Envoie les métadonnées de vos notes de projet au tableau de suivi : voir [[03 Suivi et partage]] |
+| | **Gestionnaire de tâches** | Voir [[#Tâches]] |
+| | **Gestionnaire de contacts** | Voir [[#Contacts]] |
+| | **Organisateur d'idées** | Voir [[#Organisateur d'idées]] |
+| | **Menus des propriétés** | Voir [[#Menus des propriétés]] |
+| | **Note du jour au démarrage** | Ouvre la note du jour au démarrage d'Obsidian, et la crée au besoin |
+| | **Développement** | Sur Mac, avec le **Dossier de développement** et le **Compte GitHub** : voir [[04 Automatisations#Fonctions de développement\|Fonctions de développement]] |
+| Listes personnalisables | **Rôles de projet** | Rôles proposés par le menu du rôle des notes de projet, dans l'ordre de la liste |
+| | **Types d'idées** | Voir [[#Organisateur d'idées]] |
+| Intégrations | **OneDrive**, **Things**, **Zotero** | Voir [[04 Automatisations]] |
+| Clôture des projets | **Archivage**, **Suppression des espaces**, **Suppression OneDrive**, **Suppression Zotero** | Voir [[04 Automatisations]] |
 ## Classement
 Si le classement PARA est choisi à l'installation, le coffre suit cette méthode, qui range les notes selon l'action à faire, et non selon leur sujet ([Forte Labs, « The PARA Method »](https://fortelabs.com/blog/para/)). PARA est l'acronyme de « Projects », « Areas », « Resources » et « Archives »; « Areas » devient ici « dossiers ». Ne renommez pas les dossiers : les modèles en dépendent.
 | Dossier | Contenu | Exemple |
 | --- | --- | --- |
 | `À classer` | Notes pas encore classées | |
-| `0. Journal` | Notes du jour et rencontres. Masqué dans l'explorateur : la page Journal y mène | |
+| `0. Journal` | Notes du jour et rencontres. Masqué dans l'explorateur : la page Journal y mène | |
 | `1. Projets` | Travail avec une fin prévue | `Rapport d'impact psychiatrie` |
 | `2. Dossiers` | Responsabilité continue, sans fin prévue | `CoP droit d'auteur` |
 | `3. Ressources` | Documentation et sujets d'intérêt. Le sous-dossier `Idées` est masqué dans l'explorateur : la liste des idées y mène | `Guide outils visualisation` |
@@ -57,7 +73,7 @@ Si le classement PARA est choisi à l'installation, le coffre suit cette méthod
 | `Portulan` | Lisez-moi, réglages, tableaux, modèles et script de suivi. Masqué dans l'explorateur : le menu de la version, dans la barre d'état, l'affiche | |
 
 Un projet vise un résultat et a une fin prévue, par exemple « passage de Circé à OJS 3.5 » : il apparaît dans le tableau de suivi. Un dossier est une responsabilité sans fin prévue, par exemple « CoP droit d'auteur » : il n'apparaît pas dans le tableau. En cas de doute, créez la note dans `À classer` et classez-la plus tard.
-Une note créée par <kbd>Ctrl</kbd>+<kbd>N</kbd> ou par le **+** des onglets arrive dans `À classer`, avec sa date de création et le type « à classer ». Déposez-la ensuite dans `0. Journal`, `1. Projets`, `2. Dossiers`, `3. Ressources` ou `5. Contacts` : la fenêtre de création du type s'ouvre, préremplie avec son nom, et la note reçoit les propriétés et les sections du dossier. Son texte est conservé, sous les propriétés. Une note à classer n'offre ni le bouton **Ajouter une propriété** ni la commande du même nom : le modèle du dossier fixe ses propriétés au classement. Dans `0. Journal`, une fenêtre demande d'abord si la note devient une rencontre ou du contenu à ajouter au journal d'une date; dans le second cas, la note vidée est mise à la corbeille. **Annuler** la renvoie dans `À classer`.
+Une note créée par <kbd>Ctrl</kbd>+<kbd>N</kbd> ou par le **+** des onglets arrive dans `À classer`, avec sa date de création et le type « à classer ». Déposez-la ensuite dans `0. Journal`, `1. Projets`, `2. Dossiers`, `3. Ressources` ou `5. Contacts` : la fenêtre de création du type s'ouvre, préremplie avec son nom, et la note reçoit les propriétés et les sections du dossier. Son texte est conservé, sous les propriétés. Une note à classer n'offre ni le bouton **Ajouter une propriété** ni la commande du même nom : le modèle du dossier fixe ses propriétés au classement. Dans `0. Journal`, une fenêtre demande d'abord si la note devient une rencontre ou du contenu à ajouter au journal d'une date; dans le second cas, la note vidée est mise à la corbeille. **Annuler** la renvoie dans `À classer`.
 ## Journal
 La page Journal réunit les notes du jour, les rencontres, les duos et les réunions internes. Elle s'ouvre par l'icône **Journal**, un livre ouvert, à droite du champ **Rechercher**, en haut de l'explorateur de fichiers.
 - Les années sont des onglets, avec leur nombre de notes. L'année en cours est sélectionnée à l'ouverture.
@@ -71,23 +87,24 @@ La page se met à jour dès qu'une note du journal est créée, renommée ou sup
 - Ne donnez jamais le même nom à deux notes, même dans des dossiers différents.
 - Renommez ou déplacez une note dans Obsidian seulement, par un clic droit → **Renommer**. Un renommage fait hors d'Obsidian brise les liens vers la note.
 ## Menus des propriétés
-Dans le panneau des propriétés, un clic sur la valeur du type, de l'état, de la priorité, du volet, du secteur, des collaborateurs internes des participants, dans un duo ou une réunion interne, ou du type et du projet ou dossier, dans une idée, ouvre un menu, avec une coche devant la valeur actuelle. Ce menu exige que la case **Menus des propriétés** (`menus_proprietes`) de `Portulan/Réglages` soit cochée, ce qu'elle est par défaut. Le rôle d'une note de projet a aussi son menu, avec la liste **Rôle de projet** (`roles`) des Réglages. La commande « Modifier une propriété » offre les mêmes choix. Le nom d'une personne qui a une fiche de contact devient un lien.
+Dans le panneau des propriétés, un clic sur la valeur du type, de l'état, de la priorité, du volet, du secteur, des collaborateurs internes des participants, dans un duo ou une réunion interne, ou du type et du projet ou dossier, dans une idée, ouvre un menu, avec une coche devant la valeur actuelle. Ce menu exige que la case **Menus des propriétés** (`menus_proprietes`) de `Portulan/Réglages` soit cochée, ce qu'elle est par défaut. Le rôle d'une note de projet a aussi son menu, avec la liste **Rôles de projet** (`roles`) des Réglages. La commande « Modifier une propriété » offre les mêmes choix. Le nom d'une personne qui a une fiche de contact devient un lien.
 ## Avancement
-La section « Avancement » d'une note de projet liste les jalons, triés par date : ceux atteints, marqués d'une coche, puis ceux à venir. Le prochain jalon est le premier sans coche; le tableau de bord le montre, avec ses attentes.
+La section « Avancement » d'une note de projet liste les jalons, triés par date : ceux atteints, marqués d'une coche, puis ceux à venir. Le prochain jalon est le premier sans coche; le tableau de bord le montre, avec ses attentes. Dans la fenêtre, il est sous **Courant**, et les autres jalons à venir, sous **Suivants**.
 1. Dans la note de projet, sélectionnez **Avancement**, dans le tableau de bord, ou un jalon de la liste. Vous pouvez aussi appuyer sur <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>A</kbd>, ou lancer « Avancement » dans la palette de commandes.
 2. Modifiez au besoin l'état, l'échéance ou la priorité.
-3. Pour planifier un jalon, choisissez sa date, obligatoire, inscrivez-le dans **Ajouter un jalon**, puis appuyez sur <kbd>Entrée</kbd> ou sélectionnez **+**.
-4. Sous le prochain jalon, inscrivez dans **Ajouter** ce que vous attendez des autres, puis appuyez sur <kbd>Entrée</kbd> ou sélectionnez **+**. Cochez chaque attente reçue.
+3. Pour planifier un jalon, choisissez sa date, obligatoire, inscrivez-le dans **Ajouter**, puis appuyez sur <kbd>Entrée</kbd> ou sélectionnez **+**.
+4. Sous le jalon **Courant**, inscrivez dans **Ajouter** ce que vous attendez des autres, puis appuyez sur <kbd>Entrée</kbd> ou sélectionnez **+**. Cochez chaque attente reçue.
 5. Sélectionnez **Mettre à jour**. Quand le prochain jalon est franchi, sélectionnez plutôt **Terminer** : il reçoit une coche, avec ses attentes, et le jalon suivant devient le prochain.
 
 La date de mise à jour devient celle du jour. Un projet passé à Terminé ou Annulé peut ensuite être archivé : voir [[04 Automatisations#Clôture|Clôture]]. L'archivage et la réactivation ajoutent un jalon atteint. Pour inscrire après coup un jalon atteint, appuyez sur <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>H</kbd>, ou lancez « Ajouter un jalon » dans la palette de commandes.
 
-Pour corriger un jalon, modifiez sa ligne dans le bloc de la section, en mode source : « ✓ » s'il est atteint, sa date, puis son texte. Par exemple : `✓ 2026-10-02 Demande reçue`.
+Pour corriger, rouvrir ou retirer un jalon, ouvrez **Avancement**, sélectionnez **···** au bout de sa ligne, puis **Modifier**, **Rouvrir** ou **Retirer**. Les jalons terminés sont sous **Complétés**. Une attente a le même menu : **Modifier** ou **Retirer**. Les changements s'appliquent à **Mettre à jour**; Things n'est pas mis à jour pour un jalon modifié ou retiré. Dans la note, la liste est verrouillée : ni un clic ni le clavier n'y changent le texte. Un lien `[[…]]` dans un jalon s'ouvre d'un clic.
 
 Au démarrage, la section « Historique » et le tableau « Avancement » des notes de projet deviennent cette liste, et la liste de liens de « Documents », celle des documents. Une section rédigée autrement, ou celle d'une note partagée, reste telle quelle.
 ## Documents
 1. Dans la note de projet, sélectionnez **Documents**, dans le tableau de bord. Vous pouvez aussi appuyer sur <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>D</kbd>, ou lancer « Documents » dans la palette de commandes.
-2. Inscrivez le titre et l'adresse du document et, au besoin, sa description, puis sélectionnez **Ajouter**.
+2. Dans l'encadré **Ajouter**, inscrivez le titre et l'adresse du document et, au besoin, sa description, puis sélectionnez **Ajouter**, ou **Enregistrer** si la note a déjà des documents.
+3. Les documents de la note sont sous **Joint** (**Joints** à partir de deux). Pour en modifier ou en retirer un, sélectionnez **···** au bout de sa ligne, puis **Modifier** ou **Retirer**, et enfin **Enregistrer**.
 
 Le document s'ajoute à la liste de la section « Documents » de la note, créée au besoin avant l'Avancement : son titre à gauche, sa description à droite. Un clic l'ouvre. Le dossier OneDrive du projet est dans la propriété **Infonuagique** (`dossiers_en_ligne`).
 ## Contacts

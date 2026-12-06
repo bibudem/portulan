@@ -17,7 +17,7 @@ L'icône **Créer** est absente du ruban, et les commandes de Templater et de Gi
 ## Projet absent
 Un projet n'apparaît pas au tableau de suivi, dans votre coffre ou dans celui d'un autre utilisateur.
 1. Vérifiez que la propriété `metadonnees_partagees` de la note est cochée.
-2. Dans `Portulan/Réglages`, vérifiez que **Suivi des projets** (`suivi_actif`) est coché et que **Responsable** (`responsable`) contient votre nom.
+2. Dans `Portulan/Réglages`, vérifiez que **Suivi des projets** (`suivi_actif`) est coché et que **Propriétaire** (`responsable`) contient votre nom.
 3. Dans **Paramètres** → **Templater**, vérifiez que **Enable startup templates** est activé, puis redémarrez Obsidian.
 4. Si seul un autre utilisateur ne voit pas le projet, sélectionnez l'icône **Synchroniser** du ruban de gauche, puis demandez-lui d'en faire autant.
 5. Si le projet n'apparaît toujours pas, écrivez à la personne-ressource : voir [[#Contact]].

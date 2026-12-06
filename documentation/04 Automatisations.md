@@ -45,7 +45,7 @@ Après la suppression d'une note de projet, la fenêtre « Suppression des espa
 ## Fonctions de développement
 Sur Mac seulement. Les installateurs ne les offrent pas, et la case **Développement** (`dev`) de `Portulan/Réglages` est décochée par défaut. Tant qu'elle l'est, les réglages **Dossier de développement** et **Compte GitHub** sont masqués dans la note et n'ont aucun effet.
 
-1. Dans `Portulan/Réglages`, sous « Fonctionnalités », cochez **Développement**. La fenêtre « Configurer le développement » s'ouvre.
+1. Dans `Portulan/Réglages`, sous « Fonctionnalités », cochez **Développement**. La fenêtre « Configurer le développement » s'ouvre.
 2. Inscrivez le **Dossier de développement**, le dossier des projets de code, par exemple `~/Developer`.
 3. Pour les répertoires GitHub, inscrivez le **Compte GitHub**, le compte ou l'organisation qui les reçoit. L'outil `gh` de GitHub doit être installé et connecté.
 4. Sélectionnez **Activer**. **Annuler** décoche la case.

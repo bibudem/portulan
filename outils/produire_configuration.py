@@ -282,8 +282,10 @@ def ecrire_accueil_minimal(sortie):
              "Le contenu des notes de projet partagées et des notes de duo est chiffré, afin de n'être lisible que par leurs "
              "destinataires.\n"
              "### Synchronisation\n"
-             "Git exécute une synchronisation toutes les dix minutes. Pour lancer une synchronisation immédiate, "
-             "sélectionnez l'icône **Synchroniser** du ruban de gauche.\n"
+             # Même texte que Réglages et le Lisez-moi de source/, avec l'icône du ruban (2026-12-06).
+             "Git synchronise le dossier `Commun` toutes les dix minutes. Pour synchroniser tout de suite, sélectionnez "
+             '<span class="portulan-icone-synchroniser"></span> **Synchroniser**, en bas du ruban, ou appuyez sur '
+             "<kbd>⌥ ⌘ S</kbd> (<kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>S</kbd> sous Windows).\n"
              "## Réglages et aide\n"
              f"- [[Réglages]]{n}: les fonctionnalités activées.\n"
              f"- [[Journal des modifications]]{n}: les changements de chaque version.\n"
@@ -303,33 +305,62 @@ def ecrire_version(sortie, version):
     print("Version :", version)
 
 # Journal des modifications (nommé « Nouveautés » le 2026-11-28, puis rétabli) : ouvert après chaque mise à jour.
-# Datation automatique (2026-11-28, choix B) : les changements s'inscrivent sous
-# « ## Prochaine version »; à la production, ce titre devient « ## <version> », dans le paquet et dans source/.
-# Sans l'un ou l'autre titre, la production s'arrête (les versions 2026.11.10 et 2026.11.11 étaient parties
-# avec « Prochaine version », l'avertissement d'avant n'arrêtant rien).
+# Depuis le 2026-12-06, les changements à venir sont dans prochaine-version.md, à la racine du projet, et non plus sous
+# « ## Prochaine version » du journal : le journal ne contient que des versions publiées. À la production, la section
+# « ## Changements » de ce fichier devient l'encadré déplié « > [!version]+ <version> (<date>) » du journal, dans le
+# paquet et dans source/; l'encadré de la version précédente se replie, et le fichier est remis à zéro.
+# Sans changement inscrit, la production s'arrête (les versions 2026.11.10 et 2026.11.11 étaient parties sans).
 JOURNAL = "Portulan/Journal des modifications.md"
-TITRE_PROVISOIRE = re.compile(r"^## Prochaine version[ \t]*$", re.M)
+PROCHAINE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "prochaine-version.md")
+ENTETE_PROCHAINE = """# Prochaine version ({version})
+Les changements de la prochaine version de Portulan, inscrits au fur et à mesure, regroupés par thème : une puce par thème, une phrase ou deux, pour les utilisateurs. Le numéro est celui que la production donnera ce mois-ci. À la production, `outils/produire_configuration.py` verse ces changements dans le journal des modifications de Portulan, sous le numéro et la date de la version, puis remet ce fichier à zéro.
+
+## Changements
+"""
+
+def changements():
+    """Les changements de prochaine-version.md : le texte sous « ## Changements », s'il contient au moins une puce."""
+    try:
+        texte = open(PROCHAINE, encoding="utf-8").read()
+    except OSError:
+        return ""
+    m = re.search(r"^## Changements[ \t]*\n", texte, re.M)
+    corps = texte[m.end():].strip("\n") if m else ""
+    return corps if re.search(r"^- \S", corps, re.M) else ""
 
 def verifier_journal(racine, version):
-    """Arrête la production si la note n'a ni « ## Prochaine version » ni « ## <version> » (suivi ou non de sa date)."""
+    """Arrête la production si le journal est absent, ou si prochaine-version.md n'a aucun changement et que le journal
+    n'a pas déjà la version (relance de la même version)."""
     chemin = os.path.join(racine, JOURNAL)
     if not os.path.isfile(chemin):
         sys.exit(f"{JOURNAL} est absent de source/.")
     texte = open(chemin, encoding="utf-8").read()
-    if not (TITRE_PROVISOIRE.search(texte) or re.search(r"^## " + re.escape(version) + r"( \(\d{4}-\d{2}-\d{2}\))?[ \t]*$", texte, re.M)):
-        sys.exit(f"Aucune section « ## Prochaine version » ni « ## {version} » dans source/{JOURNAL}. "
-                 "Y inscrire les changements de cette version, puis relancer.")
+    if not (changements() or re.search(r"^> \[!version\][+-]? " + re.escape(version) + r"( \(\d{4}-\d{2}-\d{2}\))?[ \t]*$", texte, re.M)):
+        sys.exit("Aucun changement dans prochaine-version.md, sous « ## Changements ». Y inscrire ceux de cette version, puis relancer.")
 
 def dater_journal(racine, version):
-    """Remplace « ## Prochaine version » par « ## <version> (<date>) » (premier titre seulement). La date suit le
-    numéro depuis le 2026-11-29 : AAAA.M.CORRECTIF ressemble à une date sans en être une."""
+    """Verse les changements de prochaine-version.md dans le journal : encadré « > [!version]+ <version> (<date>) »,
+    déplié, avant les encadrés des versions précédentes, qui se replient (« - »). Sans effet si la version y est déjà.
+    La date suit le numéro depuis le 2026-11-29 : AAAA.M.CORRECTIF ressemble à une date sans en être une."""
     chemin = os.path.join(racine, JOURNAL)
     texte = open(chemin, encoding="utf-8").read()
-    nouveau, n = TITRE_PROVISOIRE.subn("## " + version + " (" + datetime.date.today().isoformat() + ")", texte, count=1)
-    if n:
-        with open(chemin, "w", encoding="utf-8") as h:
-            h.write(nouveau)
-        print(f"{JOURNAL} : « Prochaine version » devient « {version} » ({racine}).")
+    corps = changements()
+    if not corps or re.search(r"^> \[!version\][+-]? " + re.escape(version) + r"[ (]", texte, re.M):
+        return
+    bloc = "\n".join(["> [!version]+ " + version + " (" + datetime.date.today().isoformat() + ")"]
+                     + [("> " + l) if l.strip() else ">" for l in corps.split("\n")]) + "\n\n"
+    m = re.search(r"^> \[!version\]", texte, re.M)
+    debut = m.start() if m else len(texte.rstrip("\n")) + 1
+    nouveau = texte[:debut] + bloc + re.sub(r"^> \[!version\]\+ ", "> [!version]- ", texte[debut:], flags=re.M)
+    with open(chemin, "w", encoding="utf-8") as h:
+        h.write(nouveau)
+    print(f"{JOURNAL} : changements de prochaine-version.md versés sous « {version} » ({racine}).")
+
+def remettre_prochaine():
+    """prochaine-version.md remis à zéro, au numéro suivant (après l'écriture de derniere_version.txt)."""
+    with open(PROCHAINE, "w", encoding="utf-8") as h:
+        h.write(ENTETE_PROCHAINE.replace("{version}", prochaine_version()))
+    print("prochaine-version.md : remis à zéro, pour", prochaine_version())
 
 FICHIER_VERSION = os.path.join(os.path.dirname(os.path.abspath(__file__)), "derniere_version.txt")
 
@@ -384,6 +415,7 @@ def main(sortie, version=None):
     with open(FICHIER_VERSION, "w", encoding="utf-8") as h:
         h.write(version + "\n")
     dater_journal(source, version)
+    remettre_prochaine()
 
 if __name__ == "__main__":
     if len(sys.argv) not in (2, 3):

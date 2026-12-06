@@ -968,6 +968,12 @@ body:is(.theme-dark, .theme-light) .callout:is([data-callout="caution"], [data-c
   --gh-alert-border: var(--gh-borderColor-danger-emphasis);
   --callout-icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M4.47.22A.749.749 0 0 1 5 0h6c.199 0 .389.079.53.22l4.25 4.25c.141.14.22.331.22.53v6a.749.749 0 0 1-.22.53l-4.25 4.25A.749.749 0 0 1 11 16H5a.749.749 0 0 1-.53-.22L.22 11.53A.749.749 0 0 1 0 11V5c0-.199.079-.389.22-.53Zm.84 1.28L1.5 5.31v5.38l3.81 3.81h5.38l3.81-3.81V5.31L10.69 1.5ZM8 4a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 8 4Zm0 8a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"/></svg>';
 }
+/* Version (journal des modifications, 2026-12-06) : encadré repliable, bordure neutre, pictogramme d'étiquette. */
+body:is(.theme-dark, .theme-light) .callout[data-callout="version"] {
+  --callout-color: 145, 152, 161;
+  --gh-alert-border: var(--gh-borderColor-default);
+  --callout-icon: lucide-tag;
+}
 /* Citation (quote, cite) : bordure neutre, comme un blockquote */
 body:is(.theme-dark, .theme-light) .callout:is([data-callout="quote"], [data-callout="cite"]) {
   --gh-alert-border: var(--gh-borderColor-default);
@@ -1943,7 +1949,14 @@ body:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-line.HyperM
   font-weight: 600;
   color: var(--text-muted);
 }
+/* Libellés des champs en blanc (2026-12-06) : les titres de groupes, ci-dessus, restent gris; comme le tableau de bord,
+   où le gris marque ce qui nomme et le blanc ce qu'on lit ou change. */
+.portulan-reglages .metadata-container { --metadata-label-text-color: var(--text-normal); }
+.portulan-reglages .metadata-property-key, .portulan-reglages .metadata-property-key::after,
+.portulan-reglages .metadata-property-key .metadata-property-key-input { color: var(--text-normal); }
 .portulan-reglages .metadata-property[data-property-key="responsable"]::before { content: "Identité"; margin-top: 0; }
+/* Propriétaire du coffre (2026-12-06) : « Responsable » dans les notes de projet, la même clé. */
+.portulan-reglages .metadata-property[data-property-key="responsable"] .metadata-property-key::after { content: "Propriétaire"; }
 .portulan-reglages .metadata-property[data-property-key="suivi_actif"]::before { content: "Fonctionnalités"; }
 .portulan-reglages .metadata-property[data-property-key="roles"]::before { content: "Listes personnalisables"; }
 .portulan-reglages .metadata-property[data-property-key="onedrive_actif"]::before { content: "Intégrations"; }
@@ -2157,30 +2170,30 @@ body:is(.theme-dark, .theme-light) .metadata-container:not(:hover):not(:focus-wi
 /* Taille réelle du bouton Ajouter un jalon (2026-11-29) : 28 px, texte
    de 12 px, espace de 4 px, comme le style que le script injecte pour .portulan-bouton (Button « small » de Primer).
    Marge du haut réduite à 4 px : moins d'espace vide au bas de la zone des propriétés. */
+/* Action en texte (2026-12-06), comme Avancement, Documents et Propriétés du tableau de bord : sans cadre, sans fond,
+   sans le + d'Obsidian; souligné au survol. Avant : bouton par défaut de Primer (2026-11-29). */
 body:is(.theme-dark, .theme-light) .metadata-container .metadata-add-button {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
   width: auto;
-  height: 28px;
-  margin-top: 4px;
-  padding: 0 12px;
+  height: auto;
+  margin-top: 8px;
+  padding: 0;
   font-family: var(--font-interface);
   font-size: 14px;
-  line-height: 16px;
-  font-weight: 500;
+  line-height: 20px;
+  font-weight: 400;
   color: var(--gh-fgColor-default);
-  background-color: var(--gh-control-bgColor-rest);
-  border: 1px solid var(--gh-borderColor-default);
-  border-radius: var(--gh-radius-medium);
+  background: none;
+  border: 0;
+  box-shadow: none;
 }
 body:is(.theme-dark, .theme-light) .metadata-container .metadata-add-button:hover {
-  background-color: var(--gh-control-bgColor-hover);
+  background: none;
+  text-decoration: underline;
 }
-.metadata-add-button .text-button-icon,
-.metadata-add-button .text-button-icon svg {
-  width: 16px;
-  height: 16px;
+.metadata-add-button .text-button-icon {
+  display: none;
 }
 .metadata-add-button .text-button-label {
   font-size: 14px;
@@ -2282,9 +2295,9 @@ body:is(.theme-dark, .theme-light) .tree-item.nav-folder > .nav-folder-title[dat
   gap: 8px;
   margin: 0 0 16px;
   padding: 8px 12px;
-  border: 1px solid rgba(200, 56, 42, 0.45);
+  border: 1px solid var(--portulan-info-border);   /* variante Info de Primer (2026-12-06; rouge de la marque avant) */
   border-radius: var(--gh-radius-medium);
-  background-color: rgba(200, 56, 42, 0.1);
+  background-color: var(--portulan-info-bg);
   color: var(--gh-fgColor-default);
   font-size: 0.875rem;
   line-height: 1.5;
@@ -2442,6 +2455,9 @@ body .portulan-tdb .portulan-tdb-colonne + .portulan-tdb-colonne::before {
   background: var(--gh-borderColor-muted);
 }
 body .portulan-tdb div.portulan-tdb-fixe { cursor: default; }
+/* État et Évaluation (2026-12-06) : seules colonnes à menu; fond au survol, contour au clavier. */
+body .portulan-tdb button.portulan-tdb-colonne:hover { background: var(--gh-bgColor-muted); }
+body .portulan-tdb button.portulan-tdb-colonne:focus-visible { outline: 2px solid var(--gh-borderColor-emphasis); outline-offset: -2px; }
 body .portulan-tdb .portulan-tdb-colonne.portulan-tdb-large { flex: 1 1 0; }
 body .portulan-tdb .portulan-tdb-libelle { color: var(--gh-fgColor-muted); }
 body .portulan-tdb .portulan-tdb-valeur { display: flex; align-items: center; gap: 8px; max-width: 100%; height: 20px; white-space: nowrap; overflow: hidden; }
@@ -2453,6 +2469,7 @@ body .portulan-tdb .portulan-tdb-etat svg { width: 16px; height: 16px; }
 body .portulan-tdb .portulan-tdb-open { color: var(--gh-fgColor-success); }
 body .portulan-tdb .portulan-tdb-done { color: var(--gh-fgColor-done); }
 body .portulan-tdb .portulan-tdb-attention { color: var(--gh-fgColor-attention); }
+body .portulan-tdb .portulan-tdb-danger { color: var(--gh-fgColor-danger); }   /* En retard (2026-12-06) */
 body .portulan-tdb .portulan-tdb-bas { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; }
 body .portulan-tdb :is(.portulan-tdb-liens, .portulan-tdb-actions) { display: flex; flex-wrap: wrap; gap: 16px; }
 body .portulan-tdb .portulan-tdb-actions { margin-left: auto; }
@@ -2496,6 +2513,21 @@ body .portulan-dialogue .portulan-jalons-ajout .portulan-jalons-champ-date::-web
 body .portulan-dialogue .portulan-jalons-ajout input.portulan-jalons-erreur { border-color: var(--text-error); }
 body .portulan-dialogue .portulan-jalons-ajout input[type="text"] { flex: 1; min-width: 0; }
 body .portulan-dialogue button.portulan-jalons-plus { flex: none; width: 32px; height: 32px; padding: 0; display: flex; align-items: center; justify-content: center; }
+/* Menu « ··· » d'un jalon ou d'un document (2026-12-06, ActionList de Primer : action en fin de ligne), jalons terminés
+   repliés sous un bouton en texte, ligne de document en modification (titre, adresse, description, ✓). */
+body .portulan-dialogue button.portulan-jalons-menu { all: unset; flex: none; display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; align-self: center; border-radius: 6px; color: var(--gh-fgColor-muted); cursor: pointer; }
+body .portulan-dialogue button.portulan-jalons-menu:hover { background: var(--gh-bgColor-muted); color: var(--gh-fgColor-default); }
+body .portulan-dialogue button.portulan-jalons-menu:focus-visible { outline: 2px solid var(--gh-borderColor-emphasis); }
+body .portulan-dialogue button.portulan-jalons-menu svg { width: 16px; height: 16px; }
+body .portulan-dialogue button.portulan-jalons-bascule { all: unset; align-self: flex-start; color: var(--gh-fgColor-muted); font-weight: 600; cursor: pointer; }
+body .portulan-dialogue button.portulan-jalons-bascule:hover { color: var(--gh-fgColor-default); text-decoration: underline; }
+body .portulan-dialogue .portulan-jalons-faits .portulan-jalons-nom { color: var(--gh-fgColor-muted); }
+body .portulan-dialogue .portulan-documents-description { width: auto; max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+body .portulan-dialogue .portulan-section-encadree { gap: 12px; margin-top: 0; padding: 16px; border: 1px solid var(--gh-borderColor-default); border-radius: 6px; }
+body .portulan-dialogue .portulan-section-encadree > .portulan-section-titre { color: var(--gh-fgColor-muted); font-size: inherit; font-weight: 600; padding: 0; border: 0; }
+body .portulan-dialogue .portulan-jalons-attente-rangee { display: flex; align-items: center; gap: 8px; }
+body .portulan-dialogue .portulan-jalons-attente-rangee > .portulan-jalons-attente { flex: 1; min-width: 0; }
+body .portulan-dialogue .portulan-documents-edition { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) 32px; gap: 8px; }
 
 /* Barre d'actions sous les propriétés (2026-11-29) : boutons par défaut de Primer, taille moyenne
    (32 px, --control-medium-size de @primer/primitives), de la largeur de leur libellé, alignés à gauche, avec le
@@ -2725,3 +2757,22 @@ body:is(.theme-dark, .theme-light) .metadata-property-value .multi-select-pill.i
 .portulan-bulle { position: fixed; z-index: var(--layer-tooltip, 1000); max-width: 360px; padding: 4px 8px; border-radius: 6px;
   background: var(--gh-bgColor-emphasis); color: var(--gh-fgColor-onEmphasis); font-family: var(--font-interface); font-size: 12px;
   line-height: 18px; white-space: pre-line; pointer-events: none; }
+
+/* Mise à jour disponible (2026-12-06) : un point vert (fgColor-success de Primer) après le numéro de version. */
+.portulan-etat-maj .portulan-etat-version::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: 4px;
+  border-radius: 50%; background: var(--gh-fgColor-success); vertical-align: middle; }
+/* Variante Info de Primer pour les bannières (2026-12-06; Banner, « Info » : bleu, non critique) : encadré de mise à
+   jour du journal et « Fichier géré par Portulan ». Bleu de Primer, à part du gris qui remplace l'accent ailleurs
+   (« Sans bleu »). Fond bgColor-accent-muted, bordure borderColor-accent-muted, icône fgColor-accent. */
+body.theme-dark { --portulan-info-fg: #4493f8; --portulan-info-bg: #388bfd1a; --portulan-info-border: #388bfd66; }
+body.theme-light { --portulan-info-fg: #0969da; --portulan-info-bg: #ddf4ff; --portulan-info-border: #54aeff66; }
+.portulan-banniere-info { border-color: var(--portulan-info-border) !important; background: var(--portulan-info-bg) !important; }
+.portulan-banniere-info .portulan-banniere-icone { color: var(--portulan-info-fg) !important; }
+.portulan-maj { align-items: center !important; }
+.portulan-maj-actions:empty { display: none; }
+/* Notes de version dans la fenêtre « Mettre à jour Portulan » : défilement au-delà de 240 px. */
+.portulan-maj-notes { max-height: 240px; overflow-y: auto; font-size: 14px; }
+/* Icône Synchroniser dans le texte (2026-12-06, note Réglages) : celle du ruban (iconoir refresh-double, trait de 1,75),
+   en masque, de la couleur du texte. */
+.portulan-icone-synchroniser { display: inline-block; width: 1.1em; height: 1.1em; vertical-align: -0.2em;
+  background-color: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21.1679 8C19.6247 4.46819 16.1006 2 11.9999 2C6.81459 2 2.55104 5.94668 2.04932 11'/%3E%3Cpath d='M17 8H21.4C21.7314 8 22 7.73137 22 7.4V3'/%3E%3Cpath d='M2.88146 16C4.42458 19.5318 7.94874 22 12.0494 22C17.2347 22 21.4983 18.0533 22 13'/%3E%3Cpath d='M7.04932 16H2.64932C2.31795 16 2.04932 16.2686 2.04932 16.6V21'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21.1679 8C19.6247 4.46819 16.1006 2 11.9999 2C6.81459 2 2.55104 5.94668 2.04932 11'/%3E%3Cpath d='M17 8H21.4C21.7314 8 22 7.73137 22 7.4V3'/%3E%3Cpath d='M2.88146 16C4.42458 19.5318 7.94874 22 12.0494 22C17.2347 22 21.4983 18.0533 22 13'/%3E%3Cpath d='M7.04932 16H2.64932C2.31795 16 2.04932 16.2686 2.04932 16.6V21'/%3E%3C/svg%3E") center / contain no-repeat; }

@@ -46,9 +46,9 @@ Le dossier `Commun` est géré automatiquement par Portulan et ne doit pas être
 ### Confidentialité
 Le contenu des notes de projet partagées et des notes de duo est chiffré, afin de n'être lisible que par leurs destinataires.
 ### Synchronisation
-Git exécute une synchronisation toutes les dix minutes. Pour lancer une synchronisation immédiate, sélectionnez l'icône **Synchroniser**, en bas du ruban de gauche.
+Git synchronise le dossier `Commun` toutes les dix minutes. Pour synchroniser tout de suite, sélectionnez <span class="portulan-icone-synchroniser"></span> **Synchroniser**, en bas du ruban, ou appuyez sur <kbd>⌥ ⌘ S</kbd> (<kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>S</kbd> sous Windows).
 ## Réglages et aide
-Le pictogramme et le numéro de version, en bas à droite, ouvrent ces notes et affichent ou masquent le dossier `Portulan`.
+Le pictogramme et le numéro de version, en bas à droite, ouvrent ces notes, affichent ou masquent le dossier `Portulan` et installent les mises à jour.
 - [[Réglages]] : les fonctionnalités activées.
 - [[Journal des modifications]] : les changements de chaque version.
 - [Documentation](https://helios.bib.umontreal.ca/books/8-experience-numerique-en-recherche/page/portulan-pour-obsidian) : le mode d'emploi complet, dans Hélios.

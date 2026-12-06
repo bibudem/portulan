@@ -274,6 +274,9 @@ if (MODULE && !window.__portulanMenus) {
   MODULE.registerDomEvent(document, "click", surClic, { capture: true });
   MODULE.registerEvent(app.workspace.on("file-open", verifierStructure));
 }
+// Menu d'une colonne du tableau de bord (2026-12-06) : le script de Portulan ouvre ce même menu sous la colonne État
+// (projet, idée) ou Évaluation (ressource), à chaque chargement de ce script.
+window.__portulanModifierUne = (note, cle, ancre) => modifierUne(note, cle, ancre).catch(erreurMenu);
 if (MODULE) MODULE.addCommand({
   id: "modifier-propriete",
   name: "Modifier une propriété",

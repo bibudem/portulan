@@ -23,7 +23,7 @@ Les notes partagées passent par le même répertoire : notes de projet, notes 
 ## Créer un projet
 1. Sélectionnez **Créer** → **Projet**.
 2. Inscrivez le nom, puis remplissez les sections :
-	- **Suivi** : état, priorité et échéance, obligatoires, puis **Inclure**, sous « Statistiques », si le projet compte dans les statistiques;
+	- **Suivi** : état, priorité et échéance, obligatoires, puis **Inclure**, sous « Statistiques », si le projet compte dans les statistiques;
 	- **Classement** : volet, secteur et dossier;
 	- **Contacts** : responsable et demandeur (obligatoire);
 	- **Intégrations** : dossier OneDrive, collection Zotero ou dossier de code, selon vos réglages : voir [[04 Automatisations]].
