@@ -3,7 +3,11 @@ Les changements de Portulan, de la version la plus récente à la plus ancienne.
 ```portulan
 mise à jour
 ```
-> [!version]+ 2026.12.4 (2026-12-06)
+> [!version]+ 2026.12.5 (2026-12-06)
+> - **Mises à jour** : la fenêtre d'installation ne montre que la liste des changements de la version.
+> - **Journal des modifications** : il s'ouvre en mode lecture, sans cadre autour des versions.
+
+> [!version]- 2026.12.4 (2026-12-06)
 > - **Mises à jour** : sur ordinateur, Portulan s'installe depuis Obsidian. Une notification, avec **Installer**, et un point vert après le numéro de version annoncent une version signée. **Mises à jour**, dans le menu de la version, ouvre ce journal, avec l'état en haut. Portulan vérifie la signature, fait une copie de sécurité, puis redémarre Obsidian.
 > - **Notes de projet** : l'état **En retard**, en rouge, quand l'échéance est passée. Dans **Avancement**, le menu **···** modifie, rouvre ou retire un jalon ou une attente, classés sous **Courant**, **Suivants** et **Complétés**. Dans **Documents**, le même menu, avec les encadrés **Joint** et **Ajouter**. Les listes de la note sont verrouillées; leurs liens s'ouvrent d'un clic.
 > - **Tableau de bord** : un clic sur l'état (projet, idée) ou sur l'évaluation (ressource) ouvre la liste des valeurs.
