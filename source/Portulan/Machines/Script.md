@@ -1273,9 +1273,10 @@ const ordonner = (f, ordre) => {
 // d'édition, avec le code de l'encadré (« > [!NOTE] ») visible. Il passe en mode lecture à l'ouverture.
 S.refs.push([app.workspace, app.workspace.on("file-open", f => {
   try {
-    // Pages Journal (2026-12-02) et Idées (2026-12-03) aussi : elles ne contiennent que leur bloc.
+    // Pages Journal (2026-12-02) et Idées (2026-12-03) aussi : elles ne contiennent que leur bloc. Journal des modifications
+    // aussi (2026-12-06) : ses encadrés de version, sans cadre ni code.
     if (!(f instanceof OBS.TFile) || (app.metadataCache.getFileCache(f)?.frontmatter?.type !== TYPE_FICHE
-      && ![DOSSIER_PORTULAN + "/Tableaux/Journal.md", CHEMIN_PAGE_IDEES].some(c => nfc(f.path) === nfc(c)))) return;
+      && ![DOSSIER_PORTULAN + "/Tableaux/Journal.md", CHEMIN_PAGE_IDEES, DOSSIER_PORTULAN + "/Journal des modifications.md"].some(c => nfc(f.path) === nfc(c)))) return;
     const feuille = app.workspace.getLeavesOfType("markdown").find(l => l.view?.file === f && l.view.getMode?.() !== "preview");
     if (!feuille) return;
     const etat = feuille.getViewState();
@@ -1860,7 +1861,12 @@ const proposerMiseAJour = async m => {
     champs: [
       { cle: "notes", type: "rendu", rendu: bloc => {
         const n = bloc.createDiv({ cls: "portulan-maj-notes markdown-rendered" });
-        OBS.MarkdownRenderer.render(app, m.notes || "Aucune note de version.", n, "", MODULE).catch(() => n.setText(m.notes));
+        // Notes de la version (2026-12-06) : seulement la liste sous « ## Changements », sans la bannière ni l'installation.
+        const lignes = texte(m.notes).replace(/\r\n/g, "\n").replace(/<picture>[\s\S]*?<\/picture>/g, "").split("\n");
+        const debut = lignes.findIndex(l => /^##\s+changements\s*$/i.test(l.trim()));
+        const fin = debut < 0 ? -1 : lignes.findIndex((l, i) => i > debut && /^##\s/.test(l));
+        const changements = (debut < 0 ? lignes : lignes.slice(debut + 1, fin < 0 ? undefined : fin)).join("\n").trim();
+        OBS.MarkdownRenderer.render(app, changements || "Aucune note de version.", n, "", MODULE).catch(() => n.setText(changements));
       } },
       { cle: "autres", type: "rendu", rendu: (bloc, val) => {
         const l = bloc.createEl("label", { cls: "portulan-case" });
