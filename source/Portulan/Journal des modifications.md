@@ -3,7 +3,18 @@ Les changements de Portulan, de la version la plus récente à la plus ancienne.
 ```portulan
 mise à jour
 ```
-> [!version]+ 2026.12.5 (2026-12-06)
+> [!version]+ 2026.12.6 (2026-12-06)
+> - **Journal des modifications** : après une mise à jour, s'il est déjà ouvert, son onglet revient devant, au lieu d'un deuxième.
+> - **Accueil** : le champ de recherche dit « Rechercher », comme celui de l'explorateur.
+> - **Tableaux** : présentation du tableau de bord des notes. Projets et Projets communs : colonnes Nom, État, Échéance et Priorité, puis les autres; l'état paraît comme dans la note, « En retard » compris; l'échéance passe au jaune le jour même et au rouge une fois dépassée; la priorité en chiffre, alignée à droite. Un clic sur le nom ouvre le projet; **Nouveau** ouvre la fenêtre Créer un projet. Dans Projets, l'échéance se modifie dans le tableau, et l'état, la priorité, le volet et le secteur ouvrent leur menu. Dans Projets communs, les fiches des collègues se lisent seulement; vos propres projets s'y modifient, et c'est leur note qui change.
+> - **Installateur Windows** : il ne reste plus bloqué à « Connexion à GitHub » quand Git Credential Manager ne se ferme pas après la connexion dans le navigateur; au-delà de 10 minutes, il s'arrête avec un message.
+> - **Réglages** : un bouton ⓘ au bout de chaque réglage affiche sa description, en une phrase, au survol, au clavier ou d'un clic.
+> - **Interface** : le contour qui marque l'élément actif, au clavier (touche Tab) comme dans un champ en cours de saisie, est bleu, comme dans GitHub.
+> - **Notes de projet** : dans **Avancement**, les jalons atteints sont repliés sous **Complétés**, au bas de la liste. Le tableau de bord écrit « Jalon » et « Attente » au singulier quand il y en a un, ou aucun. L'échéance y passe au jaune le jour même et au rouge une fois dépassée, comme dans les tableaux. Dans **Avancement**, la priorité paraît en chiffre seul, comme dans le tableau de bord.
+> - **Mise à jour** : message de fin d'installation simplifié : « Signature vérifiée : clé ‹nom› ».
+> - **Explorateur** : le bouton **Tout réduire** revient, au bout de la rangée du champ **Rechercher**. Les dossiers de la structure sont verrouillés : ils ne se déplacent plus par erreur, et un dossier déplacé quand même revient à sa place.
+
+> [!version]- 2026.12.5 (2026-12-06)
 > - **Mises à jour** : la fenêtre d'installation ne montre que la liste des changements de la version.
 > - **Journal des modifications** : il s'ouvre en mode lecture, sans cadre autour des versions.
 
