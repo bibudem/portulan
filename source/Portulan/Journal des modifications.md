@@ -3,7 +3,12 @@ Les changements de Portulan, de la version la plus récente à la plus ancienne.
 ```portulan
 mise à jour
 ```
-> [!version]+ 2026.12.7 (2026-12-07)
+> [!version]+ 2026.12.8 (2026-12-07)
+> - **Contacts** : **Modifier**, dans le tableau de bord d'une fiche, ouvre une fenêtre avec ses propriétés de base : poste, unité, organisation, courriel et téléphone d'une personne, ou adresse d'une organisation. Une nouvelle fiche commence son historique par « Fiche créée », dans un tableau au style des autres tableaux de Portulan. Au survol du nom d'une personne, une bulle montre son poste et son unité.
+> - **Interface** : au clic droit, Créer un contact et Créer une idée portent le pictogramme de leur type, comme le menu Créer. Dans le tableau de bord, une valeur vide s'accorde avec son libellé (Poste : « Aucun »). Tout champ d'adresse web affiche « Adresse URL ». Une note ouverte depuis la page Journal, la page Idées ou une fiche du tableau commun s'ouvre de nouveau en mode d'édition.
+> - **Projets** : le tableau de bord nomme ses liens d'après leur service : OneDrive, Teams, GitHub. **Espaces** : cochez OneDrive, Teams ou GitHub, puis donnez son adresse URL, ou créez le dossier qui manque; à l'archivage, Portulan rappelle d'archiver l'équipe Teams.
+
+> [!version]- 2026.12.7 (2026-12-07)
 > - **Interface** : le titre de la note, les intertitres, les noms de l'explorateur, les onglets et l'en-tête s'affichent de nouveau tels qu'écrits, avec leurs majuscules.
 > - **Tableaux** : la colonne État est plus large : « À titre optionnel » y tient en entier.
 
