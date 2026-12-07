@@ -80,11 +80,17 @@ function Repere($texte) {
 # qu'elle paraît (SetForegroundWindow; Microsoft Learn, « SetForegroundWindow », Remarks). Windows peut refuser malgré
 # tout : l'installateur dit aussi où trouver la fenêtre. La surveillance tourne dans ce processus (runspace), pas dans
 # un processus à part, qui n'aurait pas ce droit; elle s'arrête après 5 minutes ou dès la connexion faite.
-# Git Credential Manager resté ouvert (2026-12-06, VM Windows ARM64) : après la connexion dans le navigateur, il
-# enregistre l'accès dans le Gestionnaire d'identification de Windows, puis ne se ferme pas, et Git l'attend sans fin.
-# La surveillance l'arrête, comme on le ferait dans le Gestionnaire des tâches, quand pendant 30 secondes : aucune de
-# ses fenêtres n'est ouverte, il n'attend plus le navigateur (aucun port en écoute) et l'accès « git:https://github.com »
-# est enregistré (cmdkey). L'accès enregistré reste. La surveillance dure jusqu'à la fin des commandes Git de l'étape.
+# Git Credential Manager resté ouvert (2026-12-06, VM Windows ARM64) : après la connexion dans le navigateur, il ne se
+# ferme pas, et Git l'attend sans fin. La surveillance l'arrête, comme on le ferait dans le Gestionnaire des tâches, quand
+# sa fenêtre a paru, qu'il a attendu le navigateur (port en écoute), puis que pendant 30 secondes aucune de ses
+# fenêtres n'est ouverte et qu'il n'attend plus le navigateur. Git reprend alors avec l'accès enregistré. Essais du
+# 2026-12-07 : l'accès ne paraissait pas dans « cmdkey /list », mais l'installation s'est terminée sans nouvelle
+# connexion dès Git Credential Manager arrêté (condition « cmdkey » du 2026-12-06 retirée); puis le port d'écoute de
+# Git Credential Manager n'a pas été vu, et la surveillance l'a arrêté pendant la connexion dans le navigateur. Ce port
+# passe probablement par HTTP.sys, qui l'ouvre au nom du processus System (4) : un port de Git Credential Manager, ou
+# un port dynamique de System absent au début de la surveillance, compte comme une attente du navigateur. Tant qu'aucune
+# attente n'a été vue, ou si les ports ne peuvent pas être lus, rien n'est arrêté : l'installateur s'arrête alors après
+# 10 minutes, avec un message. La surveillance dure jusqu'à la fin des commandes Git de l'étape.
 function SurveillerConnexionGitHub {
     if (-not $Assistant) { return }
     try {
@@ -100,10 +106,20 @@ function SurveillerConnexionGitHub {
         $script:SurveillanceGitHub = [powershell]::Create()
         [void]$script:SurveillanceGitHub.AddScript({
             param($etat)
-            $fin = (Get-Date).AddMinutes(10); $devant = $false; $calme = $null
+            $deja = @()
+            try { $deja = @(Get-NetTCPConnection -State Listen -ErrorAction SilentlyContinue | Where-Object { $_.OwningProcess -eq 4 } | ForEach-Object { $_.LocalPort }) } catch { }
+            $fin = (Get-Date).AddMinutes(10); $devant = $false; $vuEcoute = $false; $calme = $null
             while ((Get-Date) -lt $fin) {
                 $gcm = @(Get-Process -Name "git-credential-manager*" -ErrorAction SilentlyContinue)
                 $p = $gcm | Where-Object { $_.MainWindowHandle -ne [IntPtr]::Zero } | Select-Object -First 1
+                $ecoute = $false
+                if ($gcm.Count) {
+                    try {
+                        $ecoute = @(Get-NetTCPConnection -State Listen -ErrorAction Stop | Where-Object {
+                            ($gcm.Id -contains $_.OwningProcess) -or ($_.OwningProcess -eq 4 -and $_.LocalPort -ge 49152 -and $deja -notcontains $_.LocalPort) }).Count -gt 0
+                    } catch { $ecoute = $true }
+                    if ($ecoute) { $vuEcoute = $true }
+                }
                 if ($p) {
                     # Fenêtre « Connect to GitHub » devant l'installateur, une fois.
                     if (-not $devant) {
@@ -113,11 +129,7 @@ function SurveillerConnexionGitHub {
                     }
                     $calme = $null
                 } elseif ($gcm.Count) {
-                    $ecoute = $false
-                    try { $ecoute = @(Get-NetTCPConnection -State Listen -ErrorAction SilentlyContinue | Where-Object { $gcm.Id -contains $_.OwningProcess }).Count -gt 0 } catch { }
-                    $enregistre = $false
-                    try { $enregistre = [bool]((cmdkey /list 2>$null) -match 'git:https://github\.com') } catch { }
-                    if ($ecoute -or -not $enregistre) { $calme = $null }
+                    if ($ecoute -or -not $devant -or -not $vuEcoute) { $calme = $null }
                     elseif (-not $calme) { $calme = Get-Date }
                     elseif (((Get-Date) - $calme).TotalSeconds -ge 30) {
                         $gcm | Stop-Process -Force -ErrorAction SilentlyContinue
@@ -682,15 +694,18 @@ if (Test-Path -LiteralPath (Join-Path $cible ".git")) {
         CodeSilencieux { taskkill /T /F /PID $acces.Id } | Out-Null
         Get-Process -Name "git-credential-manager*" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
         ArreterSurveillanceGitHub
-        Arret "La connexion à GitHub n'a pas abouti en 10 minutes. Si vous vous êtes connecté dans le navigateur, relancez l'installateur : l'accès est enregistré. Sinon, vérifiez l'invitation à l'organisation portulan-bibudem, puis relancez l'installateur."
+        Arret "La connexion à GitHub n'a pas abouti en 10 minutes. Ouvrez PowerShell, lancez « git ls-remote $Depot HEAD » et connectez-vous si GitHub le demande, puis relancez l'installateur. Si l'accès est refusé, vérifiez l'invitation à l'organisation portulan-bibudem."
     }
     $codeAcces = $acces.ExitCode
-    if ($script:EtatGitHub -and $script:EtatGitHub.arrete) {
-        Write-Host "Git Credential Manager restait ouvert après la connexion : l'installateur l'a arrêté. L'accès à GitHub est enregistré."
-    }
     if ($codeAcces -ne 0) {
         ArreterSurveillanceGitHub
+        if ($script:EtatGitHub -and $script:EtatGitHub.arrete) {
+            Arret "Git Credential Manager restait ouvert après la connexion; l'installateur l'a arrêté, mais l'accès à GitHub n'a pas pu être vérifié. Relancez l'installateur et, si GitHub le demande, reconnectez-vous."
+        }
         Arret "Accès refusé au répertoire GitHub portulan-bibudem/commun-rcs. Vérifier que l'invitation à l'organisation portulan-bibudem est acceptée (courriel de GitHub) et que la double authentification est configurée, puis relancer ce script."
+    }
+    if ($script:EtatGitHub -and $script:EtatGitHub.arrete) {
+        Write-Host "Git Credential Manager restait ouvert après la connexion : l'installateur l'a arrêté. L'accès à GitHub est enregistré."
     }
     Repere "DETAIL copie"
     git clone $Depot "$cible"
