@@ -49,7 +49,7 @@ const proprietes = () => {
   return [
     { cle: "type", libelle: "Type", types: TYPES.map(x => x[0]), choix: TYPES.map(([valeur, libelle]) => ({ valeur, libelle })), lire: v => nfc(v) || null },
     { cle: "etat", libelle: "État", types: ["projet"], choix: valeurs(liste(L.etats, ETATS_DEFAUT)), lire: v => nfc(v) },
-    { cle: "priorite", libelle: "Priorité", types: ["projet"], choix: [1, 2, 3, 4, 5, 6].map(n => ({ valeur: n, libelle: nfc((Array.isArray(L.priorites) && L.priorites[n - 1]) || String(n)) })),
+    { cle: "priorite", libelle: "Priorité", types: ["projet"], choix: [1, 2, 3, 4, 5, 6].map(n => ({ valeur: n, libelle: (l => l.startsWith(String(n)) ? l : n + " · " + l)(String(nfc((Array.isArray(L.priorites) && L.priorites[n - 1]) || String(n)))) })),
       lire: v => (Number(v) >= 1 && Number(v) <= 6 ? Number(v) : null) },
     { cle: "dossier", libelle: "Dossier", types: ["projet"], menu: false, choix: [{ valeur: null, libelle: "Aucun" }, ...valeurs(dossiers)],
       lire: v => lienEnNom(v) || null, ecrire: v => (v ? ["[[" + v + "]]"] : null) },
@@ -77,18 +77,19 @@ const modifier = async note => {
   const props = proprietes().filter(p => p.types.includes("projet")).map(p => {
     const actuelle = p.lire(fm[p.cle]);
     const c = p.choix.find(x => x.valeur === actuelle);
-    return { ...p, actuelle, libelle: p.libelle + " : " + (c ? c.libelle : actuelle ?? "aucune valeur") };
+    return { ...p, actuelle, libelle: p.libelle + " : " + (c ? c.libelle : actuelle ?? "aucune valeur") };
   });
   const p = await choisir(props, "Propriété à modifier");
   if (!p) return;
   const choix = p.choix.map(x => ({ ...x, libelle: x.libelle + (x.valeur === p.actuelle ? " — valeur actuelle" : "") }));
-  const c = await choisir(choix, p.libelle.split(" : ")[0] + " : choisir une valeur");
+  const c = await choisir(choix, p.libelle.split(" : ")[0] + " : choisir une valeur");
   if (!c || c.valeur === p.actuelle) return;
   await app.fileManager.processFrontMatter(note, f => { f[p.cle] = p.ecrire ? p.ecrire(c.valeur) : c.valeur; });
   // Plus de notification après le choix (2026-11-29) : la valeur s'affiche déjà.
 };
 // --- Menus dans le panneau des propriétés (2026-11-21) ------------------------------------------------------
-// Case menus_proprietes de Réglages. Un clic sur la valeur d'une propriété à choix fermés ouvre la liste des choix permis
+// Case menus_proprietes de Réglages. Un clic sur la valeur d'une propriété à choix fermés, dans le panneau des propriétés ou
+// dans une cellule d'un tableau Bases (2026-12-06), ouvre la liste des choix permis
 // au lieu de la saisie libre d'Obsidian : Type (toute note d'un type choisi par l'utilisateur), État, Priorité, Volet, Secteur, Rôle et Collaborateurs RCS (projets), Participants (duos, réunions internes), Évaluation
 // (ressources de travail), Catégorie (évènements), Type et Projet/Dossier (idées, 2026-12-02).
 // Protections, pour durer d'une version d'Obsidian à l'autre :
@@ -175,7 +176,7 @@ const modifierUne = async (note, cle, ancre) => {
   // Entrées de plus (2026-12-02) : « Ouvrir … » pour une propriété en lien, « Nouveau type… » pour une liste que
   // l'utilisateur enrichit (fenêtre de Portulan, puis ajout à Réglages).
   const extras = [];
-  if (p.ouvrir && actuelle) extras.push({ valeur: "@ouvrir", libelle: "Ouvrir « " + actuelle + " »" });
+  if (p.ouvrir && actuelle) extras.push({ valeur: "@ouvrir", libelle: "Ouvrir « " + actuelle + " »" });
   const S = window.__suiviRCS;
   if (p.nouveau && S?.dialogue && S?.ajouterTypeIdee) extras.push({ valeur: "@nouveau", libelle: "Nouveau " + p.nouveau + "…" });
   const agir = async valeur => {
@@ -194,13 +195,27 @@ const modifierUne = async (note, cle, ancre) => {
   if (ancre && OBS.Menu) return menuDeroulant(ancre, [...extras, ...p.choix].map(x => ({ libelle: x.libelle, coche: x.valeur === actuelle,
     action: () => agir(x.valeur).catch(erreurMenu) })));
   const c = await choisir([...extras, ...p.choix].map(x => ({ ...x, libelle: x.libelle + (x.valeur === actuelle ? " — valeur actuelle" : "") })),
-    p.libelle + " : choisir une valeur");
+    p.libelle + " : choisir une valeur");
   if (c) await agir(c.valeur);
 };
 // Cible du clic : la valeur d'une propriété du menu, dans une note de projet. null sinon, et en cas d'erreur.
 const cibleMenu = ev => {
   try {
     if (!menusActifs()) return null;
+    // Cellule d'un tableau Bases (2026-12-06) : colonne « note.‹clé› » (attribut data-property de .bases-td); la note de
+    // la rangée est le lien de sa cellule Nom (file.name, data-href : chemin du fichier; dans Projets communs, la formule
+    // projet, qui mène à la note du projet pour ses propres projets, sinon à la fiche, sans menu). Sans cellule Nom dans la vue,
+    // ou pour une clé sans menu, la saisie de Bases reste.
+    // La colonne État des tableaux de Portulan est la formule etat_label (pictogramme et texte, comme le tableau de bord) : même menu que l'état (2026-12-06).
+    const td = ev.target?.closest?.('.bases-view .bases-td[data-property^="note."], .bases-view .bases-td[data-property="formula.etat_label"]');
+    if (td) {
+      const proprieteTd = td.getAttribute("data-property");
+      const cleTd = proprieteTd === "formula.etat_label" ? "etat" : proprieteTd.slice("note.".length);
+      const lien = td.closest(".bases-tr")?.querySelector('.bases-td:is([data-property="file.name"], [data-property="formula.projet"]) .internal-link[data-href]')?.getAttribute("data-href");
+      const noteTd = lien ? (app.vault.getAbstractFileByPath(lien) || app.metadataCache.getFirstLinkpathDest(lien.replace(/\.md$/, ""), "")) : null;
+      if (!(noteTd instanceof OBS.TFile) || !clesMenu(typeDe(noteTd)).includes(cleTd)) return null;
+      return { note: noteTd, cle: cleTd, ancre: td.querySelector(".bases-table-cell") || td };
+    }
     const prop = ev.target?.closest?.(".metadata-property[data-property-key]");
     const ancre = ev.target?.closest?.(".metadata-property-value");
     if (!prop || !ancre) return null;

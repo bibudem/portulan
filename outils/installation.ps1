@@ -80,6 +80,11 @@ function Repere($texte) {
 # qu'elle paraît (SetForegroundWindow; Microsoft Learn, « SetForegroundWindow », Remarks). Windows peut refuser malgré
 # tout : l'installateur dit aussi où trouver la fenêtre. La surveillance tourne dans ce processus (runspace), pas dans
 # un processus à part, qui n'aurait pas ce droit; elle s'arrête après 5 minutes ou dès la connexion faite.
+# Git Credential Manager resté ouvert (2026-12-06, VM Windows ARM64) : après la connexion dans le navigateur, il
+# enregistre l'accès dans le Gestionnaire d'identification de Windows, puis ne se ferme pas, et Git l'attend sans fin.
+# La surveillance l'arrête, comme on le ferait dans le Gestionnaire des tâches, quand pendant 30 secondes : aucune de
+# ses fenêtres n'est ouverte, il n'attend plus le navigateur (aucun port en écoute) et l'accès « git:https://github.com »
+# est enregistré (cmdkey). L'accès enregistré reste. La surveillance dure jusqu'à la fin des commandes Git de l'étape.
 function SurveillerConnexionGitHub {
     if (-not $Assistant) { return }
     try {
@@ -91,20 +96,38 @@ function SurveillerConnexionGitHub {
 '@
         }
         [void][Portulan.Fenetre]::AllowSetForegroundWindow(-1)
+        $script:EtatGitHub = [hashtable]::Synchronized(@{ arrete = $false })
         $script:SurveillanceGitHub = [powershell]::Create()
         [void]$script:SurveillanceGitHub.AddScript({
-            $fin = (Get-Date).AddMinutes(5)
+            param($etat)
+            $fin = (Get-Date).AddMinutes(10); $devant = $false; $calme = $null
             while ((Get-Date) -lt $fin) {
-                $p = Get-Process -Name "git-credential-manager*" -ErrorAction SilentlyContinue |
-                    Where-Object { $_.MainWindowHandle -ne [IntPtr]::Zero } | Select-Object -First 1
+                $gcm = @(Get-Process -Name "git-credential-manager*" -ErrorAction SilentlyContinue)
+                $p = $gcm | Where-Object { $_.MainWindowHandle -ne [IntPtr]::Zero } | Select-Object -First 1
                 if ($p) {
-                    [void][Portulan.Fenetre]::ShowWindow($p.MainWindowHandle, 9)
-                    [void][Portulan.Fenetre]::SetForegroundWindow($p.MainWindowHandle)
-                    return
-                }
-                Start-Sleep -Milliseconds 300
+                    # Fenêtre « Connect to GitHub » devant l'installateur, une fois.
+                    if (-not $devant) {
+                        [void][Portulan.Fenetre]::ShowWindow($p.MainWindowHandle, 9)
+                        [void][Portulan.Fenetre]::SetForegroundWindow($p.MainWindowHandle)
+                        $devant = $true
+                    }
+                    $calme = $null
+                } elseif ($gcm.Count) {
+                    $ecoute = $false
+                    try { $ecoute = @(Get-NetTCPConnection -State Listen -ErrorAction SilentlyContinue | Where-Object { $gcm.Id -contains $_.OwningProcess }).Count -gt 0 } catch { }
+                    $enregistre = $false
+                    try { $enregistre = [bool]((cmdkey /list 2>$null) -match 'git:https://github\.com') } catch { }
+                    if ($ecoute -or -not $enregistre) { $calme = $null }
+                    elseif (-not $calme) { $calme = Get-Date }
+                    elseif (((Get-Date) - $calme).TotalSeconds -ge 30) {
+                        $gcm | Stop-Process -Force -ErrorAction SilentlyContinue
+                        $etat.arrete = $true
+                        $calme = $null
+                    }
+                } else { $calme = $null }
+                Start-Sleep -Milliseconds 500
             }
-        })
+        }).AddArgument($script:EtatGitHub)
         $script:SurveillanceGitHubEtat = $script:SurveillanceGitHub.BeginInvoke()
     } catch { }
 }
@@ -649,15 +672,31 @@ if (Test-Path -LiteralPath (Join-Path $cible ".git")) {
     SurveillerConnexionGitHub
     Write-Host "Une fenêtre « Connect to GitHub » peut apparaître : sélectionner « Sign in with your browser »,"
     Write-Host "se connecter, puis sélectionner « Authorize git-ecosystem »."
-    # Accès en lecture, vérifié avant toute copie.
-    $codeAcces = CodeSilencieux { git ls-remote $Depot HEAD }
-    ArreterSurveillanceGitHub
+    # Accès en lecture, vérifié avant toute copie. Limite de 10 minutes (2026-12-06) : au-delà, l'installateur s'arrête
+    # avec un message, au lieu d'attendre sans fin.
+    $sortieGit = Join-Path $env:TEMP "portulan-acces-github.txt"
+    $acces = Start-Process -FilePath "git" -ArgumentList @("ls-remote", $Depot, "HEAD") -NoNewWindow -PassThru `
+        -RedirectStandardOutput $sortieGit -RedirectStandardError "$sortieGit.err"
+    $null = $acces.Handle   # garde le code de retour lisible après WaitForExit (Windows PowerShell 5.1)
+    if (-not $acces.WaitForExit(600000)) {
+        CodeSilencieux { taskkill /T /F /PID $acces.Id } | Out-Null
+        Get-Process -Name "git-credential-manager*" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+        ArreterSurveillanceGitHub
+        Arret "La connexion à GitHub n'a pas abouti en 10 minutes. Si vous vous êtes connecté dans le navigateur, relancez l'installateur : l'accès est enregistré. Sinon, vérifiez l'invitation à l'organisation portulan-bibudem, puis relancez l'installateur."
+    }
+    $codeAcces = $acces.ExitCode
+    if ($script:EtatGitHub -and $script:EtatGitHub.arrete) {
+        Write-Host "Git Credential Manager restait ouvert après la connexion : l'installateur l'a arrêté. L'accès à GitHub est enregistré."
+    }
     if ($codeAcces -ne 0) {
+        ArreterSurveillanceGitHub
         Arret "Accès refusé au répertoire GitHub portulan-bibudem/commun-rcs. Vérifier que l'invitation à l'organisation portulan-bibudem est acceptée (courriel de GitHub) et que la double authentification est configurée, puis relancer ce script."
     }
     Repere "DETAIL copie"
     git clone $Depot "$cible"
-    if ($LASTEXITCODE -ne 0) {
+    $codeCopie = $LASTEXITCODE
+    ArreterSurveillanceGitHub   # après la copie : Git Credential Manager y sert aussi
+    if ($codeCopie -ne 0) {
         Arret "La copie du répertoire GitHub a échoué. Vérifier que l'invitation à l'organisation portulan-bibudem est acceptée et que la double authentification est configurée, puis relancer ce script."
     }
 }

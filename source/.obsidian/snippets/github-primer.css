@@ -114,6 +114,7 @@ body.theme-dark {
   --gh-bgColor-done-emphasis: #8957e5;
   --gh-bgColor-attention-emphasis: #9e6a03;
   --gh-borderColor-accent-emphasis: #1f6feb;
+  --gh-focus-outlineColor: #1f6feb;   /* contour du focus au clavier, bleu même avec « Sans bleu » (2026-12-06) */
   --gh-borderColor-success-emphasis: #238636;
   --gh-borderColor-done-emphasis: #8957e5;
   --gh-borderColor-attention-emphasis: #9e6a03;
@@ -192,6 +193,7 @@ body.theme-light {
   --gh-bgColor-done-emphasis: #8250df;
   --gh-bgColor-attention-emphasis: #9a6700;
   --gh-borderColor-accent-emphasis: #0969da;
+  --gh-focus-outlineColor: #0969da;   /* contour du focus au clavier, bleu même avec « Sans bleu » (2026-12-06) */
   --gh-borderColor-success-emphasis: #1a7f37;
   --gh-borderColor-done-emphasis: #8250df;
   --gh-borderColor-attention-emphasis: #9a6700;
@@ -233,7 +235,7 @@ body:is(.theme-dark, .theme-light) {
   --gh-borderRadius-medium: 0.375rem;
   /* Ajoutés le 2026-10-14 : plus aucune couleur codée en dur hors d'ici */
   --gh-bgColor-open-emphasis: var(--gh-bgColor-success-emphasis);
-  --gh-focus-outline: 2px solid var(--gh-borderColor-accent-emphasis);  /* focus.outline */
+  --gh-focus-outline: 2px solid var(--gh-focus-outlineColor);           /* focus.outline */
   --gh-focus-outline-offset: -2px;                                      /* focus.outline-offset */
   --gh-radius-small: 3px;    /* borderRadius-small  (0.1875rem) */
   --gh-radius-medium: 6px;   /* borderRadius-medium (0.375rem)  */
@@ -284,7 +286,7 @@ body:is(.theme-dark, .theme-light) {
   --background-secondary-alt: var(--gh-bgColor-inset);
   --background-modifier-border: var(--gh-borderColor-default);
   --background-modifier-border-hover: var(--gh-borderColor-emphasis);
-  --background-modifier-border-focus: var(--gh-bgColor-accent-emphasis);
+  --background-modifier-border-focus: var(--gh-focus-outlineColor);   /* contour du focus d'Obsidian (propriétés, champs), bleu de Primer (2026-12-06) */
   --background-modifier-hover: var(--gh-control-transparent-bgColor-hover);
   --background-modifier-active-hover: var(--gh-control-transparent-bgColor-active);
   --background-modifier-form-field: var(--gh-bgColor-default);
@@ -551,14 +553,14 @@ body:is(.theme-dark, .theme-light) {
    * ------------------------------------------------------------------ */
   --bases-embed-border-color: var(--gh-borderColor-default);
   --bases-embed-border-radius: var(--gh-radius-medium);
-  --bases-table-container-border-width: 1px;
+  --bases-table-container-border-width: 0;   /* sans cadre, comme le tableau de bord des notes (2026-12-06) */
   --bases-table-container-border-radius: var(--gh-radius-medium);
   --bases-table-border-color: var(--gh-borderColor-default);
-  --bases-table-column-border-width: 1px;
+  --bases-table-column-border-width: 0;   /* filets entre les rangées seulement, comme le tableau de bord des notes (2026-12-06) */
   --bases-table-row-border-width: 1px;
-  --bases-table-header-weight: 600;
-  --bases-table-header-color: var(--gh-fgColor-default);
-  --bases-table-header-background: var(--gh-bgColor-default);
+  --bases-table-header-weight: 400;   /* libellés du tableau de bord des notes : gris, sans gras (2026-12-06) */
+  --bases-table-header-color: var(--gh-fgColor-muted);
+  --bases-table-header-background: transparent;
   --bases-table-header-background-hover: var(--gh-control-transparent-bgColor-hover);
   --bases-table-row-background-hover: var(--gh-bgColor-muted);
   --bases-table-text-size: 14px;   /* texte du DataTable de Primer */
@@ -1343,12 +1345,13 @@ body:is(.theme-dark, .theme-light) .task-list-item .task-cancelled {
 }
 
 /* --- Focus clavier (2026-10-14) ----------------------------------------
-   Contour de Primer : 2 px en borderColor-accent-emphasis, décalé de -2 px
+   Contour de Primer : 2 px en borderColor-accent-emphasis (bleu, même avec
+   « Sans bleu » : --gh-focus-outlineColor, 2026-12-06), décalé de -2 px
    vers l'intérieur (focus.outline, focus.outline-offset de
    @primer/primitives 11.10.0). Seulement au clavier (:focus-visible), et
    seulement sur les contrôles : jamais sur l'éditeur ni sur les liens du
    texte, où un contour intérieur couvrirait les lettres. */
-body:is(.theme-dark, .theme-light) :is(button, [role="button"], .clickable-icon, select, input[type="checkbox"], .vertical-tab-nav-item, .tree-item-self, .workspace-tab-header):focus-visible {
+body:is(.theme-dark, .theme-light) :is(button, [role="button"], .clickable-icon, select, input[type="checkbox"], input[type="radio"], .vertical-tab-nav-item, .tree-item-self, .workspace-tab-header):focus-visible {
   outline: var(--gh-focus-outline);
   outline-offset: var(--gh-focus-outline-offset);
 }
@@ -2077,8 +2080,9 @@ body:is(.theme-dark, .theme-light) .metadata-property:not([data-property-key="ta
 }
 
 /* Échéance des projets dans les vues (2026-11-06) : rôles de couleur de Primer, « danger » pour une
-   échéance dépassée, « attention » pour aujourd'hui (Primer, Color usage). Un mot suit la date, pour que la
-   couleur ne soit pas le seul signal (WCAG 2.2, critère 1.4.1). Formule « echeance_etat » de Projets.base. */
+   échéance dépassée, « attention » pour aujourd'hui (Primer, Color usage). Formule « echeance_etat ». Dans les tableaux
+   Projets et Projets communs (2026-12-06), la date est seule : la colonne État dit « En retard » (WCAG 2.2, critère
+   1.4.1), et l'échéance du jour est en jaune (« attention »), sans mot. */
 .gh-echeance {
   font-variant-numeric: tabular-nums;
 }
@@ -2457,7 +2461,7 @@ body .portulan-tdb .portulan-tdb-colonne + .portulan-tdb-colonne::before {
 body .portulan-tdb div.portulan-tdb-fixe { cursor: default; }
 /* État et Évaluation (2026-12-06) : seules colonnes à menu; fond au survol, contour au clavier. */
 body .portulan-tdb button.portulan-tdb-colonne:hover { background: var(--gh-bgColor-muted); }
-body .portulan-tdb button.portulan-tdb-colonne:focus-visible { outline: 2px solid var(--gh-borderColor-emphasis); outline-offset: -2px; }
+body .portulan-tdb button.portulan-tdb-colonne:focus-visible { outline: 2px solid var(--gh-focus-outlineColor); outline-offset: -2px; }
 body .portulan-tdb .portulan-tdb-colonne.portulan-tdb-large { flex: 1 1 0; }
 body .portulan-tdb .portulan-tdb-libelle { color: var(--gh-fgColor-muted); }
 body .portulan-tdb .portulan-tdb-valeur { display: flex; align-items: center; gap: 8px; max-width: 100%; height: 20px; white-space: nowrap; overflow: hidden; }
@@ -2468,8 +2472,8 @@ body .portulan-tdb .portulan-tdb-etat { flex: none; display: flex; width: 16px; 
 body .portulan-tdb .portulan-tdb-etat svg { width: 16px; height: 16px; }
 body .portulan-tdb .portulan-tdb-open { color: var(--gh-fgColor-success); }
 body .portulan-tdb .portulan-tdb-done { color: var(--gh-fgColor-done); }
-body .portulan-tdb .portulan-tdb-attention { color: var(--gh-fgColor-attention); }
-body .portulan-tdb .portulan-tdb-danger { color: var(--gh-fgColor-danger); }   /* En retard (2026-12-06) */
+body .portulan-tdb .portulan-tdb-attention { color: var(--gh-fgColor-attention); }   /* En attente; échéance du jour (2026-12-06) */
+body .portulan-tdb .portulan-tdb-danger { color: var(--gh-fgColor-danger); }   /* En retard; échéance dépassée (2026-12-06) */
 body .portulan-tdb .portulan-tdb-bas { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; }
 body .portulan-tdb :is(.portulan-tdb-liens, .portulan-tdb-actions) { display: flex; flex-wrap: wrap; gap: 16px; }
 body .portulan-tdb .portulan-tdb-actions { margin-left: auto; }
@@ -2484,7 +2488,7 @@ body .portulan-tdb button.portulan-tdb-action {
   cursor: pointer;
 }
 body .portulan-tdb button.portulan-tdb-action:hover { text-decoration: underline; }
-body .portulan-tdb button.portulan-tdb-action:focus-visible { outline: 2px solid var(--gh-borderColor-emphasis); outline-offset: 2px; border-radius: 3px; }
+body .portulan-tdb button.portulan-tdb-action:focus-visible { outline: 2px solid var(--gh-focus-outlineColor); outline-offset: 2px; border-radius: 3px; }
 
 /* Encadré « Jalons » de la fenêtre Avancement (2026-12-04, maquette B) : filet de 1 px et coins de 6 px, comme les
    propriétés; le prochain jalon en semi-gras, avec « Jalon atteint » en texte à droite et ses attentes dessous (cochée :
@@ -2517,7 +2521,7 @@ body .portulan-dialogue button.portulan-jalons-plus { flex: none; width: 32px; h
    repliés sous un bouton en texte, ligne de document en modification (titre, adresse, description, ✓). */
 body .portulan-dialogue button.portulan-jalons-menu { all: unset; flex: none; display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; align-self: center; border-radius: 6px; color: var(--gh-fgColor-muted); cursor: pointer; }
 body .portulan-dialogue button.portulan-jalons-menu:hover { background: var(--gh-bgColor-muted); color: var(--gh-fgColor-default); }
-body .portulan-dialogue button.portulan-jalons-menu:focus-visible { outline: 2px solid var(--gh-borderColor-emphasis); }
+body .portulan-dialogue button.portulan-jalons-menu:focus-visible { outline: 2px solid var(--gh-focus-outlineColor); }
 body .portulan-dialogue button.portulan-jalons-menu svg { width: 16px; height: 16px; }
 body .portulan-dialogue button.portulan-jalons-bascule { all: unset; align-self: flex-start; color: var(--gh-fgColor-muted); font-weight: 600; cursor: pointer; }
 body .portulan-dialogue button.portulan-jalons-bascule:hover { color: var(--gh-fgColor-default); text-decoration: underline; }
@@ -2578,10 +2582,12 @@ body .portulan-dialogue .portulan-documents-edition { display: grid; grid-templa
 .nav-files-container .tree-item.nav-folder:has(> .nav-folder-title[data-path="0. Journal"]) {
   display: none;
 }
-/* Icônes de l'explorateur (2026-12-02) : seule la dernière, Tout replier, reste. Nouvelle note, Nouveau dossier, Ordre de
-   tri et Révéler la note active sont masquées : le menu Créer et le clic droit couvrent la création, et l'ordre de tri
-   choisi reste en place. Ordre des boutons lu dans Obsidian 1.15.1. */
-body:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="file-explorer"] .nav-buttons-container .nav-action-button:not(:last-child) {
+/* Icônes de l'explorateur (2026-12-02; par l'icône le 2026-12-06) : seul Tout réduire (Tout développer) reste. Nouvelle
+   note, Nouveau dossier, Ordre de tri, Révéler la note active et Afficher le filtre de recherche sont masqués : le menu
+   Créer, le clic droit et le champ Rechercher les couvrent. Obsidian 1.15.1 a ajouté le filtre de recherche en dernier :
+   le bouton est reconnu par son icône (chevrons-down-up, chevrons-up-down), et non plus par sa position. */
+body:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="file-explorer"] .nav-buttons-container
+  .nav-action-button:not(:has(> svg.lucide-chevrons-down-up, > svg.lucide-chevrons-up-down)) {
   display: none;
 }
 /* Rangée d'icônes de l'explorateur plus basse (2026-12-02) : marges et boutons réduits. */
@@ -2661,7 +2667,8 @@ body:is(.theme-dark, .theme-light) .menu-item.portulan-menu-espace {
 /* --- Sans bleu (2026-12-03) : l'accent bleu de Primer devient un gris neutre, partout : liens, texte d'accent,
    contour du champ actif, case cochée, sélection du texte, encadrés « Note ». Thème sombre : fgColor-muted
    (#9198a1) pour le texte et les contours, bgColor-neutral-emphasis (#656c76) pour les fonds. Thème clair, même
-   principe : #59636e. Les variables d'Obsidian (--text-accent, --interactive-accent, --link-color…) en découlent. */
+   principe : #59636e. Les variables d'Obsidian (--text-accent, --interactive-accent, --link-color…) en découlent.
+   Le contour du focus, au clavier comme dans un champ actif, est bleu depuis le 2026-12-06 : --gh-focus-outlineColor. */
 body.theme-dark {
   --gh-fgColor-accent: #9198a1;
   --gh-bgColor-accent-emphasis: #656c76;
@@ -2776,3 +2783,55 @@ body.theme-light { --portulan-info-fg: #0969da; --portulan-info-bg: #ddf4ff; --p
    en masque, de la couleur du texte. */
 .portulan-icone-synchroniser { display: inline-block; width: 1.1em; height: 1.1em; vertical-align: -0.2em;
   background-color: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21.1679 8C19.6247 4.46819 16.1006 2 11.9999 2C6.81459 2 2.55104 5.94668 2.04932 11'/%3E%3Cpath d='M17 8H21.4C21.7314 8 22 7.73137 22 7.4V3'/%3E%3Cpath d='M2.88146 16C4.42458 19.5318 7.94874 22 12.0494 22C17.2347 22 21.4983 18.0533 22 13'/%3E%3Cpath d='M7.04932 16H2.64932C2.31795 16 2.04932 16.2686 2.04932 16.6V21'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21.1679 8C19.6247 4.46819 16.1006 2 11.9999 2C6.81459 2 2.55104 5.94668 2.04932 11'/%3E%3Cpath d='M17 8H21.4C21.7314 8 22 7.73137 22 7.4V3'/%3E%3Cpath d='M2.88146 16C4.42458 19.5318 7.94874 22 12.0494 22C17.2347 22 21.4983 18.0533 22 13'/%3E%3Cpath d='M7.04932 16H2.64932C2.31795 16 2.04932 16.2686 2.04932 16.6V21'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+/* Description des réglages (2026-12-06) : un bouton ⓘ (info-circle d'Iconoir) au bout de chaque réglage de la note
+   Réglages; sa bulle paraît au survol, au clavier et d'un clic (Tooltip de Primer, sur un élément interactif seulement).
+   Rôles de projet et Types d'idées ont leur libellé au-dessus des valeurs : le bouton se place au bout du libellé. */
+body .portulan-reglages button.portulan-reglage-aide { all: unset; display: inline-flex; align-items: center; justify-content: center;
+  flex: 0 0 24px; width: 24px; height: 24px; margin-left: 4px; align-self: center; border-radius: 6px; color: var(--gh-fgColor-muted); cursor: pointer; }
+body .portulan-reglages button.portulan-reglage-aide svg { width: 16px; height: 16px; }
+body .portulan-reglages button.portulan-reglage-aide:hover { background: var(--background-modifier-hover); color: var(--gh-fgColor-default); }
+body .portulan-reglages button.portulan-reglage-aide:focus-visible { outline: 2px solid var(--gh-focus-outlineColor); outline-offset: -2px; }
+.portulan-reglages .metadata-property:is([data-property-key="roles"], [data-property-key="types_idees"]):has(> .portulan-reglage-aide) {
+  flex-direction: row; flex-wrap: wrap; align-items: center; }
+.portulan-reglages .metadata-property:is([data-property-key="roles"], [data-property-key="types_idees"]):has(> .portulan-reglage-aide) > .metadata-property-key { flex: 1 1 0; width: auto; }
+.portulan-reglages .metadata-property:is([data-property-key="roles"], [data-property-key="types_idees"]) > .portulan-reglage-aide { order: 1; }
+.portulan-reglages .metadata-property:is([data-property-key="roles"], [data-property-key="types_idees"]) > .metadata-property-value { order: 2; flex-basis: 100%; }
+/* Icône ⓘ dans le texte de la note Réglages, comme portulan-icone-synchroniser. */
+.portulan-icone-info { display: inline-block; width: 1.1em; height: 1.1em; vertical-align: -0.2em;
+  background-color: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 11.5V16.5'/%3E%3Cpath d='M12 7.51L12.01 7.49889'/%3E%3Cpath d='M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 11.5V16.5'/%3E%3Cpath d='M12 7.51L12.01 7.49889'/%3E%3Cpath d='M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+/* Priorité des tableaux Bases (2026-12-06) : le chiffre seul, comme le tableau de bord des notes, aligné à droite en
+   chiffres de largeur égale, comme les nombres du DataTable de Primer. L'en-tête reste à gauche : Bases ne lui donne
+   aucun attribut qui le distingue. */
+.bases-view .bases-td[data-property="note.priorite"] input { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Tableaux Projets et Projets communs (2026-12-06) : comme le tableau de bord des notes. État : pictogramme d'Octicons coloré puis l'état
+   en texte (formule etat_label de Projets.base); « En retard » (alert, rouge) quand l'échéance est passée et que le
+   projet n'est ni Terminé ni Annulé. L'échéance de la même rangée passe alors au rouge, sans mot;
+   le jour de l'échéance, au jaune (classe portulan-echeance-jour de etat_label, 2026-12-06). */
+.portulan-statut { display: inline-flex; align-items: center; gap: 6px; color: var(--gh-fgColor-default); white-space: nowrap; }
+.portulan-statut::before { content: ""; flex: none; width: 16px; height: 16px; background-color: var(--portulan-statut-couleur, var(--gh-fgColor-muted));
+  -webkit-mask: var(--portulan-statut-icone) center / contain no-repeat; mask: var(--portulan-statut-icone) center / contain no-repeat; }
+.portulan-statut-open { --portulan-statut-couleur: var(--gh-fgColor-success); --portulan-statut-icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='black'%3E%3Cpath d='M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z'%3E%3C/path%3E%3Cpath d='M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Z'%3E%3C/path%3E%3C/svg%3E"); }
+.portulan-statut-done { --portulan-statut-couleur: var(--gh-fgColor-done); --portulan-statut-icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='black'%3E%3Cpath d='M11.28 6.78a.75.75 0 0 0-1.06-1.06L7.25 8.69 5.78 7.22a.75.75 0 0 0-1.06 1.06l2 2a.75.75 0 0 0 1.06 0l3.5-3.5Z'%3E%3C/path%3E%3Cpath d='M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0Zm-1.5 0a6.5 6.5 0 1 0-13 0 6.5 6.5 0 0 0 13 0Z'%3E%3C/path%3E%3C/svg%3E"); }
+.portulan-statut-queued { --portulan-statut-couleur: var(--gh-fgColor-attention); --portulan-statut-icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='black'%3E%3Cpath d='M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Zm7-3.25v2.992l2.028.812a.75.75 0 0 1-.557 1.392l-2.5-1A.751.751 0 0 1 7 8.25v-3.5a.75.75 0 0 1 1.5 0Z'%3E%3C/path%3E%3C/svg%3E"); }
+.portulan-statut-draft { --portulan-statut-icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='black'%3E%3Cpath d='M14.307 11.655a.75.75 0 0 1 .165 1.048 8.05 8.05 0 0 1-1.769 1.77.75.75 0 0 1-.883-1.214 6.552 6.552 0 0 0 1.44-1.439.75.75 0 0 1 1.047-.165Zm-2.652-9.962a.75.75 0 0 1 1.048-.165 8.05 8.05 0 0 1 1.77 1.769.75.75 0 0 1-1.214.883 6.552 6.552 0 0 0-1.439-1.44.75.75 0 0 1-.165-1.047ZM6.749.097a8.074 8.074 0 0 1 2.502 0 .75.75 0 1 1-.233 1.482 6.558 6.558 0 0 0-2.036 0A.751.751 0 0 1 6.749.097ZM.955 6.125a.75.75 0 0 1 .624.857 6.558 6.558 0 0 0 0 2.036.75.75 0 1 1-1.482.233 8.074 8.074 0 0 1 0-2.502.75.75 0 0 1 .858-.624Zm14.09 0a.75.75 0 0 1 .858.624c.13.829.13 1.673 0 2.502a.75.75 0 1 1-1.482-.233 6.558 6.558 0 0 0 0-2.036.75.75 0 0 1 .624-.857Zm-8.92 8.92a.75.75 0 0 1 .857-.624 6.558 6.558 0 0 0 2.036 0 .75.75 0 1 1 .233 1.482c-.829.13-1.673.13-2.502 0a.75.75 0 0 1-.624-.858Zm-4.432-3.39a.75.75 0 0 1 1.048.165 6.552 6.552 0 0 0 1.439 1.44.751.751 0 0 1-.883 1.212 8.05 8.05 0 0 1-1.77-1.769.75.75 0 0 1 .166-1.048Zm2.652-9.962A.75.75 0 0 1 4.18 2.74a6.556 6.556 0 0 0-1.44 1.44.751.751 0 0 1-1.212-.883 8.05 8.05 0 0 1 1.769-1.77.75.75 0 0 1 1.048.166Z'%3E%3C/path%3E%3C/svg%3E"); }
+.portulan-statut-notplanned { --portulan-statut-icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='black'%3E%3Cpath d='M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Zm9.78-2.22-5.5 5.5a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734l5.5-5.5a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042Z'%3E%3C/path%3E%3C/svg%3E"); }
+.portulan-statut-autre { --portulan-statut-icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='black'%3E%3Cpath d='M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Z'%3E%3C/path%3E%3C/svg%3E"); }   /* état inconnu, comme le tableau de bord */
+.portulan-statut-retard { --portulan-statut-couleur: var(--gh-fgColor-danger); --portulan-statut-icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='black'%3E%3Cpath d='M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z'%3E%3C/path%3E%3C/svg%3E"); }
+.bases-tr:has(.portulan-statut-retard) .bases-td[data-property="note.echeance"] input {
+  color: var(--gh-fgColor-danger) !important; -webkit-text-fill-color: var(--gh-fgColor-danger); }
+.bases-tr:has(.portulan-echeance-jour) .bases-td[data-property="note.echeance"] input {
+  color: var(--gh-fgColor-attention) !important; -webkit-text-fill-color: var(--gh-fgColor-attention); }
+/* Dates des tableaux dans la police du texte, chiffres de largeur égale, comme le tableau de bord. */
+.bases-view .bases-td input[type="date"] { font-family: var(--gh-font-sans) !important; font-variant-numeric: tabular-nums; }
+/* Tableaux à la largeur de leurs colonnes (2026-12-06, vérifié dans Obsidian 1.15.1) : le tableau s'arrête après sa
+   dernière colonne, au lieu de s'étendre jusqu'au bord. */
+.bases-view[data-view-type="table"] { width: fit-content; max-width: 100%; }
+
+/* Tout réduire (2026-12-06) : le script place le bouton au bout de la rangée du champ Rechercher; la rangée d'icônes
+   d'Obsidian, alors vide, est masquée. Si le bouton n'a pas pu être déplacé, la rangée reste affichée. */
+body:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="file-explorer"] .nav-header:not(:has(.nav-action-button svg.lucide-chevrons-down-up, .nav-action-button svg.lucide-chevrons-up-down)) {
+  display: none;
+}

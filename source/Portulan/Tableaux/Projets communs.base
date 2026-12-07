@@ -18,13 +18,16 @@ formulas:
   m2027_04: if(list(mois).contains("2027-04"), "x", "")
   nb_mois: list(mois).filter(value != null).length
   ech: if(!echeance, "", if(echeance.isType("date"), echeance, date(echeance)))
-  echeance_etat: if(!echeance, "", if(etat != "Terminé" && etat != "Annulé" && formula.ech < today(), html("<span class='gh-echeance gh-echeance-retard'>" + formula.ech.format("YYYY-MM-DD") + " · en retard</span>"), if(etat != "Terminé" && etat != "Annulé" && formula.ech.format("YYYY-MM-DD") == today().format("YYYY-MM-DD"), html("<span class='gh-echeance gh-echeance-aujourdhui'>" + formula.ech.format("YYYY-MM-DD") + " · aujourd'hui</span>"), html("<span class='gh-echeance'>" + formula.ech.format("YYYY-MM-DD") + "</span>"))))
+  statut: if(!etat, "", if(etat == "En cours", "open", if(etat == "Terminé", "done", if(etat == "En attente", "queued", if(etat == "Annulé", "notplanned", if(etat == "À commencer", "draft", "autre"))))))
+  retard: if(!echeance, "", if(etat != "Terminé" && etat != "Annulé" && formula.ech < today(), "oui", ""))
+  etat_label: if(!etat, "", html("<span class='portulan-statut portulan-statut-" + if(formula.retard, "retard", formula.statut) + "'>" + escapeHTML(if(formula.retard, "En retard", etat)) + "</span>"))
+  echeance_etat: if(!echeance, "", html("<span class='gh-echeance" + if(formula.retard, " gh-echeance-retard", if(etat != "Terminé" && etat != "Annulé" && formula.ech.format("YYYY-MM-DD") == today().format("YYYY-MM-DD"), " gh-echeance-aujourdhui", "")) + "'>" + formula.ech.format("YYYY-MM-DD") + "</span>"))
   commentaire_signe: if(commentaire.isEmpty(), "", html("<span class='gh-commentaire' role='img' aria-label='" + escapeHTML(commentaire) + "'></span>"))
 properties:
   formula.projet:
-    displayName: Projet/Livrable/Action
+    displayName: Nom
   file.name:
-    displayName: Projet/Livrable/Action
+    displayName: Nom
   note.stats_rcs:
     displayName: Statistiques internes
   note.priorite:
@@ -40,7 +43,9 @@ properties:
   note.secteur:
     displayName: Secteur
   note.etat:
-    displayName: Statut
+    displayName: État
+  formula.etat_label:
+    displayName: État
   note.commentaire:
     displayName: Commentaire
   formula.commentaire_signe:
@@ -88,15 +93,13 @@ views:
         - maj >= date("2026-05-01")
     order:
       - formula.projet
-      - stats_rcs
+      - formula.etat_label
+      - formula.echeance_etat
       - priorite
       - responsable
-      - collaborateurs_rcs
-      - bibliothecaire_disciplinaire
       - volet
       - secteur
-      - etat
-      - formula.echeance_etat
+      - stats_rcs
       - formula.commentaire_signe
     sort:
       - property: volet
@@ -106,7 +109,15 @@ views:
       - property: priorite
         direction: ASC
     columnSize:
-      formula.commentaire_signe: 110
+      formula.projet: 279
+      formula.etat_label: 130
+      formula.echeance_etat: 100
+      note.priorite: 85
+      note.responsable: 160
+      note.volet: 104
+      note.secteur: 107
+      note.stats_rcs: 150
+      formula.commentaire_signe: 283
   - type: table
     name: Mois actifs
     filters:
@@ -115,6 +126,7 @@ views:
         - maj >= date("2026-05-01")
     order:
       - formula.projet
+      - formula.etat_label
       - responsable
       - formula.m2026_05
       - formula.m2026_06
@@ -134,6 +146,23 @@ views:
         direction: ASC
       - property: file.name
         direction: ASC
+    columnSize:
+      formula.projet: 220
+      formula.etat_label: 130
+      note.responsable: 140
+      formula.m2026_05: 56
+      formula.m2026_06: 56
+      formula.m2026_07: 56
+      formula.m2026_08: 56
+      formula.m2026_09: 56
+      formula.m2026_10: 56
+      formula.m2026_11: 56
+      formula.m2026_12: 56
+      formula.m2027_01: 56
+      formula.m2027_02: 56
+      formula.m2027_03: 56
+      formula.m2027_04: 56
+      formula.nb_mois: 100
   - type: table
     name: Par responsable
     groupBy:
@@ -141,14 +170,21 @@ views:
       direction: ASC
     order:
       - formula.projet
+      - formula.etat_label
+      - formula.echeance_etat
       - priorite
       - volet
-      - etat
-      - formula.echeance_etat
       - formula.commentaire_signe
     sort:
       - property: priorite
         direction: ASC
+    columnSize:
+      formula.projet: 220
+      formula.etat_label: 130
+      formula.echeance_etat: 100
+      note.priorite: 100
+      note.volet: 150
+      formula.commentaire_signe: 110
   - type: table
     name: Par volet
     groupBy:
@@ -156,13 +192,19 @@ views:
       direction: ASC
     order:
       - formula.projet
-      - responsable
+      - formula.etat_label
       - priorite
-      - etat
+      - responsable
       - secteur
     sort:
       - property: priorite
         direction: ASC
+    columnSize:
+      formula.projet: 220
+      formula.etat_label: 130
+      note.priorite: 100
+      note.responsable: 140
+      note.secteur: 150
   - type: table
     name: Par secteur
     groupBy:
@@ -170,12 +212,17 @@ views:
       direction: ASC
     order:
       - formula.projet
+      - formula.etat_label
       - responsable
       - volet
-      - etat
     sort:
       - property: volet
         direction: ASC
+    columnSize:
+      formula.projet: 220
+      formula.etat_label: 130
+      note.responsable: 140
+      note.volet: 150
   - type: table
     name: Actifs ce mois-ci
     filters:
@@ -183,14 +230,21 @@ views:
         - list(mois).contains(today().format("YYYY-MM"))
     order:
       - formula.projet
+      - formula.etat_label
+      - formula.echeance_etat
+      - priorite
       - responsable
       - volet
-      - etat
-      - priorite
-      - formula.echeance_etat
     sort:
       - property: volet
         direction: ASC
+    columnSize:
+      formula.projet: 220
+      formula.etat_label: 130
+      formula.echeance_etat: 100
+      note.priorite: 100
+      note.responsable: 140
+      note.volet: 150
   - type: table
     name: Priorités 1 et 2 à venir
     filters:
@@ -200,15 +254,21 @@ views:
         - etat != "Annulé"
     order:
       - formula.projet
+      - formula.etat_label
+      - formula.echeance_etat
       - priorite
       - responsable
-      - etat
-      - formula.echeance_etat
     sort:
       - property: priorite
         direction: ASC
       - property: echeance
         direction: ASC
+    columnSize:
+      formula.projet: 220
+      formula.etat_label: 130
+      formula.echeance_etat: 100
+      note.priorite: 100
+      note.responsable: 140
   - type: table
     name: Statistiques internes
     filters:
@@ -216,25 +276,37 @@ views:
         - stats_rcs == true
     order:
       - formula.projet
+      - formula.etat_label
       - responsable
       - volet
-      - etat
       - formula.nb_mois
     sort:
       - property: volet
         direction: ASC
+    columnSize:
+      formula.projet: 220
+      formula.etat_label: 130
+      note.responsable: 140
+      note.volet: 150
+      formula.nb_mois: 100
   - type: table
     name: Mises à jour récentes
     order:
       - formula.projet
+      - formula.etat_label
+      - priorite
       - maj
       - responsable
-      - etat
-      - priorite
     sort:
       - property: maj
         direction: DESC
     limit: 30
+    columnSize:
+      formula.projet: 220
+      formula.etat_label: 130
+      note.priorite: 100
+      note.maj: 110
+      note.responsable: 140
   - type: kanban
     name: Kanban par état
     groupBy:

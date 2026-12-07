@@ -34,7 +34,7 @@ suppression_zotero: false
 portulan_visible: false
 creation: 2026-10-13
 ---
-Survolez le nom d'un réglage pour lire sa description. Le détail est dans la documentation : voir [Réglages](https://helios.bib.umontreal.ca/books/8-experience-numerique-en-recherche/page/portulan-pour-obsidian#bkmrk-fonctionnalites-reglages).
+Sélectionnez <span class="portulan-icone-info"></span>, au bout d'un réglage, pour lire sa description. Le détail est dans la documentation : voir [Réglages](https://helios.bib.umontreal.ca/books/8-experience-numerique-en-recherche/page/portulan-pour-obsidian#bkmrk-fonctionnalites-reglages).
 ## Réglages communs
 Volets, secteurs, états, priorités, équipe interne et duos sont communs à tous les utilisateurs.
 

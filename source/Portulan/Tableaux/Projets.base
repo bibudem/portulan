@@ -8,14 +8,16 @@ filters:
     - not:
         - file.inFolder("4. Archives")
 formulas:
-  statut: if(!etat, "", if(etat == "En cours", "open", if(etat == "Terminé", "done", if(etat == "En attente", "queued", if(etat == "Annulé", "notplanned", "draft")))))
-  etat_label: if(etat, html("<span class='gh-state gh-state-" + formula.statut + "'>" + escapeHTML(etat) + "</span>"), "")
-  echeance_etat: if(!echeance, "", if(etat != "Terminé" && etat != "Annulé" && echeance < today(), html("<span class='gh-echeance gh-echeance-retard'>" + echeance.format("YYYY-MM-DD") + " · en retard</span>"), if(etat != "Terminé" && etat != "Annulé" && echeance.format("YYYY-MM-DD") == today().format("YYYY-MM-DD"), html("<span class='gh-echeance gh-echeance-aujourdhui'>" + echeance.format("YYYY-MM-DD") + " · aujourd'hui</span>"), html("<span class='gh-echeance'>" + echeance.format("YYYY-MM-DD") + "</span>"))))
+  statut: if(!etat, "", if(etat == "En cours", "open", if(etat == "Terminé", "done", if(etat == "En attente", "queued", if(etat == "Annulé", "notplanned", if(etat == "À commencer", "draft", "autre"))))))
+  retard: if(!echeance, "", if(etat != "Terminé" && etat != "Annulé" && echeance < today(), "oui", ""))
+  etat_label: if(!etat, "", html("<span class='portulan-statut portulan-statut-" + if(formula.retard, "retard", formula.statut) + if(!echeance, "", if(etat != "Terminé" && etat != "Annulé" && echeance.format("YYYY-MM-DD") == today().format("YYYY-MM-DD"), " portulan-echeance-jour", "")) + "'>" + escapeHTML(if(formula.retard, "En retard", etat)) + "</span>"))
+  echeance_etat: if(!echeance, "", html("<span class='gh-echeance" + if(formula.retard, " gh-echeance-retard", if(etat != "Terminé" && etat != "Annulé" && echeance.format("YYYY-MM-DD") == today().format("YYYY-MM-DD"), " gh-echeance-aujourdhui", "")) + "'>" + echeance.format("YYYY-MM-DD") + "</span>"))
+  portulan_disposition: "2026120605"
 properties:
   file.name:
     displayName: Nom
   note.priorite:
-    displayName: P
+    displayName: Priorité
   note.etat:
     displayName: État
   formula.etat_label:
@@ -52,8 +54,9 @@ views:
         - etat == "En cours"
     order:
       - file.name
+      - formula.etat_label
+      - echeance
       - priorite
-      - formula.echeance_etat
       - demandeur
     sort:
       - property: priorite
@@ -61,17 +64,18 @@ views:
       - property: echeance
         direction: ASC
     columnSize:
-      file.name: 292
-      note.priorite: 40
-      formula.echeance_etat: 105
-      note.demandeur: 220
+      file.name: 260
+      formula.etat_label: 130
+      note.echeance: 130
+      note.priorite: 100
+      note.demandeur: 180
   - type: table
     name: Par priorité
     order:
       - file.name
-      - priorite
       - formula.etat_label
-      - formula.echeance_etat
+      - echeance
+      - priorite
       - demandeur
       - responsable
     sort:
@@ -84,10 +88,12 @@ views:
       - property: file.name
         direction: ASC
     columnSize:
-      file.name: 625
-      formula.etat_label: 143
-      formula.echeance_etat: 147
-      note.demandeur: 345
+      file.name: 260
+      formula.etat_label: 130
+      note.echeance: 130
+      note.priorite: 100
+      note.demandeur: 180
+      note.responsable: 180
   - type: table
     name: Par rôle
     groupBy:
@@ -95,12 +101,17 @@ views:
       direction: ASC
     order:
       - file.name
-      - priorite
       - formula.etat_label
-      - formula.echeance_etat
+      - echeance
+      - priorite
     sort:
       - property: priorite
         direction: ASC
+    columnSize:
+      file.name: 260
+      formula.etat_label: 130
+      note.echeance: 130
+      note.priorite: 100
   - type: table
     name: Par état
     groupBy:
@@ -108,11 +119,17 @@ views:
       direction: ASC
     order:
       - file.name
+      - formula.etat_label
+      - echeance
       - priorite
-      - formula.echeance_etat
     sort:
       - property: priorite
         direction: ASC
+    columnSize:
+      file.name: 260
+      formula.etat_label: 130
+      note.echeance: 130
+      note.priorite: 100
   - type: table
     name: Échéances à venir
     filters:
@@ -122,12 +139,17 @@ views:
         - etat != "Annulé"
     order:
       - file.name
-      - formula.echeance_etat
-      - priorite
       - formula.etat_label
+      - echeance
+      - priorite
     sort:
       - property: echeance
         direction: ASC
+    columnSize:
+      file.name: 260
+      formula.etat_label: 130
+      note.echeance: 130
+      note.priorite: 100
   - type: table
     name: À compléter
     filters:
@@ -144,16 +166,25 @@ views:
             - secteur
     order:
       - file.name
-      - objectif
+      - formula.etat_label
+      - echeance
       - priorite
-      - formula.echeance_etat
+      - objectif
       - volet
       - secteur
-      - formula.etat_label
       - demandeur
     sort:
       - property: file.name
         direction: ASC
+    columnSize:
+      file.name: 260
+      formula.etat_label: 130
+      note.echeance: 130
+      note.priorite: 100
+      note.objectif: 300
+      note.volet: 200
+      note.secteur: 200
+      note.demandeur: 180
   - type: table
     name: Terminés à archiver
     filters:
@@ -163,8 +194,13 @@ views:
     order:
       - file.name
       - formula.etat_label
-      - formula.echeance_etat
+      - echeance
       - demandeur
     sort:
       - property: file.name
         direction: ASC
+    columnSize:
+      file.name: 260
+      formula.etat_label: 130
+      note.echeance: 130
+      note.demandeur: 180

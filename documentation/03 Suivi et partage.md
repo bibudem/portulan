@@ -2,7 +2,7 @@
 description: "Suivi et partage des projets : tableau de suivi, propriétés des projets, notes partagées, synchronisation et données partagées."
 ---
 ## Introduction
-La note de projet est la source du suivi. Ses propriétés alimentent le tableau de suivi, `Projets communs`, qui réunit les projets de tous les utilisateurs. Le tableau sert seulement à la consultation : n'y saisissez rien.
+La note de projet est la source du suivi. Ses propriétés alimentent le tableau de suivi, `Projets communs`, qui réunit les projets de tous les utilisateurs. Les fiches de vos collègues s'y lisent seulement; vos propres projets s'y modifient, et c'est leur note qui change : voir [[#Tableau]].
 ### Principe
 Chaque utilisateur écrit ses notes dans son propre coffre Obsidian.
 1. Il crée une note de projet dans la fenêtre « Créer un projet ».
@@ -133,7 +133,9 @@ Une note de projet créée avant l'installation n'apparaît pas dans le tableau.
 Le tableau de suivi, `Projets communs`, s'ouvre par l'icône **Consulter** du ruban.
 - Sélectionnez le nom de la vue, en haut à gauche, pour afficher la liste des vues.
 - Un clic sur un projet ouvre sa note, si elle est dans votre coffre; sinon, son fichier de métadonnées.
-- Une échéance dépassée apparaît en rouge, avec « en retard »; celle du jour en jaune, avec « aujourd'hui ».
+- L'état paraît comme dans le tableau de bord de la note. L'échéance du jour paraît en jaune. Une échéance dépassée paraît en rouge, et l'état devient « En retard ».
+- Pour vos propres projets, un clic sur l'état, la priorité, le volet ou le secteur ouvre leur menu, un clic sur l'échéance ouvre une fenêtre de date, et la case **Statistiques internes** se coche : la note du projet change, puis sa fiche. Les rangées de vos collègues se lisent seulement.
+- **Nouveau** ouvre la fenêtre Créer un projet.
 - Une icône signale un commentaire : survolez-la pour le lire.
 - Le bouton **Résultats** exporte les données en CSV.
 - Un tri ou un filtre ne s'applique qu'à votre coffre.
