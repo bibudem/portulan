@@ -3,7 +3,11 @@ Les changements de Portulan, de la version la plus récente à la plus ancienne.
 ```portulan
 mise à jour
 ```
-> [!version]+ 2026.12.6 (2026-12-06)
+> [!version]+ 2026.12.7 (2026-12-07)
+> - **Interface** : le titre de la note, les intertitres, les noms de l'explorateur, les onglets et l'en-tête s'affichent de nouveau tels qu'écrits, avec leurs majuscules.
+> - **Tableaux** : la colonne État est plus large : « À titre optionnel » y tient en entier.
+
+> [!version]- 2026.12.6 (2026-12-06)
 > - **Journal des modifications** : après une mise à jour, s'il est déjà ouvert, son onglet revient devant, au lieu d'un deuxième.
 > - **Accueil** : le champ de recherche dit « Rechercher », comme celui de l'explorateur.
 > - **Tableaux** : présentation du tableau de bord des notes. Projets et Projets communs : colonnes Nom, État, Échéance et Priorité, puis les autres; l'état paraît comme dans la note, « En retard » compris; l'échéance passe au jaune le jour même et au rouge une fois dépassée; la priorité en chiffre, alignée à droite. Un clic sur le nom ouvre le projet; **Nouveau** ouvre la fenêtre Créer un projet. Dans Projets, l'échéance se modifie dans le tableau, et l'état, la priorité, le volet et le secteur ouvrent leur menu. Dans Projets communs, les fiches des collègues se lisent seulement; vos propres projets s'y modifient, et c'est leur note qui change.
