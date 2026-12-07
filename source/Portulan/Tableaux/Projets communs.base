@@ -110,7 +110,7 @@ views:
         direction: ASC
     columnSize:
       formula.projet: 279
-      formula.etat_label: 130
+      formula.etat_label: 160
       formula.echeance_etat: 100
       note.priorite: 85
       note.responsable: 160
@@ -148,7 +148,7 @@ views:
         direction: ASC
     columnSize:
       formula.projet: 220
-      formula.etat_label: 130
+      formula.etat_label: 160
       note.responsable: 140
       formula.m2026_05: 56
       formula.m2026_06: 56
@@ -180,7 +180,7 @@ views:
         direction: ASC
     columnSize:
       formula.projet: 220
-      formula.etat_label: 130
+      formula.etat_label: 160
       formula.echeance_etat: 100
       note.priorite: 100
       note.volet: 150
@@ -201,7 +201,7 @@ views:
         direction: ASC
     columnSize:
       formula.projet: 220
-      formula.etat_label: 130
+      formula.etat_label: 160
       note.priorite: 100
       note.responsable: 140
       note.secteur: 150
@@ -220,7 +220,7 @@ views:
         direction: ASC
     columnSize:
       formula.projet: 220
-      formula.etat_label: 130
+      formula.etat_label: 160
       note.responsable: 140
       note.volet: 150
   - type: table
@@ -240,7 +240,7 @@ views:
         direction: ASC
     columnSize:
       formula.projet: 220
-      formula.etat_label: 130
+      formula.etat_label: 160
       formula.echeance_etat: 100
       note.priorite: 100
       note.responsable: 140
@@ -265,7 +265,7 @@ views:
         direction: ASC
     columnSize:
       formula.projet: 220
-      formula.etat_label: 130
+      formula.etat_label: 160
       formula.echeance_etat: 100
       note.priorite: 100
       note.responsable: 140
@@ -285,7 +285,7 @@ views:
         direction: ASC
     columnSize:
       formula.projet: 220
-      formula.etat_label: 130
+      formula.etat_label: 160
       note.responsable: 140
       note.volet: 150
       formula.nb_mois: 100
@@ -303,7 +303,7 @@ views:
     limit: 30
     columnSize:
       formula.projet: 220
-      formula.etat_label: 130
+      formula.etat_label: 160
       note.priorite: 100
       note.maj: 110
       note.responsable: 140

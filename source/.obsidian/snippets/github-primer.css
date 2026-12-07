@@ -2745,12 +2745,8 @@ body:is(.theme-dark, .theme-light) .metadata-property-value .multi-select-pill.i
   display: none;
 }
 
-/* Titres en minuscules (2026-12-05) : titre de la note, titres de sections (H1 à H6, lecture et aperçu en direct), noms des
-   notes et des dossiers de l'explorateur, onglets, titre et chemin de l'en-tête. Affichage seulement : les fichiers et
-   leur texte ne changent pas. */
-.inline-title, .nav-files-container :is(.nav-file-title-content, .nav-folder-title-content),
-.workspace-tab-header-inner-title, .view-header-title, .view-header-breadcrumb,
-.markdown-rendered :is(h1, h2, h3, h4, h5, h6), .markdown-source-view.is-live-preview .cm-line[class*="HyperMD-header-"] { text-transform: lowercase; }
+/* Titres tels qu'écrits (2026-12-07) : la règle « Titres en minuscules » du 2026-12-05 est retirée. Titre de la note,
+   intertitres, noms de l'explorateur, onglets et en-tête gardent leurs majuscules. */
 
 /* Numéros des dossiers masqués (2026-12-05) : le script met le nom sans numéro dans data-portulan-nom; il remplace le texte,
    sauf pendant un renommage. En ::after : ::before porte l'icône de dossier de l'explorateur. */
