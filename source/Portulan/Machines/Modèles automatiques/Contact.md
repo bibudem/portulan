@@ -16,9 +16,14 @@ const poste = yaml(v && v.poste), unite = yaml(v && v.unite);
 const organisation = v && "organisation" in v ? yaml(v.organisation) : "Université de Montréal";
 const lienTeams = courriel ? "https://teams.microsoft.com/l/chat/0/0?users=" + courriel : "";
 // Propriétés vides retirées (2026-11-27).
+const jour = tp.date.now('YYYY-MM-DD');
 const entete = (P.sansVides || (x => x))(["type: contact", "poste: " + poste, "unite: " + unite, "organisation: " + organisation,
-  "courriel: " + courriel, "teams: " + lienTeams, 'creation: "' + tp.date.now('YYYY-MM-DD') + '"'].join("\n"));
+  "courriel: " + courriel, "teams: " + lienTeams, 'creation: "' + jour + '"'].join("\n"));
+// Historique (2026-12-07) : la fiche naît avec sa section Historique et la rangée « Fiche créée » (S.historiqueCree).
+const historique = P.historiqueCree ? P.historiqueCree(jour) : "";
 -%>
 ---
 <% entete %>
 ---
+
+<% historique %>

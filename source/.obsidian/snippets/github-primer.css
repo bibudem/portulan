@@ -2238,6 +2238,40 @@ body:is(.theme-dark, .theme-light) :is(.portulan-reglages, .portulan-a-classer) 
   font-weight: var(--font-semibold);
 }
 
+/* Historique des fiches de contact et d'organisation (2026-12-07) : comme les tableaux Bases et la liste Avancement d'une
+   note de projet. Sans cadre ni rangées alternées, en-tête gris sans fond ni gras, filets entre les rangées seulement; la
+   date en gris, sur une ligne. Classe portulan-vue-contact, posée par le script sur la vue d'une note de type contact ou
+   organisation. Les variables d'Obsidian d'abord, puis les règles, au cas où une règle d'Obsidian ne passe pas par elles. */
+.portulan-vue-contact {
+  --table-border-width: 0;
+  --table-header-border-width: 0;
+  --table-column-first-border-width: 0;
+  --table-column-last-border-width: 0;
+  --table-row-last-border-width: 0;
+  --table-header-background: transparent;
+  --table-header-background-hover: transparent;
+  --table-header-weight: 400;
+  --table-header-color: var(--gh-fgColor-muted);
+  --table-row-alt-background: transparent;
+  --table-row-alt-background-hover: transparent;
+  --table-row-background-hover: transparent;
+}
+.portulan-vue-contact :is(.markdown-rendered, .markdown-source-view.mod-cm6 .table-editor) :is(th, td) {
+  border-width: 0 0 1px;
+  border-style: solid;
+  border-color: var(--gh-borderColor-default);
+  background-color: transparent;
+}
+.portulan-vue-contact :is(.markdown-rendered, .markdown-source-view.mod-cm6 .table-editor) th {
+  font-weight: 400;
+  color: var(--gh-fgColor-muted);
+}
+.portulan-vue-contact :is(.markdown-rendered, .markdown-source-view.mod-cm6 .table-editor) td:first-child {
+  width: 1%;
+  white-space: nowrap;
+  color: var(--gh-fgColor-muted);
+}
+
 /* --- Marque de Portulan (2026-11-28) ----------------
    Le dossier « Portulan » porte le pictogramme de Portulan, en une couleur (comme les autres icônes de
    l'arborescence). La mécanique est masquée dans l'explorateur : « Portulan/Machines » et le README du
@@ -2578,7 +2612,7 @@ body .portulan-dialogue .portulan-documents-edition { display: grid; grid-templa
   display: none;
 }
 /* Dossier du journal masqué dans l'explorateur (2026-12-02) : on navigue dans ses notes par la page Journal (icône
-   calendrier du ruban). Les notes du jour et les rencontres continuent d'y être rangées. */
+   Journal du ruban, le livre ouvert depuis le 2026-12-03; choix confirmé le 2026-12-07). Les notes du jour et les rencontres continuent d'y être rangées. */
 .nav-files-container .tree-item.nav-folder:has(> .nav-folder-title[data-path="0. Journal"]) {
   display: none;
 }

@@ -11,10 +11,15 @@ if (nom) { try { await tp.file.rename(nom); } catch (e) { (window.__suiviRCS?.av
 const liens = (cle, noms) => noms && noms.length ? cle + ":\n" + noms.map(n => '  - "[[' + n + ']]"').join("\n") : cle + ":";
 const adresse = v && v.adresse ? JSON.stringify(v.adresse) : "";
 // Propriétés vides retirées (2026-11-27).
+const jour = tp.date.now('YYYY-MM-DD');
 const entete = (P.sansVides || (x => x))(["type: organisation", "adresse: " + adresse, liens("responsables", v && v.responsables),
-  liens("membres", v && v.membres), 'creation: "' + tp.date.now('YYYY-MM-DD') + '"'].join("\n"));
+  liens("membres", v && v.membres), 'creation: "' + jour + '"'].join("\n"));
+// Historique (2026-12-07) : la fiche naît avec sa section Historique et la rangée « Fiche créée » (S.historiqueCree).
+const historique = P.historiqueCree ? P.historiqueCree(jour) : "";
 -%>
 ---
 <% entete %>
 ---
+
+<% historique %>
 
