@@ -49,101 +49,14 @@ OBS.addIcon("portulan", ICONE_PORTULAN);   // inscrit dès ici : les notificatio
 const ICONE_PORTULAN_CREER = '<g transform="translate(0 23) scale(0.85)"><g transform="translate(-4 -27)">' + ICONE_PORTULAN + '</g></g>' +
   '<path d="M89 42v16M81 50h16" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>';
 OBS.addIcon("portulan-creer", ICONE_PORTULAN_CREER);
-// Icône « Explorer » (2026-12-01, « Tableaux » avant; maquette A « lunette en travers ») : la carte de l'icône map de
-// Lucide (licence ISC), avec ses plis, traversée par la longue-vue (trois tirages pleins séparés, comme le crayon du
-// pictogramme). Un masque ouvre un ajour autour de la longue-vue : les traits de la carte ne la touchent pas.
-// Grille de 24 mise à l'échelle de 100, une couleur.
-const LUNETTE_EXPLORER = (attributs) => '<g transform="translate(12 12.3) rotate(-35) scale(.78)" ' + attributs + '>' +
-  '<rect x="-10" y="-1.15" width="2.6" height="2.3" rx=".5"/><rect x="-6.6" y="-1.7" width="5" height="3.4" rx=".5"/>' +
-  '<rect x="-0.8" y="-2.6" width="10.8" height="5.2" rx=".5"/></g>';
-const ICONE_TABLEAUX = '<g transform="scale(4.1667)">' +
-  '<defs><mask id="portulan-explorer-ajour" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">' +
-  '<rect width="24" height="24" fill="#fff"/>' +
-  LUNETTE_EXPLORER('fill="#000" stroke="#000" stroke-width="3.33" stroke-linejoin="round"') + '</mask></defs>' +
-  '<g mask="url(#portulan-explorer-ajour)" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
-  '<path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/>' +
-  '<path d="M15 5.764v15"/><path d="M9 3.236v15"/></g>' +
-  LUNETTE_EXPLORER('fill="currentColor"') + '</g>';
-OBS.addIcon("portulan-tableaux", ICONE_TABLEAUX);
-// Icônes « Note du jour » et « Accueil » (2026-12-01), dans le style du pictogramme : formes pleines posées sur sa
-// vague (le premier tracé de ICONE_PORTULAN). Journal : un soleil levant. Accueil : un phare, dessiné d'après une
-// image fournie (2026-12-01 : feux, dôme, lanterne, galerie, tour rayée, socle).
-// Grille de 24 mise à l'échelle de 100, une couleur.
-const VAGUE_PORTULAN = '<path d="M1 21C3.5 20.4 5.5 20.6 8 20.2 10.5 19.8 12.5 20.1 15 19.8 17.5 19.5 20 19.6 23 20 20.5 20.5 18 20.6 15.5 20.9 13 21.2 11 21 8.5 21.3 6 21.6 3.5 21.6 1 21Z" fill="currentColor" stroke="currentColor" stroke-width=".8"/>';
-const ICONE_JOURNAL = '<g transform="scale(4.1667)" stroke-linecap="round" stroke-linejoin="round">' +
-  '<path d="M6.2 17.2a5.8 5.8 0 0 1 11.6 0z" fill="currentColor" stroke="currentColor" stroke-width=".8"/>' +
-  '<g fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5.2v2.3"/><path d="M5.3 8.3l1.6 1.6"/>' +
-  '<path d="M18.7 8.3l-1.6 1.6"/><path d="M2.6 14.2h1.9"/><path d="M21.4 14.2h-1.9"/></g>' + VAGUE_PORTULAN + '</g>';
-OBS.addIcon("portulan-journal", ICONE_JOURNAL);
-const ICONE_PHARE = '<g transform="scale(4.1667)" stroke-linecap="round" stroke-linejoin="round">' +
-  // feux : deux traits de chaque côté; dôme et épi; lanterne à deux vitres; galerie; tour rayée; socle
-  '<g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.4 3.4L6.2 5.2"/><path d="M2.4 9.2L6.2 7.6"/>' +
-  '<path d="M21.6 3.4L17.8 5.2"/><path d="M21.6 9.2L17.8 7.6"/></g>' +
-  '<path d="M8.6 5.2a3.4 3.1 0 0 1 6.8 0z" fill="currentColor" stroke="currentColor" stroke-width=".8"/>' +
-  '<path d="M12 1.2v1" fill="none" stroke="currentColor" stroke-width="1.4"/>' +
-  '<path d="M9.4 5.2h5.2v3.4H9.4zM12 5.2v3.4" fill="none" stroke="currentColor" stroke-width="1.2"/>' +
-  '<rect x="8.2" y="8.6" width="7.6" height="2.2" rx=".4" fill="currentColor"/>' +
-  '<path d="M8.8 11.4H15.2L16.4 20.2H7.6Z" fill="none" stroke="currentColor" stroke-width="1.4"/>' +
-  '<path d="M8.36 14.6L15.46 13.3M7.93 17.8L15.87 16.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="butt"/>' +
-  '<rect x="6" y="20.2" width="12" height="2.4" rx=".7" fill="currentColor"/></g>';
-OBS.addIcon("portulan-phare", ICONE_PHARE);
-// Icône « Passerelle » (2026-12-01, variante J1 « gouvernail plein ») : anneau, moyeu plein, quatre rayons, huit poignées.
-// Grille de 24 mise à l'échelle de 100, une couleur.
-const ICONE_PASSERELLE = '<g transform="scale(4.1667)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor">' +
-  '<circle cx="12" cy="12" r="6.3" stroke-width="2"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/>' +
-  '<path d="M12.00 9.80L12.00 5.70M14.20 12.00L18.30 12.00M12.00 14.20L12.00 18.30M9.80 12.00L5.70 12.00" stroke-width="1.6"/><path d="M12.00 5.70L12.00 2.70M16.45 7.55L18.58 5.42M18.30 12.00L21.30 12.00M16.45 16.45L18.58 18.58M12.00 18.30L12.00 21.30M7.55 16.45L5.42 18.58M5.70 12.00L2.70 12.00M7.55 7.55L5.42 5.42" stroke-width="2.4"/></g>';
-OBS.addIcon("portulan-gouvernail", ICONE_PASSERELLE);
-// Pictogrammes (2026-12-02) : ceux d'Iconoir 7.12.2 (iconoir.com, licence MIT, © 2021 Luca Burgio; avis dans
-// .obsidian/snippets/LICENCES-TIERS.txt), en contours de 1,5 sur une grille de 24, mis à l'échelle de 100 comme les autres
-// icônes de Portulan. Un seul pictogramme par notion; le calendrier est réservé à la note du jour. Seul Créer garde le
-// dessin de Portulan, la marque. Noms « iconoir-… » : Obsidian donne le nom de l'icône en classe à son image, et aucune
-// classe de Portulan ne commence ainsi.
-const ICONOIR = {
-  "page-edit": '<path d="M20 12V5.74853C20 5.5894 19.9368 5.43679 19.8243 5.32426L16.6757 2.17574C16.5632 2.06321 16.4106 2 16.2515 2H4.6C4.26863 2 4 2.26863 4 2.6V21.4C4 21.7314 4.26863 22 4.6 22H11" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10H16M8 6H12M8 14H11" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.9541 16.9394L18.9541 15.9394C19.392 15.5015 20.102 15.5015 20.5399 15.9394V15.9394C20.9778 16.3773 20.9778 17.0873 20.5399 17.5252L19.5399 18.5252M17.9541 16.9394L14.963 19.9305C14.8131 20.0804 14.7147 20.2741 14.6821 20.4835L14.4394 22.0399L15.9957 21.7973C16.2052 21.7646 16.3988 21.6662 16.5487 21.5163L19.5399 18.5252M17.9541 16.9394L19.5399 18.5252" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 2V5.4C16 5.73137 16.2686 6 16.6 6H20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>',
-  "calendar-plus": '<path d="M13 21H5C3.89543 21 3 20.1046 3 19V10H21V13M15 4V2M15 4V6M15 4H10.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 10V6C3 4.89543 3.89543 4 5 4H7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 2V6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 10V6C21 4.89543 20.1046 4 19 4H18.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.9922 19H18.9922M22 19H18.9922M18.9922 19V16M18.9922 19V22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>',
-  "calendar-check": '<path d="M13 21H5C3.89543 21 3 20.1046 3 19V10H21V15M15 4V2M15 4V6M15 4H10.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 10V6C3 4.89543 3.89543 4 5 4H7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 2V6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 10V6C21 4.89543 20.1046 4 19 4H18.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 20L18 22L22 18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>',
-  "ruler-plus": '<path d="M15 5H18M21 5H18M18 5V2M18 5V8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 7V2.6C11 2.26863 10.7314 2 10.4 2H3.6C3.26863 2 3 2.26863 3 2.6V21.4C3 21.7314 3.26863 22 3.6 22H10.4C10.7314 22 11 21.7314 11 21.4V17M11 7H8M11 7V12M11 12H8M11 12V17M11 17H8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>',
-  "timer": '<path d="M9 2L15 2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 10L12 14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 22C16.4183 22 20 18.4183 20 14C20 9.58172 16.4183 6 12 6C7.58172 6 4 9.58172 4 14C4 18.4183 7.58172 22 12 22Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>',
-  "chat-lines": '<path d="M8 10L12 10L16 10" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 14L10 14L12 14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 13.8214 2.48697 15.5291 3.33782 17L2.5 21.5L7 20.6622C8.47087 21.513 10.1786 22 12 22Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>',
-  "user-plus": '<path d="M17 10H20M23 10H20M20 10V7M20 10V13" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M1 20V19C1 15.134 4.13401 12 8 12V12C11.866 12 15 15.134 15 19V20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 12C10.2091 12 12 10.2091 12 8C12 5.79086 10.2091 4 8 4C5.79086 4 4 5.79086 4 8C4 10.2091 5.79086 12 8 12Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>',
-  "group": '<path d="M1 20V19C1 15.134 4.13401 12 8 12V12C11.866 12 15 15.134 15 19V20" stroke="currentColor" stroke-linecap="round"/><path d="M13 14V14C13 11.2386 15.2386 9 18 9V9C20.7614 9 23 11.2386 23 14V14.5" stroke="currentColor" stroke-linecap="round"/><path d="M8 12C10.2091 12 12 10.2091 12 8C12 5.79086 10.2091 4 8 4C5.79086 4 4 5.79086 4 8C4 10.2091 5.79086 12 8 12Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 9C19.6569 9 21 7.65685 21 6C21 4.34315 19.6569 3 18 3C16.3431 3 15 4.34315 15 6C15 7.65685 16.3431 9 18 9Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>',
-  "share-android": '<path d="M18 22C19.6569 22 21 20.6569 21 19C21 17.3431 19.6569 16 18 16C16.3431 16 15 17.3431 15 19C15 20.6569 16.3431 22 18 22Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 8C19.6569 8 21 6.65685 21 5C21 3.34315 19.6569 2 18 2C16.3431 2 15 3.34315 15 5C15 6.65685 16.3431 8 18 8Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 15C7.65685 15 9 13.6569 9 12C9 10.3431 7.65685 9 6 9C4.34315 9 3 10.3431 3 12C3 13.6569 4.34315 15 6 15Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 6.5L8.5 10.5" stroke="currentColor" stroke-width="1.5"/><path d="M8.5 13.5L15.5 17.5" stroke="currentColor" stroke-width="1.5"/>',
-  "list": '<path d="M8 6L20 6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 6.01L4.01 5.99889" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 12.01L4.01 11.9989" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 18.01L4.01 17.9989" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 12L20 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 18L20 18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>',
-  "ruler-combine": '<path d="M2 21.4V2.6C2 2.26863 2.26863 2 2.6 2H21.4C21.7314 2 22 2.26863 22 2.6V9.4C22 9.73137 21.7314 10 21.4 10H10.6C10.2686 10 10 10.2686 10 10.6V21.4C10 21.7314 9.73137 22 9.4 22H2.6C2.26863 22 2 21.7314 2 21.4Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 10V7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 10V7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 16H7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 10H7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>',
-  "folder": '<path d="M2 11V4.6C2 4.26863 2.26863 4 2.6 4H8.77805C8.92127 4 9.05977 4.05124 9.16852 4.14445L12.3315 6.85555C12.4402 6.94876 12.5787 7 12.722 7H21.4C21.7314 7 22 7.26863 22 7.6V11M2 11V19.4C2 19.7314 2.26863 20 2.6 20H21.4C21.7314 20 22 19.7314 22 19.4V11M2 11H22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>',
-  "bookmark": '<path d="M5 21V5C5 3.89543 5.89543 3 7 3H17C18.1046 3 19 3.89543 19 5V21L13.0815 17.1953C12.4227 16.7717 11.5773 16.7717 10.9185 17.1953L5 21Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>',
-  "presentation": '<path d="M22 4.6V17.4C22 17.7314 21.7314 18 21.4 18H2.6C2.26863 18 2 17.7314 2 17.4V4.6C2 4.26863 2.26863 4 2.6 4H21.4C21.7314 4 22 4.26863 22 4.6Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 21.5L12 18L15.5 21.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2V4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 12V14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 10V14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 8V14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>',
-  "user": '<path d="M5 20V19C5 15.134 8.13401 12 12 12V12C15.866 12 19 15.134 19 19V20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12C14.2091 12 16 10.2091 16 8C16 5.79086 14.2091 4 12 4C9.79086 4 8 5.79086 8 8C8 10.2091 9.79086 12 12 12Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>',
-  "user-circle": '<path d="M7 18V17C7 14.2386 9.23858 12 12 12V12C14.7614 12 17 14.2386 17 17V18" stroke="currentColor" stroke-linecap="round"/><path d="M12 12C13.6569 12 15 10.6569 15 9C15 7.34315 13.6569 6 12 6C10.3431 6 9 7.34315 9 9C9 10.6569 10.3431 12 12 12Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/>',
-  "building": '<path d="M10 9.01L10.01 8.99889" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 9.01L14.01 8.99889" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 13.01L10.01 12.9989" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 13.01L14.01 12.9989" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 17.01L10.01 16.9989" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 17.01L14.01 16.9989" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 20.4V5.6C6 5.26863 6.26863 5 6.6 5H12V3.6C12 3.26863 12.2686 3 12.6 3H17.4C17.7314 3 18 3.26863 18 3.6V20.4C18 20.7314 17.7314 21 17.4 21H6.6C6.26863 21 6 20.7314 6 20.4Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>',
-  "light-bulb-on": '<path d="M21 2L20 3" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 2L4 3" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 16L20 15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 16L4 15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 18H15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 21H14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.9998 3C7.9997 3 5.95186 4.95029 5.99985 8C6.02324 9.48689 6.4997 10.5 7.49985 11.5C8.5 12.5 9 13 8.99985 15H14.9998C15 13.0001 15.5 12.5 16.4997 11.5001L16.4998 11.5C17.4997 10.5 17.9765 9.48689 17.9998 8C18.0478 4.95029 16 3 11.9998 3Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>',
-  "light-bulb": '<path d="M9 18H15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 21H14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.00082 15C9.00098 13 8.50098 12.5 7.50082 11.5C6.50067 10.5 6.02422 9.48689 6.00082 8C5.95284 4.95029 8.00067 3 12.0008 3C16.001 3 18.0488 4.95029 18.0008 8C17.9774 9.48689 17.5007 10.5 16.5008 11.5C15.501 12.5 15.001 13 15.0008 15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>',
-  "mail-in": '<path d="M5 9L9.5 12L14 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 19H3C1.89543 19 1 18.1046 1 17V7C1 5.89543 1.89543 5 3 5H16C17.1046 5 18 5.89543 18 7V9" stroke="currentColor" stroke-linecap="round"/><path d="M23 14H17M17 14L20 11M17 14L20 17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>',
-  "eye": '<path d="M3 13C6.6 5 17.4 5 21 13" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 17C10.3431 17 9 15.6569 9 14C9 12.3431 10.3431 11 12 11C13.6569 11 15 12.3431 15 14C15 15.6569 13.6569 17 12 17Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>',
-  "info-circle": '<path d="M12 11.5V16.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 7.51L12.01 7.49889" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>',
-  "open-book": '<path d="M12 21V7C12 5.89543 12.8954 5 14 5H21.4C21.7314 5 22 5.26863 22 5.6V18.7143" stroke="currentColor"   stroke-linecap="round"/><path d="M12 21V7C12 5.89543 11.1046 5 10 5H2.6C2.26863 5 2 5.26863 2 5.6V18.7143" stroke="currentColor"   stroke-linecap="round"/><path d="M14 19L22 19" stroke="currentColor"   stroke-linecap="round"/><path d="M10 19L2 19" stroke="currentColor"   stroke-linecap="round"/><path d="M12 21C12 19.8954 12.8954 19 14 19" stroke="currentColor"   stroke-linecap="round" stroke-linejoin="round"/><path d="M12 21C12 19.8954 11.1046 19 10 19" stroke="currentColor"   stroke-linecap="round" stroke-linejoin="round"/>',
-  "refresh-double": '<path d="M21.1679 8C19.6247 4.46819 16.1006 2 11.9999 2C6.81459 2 2.55104 5.94668 2.04932 11" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 8H21.4C21.7314 8 22 7.73137 22 7.4V3" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.88146 16C4.42458 19.5318 7.94874 22 12.0494 22C17.2347 22 21.4983 18.0533 22 13" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.04932 16H2.64932C2.31795 16 2.04932 16.2686 2.04932 16.6V21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>',
-  "settings": '<path d="M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.6224 10.3954L18.5247 7.7448L20 6L18 4L16.2647 5.48295L13.5578 4.36974L12.9353 2H10.981L10.3491 4.40113L7.70441 5.51596L6 4L4 6L5.45337 7.78885L4.3725 10.4463L2 11V13L4.40111 13.6555L5.51575 16.2997L4 18L6 20L7.79116 18.5403L10.397 19.6123L11 22H13L13.6045 19.6132L16.2551 18.5155C16.6969 18.8313 18 20 18 20L20 18L18.5159 16.2494L19.6139 13.598L21.9999 12.9772L22 11L19.6224 10.3954Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>',
-  "clock-rotate-right": '<path d="M12 6L12 12L18 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M21.8883 10.5C21.1645 5.68874 17.013 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C16.1006 22 19.6248 19.5318 21.1679 16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 16H21.4C21.7314 16 22 16.2686 22 16.6V21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>',
-  "xmark": '<path d="M6.75827 17.2426L12.0009 12M17.2435 6.75736L12.0009 12M12.0009 12L6.75827 6.75736M12.0009 12L17.2435 17.2426" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>',
-  "search": '<path d="M17 17L21 21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 11C3 15.4183 6.58172 19 11 19C13.213 19 15.2161 18.1015 16.6644 16.6493C18.1077 15.2022 19 13.2053 19 11C19 6.58172 15.4183 3 11 3C6.58172 3 3 6.58172 3 11Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>',
-  "trash": '<path d="M20 9L18.005 20.3463C17.8369 21.3026 17.0062 22 16.0353 22H7.96474C6.99379 22 6.1631 21.3026 5.99496 20.3463L4 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 6L15.375 6M3 6L8.625 6M8.625 6V4C8.625 2.89543 9.52043 2 10.625 2H13.375C14.4796 2 15.375 2.89543 15.375 4V6M8.625 6L15.375 6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>',
-  "triangle-flag": '<path d="M8 21L8 16M8 16V3.57709C8 3.10699 8.5161 2.81949 8.91581 3.06693L17.7061 8.50854C18.0775 8.73848 18.0866 9.2756 17.7231 9.51793L8 16Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>',
-  "lock": '<path d="M16 12H17.4C17.7314 12 18 12.2686 18 12.6V19.4C18 19.7314 17.7314 20 17.4 20H6.6C6.26863 20 6 19.7314 6 19.4V12.6C6 12.2686 6.26863 12 6.6 12H8M16 12V8C16 6.66667 15.2 4 12 4C8.8 4 8 6.66667 8 8V12M16 12H8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>',
-  "check-circle": '<path d="M7 12.5L10 15.5L17 8.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>',
-  "warning-triangle": '<path d="M20.0429 21H3.95705C2.41902 21 1.45658 19.3364 2.22324 18.0031L10.2662 4.01533C11.0352 2.67792 12.9648 2.67791 13.7338 4.01532L21.7768 18.0031C22.5434 19.3364 21.581 21 20.0429 21Z" stroke="currentColor" stroke-linecap="round"/><path d="M12 9V13" stroke="currentColor" stroke-linecap="round"/><path d="M12 17.01L12.01 16.9989" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>',
-  "cloud": '<path d="M12 4C6 4 6 8 6 10C4.33333 10 1 11 1 15C1 19 4.33333 20 6 20H18C19.6667 20 23 19 23 15C23 11 19.6667 10 18 10C18 8 18 4 12 4Z" stroke="currentColor" stroke-linejoin="round"/>',
-  "code": '<path d="M13.5 6L10 18.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 8.5L3 12L6.5 15.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.5 8.5L21 12L17.5 15.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>',
-  "table-2-columns": '<path d="M3 20.4V3.6C3 3.26863 3.26863 3 3.6 3H20.4C20.7314 3 21 3.26863 21 3.6V20.4C21 20.7314 20.7314 21 20.4 21H3.6C3.26863 21 3 20.7314 3 20.4Z" stroke="currentColor" stroke-width="1.5"/><path d="M3 16.5H21" stroke="currentColor" stroke-width="1.5"/><path d="M3 12H21" stroke="currentColor" stroke-width="1.5"/><path d="M21 7.5H3" stroke="currentColor" stroke-width="1.5"/><path d="M12 21V3" stroke="currentColor" stroke-width="1.5"/>',
-  "page": '<path d="M4 21.4V2.6C4 2.26863 4.26863 2 4.6 2H16.2515C16.4106 2 16.5632 2.06321 16.6757 2.17574L19.8243 5.32426C19.9368 5.43679 20 5.5894 20 5.74853V21.4C20 21.7314 19.7314 22 19.4 22H4.6C4.26863 22 4 21.7314 4 21.4Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10L16 10" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 18L16 18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 14L12 14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 2V5.4C16 5.73137 16.2686 6 16.6 6H20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>',
-  "home-simple": '<path d="M17 21H7C4.79086 21 3 19.2091 3 17V10.7076C3 9.30887 3.73061 8.01175 4.92679 7.28679L9.92679 4.25649C11.2011 3.48421 12.7989 3.48421 14.0732 4.25649L19.0732 7.28679C20.2694 8.01175 21 9.30887 21 10.7076V17C21 19.2091 19.2091 21 17 21Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 17H15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>',
-  "nav-arrow-right": '<path d="M9 6L15 12L9 18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>'
-};
-for (const [nom, contenu] of Object.entries(ICONOIR))
-  OBS.addIcon("iconoir-" + nom, '<g transform="scale(4.1667)" fill="none" stroke-width="1.5">' + contenu + '</g>');
-// Octicons 19.15.1 (Primer, GitHub, licence MIT; 2026-12-05) : les pictogrammes des notes, comme sur GitHub : états du
-// tableau de bord, d'après StateLabel de Primer (issue-draft, issue-opened, issue-closed, skip; clock pour En attente), et
-// lignes des listes Avancement et Documents (issue-closed, issue-opened, circle, file). Tracés de 16 px, pleins, ajoutés sous le nom
+// Icônes Explorer (avec la carte de Lucide), Journal, Phare et Gouvernail (2026-12-01) : retirées le 2026-12-08, jamais
+// employées; tous les autres pictogrammes viennent d'Octicons (ci-dessous).
+// Pictogrammes (2026-12-08) : tous ceux de Portulan viennent d'Octicons (Primer, GitHub, licence MIT; avis dans
+// .obsidian/snippets/LICENCES-TIERS.txt), comme sur GitHub; Iconoir et Lucide (le jeu d'Obsidian) avant. Seul le
+// pictogramme de Portulan, la marque, est un dessin propre. Un seul pictogramme par notion (Primer : « Maintain
+// consistency in the use of icons across your product or brand »); une variante « Créer » prend celui de son type.
+// États du tableau de bord d'après StateLabel de Primer (issue-draft, issue-opened, issue-closed, skip; clock pour En
+// attente). Octicons 19.15.1 (2026-12-05), puis 19.43.0 (2026-12-08). Tracés de 16 px, pleins, ajoutés sous le nom
 // « octicon-… ». Pour un autre pictogramme : build/data.json du paquet npm @primer/octicons, heights › 16 › path.
 const OCTICONS = {
   "alert": '<path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path>',
@@ -154,19 +67,75 @@ const OCTICONS = {
   "issue-closed": '<path d="M11.28 6.78a.75.75 0 0 0-1.06-1.06L7.25 8.69 5.78 7.22a.75.75 0 0 0-1.06 1.06l2 2a.75.75 0 0 0 1.06 0l3.5-3.5Z"></path><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0Zm-1.5 0a6.5 6.5 0 1 0-13 0 6.5 6.5 0 0 0 13 0Z"></path>',
   "skip": '<path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Zm9.78-2.22-5.5 5.5a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734l5.5-5.5a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042Z"></path>',
   "circle": '<path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Z"></path>',
-  "file": '<path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.062V4.25c0 .138.112.25.25.25h2.688l-.011-.013-2.914-2.914-.013-.011Z"></path>'
+  "file": '<path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.062V4.25c0 .138.112.25.25.25h2.688l-.011-.013-2.914-2.914-.013-.011Z"></path>',
+  "file-directory": '<path d="M0 2.75C0 1.784.784 1 1.75 1H5c.55 0 1.07.26 1.4.7l.9 1.2a.25.25 0 0 0 .2.1h6.75c.966 0 1.75.784 1.75 1.75v8.5A1.75 1.75 0 0 1 14.25 15H1.75A1.75 1.75 0 0 1 0 13.25Zm1.75-.25a.25.25 0 0 0-.25.25v10.5c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25v-8.5a.25.25 0 0 0-.25-.25H7.5c-.55 0-1.07-.26-1.4-.7l-.9-1.2a.25.25 0 0 0-.2-.1Z"></path>',
+  "file-code": '<path d="M4 1.75C4 .784 4.784 0 5.75 0h5.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v8.586A1.75 1.75 0 0 1 14.25 15h-9a.75.75 0 0 1 0-1.5h9a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 10 4.25V1.5H5.75a.25.25 0 0 0-.25.25v2.5a.75.75 0 0 1-1.5 0Zm1.72 4.97a.75.75 0 0 1 1.06 0l2 2a.75.75 0 0 1 0 1.06l-2 2a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734l1.47-1.47-1.47-1.47a.75.75 0 0 1 0-1.06ZM3.28 7.78 1.81 9.25l1.47 1.47a.751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018l-2-2a.75.75 0 0 1 0-1.06l2-2a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042Zm8.22-6.218V4.25c0 .138.112.25.25.25h2.688l-.011-.013-2.914-2.914-.013-.011Z"></path>',
+  "file-media": '<path d="M16 13.25A1.75 1.75 0 0 1 14.25 15H1.75A1.75 1.75 0 0 1 0 13.25V2.75C0 1.784.784 1 1.75 1h12.5c.966 0 1.75.784 1.75 1.75ZM1.75 2.5a.25.25 0 0 0-.25.25v10.5c0 .138.112.25.25.25h.94l.03-.03 6.077-6.078a1.75 1.75 0 0 1 2.412-.06L14.5 10.31V2.75a.25.25 0 0 0-.25-.25Zm12.5 11a.25.25 0 0 0 .25-.25v-.917l-4.298-3.889a.25.25 0 0 0-.344.009L4.81 13.5ZM7 6a2 2 0 1 1-3.999.001A2 2 0 0 1 7 6ZM5.5 6a.5.5 0 1 0-1 0 .5.5 0 0 0 1 0Z"></path>',
+  "file-zip": '<path d="M3.5 1.75v11.5c0 .09.048.173.126.217a.75.75 0 0 1-.752 1.298A1.748 1.748 0 0 1 2 13.25V1.75C2 .784 2.784 0 3.75 0h5.586c.464 0 .909.185 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v8.586A1.75 1.75 0 0 1 12.25 15h-.5a.75.75 0 0 1 0-1.5h.5a.25.25 0 0 0 .25-.25V4.664a.25.25 0 0 0-.073-.177L9.513 1.573a.25.25 0 0 0-.177-.073H7.25a.75.75 0 0 1 0 1.5h-.5a.75.75 0 0 1 0-1.5h-3a.25.25 0 0 0-.25.25Zm3.75 8.75h.5c.966 0 1.75.784 1.75 1.75v3a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1-.75-.75v-3c0-.966.784-1.75 1.75-1.75ZM6 5.25a.75.75 0 0 1 .75-.75h.5a.75.75 0 0 1 0 1.5h-.5A.75.75 0 0 1 6 5.25Zm.75 2.25h.5a.75.75 0 0 1 0 1.5h-.5a.75.75 0 0 1 0-1.5ZM8 6.75A.75.75 0 0 1 8.75 6h.5a.75.75 0 0 1 0 1.5h-.5A.75.75 0 0 1 8 6.75ZM8.75 3h.5a.75.75 0 0 1 0 1.5h-.5a.75.75 0 0 1 0-1.5ZM8 9.75A.75.75 0 0 1 8.75 9h.5a.75.75 0 0 1 0 1.5h-.5A.75.75 0 0 1 8 9.75Zm-1 2.5v2.25h1v-2.25a.25.25 0 0 0-.25-.25h-.5a.25.25 0 0 0-.25.25Z"></path>',
+  "markdown": '<path d="M14.85 3c.63 0 1.15.52 1.14 1.15v7.7c0 .63-.51 1.15-1.15 1.15H1.15C.52 13 0 12.48 0 11.84V4.15C0 3.52.52 3 1.15 3ZM9 11V5H7L5.5 7 4 5H2v6h2V8l1.5 1.92L7 8v3Zm2.99.5L14.5 8H13V5h-2v3H9.5Z"></path>',
+  "table": '<path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v12.5A1.75 1.75 0 0 1 14.25 16H1.75A1.75 1.75 0 0 1 0 14.25ZM6.5 6.5v8h7.75a.25.25 0 0 0 .25-.25V6.5Zm8-1.5V1.75a.25.25 0 0 0-.25-.25H6.5V5Zm-13 1.5v7.75c0 .138.112.25.25.25H5v-8ZM5 5V1.5H1.75a.25.25 0 0 0-.25.25V5Z"></path>',
+  "video": '<path d="M0 3.75C0 2.784.784 2 1.75 2h12.5c.966 0 1.75.784 1.75 1.75v8.5A1.75 1.75 0 0 1 14.25 14H1.75A1.75 1.75 0 0 1 0 12.25Zm1.75-.25a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25v-8.5a.25.25 0 0 0-.25-.25Z"></path><path d="M6 10.559V5.442a.25.25 0 0 1 .379-.215l4.264 2.559a.25.25 0 0 1 0 .428l-4.264 2.559A.25.25 0 0 1 6 10.559Z"></path>',
+  "globe": '<path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM5.78 8.75a9.64 9.64 0 0 0 1.363 4.177c.255.426.542.832.857 1.215.245-.296.551-.705.857-1.215A9.64 9.64 0 0 0 10.22 8.75Zm4.44-1.5a9.64 9.64 0 0 0-1.363-4.177c-.307-.51-.612-.919-.857-1.215a9.927 9.927 0 0 0-.857 1.215A9.64 9.64 0 0 0 5.78 7.25Zm-5.944 1.5H1.543a6.507 6.507 0 0 0 4.666 5.5c-.123-.181-.24-.365-.352-.552-.715-1.192-1.437-2.874-1.581-4.948Zm-2.733-1.5h2.733c.144-2.074.866-3.756 1.58-4.948.12-.197.237-.381.353-.552a6.507 6.507 0 0 0-4.666 5.5Zm10.181 1.5c-.144 2.074-.866 3.756-1.58 4.948-.12.197-.237.381-.353.552a6.507 6.507 0 0 0 4.666-5.5Zm2.733-1.5a6.507 6.507 0 0 0-4.666-5.5c.123.181.24.365.353.552.714 1.192 1.436 2.874 1.58 4.948Z"></path>',
+  "mark-github": '<path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"></path>',
+  "comment-discussion": '<path d="M1.75 1h8.5c.966 0 1.75.784 1.75 1.75v5.5A1.75 1.75 0 0 1 10.25 10H7.061l-2.574 2.573A1.458 1.458 0 0 1 2 11.543V10h-.25A1.75 1.75 0 0 1 0 8.25v-5.5C0 1.784.784 1 1.75 1ZM1.5 2.75v5.5c0 .138.112.25.25.25h1a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h3.5a.25.25 0 0 0 .25-.25v-5.5a.25.25 0 0 0-.25-.25h-8.5a.25.25 0 0 0-.25.25Zm13 2a.25.25 0 0 0-.25-.25h-.5a.75.75 0 0 1 0-1.5h.5c.966 0 1.75.784 1.75 1.75v5.5A1.75 1.75 0 0 1 14.25 12H14v1.543a1.458 1.458 0 0 1-2.487 1.03L9.22 12.28a.749.749 0 0 1 .326-1.275.749.749 0 0 1 .734.215l2.22 2.22v-2.19a.75.75 0 0 1 .75-.75h1a.25.25 0 0 0 .25-.25Z"></path>',
+  "plus-circle": '<path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Zm7.25-3.25v2.5h2.5a.75.75 0 0 1 0 1.5h-2.5v2.5a.75.75 0 0 1-1.5 0v-2.5h-2.5a.75.75 0 0 1 0-1.5h2.5v-2.5a.75.75 0 0 1 1.5 0Z"></path>',
+  "project": '<path d="M1.75 0h12.5C15.216 0 16 .784 16 1.75v12.5A1.75 1.75 0 0 1 14.25 16H1.75A1.75 1.75 0 0 1 0 14.25V1.75C0 .784.784 0 1.75 0ZM1.5 1.75v12.5c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25V1.75a.25.25 0 0 0-.25-.25H1.75a.25.25 0 0 0-.25.25ZM11.75 3a.75.75 0 0 1 .75.75v7.5a.75.75 0 0 1-1.5 0v-7.5a.75.75 0 0 1 .75-.75Zm-8.25.75a.75.75 0 0 1 1.5 0v5.5a.75.75 0 0 1-1.5 0ZM8 3a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 8 3Z"></path>',
+  "calendar": '<path d="M4.75 0a.75.75 0 0 1 .75.75V2h5V.75a.75.75 0 0 1 1.5 0V2h1.25c.966 0 1.75.784 1.75 1.75v10.5A1.75 1.75 0 0 1 13.25 16H2.75A1.75 1.75 0 0 1 1 14.25V3.75C1 2.784 1.784 2 2.75 2H4V.75A.75.75 0 0 1 4.75 0ZM2.5 7.5v6.75c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25V7.5Zm10.75-4H2.75a.25.25 0 0 0-.25.25V6h11V3.75a.25.25 0 0 0-.25-.25Z"></path>',
+  "log": '<path d="M5 8.25a.75.75 0 0 1 .75-.75h4a.75.75 0 0 1 0 1.5h-4A.75.75 0 0 1 5 8.25ZM4 10.5A.75.75 0 0 0 4 12h4a.75.75 0 0 0 0-1.5H4Z"></path><path d="M13-.005c1.654 0 3 1.328 3 3 0 .982-.338 1.933-.783 2.818-.443.879-1.028 1.758-1.582 2.588l-.011.017c-.568.853-1.104 1.659-1.501 2.446-.398.789-.623 1.494-.623 2.136a1.5 1.5 0 1 0 2.333-1.248.75.75 0 0 1 .834-1.246A3 3 0 0 1 13 16H3a3 3 0 0 1-3-3c0-1.582.891-3.135 1.777-4.506.209-.322.418-.637.623-.946.473-.709.923-1.386 1.287-2.048H2.51c-.576 0-1.381-.133-1.907-.783A2.68 2.68 0 0 1 0 2.995a3 3 0 0 1 3-3Zm0 1.5a1.5 1.5 0 0 0-1.5 1.5c0 .476.223.834.667 1.132A.75.75 0 0 1 11.75 5.5H5.368c-.467 1.003-1.141 2.015-1.773 2.963-.192.289-.381.571-.558.845C2.13 10.711 1.5 11.916 1.5 13A1.5 1.5 0 0 0 3 14.5h7.401A2.989 2.989 0 0 1 10 13c0-.979.338-1.928.784-2.812.441-.874 1.023-1.748 1.575-2.576l.017-.026c.568-.853 1.103-1.658 1.501-2.448.398-.79.623-1.497.623-2.143 0-.838-.669-1.5-1.5-1.5Zm-10 0a1.5 1.5 0 0 0-1.5 1.5c0 .321.1.569.27.778.097.12.325.227.74.227h7.674A2.737 2.737 0 0 1 10 2.995c0-.546.146-1.059.401-1.5Z"></path>',
+  "person-add": '<path d="M7.9 8.548h-.001a5.528 5.528 0 0 1 3.1 4.659.75.75 0 1 1-1.498.086A4.01 4.01 0 0 0 5.5 9.5a4.01 4.01 0 0 0-4.001 3.793.75.75 0 1 1-1.498-.085 5.527 5.527 0 0 1 3.1-4.66 3.5 3.5 0 1 1 4.799 0ZM13.25 0a.75.75 0 0 1 .75.75V2h1.25a.75.75 0 0 1 0 1.5H14v1.25a.75.75 0 0 1-1.5 0V3.5h-1.25a.75.75 0 0 1 0-1.5h1.25V.75a.75.75 0 0 1 .75-.75ZM5.5 4a2 2 0 1 0-.001 3.999A2 2 0 0 0 5.5 4Z"></path>',
+  "people": '<path d="M2 5.5a3.5 3.5 0 1 1 5.898 2.549 5.508 5.508 0 0 1 3.034 4.084.75.75 0 1 1-1.482.235 4 4 0 0 0-7.9 0 .75.75 0 0 1-1.482-.236A5.507 5.507 0 0 1 3.102 8.05 3.493 3.493 0 0 1 2 5.5ZM11 4a3.001 3.001 0 0 1 2.22 5.018 5.01 5.01 0 0 1 2.56 3.012.749.749 0 0 1-.885.954.752.752 0 0 1-.549-.514 3.507 3.507 0 0 0-2.522-2.372.75.75 0 0 1-.574-.73v-.352a.75.75 0 0 1 .416-.672A1.5 1.5 0 0 0 11 5.5.75.75 0 0 1 11 4Zm-5.5-.5a2 2 0 1 0-.001 3.999A2 2 0 0 0 5.5 3.5Z"></path>',
+  "share-android": '<path d="M15 3a3 3 0 0 1-5.175 2.066l-3.92 2.179a2.994 2.994 0 0 1 0 1.51l3.92 2.179a3 3 0 1 1-.73 1.31l-3.92-2.178a3 3 0 1 1 0-4.133l3.92-2.178A3 3 0 1 1 15 3Zm-1.5 10a1.5 1.5 0 1 0-3.001.001A1.5 1.5 0 0 0 13.5 13Zm-9-5a1.5 1.5 0 1 0-3.001.001A1.5 1.5 0 0 0 4.5 8Zm9-5a1.5 1.5 0 1 0-3.001.001A1.5 1.5 0 0 0 13.5 3Z"></path>',
+  "megaphone": '<path d="M3.25 9a.75.75 0 0 1 .75.75c0 2.142.456 3.828.733 4.653a.122.122 0 0 0 .05.064.212.212 0 0 0 .117.033h1.31c.085 0 .18-.042.258-.152a.45.45 0 0 0 .075-.366A16.743 16.743 0 0 1 6 9.75a.75.75 0 0 1 1.5 0c0 1.588.25 2.926.494 3.85.293 1.113-.504 2.4-1.783 2.4H4.9c-.686 0-1.35-.41-1.589-1.12A16.4 16.4 0 0 1 2.5 9.75.75.75 0 0 1 3.25 9Z"></path><path d="M0 6a4 4 0 0 1 4-4h2.75a.75.75 0 0 1 .75.75v6.5a.75.75 0 0 1-.75.75H4a4 4 0 0 1-4-4Zm4-2.5a2.5 2.5 0 1 0 0 5h2v-5Z"></path><path d="M15.59.082A.75.75 0 0 1 16 .75v10.5a.75.75 0 0 1-1.189.608l-.002-.001h.001l-.014-.01a5.775 5.775 0 0 0-.422-.25 10.63 10.63 0 0 0-1.469-.64C11.576 10.484 9.536 10 6.75 10a.75.75 0 0 1 0-1.5c2.964 0 5.174.516 6.658 1.043.423.151.787.302 1.092.443V2.014c-.305.14-.669.292-1.092.443C11.924 2.984 9.713 3.5 6.75 3.5a.75.75 0 0 1 0-1.5c2.786 0 4.826-.484 6.155-.957.665-.236 1.154-.47 1.47-.64.144-.077.284-.161.421-.25l.014-.01a.75.75 0 0 1 .78-.061Z"></path>',
+  "bookmark": '<path d="M3 2.75C3 1.784 3.784 1 4.75 1h6.5c.966 0 1.75.784 1.75 1.75v11.5a.75.75 0 0 1-1.227.579L8 11.722l-3.773 3.107A.751.751 0 0 1 3 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.91l3.023-2.489a.75.75 0 0 1 .954 0l3.023 2.49V2.75a.25.25 0 0 0-.25-.25Z"></path>',
+  "person": '<path d="M10.561 8.073a6.005 6.005 0 0 1 3.432 5.142.75.75 0 1 1-1.498.07 4.5 4.5 0 0 0-8.99 0 .75.75 0 0 1-1.498-.07 6.004 6.004 0 0 1 3.431-5.142 3.999 3.999 0 1 1 5.123 0ZM10.5 5a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0Z"></path>',
+  "organization": '<path d="M1.75 16A1.75 1.75 0 0 1 0 14.25V1.75C0 .784.784 0 1.75 0h8.5C11.216 0 12 .784 12 1.75v12.5c0 .085-.006.168-.018.25h2.268a.25.25 0 0 0 .25-.25V8.285a.25.25 0 0 0-.111-.208l-1.055-.703a.749.749 0 1 1 .832-1.248l1.055.703c.487.325.779.871.779 1.456v5.965A1.75 1.75 0 0 1 14.25 16h-3.5a.766.766 0 0 1-.197-.026c-.099.017-.2.026-.303.026h-3a.75.75 0 0 1-.75-.75V14h-1v1.25a.75.75 0 0 1-.75.75Zm-.25-1.75c0 .138.112.25.25.25H4v-1.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 .75.75v1.25h2.25a.25.25 0 0 0 .25-.25V1.75a.25.25 0 0 0-.25-.25h-8.5a.25.25 0 0 0-.25.25ZM3.75 6h.5a.75.75 0 0 1 0 1.5h-.5a.75.75 0 0 1 0-1.5ZM3 3.75A.75.75 0 0 1 3.75 3h.5a.75.75 0 0 1 0 1.5h-.5A.75.75 0 0 1 3 3.75Zm4 3A.75.75 0 0 1 7.75 6h.5a.75.75 0 0 1 0 1.5h-.5A.75.75 0 0 1 7 6.75ZM7.75 3h.5a.75.75 0 0 1 0 1.5h-.5a.75.75 0 0 1 0-1.5ZM3 9.75A.75.75 0 0 1 3.75 9h.5a.75.75 0 0 1 0 1.5h-.5A.75.75 0 0 1 3 9.75ZM7.75 9h.5a.75.75 0 0 1 0 1.5h-.5a.75.75 0 0 1 0-1.5Z"></path>',
+  "light-bulb": '<path d="M8 1.5c-2.363 0-4 1.69-4 3.75 0 .984.424 1.625.984 2.304l.214.253c.223.264.47.556.673.848.284.411.537.896.621 1.49a.75.75 0 0 1-1.484.211c-.04-.282-.163-.547-.37-.847a8.456 8.456 0 0 0-.542-.68c-.084-.1-.173-.205-.268-.32C3.201 7.75 2.5 6.766 2.5 5.25 2.5 2.31 4.863 0 8 0s5.5 2.31 5.5 5.25c0 1.516-.701 2.5-1.328 3.259-.095.115-.184.22-.268.319-.207.245-.383.453-.541.681-.208.3-.33.565-.37.847a.751.751 0 0 1-1.485-.212c.084-.593.337-1.078.621-1.489.203-.292.45-.584.673-.848.075-.088.147-.173.213-.253.561-.679.985-1.32.985-2.304 0-2.06-1.637-3.75-4-3.75ZM5.75 12h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5ZM6 15.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Z"></path>',
+  "inbox": '<path d="M2.8 2.06A1.75 1.75 0 0 1 4.41 1h7.18c.7 0 1.333.417 1.61 1.06l2.74 6.395c.04.093.06.194.06.295v4.5A1.75 1.75 0 0 1 14.25 15H1.75A1.75 1.75 0 0 1 0 13.25v-4.5c0-.101.02-.202.06-.295Zm1.61.44a.25.25 0 0 0-.23.152L1.887 8H4.75a.75.75 0 0 1 .6.3L6.625 10h2.75l1.275-1.7a.75.75 0 0 1 .6-.3h2.863L11.82 2.652a.25.25 0 0 0-.23-.152Zm10.09 7h-2.875l-1.275 1.7a.75.75 0 0 1-.6.3h-3.5a.75.75 0 0 1-.6-.3L4.375 9.5H1.5v3.75c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25Z"></path>',
+  "book": '<path d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.743 3.743 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622.621a.75.75 0 0 1-1.06 0l-.622-.621A2.25 2.25 0 0 0 5.258 13H.75a.75.75 0 0 1-.75-.75Zm7.251 10.324.004-5.073-.002-2.253A2.25 2.25 0 0 0 5.003 2.5H1.5v9h3.757a3.75 3.75 0 0 1 1.994.574ZM8.755 4.75l-.004 7.322a3.752 3.752 0 0 1 1.992-.572H14.5v-9h-3.495a2.25 2.25 0 0 0-2.25 2.25Z"></path>',
+  "stopwatch": '<path d="M5.75.75A.75.75 0 0 1 6.5 0h3a.75.75 0 0 1 0 1.5h-.75v1l-.001.041a6.724 6.724 0 0 1 3.464 1.435l.007-.006.75-.75a.749.749 0 0 1 1.275.326.749.749 0 0 1-.215.734l-.75.75-.006.007a6.75 6.75 0 1 1-10.548 0L2.72 5.03l-.75-.75a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l.75.75.007.006A6.72 6.72 0 0 1 7.25 2.541V1.5H6.5a.75.75 0 0 1-.75-.75ZM8 14.5a5.25 5.25 0 1 0-.001-10.501A5.25 5.25 0 0 0 8 14.5Zm.389-6.7 1.33-1.33a.75.75 0 1 1 1.061 1.06L9.45 8.861A1.503 1.503 0 0 1 8 10.75a1.499 1.499 0 1 1 .389-2.95Z"></path>',
+  "list-unordered": '<path d="M5.75 2.5h8.5a.75.75 0 0 1 0 1.5h-8.5a.75.75 0 0 1 0-1.5Zm0 5h8.5a.75.75 0 0 1 0 1.5h-8.5a.75.75 0 0 1 0-1.5Zm0 5h8.5a.75.75 0 0 1 0 1.5h-8.5a.75.75 0 0 1 0-1.5ZM2 14a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm1-6a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM2 4a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path>',
+  "home": '<path d="M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Zm1.25 1.171a.25.25 0 0 0-.312 0l-5.25 4.2a.25.25 0 0 0-.094.196v7.019c0 .138.112.25.25.25H5.5V8.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v5.25h2.75a.25.25 0 0 0 .25-.25V6.23a.25.25 0 0 0-.094-.195Z"></path>',
+  "info": '<path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path>',
+  "sync": '<path d="M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z"></path>',
+  "gear": '<path d="M8 0a8.2 8.2 0 0 1 .701.031C9.444.095 9.99.645 10.16 1.29l.288 1.107c.018.066.079.158.212.224.231.114.454.243.668.386.123.082.233.09.299.071l1.103-.303c.644-.176 1.392.021 1.82.63.27.385.506.792.704 1.218.315.675.111 1.422-.364 1.891l-.814.806c-.049.048-.098.147-.088.294.016.257.016.515 0 .772-.01.147.038.246.088.294l.814.806c.475.469.679 1.216.364 1.891a7.977 7.977 0 0 1-.704 1.217c-.428.61-1.176.807-1.82.63l-1.102-.302c-.067-.019-.177-.011-.3.071a5.909 5.909 0 0 1-.668.386c-.133.066-.194.158-.211.224l-.29 1.106c-.168.646-.715 1.196-1.458 1.26a8.006 8.006 0 0 1-1.402 0c-.743-.064-1.289-.614-1.458-1.26l-.289-1.106c-.018-.066-.079-.158-.212-.224a5.738 5.738 0 0 1-.668-.386c-.123-.082-.233-.09-.299-.071l-1.103.303c-.644.176-1.392-.021-1.82-.63a8.12 8.12 0 0 1-.704-1.218c-.315-.675-.111-1.422.363-1.891l.815-.806c.05-.048.098-.147.088-.294a6.214 6.214 0 0 1 0-.772c.01-.147-.038-.246-.088-.294l-.815-.806C.635 6.045.431 5.298.746 4.623a7.92 7.92 0 0 1 .704-1.217c.428-.61 1.176-.807 1.82-.63l1.102.302c.067.019.177.011.3-.071.214-.143.437-.272.668-.386.133-.066.194-.158.211-.224l.29-1.106C6.009.645 6.556.095 7.299.03 7.53.01 7.764 0 8 0Zm-.571 1.525c-.036.003-.108.036-.137.146l-.289 1.105c-.147.561-.549.967-.998 1.189-.173.086-.34.183-.5.29-.417.278-.97.423-1.529.27l-1.103-.303c-.109-.03-.175.016-.195.045-.22.312-.412.644-.573.99-.014.031-.021.11.059.19l.815.806c.411.406.562.957.53 1.456a4.709 4.709 0 0 0 0 .582c.032.499-.119 1.05-.53 1.456l-.815.806c-.081.08-.073.159-.059.19.162.346.353.677.573.989.02.03.085.076.195.046l1.102-.303c.56-.153 1.113-.008 1.53.27.161.107.328.204.501.29.447.222.85.629.997 1.189l.289 1.105c.029.109.101.143.137.146a6.6 6.6 0 0 0 1.142 0c.036-.003.108-.036.137-.146l.289-1.105c.147-.561.549-.967.998-1.189.173-.086.34-.183.5-.29.417-.278.97-.423 1.529-.27l1.103.303c.109.029.175-.016.195-.045.22-.313.411-.644.573-.99.014-.031.021-.11-.059-.19l-.815-.806c-.411-.406-.562-.957-.53-1.456a4.709 4.709 0 0 0 0-.582c-.032-.499.119-1.05.53-1.456l.815-.806c.081-.08.073-.159.059-.19a6.464 6.464 0 0 0-.573-.989c-.02-.03-.085-.076-.195-.046l-1.102.303c-.56.153-1.113.008-1.53-.27a4.44 4.44 0 0 0-.501-.29c-.447-.222-.85-.629-.997-1.189l-.289-1.105c-.029-.11-.101-.143-.137-.146a6.6 6.6 0 0 0-1.142 0ZM11 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM9.5 8a1.5 1.5 0 1 0-3.001.001A1.5 1.5 0 0 0 9.5 8Z"></path>',
+  "history": '<path d="m.427 1.927 1.215 1.215a8.002 8.002 0 1 1-1.6 5.685.75.75 0 1 1 1.493-.154 6.5 6.5 0 1 0 1.18-4.458l1.358 1.358A.25.25 0 0 1 3.896 6H.25A.25.25 0 0 1 0 5.75V2.104a.25.25 0 0 1 .427-.177ZM7.75 4a.75.75 0 0 1 .75.75v2.992l2.028.812a.75.75 0 0 1-.557 1.392l-2.5-1A.751.751 0 0 1 7 8.25v-3.5A.75.75 0 0 1 7.75 4Z"></path>',
+  "search": '<path d="M10.68 11.74a6 6 0 0 1-7.922-8.982 6 6 0 0 1 8.982 7.922l3.04 3.04a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215ZM11.5 7a4.499 4.499 0 1 0-8.997 0A4.499 4.499 0 0 0 11.5 7Z"></path>',
+  "x": '<path d="M3.72 3.72a.75.75 0 0 1 1.06 0L8 6.94l3.22-3.22a.749.749 0 0 1 1.275.326.749.749 0 0 1-.215.734L9.06 8l3.22 3.22a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L8 9.06l-3.22 3.22a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042L6.94 8 3.72 4.78a.75.75 0 0 1 0-1.06Z"></path>',
+  "trash": '<path d="M11 1.75V3h2.25a.75.75 0 0 1 0 1.5H2.75a.75.75 0 0 1 0-1.5H5V1.75C5 .784 5.784 0 6.75 0h2.5C10.216 0 11 .784 11 1.75ZM4.496 6.675l.66 6.6a.25.25 0 0 0 .249.225h5.19a.25.25 0 0 0 .249-.225l.66-6.6a.75.75 0 0 1 1.492.149l-.66 6.6A1.748 1.748 0 0 1 10.595 15h-5.19a1.75 1.75 0 0 1-1.741-1.575l-.66-6.6a.75.75 0 1 1 1.492-.15ZM6.5 1.75V3h3V1.75a.25.25 0 0 0-.25-.25h-2.5a.25.25 0 0 0-.25.25Z"></path>',
+  "milestone": '<path d="M7.75 0a.75.75 0 0 1 .75.75V3h3.634c.414 0 .814.147 1.13.414l2.07 1.75a1.75 1.75 0 0 1 0 2.672l-2.07 1.75a1.75 1.75 0 0 1-1.13.414H8.5v5.25a.75.75 0 0 1-1.5 0V10H2.75A1.75 1.75 0 0 1 1 8.25v-3.5C1 3.784 1.784 3 2.75 3H7V.75A.75.75 0 0 1 7.75 0Zm4.384 8.5a.25.25 0 0 0 .161-.06l2.07-1.75a.248.248 0 0 0 0-.38l-2.07-1.75a.25.25 0 0 0-.161-.06H2.75a.25.25 0 0 0-.25.25v3.5c0 .138.112.25.25.25h9.384Z"></path>',
+  "lock": '<path d="M4 4a4 4 0 0 1 8 0v2h.25c.966 0 1.75.784 1.75 1.75v5.5A1.75 1.75 0 0 1 12.25 15h-8.5A1.75 1.75 0 0 1 2 13.25v-5.5C2 6.784 2.784 6 3.75 6H4Zm8.25 3.5h-8.5a.25.25 0 0 0-.25.25v5.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-5.5a.25.25 0 0 0-.25-.25ZM10.5 6V4a2.5 2.5 0 1 0-5 0v2Z"></path>',
+  "check-circle": '<path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm1.5 0a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Zm10.28-1.72-4.5 4.5a.75.75 0 0 1-1.06 0l-2-2a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l1.47 1.47 3.97-3.97a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042Z"></path>',
+  "cloud": '<path d="M2 7.25A5.225 5.225 0 0 1 7.25 2a5.222 5.222 0 0 1 4.767 3.029A4.472 4.472 0 0 1 16 9.5c0 2.505-1.995 4.5-4.5 4.5h-8A3.474 3.474 0 0 1 0 10.5c0-1.41.809-2.614 2.001-3.17Zm1.54.482a.75.75 0 0 1-.556.832c-.86.22-1.484.987-1.484 1.936 0 1.124.876 2 2 2h8c1.676 0 3-1.324 3-3s-1.324-3-3-3a.75.75 0 0 1-.709-.504A3.72 3.72 0 0 0 7.25 3.5C5.16 3.5 3.5 5.16 3.5 7.25c.002.146.014.292.035.436l.004.036.001.008Z"></path>',
+  "code": '<path d="m11.28 3.22 4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734L13.94 8l-3.72-3.72a.749.749 0 0 1 .326-1.275.749.749 0 0 1 .734.215Zm-6.56 0a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042L2.06 8l3.72 3.72a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L.47 8.53a.75.75 0 0 1 0-1.06Z"></path>',
+  "chevron-right": '<path d="M6.22 3.22a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042L9.94 8 6.22 4.28a.75.75 0 0 1 0-1.06Z"></path>',
+  "plus": '<path d="M7.75 2a.75.75 0 0 1 .75.75V7h4.25a.75.75 0 0 1 0 1.5H8.5v4.25a.75.75 0 0 1-1.5 0V8.5H2.75a.75.75 0 0 1 0-1.5H7V2.75A.75.75 0 0 1 7.75 2Z"></path>',
+  "columns": '<path d="M2.75 0h2.5C6.216 0 7 .784 7 1.75v12.5A1.75 1.75 0 0 1 5.25 16h-2.5A1.75 1.75 0 0 1 1 14.25V1.75C1 .784 1.784 0 2.75 0Zm8 0h2.5C14.216 0 15 .784 15 1.75v12.5A1.75 1.75 0 0 1 13.25 16h-2.5A1.75 1.75 0 0 1 9 14.25V1.75C9 .784 9.784 0 10.75 0ZM2.5 1.75v12.5c0 .138.112.25.25.25h2.5a.25.25 0 0 0 .25-.25V1.75a.25.25 0 0 0-.25-.25h-2.5a.25.25 0 0 0-.25.25Zm8 0v12.5c0 .138.112.25.25.25h2.5a.25.25 0 0 0 .25-.25V1.75a.25.25 0 0 0-.25-.25h-2.5a.25.25 0 0 0-.25.25Z"></path>',
+  "browser": '<path d="M0 2.75C0 1.784.784 1 1.75 1h12.5c.966 0 1.75.784 1.75 1.75v10.5A1.75 1.75 0 0 1 14.25 15H1.75A1.75 1.75 0 0 1 0 13.25ZM14.5 6h-13v7.25c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25Zm-6-3.5v2h6V2.75a.25.25 0 0 0-.25-.25ZM5 2.5v2h2v-2Zm-3.25 0a.25.25 0 0 0-.25.25V4.5h2v-2Z"></path>',
+  "pencil": '<path d="M11.013 1.427a1.75 1.75 0 0 1 2.474 0l1.086 1.086a1.75 1.75 0 0 1 0 2.474l-8.61 8.61c-.21.21-.47.364-.756.445l-3.251.93a.75.75 0 0 1-.927-.928l.929-3.25c.081-.286.235-.547.445-.758l8.61-8.61Zm.176 4.823L9.75 4.81l-6.286 6.287a.253.253 0 0 0-.064.108l-.558 1.953 1.953-.558a.253.253 0 0 0 .108-.064Zm1.238-3.763a.25.25 0 0 0-.354 0L10.811 3.75l1.439 1.44 1.263-1.263a.25.25 0 0 0 0-.354Z"></path>',
+  "link-external": '<path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2Zm6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1Z"></path>',
+  "copy": '<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"></path><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"></path>',
+  "issue-reopened": '<path d="M5.029 2.217a6.5 6.5 0 0 1 9.437 5.11.75.75 0 1 0 1.492-.154 8 8 0 0 0-14.315-4.03L.427 1.927A.25.25 0 0 0 0 2.104V5.75A.25.25 0 0 0 .25 6h3.646a.25.25 0 0 0 .177-.427L2.715 4.215a6.491 6.491 0 0 1 2.314-1.998ZM1.262 8.169a.75.75 0 0 0-1.22.658 8.001 8.001 0 0 0 14.315 4.03l1.216 1.216a.25.25 0 0 0 .427-.177V10.25a.25.25 0 0 0-.25-.25h-3.646a.25.25 0 0 0-.177.427l1.358 1.358a6.501 6.501 0 0 1-11.751-3.11.75.75 0 0 0-.272-.506Z"></path><path d="M9.06 9.06a1.5 1.5 0 1 1-2.12-2.12 1.5 1.5 0 0 1 2.12 2.12Z"></path>',
+  "check": '<path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"></path>',
+  "download": '<path d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14Z"></path><path d="M7.25 7.689V2a.75.75 0 0 1 1.5 0v5.689l1.97-1.969a.749.749 0 1 1 1.06 1.06l-3.25 3.25a.749.749 0 0 1-1.06 0L4.22 6.78a.749.749 0 1 1 1.06-1.06l1.97 1.969Z"></path>',
+  "chat": '<path d="m1.594 10.822-.795 3.481a.75.75 0 0 0 .898.898l3.481-.795a7 7 0 1 0-3.584-3.584m1.52.085a.75.75 0 0 0-.054-.488l-.058-.124a5.5 5.5 0 1 1 2.703 2.703l-.124-.058a.75.75 0 0 0-.488-.054l-2.566.587Z"></path>'
 };
 for (const [nom, contenu] of Object.entries(OCTICONS))
   OBS.addIcon("octicon-" + nom, '<g transform="scale(6.25)" fill="currentColor" stroke="none">' + contenu + '</g>');
-const IC = { creer: "iconoir-page-edit", jour: "iconoir-open-book", rencontre: "iconoir-chat-lines", duo: "iconoir-user-plus", reunion: "iconoir-group",
-  commune: "iconoir-share-android", projet: "iconoir-ruler-combine", projetCreer: "iconoir-ruler-plus", noteJour: "iconoir-calendar-check", noteJourCreer: "iconoir-calendar-plus", echeances: "iconoir-timer", dossier: "iconoir-folder", ressource: "iconoir-bookmark",
-  evenement: "iconoir-presentation", personne: "iconoir-user", contact: "iconoir-user-circle", organisation: "iconoir-building",
-  idee: "iconoir-light-bulb", ideeCreer: "iconoir-light-bulb-on", aClasser: "iconoir-mail-in", consulter: "iconoir-eye", lisezMoi: "iconoir-info-circle",
-  synchroniser: "iconoir-refresh-double", reglages: "iconoir-settings", historique: "iconoir-clock-rotate-right",
-  fermer: "iconoir-xmark", chercher: "iconoir-search", supprimer: "iconoir-trash", jalon: "iconoir-triangle-flag",
-  verrou: "iconoir-lock", ok: "iconoir-check-circle", aVenir: "octicon-circle", fait: "octicon-issue-closed", prochain: "octicon-issue-opened", fichier: "octicon-file", attention: "iconoir-warning-triangle", nuage: "iconoir-cloud",
-  code: "iconoir-code", tableau: "iconoir-table-2-columns", page: "iconoir-page", accueil: "iconoir-home-simple",
-  chevron: "iconoir-nav-arrow-right", liste: "iconoir-list" };   // pas « portulan-passerelle » : Obsidian donne le nom de l'icône en classe à son image, et .portulan-passerelle est la page
+// Tracés de 24 px (OCTICONS_24, fonction IC24) : employés quelques heures le 2026-12-08 dans le ruban et l'explorateur,
+// retirés : toutes les icônes ont 16 px, comme celles des notes et comme l'Octicon d'un IconButton de Primer.
+const IC = { creer: "octicon-plus-circle", jour: "octicon-log", rencontre: "octicon-comment-discussion", duo: "octicon-person-add", reunion: "octicon-people",
+  commune: "octicon-share-android", projet: "octicon-project", projetCreer: "octicon-project", noteJour: "octicon-calendar", noteJourCreer: "octicon-calendar", echeances: "octicon-stopwatch", dossier: "octicon-file-directory", ressource: "octicon-bookmark",
+  evenement: "octicon-megaphone", personne: "octicon-person", contact: "octicon-person", organisation: "octicon-organization",
+  idee: "octicon-light-bulb", ideeCreer: "octicon-light-bulb", aClasser: "octicon-inbox", consulter: "octicon-book", lisezMoi: "octicon-info", info: "octicon-info",
+  synchroniser: "octicon-sync", reglages: "octicon-gear", historique: "octicon-history",
+  fermer: "octicon-x", chercher: "octicon-search", supprimer: "octicon-trash", jalon: "octicon-milestone",
+  verrou: "octicon-lock", ok: "octicon-check-circle", aVenir: "octicon-circle", fait: "octicon-issue-closed", prochain: "octicon-issue-opened", fichier: "octicon-file", attention: "octicon-alert", nuage: "octicon-cloud",
+  code: "octicon-code", tableau: "octicon-table", page: "octicon-file", accueil: "octicon-home",
+  chevron: "octicon-chevron-right", liste: "octicon-list-unordered",
+  // menus du clic droit et boutons des fenêtres (2026-12-08; noms Lucide, ceux d'Obsidian, avant)
+  nouvelOnglet: "octicon-plus", versLaDroite: "octicon-columns", nouvelleFenetre: "octicon-browser", modifier: "octicon-pencil",
+  ouvrir: "octicon-link-external", web: "octicon-globe", copier: "octicon-copy", rouvrir: "octicon-issue-reopened",
+  coche: "octicon-check", ajouter: "octicon-plus", installer: "octicon-download" };   // pas « portulan-passerelle » : Obsidian donne le nom de l'icône en classe à son image, et .portulan-passerelle est la page
 // Notifications (2026-11-29) : le pictogramme de Portulan, avec sa voile et sa
 // gomme rouges (github-primer.css, .portulan-avis), remplace le préfixe « Portulan : » du message.
 // Notifications (2026-11-29) : un X ferme toute notification de Portulan. Avec une cible (chemin ou
@@ -478,6 +447,54 @@ const ouvrirLien = (x, e) => {
     return;
   }
   window.open(/^[a-z][\w+.-]*:/i.test(x) ? x : "file://" + encodeURI(x));
+};
+// Type d'un document (2026-12-08, option C), d'après son adresse : rien n'est inscrit dans la note. L'extension du fichier
+// d'abord, seul indice fiable : Portulan construit les adresses OneDrive à partir de l'adresse d'un dossier (« :f: »), même
+// pour un fichier. Sans extension : Teams, GitHub, une vidéo (YouTube, Vimeo, Panopto); pour OneDrive et SharePoint, la
+// lettre de l'adresse (:w: Word, :x: Excel, :p: PowerPoint, :b: PDF; sens non documenté par Microsoft, tiré de réponses
+// d'utilisateurs de Microsoft Tech Community), sinon Dossier; une autre adresse web : Page web; un chemin de l'ordinateur :
+// Dossier. Une extension inconnue s'affiche en majuscules. Pictogrammes : Octicons (Primer), comme sur GitHub.
+const TYPES_EXTENSIONS = {
+  docx: ["Word", "file"], doc: ["Word", "file"], docm: ["Word", "file"], dotx: ["Word", "file"],
+  xlsx: ["Excel", "table"], xls: ["Excel", "table"], xlsm: ["Excel", "table"], csv: ["CSV", "table"],
+  pptx: ["PowerPoint", "file"], ppt: ["PowerPoint", "file"], pptm: ["PowerPoint", "file"], pdf: ["PDF", "file"],
+  md: ["Markdown", "markdown"], drawio: ["draw.io", "file"], txt: ["Texte", "file"],
+  png: ["Image", "file-media"], jpg: ["Image", "file-media"], jpeg: ["Image", "file-media"], gif: ["Image", "file-media"],
+  svg: ["Image", "file-media"], webp: ["Image", "file-media"], heic: ["Image", "file-media"], tif: ["Image", "file-media"], tiff: ["Image", "file-media"],
+  zip: ["Archive", "file-zip"], "7z": ["Archive", "file-zip"], rar: ["Archive", "file-zip"], gz: ["Archive", "file-zip"],
+  mp4: ["Vidéo", "video"], mov: ["Vidéo", "video"], m4v: ["Vidéo", "video"], webm: ["Vidéo", "video"],
+  mp3: ["Audio", "file-media"], m4a: ["Audio", "file-media"], wav: ["Audio", "file-media"],
+  html: ["HTML", "file-code"], htm: ["HTML", "file-code"], json: ["JSON", "file-code"], xml: ["XML", "file-code"],
+  py: ["Python", "file-code"], js: ["JavaScript", "file-code"], css: ["CSS", "file-code"], ipynb: ["Jupyter", "file-code"]
+};
+const PAGES_WEB = new Set(["html", "htm", "php", "asp", "aspx", "jsp", "cfm"]);
+const typeDocument = adresse => {
+  const a = texte(adresse);
+  let u = null;
+  try { u = new URL(a); } catch (e) { /* chemin sans protocole */ }
+  let chemin = u ? u.pathname : a;
+  try { chemin = decodeURIComponent(chemin); } catch (e) { /* chemin gardé tel quel */ }
+  const nom = chemin.replace(/[\\/]+$/, "").split(/[\\/]/).pop().toLowerCase();
+  const m = nom.match(/\.([a-z0-9]{1,5})$/);
+  const ext = /\.drawio\.(svg|png)$/.test(nom) ? "drawio" : m && /[a-z]/.test(m[1]) ? m[1] : "";
+  const type = (libelle, icone) => ({ libelle, icone: "octicon-" + icone });
+  const connu = TYPES_EXTENSIONS[ext], parExtension = () => connu ? type(connu[0], connu[1]) : type(ext.toUpperCase(), "file");
+  const protocole = u ? u.protocol.toLowerCase() : "";
+  if (u && protocole !== "file:" && !/^https?:$/.test(protocole))
+    return type(protocole === "mailto:" ? "Courriel" : majuscule(protocole.replace(/:$/, "")), "file");
+  if (!/^https?:$/.test(protocole)) return ext ? parExtension() : type("Dossier", "file-directory");
+  const service = serviceEnLigne(a), hote = u.hostname.toLowerCase();
+  if (service === "teams") return type("Teams", "chat");   // chat : comment-discussion est la rencontre (2026-12-08)
+  if (service === "onedrive" || /\.sharepoint\.com$/.test(hote)) {
+    if (ext && ext !== "aspx") return parExtension();
+    const lettre = (u.pathname.match(/^\/:([a-z]):\//i) || [])[1]?.toLowerCase();
+    const office = { w: ["Word", "file"], x: ["Excel", "table"], p: ["PowerPoint", "file"], b: ["PDF", "file"] }[lettre];
+    return office ? type(office[0], office[1]) : lettre === "u" ? type("Fichier", "file") : type("Dossier", "file-directory");
+  }
+  if (service === "github") return type("GitHub", "mark-github");
+  if (/(^|\.)(youtube\.com|youtu\.be|vimeo\.com|panopto\.com)$/.test(hote)) return type("Vidéo", "video");
+  if (ext && !PAGES_WEB.has(ext) && connu) return parExtension();
+  return type("Page web", "globe");
 };
 // Chemin de OneDrive sur cet ordinateur, « ~ » remplacé par le dossier personnel; null si le réglage est vide ou le chemin absent.
 // Case onedrive_actif (2026-12-02) : décochée, OneDrive n'a aucun effet. Absente (coffre d'avant 2026.12.1, jusqu'à
@@ -1920,7 +1937,7 @@ const proposerMiseAJour = async m => {
   const actuelle = versionInstallee();
   // Jamais une version non signée (2026-12-06) : elle n'est pas offerte; ce garde-fou ne sert qu'en cas d'appel imprévu.
   if (!m.signee) { avis("Portulan " + m.version + " n'est pas signée\u00a0: elle ne s'installe pas."); return; }
-  const v = await dialogue({ titre: "Mettre à jour Portulan", icone: "download", bouton: "Installer",
+  const v = await dialogue({ titre: "Mettre à jour Portulan", icone: IC.installer, bouton: "Installer",
     intro: "La version " + m.version + " remplace la version " + actuelle + ". Vos notes et vos réglages sont conservés; une copie de sécurité est faite d'abord, dans Documents/Sauvegardes Obsidian.",
     champs: [
       { cle: "notes", type: "rendu", rendu: bloc => {
@@ -1975,7 +1992,7 @@ const blocMiseAJour = el => {
   (recente ? Promise.resolve(majPortulan.derniere) : chercherMiseAJour()).then(m => {
     majPortulan.signaler();
     if (!majDisponible()) return montrer("succes", IC.ok, "Portulan " + actuelle + " est à jour.");
-    montrer("info", "download", "Portulan " + m.version + " est disponible (version installée\u00a0: " + actuelle + ").",
+    montrer("info", IC.installer, "Portulan " + m.version + " est disponible (version installée\u00a0: " + actuelle + ").",
       ["Installer", () => proposerMiseAJour(m).catch(e => console.error("Portulan, mise à jour", e))]);
   }).catch(e => {
     console.warn("Portulan, recherche d'une mise à jour", e);
@@ -4421,11 +4438,11 @@ const TYPES_JOURNAL = { "": ["Note du jour", IC.noteJour], "rencontre": ["Rencon
 const nouveauMenu = () => { const m = new OBS.Menu(); if (typeof m.setUseNativeMenu === "function") m.setUseNativeMenu(false); return m; };
 const menuNote = (f, ouvrir = ou => app.workspace.getLeaf(ou).openFile(f)) => {
   const m = nouveauMenu();
-  m.addItem(i => i.setSection("open").setTitle("Ouvrir dans un nouvel onglet").setIcon("lucide-file-plus").onClick(() => ouvrir("tab")));
-  m.addItem(i => i.setSection("open").setTitle("Ouvrir vers la droite").setIcon("lucide-separator-vertical").onClick(() => ouvrir("split")));
-  m.addItem(i => i.setSection("open").setTitle("Ouvrir dans une nouvelle fenêtre").setIcon("lucide-picture-in-picture-2").onClick(() => ouvrir("window")));
+  m.addItem(i => i.setSection("open").setTitle("Ouvrir dans un nouvel onglet").setIcon(IC.nouvelOnglet).onClick(() => ouvrir("tab")));
+  m.addItem(i => i.setSection("open").setTitle("Ouvrir vers la droite").setIcon(IC.versLaDroite).onClick(() => ouvrir("split")));
+  m.addItem(i => i.setSection("open").setTitle("Ouvrir dans une nouvelle fenêtre").setIcon(IC.nouvelleFenetre).onClick(() => ouvrir("window")));
   if (typeof app.fileManager.promptForFileRename === "function")
-    m.addItem(i => i.setSection("action").setTitle("Renommer…").setIcon("lucide-pencil").onClick(() => app.fileManager.promptForFileRename(f)));
+    m.addItem(i => i.setSection("action").setTitle("Renommer…").setIcon(IC.modifier).onClick(() => app.fileManager.promptForFileRename(f)));
   app.workspace.trigger("file-menu", m, f, "link-context-menu");
   return m;
 };
@@ -4650,16 +4667,20 @@ const estNoteDeProjet = fichier => {
     + ".portulan-omni-loupe{position:absolute;left:12px;top:50%;transform:translateY(-50%);display:flex;color:var(--text-normal);pointer-events:none}"
     + ".portulan-omni-loupe svg{width:16px;height:16px}"
     + ".portulan-omni-fermer{position:absolute;right:10px;top:50%;transform:translateY(-50%);margin:0}"
-    // Champ de recherche de la barre latérale (2026-12-02) : celui de la Passerelle, en 28 px; ses dimensions dans
+    // Champ de recherche de la barre latérale (2026-12-02) : celui de la Passerelle, en 32 px depuis le 2026-12-08 (28 px
+    // avant), la taille medium des contrôles de Primer (@primer/primitives : --control-medium-size 2rem, --control-medium-gap
+    // 0.5rem, --control-medium-paddingInline-normal 0.75rem); loupe de 16 px; boutons voisins de 32 px. Ses dimensions dans
     // Omnisearch (portulan-omni-petit) sont dans github-primer.css.
     + ".portulan-explorateur-boite{padding:4px 8px 6px;display:flex;align-items:center;gap:4px}.portulan-explorateur-boite .portulan-explorateur-recherche{flex:1;min-width:0}"
-    + ".portulan-explorateur-journal{flex:none;display:flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;margin:0;color:var(--icon-color);background:transparent;box-shadow:none;border:0}"
-    + ".portulan-explorateur-journal:hover{color:var(--icon-color-hover);background:var(--background-modifier-hover)}.portulan-explorateur-journal svg{width:20px;height:20px}"
-    + ".portulan-explorateur-recherche{display:flex;align-items:center;gap:6px;width:100%;height:28px;padding:0 8px;"
+    + ".portulan-explorateur-journal{flex:none;display:flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;margin:0;color:var(--icon-color);background:transparent;box-shadow:none;border:0}"
+    + ".portulan-explorateur-journal:hover{color:var(--icon-color-hover);background:var(--background-modifier-hover)}.portulan-explorateur-journal svg{width:16px;height:16px}"
+    // Icônes de 16 px (2026-12-08; 24 px quelques heures) : l'Octicon d'un IconButton de Primer de 32 px, comme les icônes
+    // des notes; Tout réduire compris (fold et unfold d'Octicons, par github-primer.css).
+    + ".portulan-explorateur-recherche{display:flex;align-items:center;gap:8px;width:100%;height:32px;padding:0 12px;"
     + "border:1px solid var(--background-modifier-border)!important;border-radius:6px;background:var(--background-primary)!important;"
     + "box-shadow:none!important;color:var(--text-muted);font-size:14px;font-weight:400;cursor:text}"
-    + ".portulan-explorateur-recherche .portulan-passerelle-loupe,.portulan-explorateur-recherche .portulan-passerelle-loupe svg{width:14px;height:14px}"
-    + ".portulan-omni-petit .portulan-omni-loupe{left:8px}.portulan-omni-petit .portulan-omni-loupe svg{width:14px;height:14px}"
+    + ".portulan-explorateur-recherche .portulan-passerelle-loupe,.portulan-explorateur-recherche .portulan-passerelle-loupe svg{width:16px;height:16px}"
+    + ".portulan-omni-petit .portulan-omni-loupe{left:12px}.portulan-omni-petit .portulan-omni-loupe svg{width:16px;height:16px}"
     + ".portulan-omni-petit .portulan-omni-fermer{right:4px}"
     + ".portulan-liens{display:flex;flex-direction:column;gap:2px;font-size:var(--font-ui-small)}"
     + ".portulan-resultat{margin:4px 0 0;font-size:var(--font-ui-small);color:var(--text-muted)}"
@@ -4710,6 +4731,10 @@ const estNoteDeProjet = fichier => {
     + ".portulan-journal-icone,.portulan-journal-icone svg{width:16px;height:16px;display:flex;color:var(--text-muted)}"
     + ".portulan-journal-nom{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"
     + ".portulan-journal-meta{color:var(--text-muted);white-space:nowrap}"
+    // Type d'un document (2026-12-08) : étiquette grise après le nom, Label de Primer (bordure, coins ronds, 12 px).
+    + ".portulan-avec-etiquette .portulan-journal-nom{flex:0 1 auto}.portulan-avec-etiquette .portulan-journal-meta{margin-left:auto}"
+    + ".portulan-etiquette-type{flex:none;padding:0 8px;border:1px solid var(--gh-borderColor-default,var(--background-modifier-border));"
+    + "border-radius:999px;font-size:12px;line-height:18px;color:var(--text-muted)}"
     // Blocs Avancement et Documents d'une note (2026-12-05) : les lignes de la page Journal, l'icône alignée sur le texte.
     + ".portulan-bloc-liste{font-size:14px;font-family:var(--font-interface);margin:4px 0}.portulan-bloc-liste .portulan-journal-ligne{margin:0 -8px}"
     + ".portulan-bloc-liste .portulan-bloc-inerte{cursor:default}.portulan-bloc-liste .portulan-journal-meta{max-width:50%;overflow:hidden;text-overflow:ellipsis}"
@@ -5083,8 +5108,8 @@ if (MODULE && !S.interfaceInscrite) {
     const m = new OBS.Menu(), d = trouver(DOSSIER_PORTULAN + "/Tableaux");
     const x = (d instanceof OBS.TFolder ? d.children : []).filter(f => f instanceof OBS.TFile && ["base", "md"].includes(f.extension))
       .map(f => ({ titre: f.basename, icone: ({ "Projets": IC.projet, "Échéances": IC.echeances })[nfc(f.basename)] || (f.extension === "base" ? IC.tableau : IC.page), ouvrir: () => ouvrirNote(f.path) }));
-    // Icônes du menu Consulter (2026-12-03) : Projets, une règle (ruler-combine); Échéances, un chronomètre (timer); les autres
-    // tableaux, un tableau ou une page.
+    // Icônes du menu Consulter (2026-12-03; Octicons depuis le 2026-12-08) : Projets, project; Échéances, un chronomètre
+    // (stopwatch); les autres tableaux, un tableau (table) ou une page (file).
     // Depuis le 2026-12-02 : Idées et Journal ont leur icône dans le ruban et sortent de ce menu.
     x.splice(0, x.length, ...x.filter(e => !["Journal", "Idées"].includes(nfc(e.titre))));
     x.sort((a, b) => a.titre.localeCompare(b.titre, "fr"));
@@ -5140,10 +5165,11 @@ if (MODULE && !S.interfaceInscrite) {
       } catch (e) { /* ruban absent */ }
     };
     placerRuban();
-    // Alignement du ruban sur l'explorateur (2026-12-03, repères de l'essai du 2026-12-02) : le haut du logo sur le
-    // haut du champ « Rechercher… » de l'explorateur (logo et champ de même hauteur, 28 px), et le centre du premier
+    // Alignement du ruban sur l'explorateur (2026-12-03, repères de l'essai du 2026-12-02) : le centre du logo (28 px) sur
+    // le centre du champ « Rechercher… » de l'explorateur (32 px depuis le 2026-12-08; avant, les hauts, tous deux de
+    // 28 px), et le centre du premier
     // bouton (Créer) sur le centre de l'icône de dossier de la première ligne de l'arborescence, « À classer » (boutons de 28 px, lignes de
-    // 27 px). Mesuré à chaque changement de disposition et de taille de la fenêtre. Explorateur fermé ou caché :
+    // 27 px, 32 px depuis le 2026-12-08). Mesuré à chaque changement de disposition et de taille de la fenêtre. Explorateur fermé ou caché :
     // marges par défaut (github-primer.css). Avant le 2026-12-03, centrage avec des marges jamais négatives : le logo et
     // Créer restaient de 3 à 5 px trop bas (marge du haut du ruban plus grande que l'écart à combler).
     const alignerRuban = () => {
@@ -5162,13 +5188,12 @@ if (MODULE && !S.interfaceInscrite) {
         const texte = ligne.querySelector(".tree-item-inner, .nav-folder-title-content, .nav-file-title-content") || ligne;
         logo.style.marginTop = "0px";
         logo.style.marginBottom = "0px";
-        const haut = el => el.getBoundingClientRect().top;
+        const centre = el => { const r = el.getBoundingClientRect(); return r.top + r.height / 2; };
         for (let n = 0; n < 3; n++) {
-          const dl = haut(champ) - haut(logo);
+          const dl = centre(champ) - centre(logo);
           if (Math.abs(dl) >= 0.25) logo.style.marginTop = Math.max(-20, parseFloat(logo.style.marginTop) + dl) + "px";
           // Créer : le centre de son pictogramme sur le centre de l'icône de dossier de la ligne, 1 px sous le centre du
           // texte (mesuré le 2026-12-03 : centré sur le texte, le pictogramme paraissait plus haut que « À classer »).
-          const centre = el => { const r = el.getBoundingClientRect(); return r.top + r.height / 2; };
           const db = centre(texte) + 1 - centre(iconeCreer.querySelector("svg") || iconeCreer);
           if (Math.abs(db) >= 0.25) logo.style.marginBottom = Math.max(0, parseFloat(logo.style.marginBottom) + db) + "px";
         }
@@ -5411,7 +5436,7 @@ if (MODULE && !S.interfaceInscrite) {
       c.__portulanMenu = () => {
         const m = nouveauMenu();
         titreContexte(m, c.querySelector(".portulan-tdb-libelle")?.textContent || titre);
-        m.addItem(i => i.setSection("action").setTitle("Modifier").setIcon("lucide-pencil").onClick(() => S.avancement(f, champ).catch(e => console.error("Portulan, avancement", e))));
+        m.addItem(i => i.setSection("action").setTitle("Modifier").setIcon(IC.modifier).onClick(() => S.avancement(f, champ).catch(e => console.error("Portulan, avancement", e))));
         return m;
       };
     };
@@ -5420,12 +5445,12 @@ if (MODULE && !S.interfaceInscrite) {
       if (l.length === 1) menuAdresse(l[0], titre, m);
       else {
         titreContexte(m, titre);
-        for (const x of l) m.addItem(i => i.setSection("open").setTitle(decoder(x).replace(/\/+$/, "").replace(/^.*\//, "") || x).setIcon("lucide-external-link")
+        for (const x of l) m.addItem(i => i.setSection("open").setTitle(decoder(x).replace(/\/+$/, "").replace(/^.*\//, "") || x).setIcon(IC.ouvrir)
           .onClick(evt => ouvrirAdresse(x, evt)));
-        m.addItem(i => i.setSection("open").setTitle("Copier les adresses").setIcon("lucide-copy").onClick(() => copierTexte(l.join("\n"), "adresses copiées.")));
+        m.addItem(i => i.setSection("open").setTitle("Copier les adresses").setIcon(IC.copier).onClick(() => copierTexte(l.join("\n"), "adresses copiées.")));
       }
       if (espaces && ["OneDrive", "Teams", "Infonuagique", "GitHub", "Code"].includes(titre))
-        m.addItem(i => i.setSection("action").setTitle("Espaces").setIcon("lucide-pencil").onClick(() => espaces.action()));
+        m.addItem(i => i.setSection("action").setTitle("Espaces").setIcon(IC.modifier).onClick(() => espaces.action()));
       return m;
     };
     if (cfg) for (const [libelle, x, large = false, picto = null, cle = null, bruts = null] of cfg.colonnes) {
@@ -5561,7 +5586,7 @@ if (MODULE && !S.interfaceInscrite) {
     const texteBulle = BULLES_REGLAGES[p.dataset.propertyKey];
     if (!texteBulle || p.querySelector(":scope > .portulan-reglage-aide")) return;
     const bouton = p.createEl("button", { cls: "portulan-reglage-aide", attr: { type: "button", "aria-label": "Description" + N_ESP + ": " + nomReglage(p), "aria-description": texteBulle } });
-    OBS.setIcon(bouton, "iconoir-info-circle");
+    OBS.setIcon(bouton, IC.info);
     let bulle = null;
     const cacher = () => { bulle?.remove(); bulle = null; };
     const montrer = () => {
@@ -6072,7 +6097,7 @@ if (MODULE && !S.interfaceInscrite) {
     // Installer (2026-12-06), sur ordinateur, seulement quand une version plus récente est connue; sinon, la recherche se
     // fait dans « Mises à jour ».
     const v = OBS.Platform.isDesktopApp ? majDisponible() : "";
-    if (v) m.addItem(i => i.setTitle("Installer la version " + v).setIcon("download").onClick(() =>
+    if (v) m.addItem(i => i.setTitle("Installer la version " + v).setIcon(IC.installer).onClick(() =>
       (majPortulan.derniere?.version === v ? Promise.resolve(majPortulan.derniere) : chercherMiseAJour())
         .then(proposerMiseAJour).catch(e => { console.error("Portulan, mise à jour", e); avis("le serveur ne répond pas\u00a0: réessayez plus tard."); })));
     // Séparateur, puis Afficher ou Masquer le dossier Portulan (2026-11-29). Libellés sans « Portulan », déjà le titre du
@@ -6089,7 +6114,8 @@ if (MODULE && !S.interfaceInscrite) {
   // Ruban : pictogramme avec le grand + (2026-11-29, retour à la variante 3, ruban élargi). Avant :
   // pictogramme entier, jugé trop réduit dans la barre latérale :
   // le petit + reste dans les fenêtres et le clic droit.
-  // Créer (2026-12-02) : un + dans un cercle, d'Iconoir, comme les autres icônes du ruban. Le pictogramme de Portulan,
+  // Créer (2026-12-02) : un pictogramme comme les autres icônes du ruban (plus-circle d'Octicons depuis le 2026-12-08;
+  // page-edit d'Iconoir avant). Le pictogramme de Portulan,
   // en couleur, est maintenant le logo fixe du haut du ruban (placerRuban), et non un bouton.
   const iconeCreer = MODULE.addRibbonIcon(IC.creer, "Créer", evt => menuCreer().then(m => m.showAtMouseEvent(evt)));
   // Passerelle (2026-12-01, maquette C2 revue) : la page « Nouvel onglet » d'Obsidian (vue « empty ») reçoit le logo, une
@@ -6272,7 +6298,8 @@ if (MODULE && !S.interfaceInscrite) {
     const haut = () => { try { l.view?.previewMode?.applyScroll?.(0); l.view?.setEphemeralState?.({ scroll: 0 }); } catch (e) { /* vue d'un autre type */ } };
     haut(); setTimeout(haut, 80); setTimeout(haut, 400);
   };
-  // Icône de la note du jour, dans l'explorateur : calendar-check si la note du jour existe, calendar-plus sinon. Chemin du
+  // Icône de la note du jour, dans l'explorateur : le calendrier (calendar d'Octicons, 2026-12-08; calendar-check et
+  // calendar-plus d'Iconoir avant); le libellé dit si la note du jour existe. Chemin du
   // jour : réglages du module Note quotidienne (dossier et format), comme journalDuJour.
   const majNoteDuJour = () => {
     let existe = false;
@@ -6315,10 +6342,11 @@ if (MODULE && !S.interfaceInscrite) {
         window.__portulanOmniCible = { r: b.getBoundingClientRect(), t: Date.now(), petit: true, large: 560 };
         app.commands.executeCommandById("omnisearch:show-modal");
       };
-      // Journal (2026-12-03) : l'icône du calendrier, à droite du champ, remplace celle du ruban. Elle ouvre la page Journal;
+      // Journal (2026-12-03) : l'icône du parchemin (log d'Octicons depuis le 2026-12-08; un livre avant), à droite du champ,
+      // remplace celle du ruban. Elle ouvre la page Journal;
       // sans cette page (configuration minimale), pas d'icône.
       // Note du jour (2026-12-03), à gauche de Journal : la commande d'Obsidian (daily-notes) l'ouvre ou la crée. Icône
-      // calendar-plus tant que la note du jour n'existe pas, calendar-check ensuite (mise à jour par majNoteDuJour).
+      // calendar; libellé « Créer la note du jour » tant qu'elle n'existe pas (mise à jour par majNoteDuJour).
       if (app.commands?.commands?.["daily-notes"]) {
         const nj = boite.createEl("button", { cls: "portulan-explorateur-journal portulan-explorateur-jour clickable-icon", attr: { type: "button" } });
         nj.onclick = () => app.commands.executeCommandById("daily-notes");
@@ -6786,7 +6814,7 @@ if (MODULE && !S.interfaceInscrite) {
         d.addEventListener("click", () => { try { d.showPicker?.(); } catch (e) { /* saisie au clavier */ } });
         const n = r.createEl("input", { type: "text", cls: "portulan-saisie", value: m.jalon, attr: { "aria-label": "Texte du jalon" } });
         const ok = r.createEl("button", { cls: "portulan-jalons-plus", attr: { type: "button", "aria-label": "Garder la modification" } });
-        OBS.setIcon(ok, "check");
+        OBS.setIcon(ok, IC.coche);
         const garder = () => {
           const x = court(n.value);
           if (!x) { n.focus(); return false; }
@@ -6845,7 +6873,7 @@ if (MODULE && !S.interfaceInscrite) {
                     r.addClass("portulan-jalons-ajout");
                     const n = r.createEl("input", { type: "text", cls: "portulan-saisie", value: a.texte, attr: { "aria-label": "Texte de l'attente" } });
                     const ok = r.createEl("button", { cls: "portulan-jalons-plus", attr: { type: "button", "aria-label": "Garder la modification" } });
-                    OBS.setIcon(ok, "check");
+                    OBS.setIcon(ok, IC.coche);
                     const garder = () => { const x = court(n.value); if (!x) { n.focus(); return; } a.texte = x; dessinerAttentes(); };
                     ok.addEventListener("click", garder);
                     entree(n, garder);
@@ -6861,7 +6889,7 @@ if (MODULE && !S.interfaceInscrite) {
             const rangA = att.createDiv({ cls: "portulan-jalons-ajout" });
             const ajout = rangA.createEl("input", { type: "text", cls: "portulan-saisie", attr: { placeholder: "Ajouter" } });
             const plusA = rangA.createEl("button", { cls: "portulan-jalons-plus", attr: { type: "button", "aria-label": "Ajouter l'attente" } });
-            OBS.setIcon(plusA, "plus");
+            OBS.setIcon(plusA, IC.ajouter);
             ajout.addEventListener("input", () => { J.attenteSaisie = ajout.value; });
             const ajouterAttente = () => {
               const x = court(ajout.value);
@@ -6899,7 +6927,7 @@ if (MODULE && !S.interfaceInscrite) {
           // Date étroite (2026-12-05) : la colonne des dates, sans l'icône du calendrier; un clic ouvre le calendrier.
           d.addEventListener("click", () => { try { d.showPicker?.(); } catch (e) { /* ouverture refusée : saisie au clavier */ } });
           const plus = ligne.createEl("button", { cls: "portulan-jalons-plus", attr: { type: "button", "aria-label": "Ajouter le jalon" } });
-          OBS.setIcon(plus, "plus");
+          OBS.setIcon(plus, IC.ajouter);
           // Date obligatoire (2026-12-05) : Things exige une date complète (date limite AAAA-MM-JJ).
           for (const ev of ["input", "change"]) d.addEventListener(ev, () => { J.dateSaisie = d.value; d.removeClass("portulan-jalons-erreur"); });
           n.addEventListener("input", () => { J.jalonSaisi = n.value; });
@@ -7096,8 +7124,14 @@ if (MODULE && !S.interfaceInscrite) {
           r.empty();
           const m = D.modifs.get(k) || d, enCours = D.edition === k;
           r.toggleClass("portulan-documents-en-cours", enCours);
+          // Type du document (2026-12-08, option C) : pictogramme en tête, étiquette après le titre, comme dans la note.
+          const type = typeDocument(m.adresse);
+          r.addClass("portulan-documents-ligne");
+          OBS.setIcon(r.createSpan({ cls: "portulan-documents-icone" }), type.icone);
           r.createSpan({ cls: "portulan-jalons-nom", text: titreBrut(m.titre) });
+          r.createSpan({ cls: "portulan-etiquette", text: type.libelle });
           if (enCours) { r.createSpan({ cls: "portulan-etiquette", text: "En modification" }); return; }
+          r.createSpan({ cls: "portulan-documents-espace" });
           if (m.description) r.createSpan({ cls: "portulan-jalons-date portulan-documents-description", text: m.description });
           const menu = r.createEl("button", { cls: "portulan-jalons-menu", attr: { type: "button", "aria-label": "Actions du document" } });
           OBS.setIcon(menu, "octicon-kebab-horizontal");
@@ -7374,9 +7408,9 @@ if (MODULE && !S.interfaceInscrite) {
   const copierTexte = (t, message) => navigator.clipboard.writeText(t).then(() => avis(message, 3000), e => avis("copie impossible : " + e.message, 6000));
   const menuAdresse = (url, titre = "", m = nouveauMenu()) => {
     if (titre) titreContexte(m, titre);
-    m.addItem(i => i.setSection("open").setTitle("Ouvrir").setIcon("lucide-external-link").onClick(() => ouvrirLien(url)));
-    if (teamsEnApplication(url)) m.addItem(i => i.setSection("open").setTitle("Ouvrir sur le Web").setIcon("lucide-globe").onClick(() => window.open(url)));
-    m.addItem(i => i.setSection("open").setTitle("Copier l'adresse").setIcon("lucide-copy").onClick(() => copierTexte(url, "adresse copiée.")));
+    m.addItem(i => i.setSection("open").setTitle("Ouvrir").setIcon(IC.ouvrir).onClick(() => ouvrirLien(url)));
+    if (teamsEnApplication(url)) m.addItem(i => i.setSection("open").setTitle("Ouvrir sur le Web").setIcon(IC.web).onClick(() => window.open(url)));
+    m.addItem(i => i.setSection("open").setTitle("Copier l'adresse").setIcon(IC.copier).onClick(() => copierTexte(url, "adresse copiée.")));
     return m;
   };
   if (typeof window.__portulanMenusContextuels === "function") window.removeEventListener("contextmenu", window.__portulanMenusContextuels, true);
@@ -7403,7 +7437,7 @@ if (MODULE && !S.interfaceInscrite) {
       if (t.trim() && sel.anchorNode && zone.contains(sel.anchorNode)) {
         m = nouveauMenu();
         titreContexte(m, "Texte sélectionné");
-        m.addItem(i => i.setSection("action").setTitle("Copier").setIcon("lucide-copy").onClick(() => copierTexte(t, "texte copié.")));
+        m.addItem(i => i.setSection("action").setTitle("Copier").setIcon(IC.copier).onClick(() => copierTexte(t, "texte copié.")));
       }
     }
     if (m) m.showAtMouseEvent(e);
@@ -7700,11 +7734,13 @@ if (MODULE && !S.interfaceInscrite) {
     }
     if (i < t.length) parent.appendText(t.slice(i));
   };
-  const ligneBloc = (racine, icone, nom, meta, action, titre = "", source = null) => {
+  const ligneBloc = (racine, icone, nom, meta, action, titre = "", source = null, etiquette = "") => {
     const r = racine.createDiv({ cls: "portulan-journal-ligne", attr: { role: "link", tabindex: "0", ...(titre ? { title: titre } : {}) } });
     OBS.setIcon(r.createSpan({ cls: "portulan-journal-icone" }), icone);
     const s = r.createSpan({ cls: "portulan-journal-nom" });
     if (source !== null) texteAvecLiens(s, nom, source); else s.setText(nom);
+    // Étiquette après le nom (2026-12-08) : le type d'un document (Label de Primer); le nom ne pousse plus le détail à droite.
+    if (etiquette) { r.addClass("portulan-avec-etiquette"); r.createSpan({ cls: "portulan-etiquette-type", text: etiquette }); }
     // Détail à droite (2026-12-07) : ses liens aussi, avec une source (description d'un document).
     if (meta) { const d = r.createSpan({ cls: "portulan-journal-meta" }); if (source !== null) texteAvecLiens(d, meta, source); else d.setText(meta); }
     if (action) {
@@ -7721,8 +7757,8 @@ if (MODULE && !S.interfaceInscrite) {
     const m = nouveauMenu(), cle = cleDeJalon(j), erreur = e => console.error("Portulan, avancement", e);
     titreContexte(m, texteJalon(j.jalon));
     if (courant) m.addItem(i => i.setSection("action").setTitle("Terminer").setIcon(IC.ok).onClick(() => S.terminerJalon(f, cle).catch(erreur)));
-    if (j.fait) m.addItem(i => i.setSection("action").setTitle("Rouvrir").setIcon("lucide-rotate-ccw").onClick(() => S.rouvrirJalon(f, cle).catch(erreur)));
-    m.addItem(i => i.setSection("action").setTitle("Modifier").setIcon("lucide-pencil").onClick(() => S.avancement(f, "", cle).catch(erreur)));
+    if (j.fait) m.addItem(i => i.setSection("action").setTitle("Rouvrir").setIcon(IC.rouvrir).onClick(() => S.rouvrirJalon(f, cle).catch(erreur)));
+    m.addItem(i => i.setSection("action").setTitle("Modifier").setIcon(IC.modifier).onClick(() => S.avancement(f, "", cle).catch(erreur)));
     m.addItem(i => {
       i.setSection("danger").setTitle("Retirer").setIcon(IC.supprimer).onClick(() => S.retirerJalon(f, cle).catch(erreur));
       if (typeof i.setWarning === "function") i.setWarning(true);
@@ -7805,13 +7841,13 @@ if (MODULE && !S.interfaceInscrite) {
   const menuDocument = (f, titre, adresse) => {
     const m = nouveauMenu();
     titreContexte(m, titre.replace(/\\([\[\]])/g, "$1"));
-    m.addItem(i => i.setSection("open").setTitle("Ouvrir").setIcon("lucide-external-link").onClick(() => ouvrirDocument(adresse, null)));
+    m.addItem(i => i.setSection("open").setTitle("Ouvrir").setIcon(IC.ouvrir).onClick(() => ouvrirDocument(adresse, null)));
     if (/^https?:\/\//i.test(adresse) && (fichierLocal(adresse) || teamsEnApplication(adresse)))
-      m.addItem(i => i.setSection("open").setTitle("Ouvrir sur le Web").setIcon("lucide-globe").onClick(() => window.open(adresse)));
-    m.addItem(i => i.setSection("open").setTitle("Copier l'adresse").setIcon("lucide-copy").onClick(() => copierTexte(adresse, "adresse copiée.")));
+      m.addItem(i => i.setSection("open").setTitle("Ouvrir sur le Web").setIcon(IC.web).onClick(() => window.open(adresse)));
+    m.addItem(i => i.setSection("open").setTitle("Copier l'adresse").setIcon(IC.copier).onClick(() => copierTexte(adresse, "adresse copiée.")));
     if (f instanceof OBS.TFile && actionsDe(f).some(a => a.titre === "Documents")) {
       const cle = cleDocument(titre, adresse), erreur = e => console.error("Portulan, documents", e);
-      m.addItem(i => i.setSection("action").setTitle("Modifier").setIcon("lucide-pencil").onClick(() => S.ajouterDocument(f, cle).catch(erreur)));
+      m.addItem(i => i.setSection("action").setTitle("Modifier").setIcon(IC.modifier).onClick(() => S.ajouterDocument(f, cle).catch(erreur)));
       m.addItem(i => {
         i.setSection("danger").setTitle("Retirer").setIcon(IC.supprimer).onClick(() => S.retirerDocument(f, cle).catch(erreur));
         if (typeof i.setWarning === "function") i.setWarning(true);
@@ -7823,8 +7859,11 @@ if (MODULE && !S.interfaceInscrite) {
     const racine = el.createDiv({ cls: "portulan-bloc-liste" });
     const docs = lignes.map(x => x.trim().match(RE_DOCUMENT)).filter(Boolean);
     if (!docs.length) return racine.createDiv({ cls: "portulan-journal-vide", text: "Aucun document." });
-    for (const m of docs) ligneBloc(racine, IC.fichier, m[1].replace(/\\([\[\]])/g, "$1"), m[3].trim(), e => ouvrirDocument(m[2], e), decoder(m[2]), source)
-      .__portulanMenu = () => menuDocument(trouver(source), m[1], m[2]);
+    for (const m of docs) {
+      const type = typeDocument(m[2]);   // pictogramme et étiquette du type (2026-12-08, option C)
+      ligneBloc(racine, type.icone, m[1].replace(/\\([\[\]])/g, "$1"), m[3].trim(), e => ouvrirDocument(m[2], e), decoder(m[2]), source, type.libelle)
+        .__portulanMenu = () => menuDocument(trouver(source), m[1], m[2]);
+    }
   };
   // Bloc ```portulan``` : « créer » (note du jour), « partager » (rencontre en duo), « synchroniser » (Réglages
   // d'avant le 2026-11-29, encore reconnu : la note Réglages d'un coffre est conservée à la mise à jour).

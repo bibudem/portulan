@@ -268,7 +268,7 @@ const ajouterBoutonsEffacer = () => {
     if (!(CLES_EFFACABLES[typeDe(note)] || []).includes(cle) || !valeur) { if (bouton) bouton.remove(); continue; }
     if (bouton) continue;
     const b = prop.createEl("button", { cls: "portulan-effacer clickable-icon", attr: { "aria-label": "Effacer", type: "button" } });
-    OBS.setIcon(b, "x");
+    OBS.setIcon(b, OBS.getIcon?.("octicon-x") ? "octicon-x" : "x");   // × d'Octicons (2026-12-08), inscrit par Script.md; celui d'Obsidian s'il manque
     b.addEventListener("pointerdown", ev => { ev.preventDefault(); ev.stopPropagation(); });
     b.addEventListener("click", ev => {
       ev.preventDefault(); ev.stopPropagation();
