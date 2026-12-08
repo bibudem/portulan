@@ -115,7 +115,6 @@ const OCTICONS = {
   "link-external": '<path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2Zm6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1Z"></path>',
   "copy": '<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"></path><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"></path>',
   "issue-reopened": '<path d="M5.029 2.217a6.5 6.5 0 0 1 9.437 5.11.75.75 0 1 0 1.492-.154 8 8 0 0 0-14.315-4.03L.427 1.927A.25.25 0 0 0 0 2.104V5.75A.25.25 0 0 0 .25 6h3.646a.25.25 0 0 0 .177-.427L2.715 4.215a6.491 6.491 0 0 1 2.314-1.998ZM1.262 8.169a.75.75 0 0 0-1.22.658 8.001 8.001 0 0 0 14.315 4.03l1.216 1.216a.25.25 0 0 0 .427-.177V10.25a.25.25 0 0 0-.25-.25h-3.646a.25.25 0 0 0-.177.427l1.358 1.358a6.501 6.501 0 0 1-11.751-3.11.75.75 0 0 0-.272-.506Z"></path><path d="M9.06 9.06a1.5 1.5 0 1 1-2.12-2.12 1.5 1.5 0 0 1 2.12 2.12Z"></path>',
-  "check": '<path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"></path>',
   "download": '<path d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14Z"></path><path d="M7.25 7.689V2a.75.75 0 0 1 1.5 0v5.689l1.97-1.969a.749.749 0 1 1 1.06 1.06l-3.25 3.25a.749.749 0 0 1-1.06 0L4.22 6.78a.749.749 0 1 1 1.06-1.06l1.97 1.969Z"></path>',
   "chat": '<path d="m1.594 10.822-.795 3.481a.75.75 0 0 0 .898.898l3.481-.795a7 7 0 1 0-3.584-3.584m1.52.085a.75.75 0 0 0-.054-.488l-.058-.124a5.5 5.5 0 1 1 2.703 2.703l-.124-.058a.75.75 0 0 0-.488-.054l-2.566.587Z"></path>'
 };
@@ -135,7 +134,7 @@ const IC = { creer: "octicon-plus-circle", jour: "octicon-log", rencontre: "octi
   // menus du clic droit et boutons des fenêtres (2026-12-08; noms Lucide, ceux d'Obsidian, avant)
   nouvelOnglet: "octicon-plus", versLaDroite: "octicon-columns", nouvelleFenetre: "octicon-browser", modifier: "octicon-pencil",
   ouvrir: "octicon-link-external", web: "octicon-globe", copier: "octicon-copy", rouvrir: "octicon-issue-reopened",
-  coche: "octicon-check", ajouter: "octicon-plus", installer: "octicon-download" };   // pas « portulan-passerelle » : Obsidian donne le nom de l'icône en classe à son image, et .portulan-passerelle est la page
+  installer: "octicon-download" };   // pas « portulan-passerelle » : Obsidian donne le nom de l'icône en classe à son image, et .portulan-passerelle est la page
 // Notifications (2026-11-29) : le pictogramme de Portulan, avec sa voile et sa
 // gomme rouges (github-primer.css, .portulan-avis), remplace le préfixe « Portulan : » du message.
 // Notifications (2026-11-29) : un X ferme toute notification de Portulan. Avec une cible (chemin ou
@@ -201,6 +200,47 @@ S.avis = avis;   // notifications des modèles de Templater (2026-11-29)
 if (S.refs) for (const [source, ref] of S.refs) source.offref(ref);
 S.refs = [];
 S.minuteries = S.minuteries || {};
+// Fenêtres séparées (2026-12-08) : une note ouverte dans une nouvelle fenêtre est dans une autre page, avec son propre
+// document; un écouteur ou un observateur posé sur la page principale n'y voit rien. pagesOuvertes donne la page
+// principale et celle de chaque fenêtre séparée (floatingSplit de l'espace de travail, champ doc; lu dans Obsidian
+// 1.15.1); partout(sélecteur) cherche dans toutes. surChaquePage(cle, poser) appelle poser(page) pour chaque page
+// ouverte et pour chaque fenêtre qui s'ouvre ensuite (évènement window-open de l'API d'Obsidian); poser rend sa
+// fonction de retrait, appelée à la fermeture de la fenêtre (window-close), quand la même clé est reposée (script
+// relancé) et au déchargement de Templater. Les styles du <head> et les classes du <body> de la page principale sont
+// recopiés par Obsidian dans chaque fenêtre (lu dans Obsidian 1.15.1) : rien à faire pour le style de Portulan.
+// Chaque fenêtre a aussi ses propres constructeurs : « x instanceof Element » est faux pour un élément d'une fenêtre
+// séparée. estElement et estNoeud testent nodeType, valable dans toutes les fenêtres; styleDe lit le style calculé avec
+// la fenêtre de l'élément.
+const estElement = x => x?.nodeType === 1;   // Node.ELEMENT_NODE
+const estNoeud = x => typeof x?.nodeType === "number";
+const styleDe = (el, pseudo) => (el.ownerDocument?.defaultView || window).getComputedStyle(el, pseudo);   // dans la page de l'élément
+const pagesOuvertes = () => [document, ...[...(app.workspace.floatingSplit?.children || [])].map(w => w?.doc).filter(d => d && d !== document)];
+const partout = sel => pagesOuvertes().flatMap(p => [...p.querySelectorAll(sel)]);
+const retirerBulles = () => partout(".portulan-bulle").forEach(x => x.remove());
+const ecouterPage = (page, types, fn) => {   // en capture; rend la fonction de retrait
+  for (const t of types) page.addEventListener(t, fn, true);
+  return () => { for (const t of types) page.removeEventListener(t, fn, true); };
+};
+const surChaquePage = (cle, poser) => {
+  const registre = window.__portulanPages = window.__portulanPages || {};
+  registre[cle]?.();
+  const retraits = new Map();
+  const sur = page => {
+    if (!page || retraits.has(page)) return;
+    try { retraits.set(page, poser(page) || (() => {})); } catch (e) { console.error("Portulan, fenêtre séparée", cle, e); }
+  };
+  const fermer = page => { try { retraits.get(page)?.(); } catch (e) { /* fenêtre déjà fermée */ } retraits.delete(page); };
+  pagesOuvertes().forEach(sur);
+  const refs = [app.workspace.on("window-open", (ww, win) => sur(ww?.doc || win?.document)),
+    app.workspace.on("window-close", () => [...retraits.keys()].filter(p => p !== document && (!p.defaultView || p.defaultView.closed)).forEach(fermer))];
+  const tout = () => {
+    refs.forEach(r => app.workspace.offref(r));
+    [...retraits.keys()].forEach(fermer);
+    if (registre[cle] === tout) delete registre[cle];
+  };
+  registre[cle] = tout;
+  app.plugins?.plugins?.["templater-obsidian"]?.register?.(tout);
+};
 
 // --- Outils ----------------------------------------------------------
 const texte = v => (v === null || v === undefined) ? "" : String(v).trim();
@@ -1373,18 +1413,20 @@ S.refs.push([app.workspace, app.workspace.on("file-open", f => { S.ordonnerPropr
 // Ordre aussi en quittant les propriétés (2026-11-06) : un champ ajouté, qu'Obsidian place en bas, rejoint
 // sa place (par exemple « lien » sous « code ») dès qu'on clique ailleurs, sans rouvrir la note.
 // Rien ne bouge tant qu'on écrit dans les propriétés.
-if (!S.ordreAuDepart) {
-  S.ordreAuDepart = evt => {
-    const conteneur = evt.target?.closest?.(".metadata-container");
-    if (!conteneur || (evt.relatedTarget && conteneur.contains(evt.relatedTarget))) return;
-    clearTimeout(S.minuterieOrdre);
-    S.minuterieOrdre = setTimeout(() => {
-      if (document.activeElement?.closest?.(".metadata-container")) return;
-      S.ordonnerProprietes(app.workspace.getActiveFile()).catch(e => console.error("Portulan, ordre", e));
-    }, 1000);   // le temps qu'Obsidian enregistre la propriété et mette son cache à jour
-  };
-  document.addEventListener("focusout", S.ordreAuDepart, true);
-}
+// Fenêtres séparées (2026-12-08) : l'écouteur est posé sur chaque page (surChaquePage) et remplacé à chaque lancement du
+// script. La première ligne retire celui d'une version précédente, posé une seule fois sur la page principale.
+document.removeEventListener("focusout", S.ordreAuDepart, true);
+S.ordreAuDepart = evt => {
+  const conteneur = evt.target?.closest?.(".metadata-container");
+  if (!conteneur || (evt.relatedTarget && conteneur.contains(evt.relatedTarget))) return;
+  const page = conteneur.ownerDocument || document;
+  clearTimeout(S.minuterieOrdre);
+  S.minuterieOrdre = setTimeout(() => {
+    if (page.activeElement?.closest?.(".metadata-container")) return;
+    S.ordonnerProprietes(app.workspace.getActiveFile()).catch(e => console.error("Portulan, ordre", e));
+  }, 1000);   // le temps qu'Obsidian enregistre la propriété et mette son cache à jour
+};
+surChaquePage("ordre", page => ecouterPage(page, ["focusout"], S.ordreAuDepart));
 // Encadré « info » marqué « portulan » : style propre (titre sans gras sauf le nom, texte collé au titre).
 // Encadré des copies (avant 2026.11.5) : retiré; la ligne d'état dit qui gère les propriétés.
 const RE_ENCADRE_COPIE = /^> \[!(?:info|portulan|info\|portulan)\] (?:Projet de|Notes de projet gérées par) [^\n]*\n(?:>[^\n]*\n?)*\n?/m;
@@ -1847,7 +1889,9 @@ const lireZip = donnees => {
 };
 // Fichiers de l'utilisateur, jamais remplacés (mêmes noms que l'installateur Windows). Commun : copie du répertoire GitHub.
 const MAJ_CONSERVES = new Set(["Portulan/Réglages.md", "Portulan/Machines/Version.md", "Portulan/Tableaux/Projets.base", "Portulan/Tableaux/Échéances.md"]);
-const MAJ_STYLE = ".obsidian/snippets/github-primer.css";
+// Fichiers du style remplacés aussi (2026-12-08) : l'extrait github-primer.css et le texte des licences de ses sources,
+// à côté (LICENCES-TIERS.txt); avant, seul l'extrait : le texte des licences restait celui de l'installation.
+const MAJ_STYLE = new Set([".obsidian/snippets/github-primer.css", ".obsidian/snippets/LICENCES-TIERS.txt"]);
 const installerMiseAJour = async m => {
   const ad = app.vault.adapter, fs = require("fs"), path = require("path"), os = require("os"), crypto = require("crypto");
   if (!m?.paquet?.adresse || !m?.manifeste) throw new Error("la version " + m?.version + " s'installe avec l'installateur");
@@ -1874,7 +1918,7 @@ const installerMiseAJour = async m => {
   const ecrits = [];
   for (const [rel, contenu] of z) {
     const portulan = rel.startsWith("Portulan/") && !rel.startsWith("Portulan/Commun/");
-    if (!(portulan || rel === MAJ_STYLE) || MAJ_CONSERVES.has(rel)) continue;
+    if (!(portulan || MAJ_STYLE.has(rel)) || MAJ_CONSERVES.has(rel)) continue;
     const actuel = await lireCoffre(rel);
     if (!actuel || !actuel.equals(contenu)) ecrits.push([rel, contenu, actuel]);
   }
@@ -2151,7 +2195,7 @@ const dialogue = ({ titre, intro = "", champs, bouton, verifier, danger = false,
           const ajuster = () => {
             if (!multi) return;
             i.style.height = "auto";
-            const max = (parseFloat(getComputedStyle(i).lineHeight) || 20) * 8 + 12;
+            const max = (parseFloat(styleDe(i).lineHeight) || 20) * 8 + 12;
             i.style.height = Math.min(i.scrollHeight + 2, max) + "px";
             i.style.overflowY = i.scrollHeight + 2 > max ? "auto" : "hidden";
           };
@@ -2248,7 +2292,7 @@ const dialogue = ({ titre, intro = "", champs, bouton, verifier, danger = false,
             const x = plat(q.value);
             // Liste fermée (2026-11-27 : « Équipe RCS » peu clair) : sans « libre », tous les noms paraissent dès que le
             // champ a le focus, avant toute saisie. Avec « libre » (tous les contacts), il faut taper quelques lettres.
-            const tous = !x && !ch.libre && document.activeElement === q;
+            const tous = !x && !ch.libre && q.ownerDocument.activeElement === q;
             if (!x && !tous) { liste.hide(); return; }
             const pris = new Set(choisis.map(plat));
             for (const o of opts) if (!pris.has(plat(o.valeur)) && plat(o.libelle + " " + (o.meta || "")).includes(x)) items.push({ texte: o.libelle, meta: o.meta, valeur: o.valeur });
@@ -3467,7 +3511,7 @@ S.refs.push([app.metadataCache, app.metadataCache.on("resolved", () => { for (co
 S.afficherNouveaux = () => {
   const n = new Set([...lireNonLus(), ...marquees]), dossiers = new Set();
   for (const p of n) { const morceaux = p.split("/"); for (let i = 1; i < morceaux.length; i++) dossiers.add(morceaux.slice(0, i).join("/")); }
-  for (const el of document.querySelectorAll(".nav-file-title[data-path], .nav-folder-title[data-path]")) {
+  for (const el of partout(".nav-file-title[data-path], .nav-folder-title[data-path]")) {
     const chemin = el.getAttribute("data-path");
     el.classList.toggle("portulan-nouveau", n.has(chemin) || (el.classList.contains("nav-folder-title") && dossiers.has(chemin)));
   }
@@ -3714,7 +3758,7 @@ const repereSection = (cfg, fm, titre) => {
   const suivis = window.__portulanReperes = [];
   const vues = new Map(), attente = new Map();
   const typeDe = v => texte(v.file ? app.metadataCache.getFileCache(v.file)?.frontmatter?.type : "");
-  const dansCouche = n => !!(n instanceof Element ? n : n?.parentElement)?.closest?.(".portulan-reperes");
+  const dansCouche = n => !!(estElement(n) ? n : n?.parentElement)?.closest?.(".portulan-reperes");
   const dessiner = v => {
     const cfg = reglages(), fm = v.file ? app.metadataCache.getFileCache(v.file)?.frontmatter : null;
     const actif = !!(cfg && fm && (fm.type === TYPE_DUO || fm.type === TYPE_REUNION));
@@ -3730,7 +3774,7 @@ const repereSection = (cfg, fm, titre) => {
         for (const h of sizer.querySelectorAll(choix)) {
           const r = repereSection(cfg, fm, h.textContent.replace(/^#+\s*/, ""));
           if (!r) continue;
-          const rH = h.getBoundingClientRect(), st = getComputedStyle(h);
+          const rH = h.getBoundingClientRect(), st = styleDe(h);
           const haut = parseFloat(st.paddingTop) || 0, bas = parseFloat(st.paddingBottom) || 0;
           const el = couche.createDiv({ cls: "portulan-repere" });
           try { OBS.setIcon(el.createSpan({ cls: "portulan-repere-icone" }), r.icone); } catch (e) { /* icône absente */ }
@@ -3767,8 +3811,8 @@ const repereSection = (cfg, fm, titre) => {
   suivis.push({ disconnect: () => {
     for (const os of vues.values()) os.forEach(o => o.disconnect());
     vues.clear();
-    document.querySelectorAll(".portulan-reperes").forEach(c => c.remove());
-    document.querySelectorAll(".portulan-a-reperes").forEach(c => c.removeClass("portulan-a-reperes"));
+    partout(".portulan-reperes").forEach(c => c.remove());
+    partout(".portulan-a-reperes").forEach(c => c.removeClass("portulan-a-reperes"));
   } });
   S.refs.push([app.workspace, app.workspace.on("layout-change", actualiser)]);
   S.refs.push([app.workspace, app.workspace.on("file-open", () => setTimeout(actualiser, 0))]);
@@ -4436,6 +4480,7 @@ const TYPES_JOURNAL = { "": ["Note du jour", IC.noteJour], "rencontre": ["Rencon
 // nouvel onglet, vers la droite, nouvelle fenêtre, puis Renommer. Aussi pour les notes récentes de l'Accueil et les liens
 // vers une note des blocs de Portulan (menus contextuels de Portulan, plus bas). Menu d'Obsidian plutôt que menu natif.
 const nouveauMenu = () => { const m = new OBS.Menu(); if (typeof m.setUseNativeMenu === "function") m.setUseNativeMenu(false); return m; };
+S.nouveauMenu = nouveauMenu;   // pour les autres modèles (menus des propriétés, 2026-12-08)
 const menuNote = (f, ouvrir = ou => app.workspace.getLeaf(ou).openFile(f)) => {
   const m = nouveauMenu();
   m.addItem(i => i.setSection("open").setTitle("Ouvrir dans un nouvel onglet").setIcon(IC.nouvelOnglet).onClick(() => ouvrir("tab")));
@@ -5056,12 +5101,13 @@ if (MODULE && !S.interfaceInscrite) {
     i.dom?.addClass?.("portulan-menu-titre");
     boutonFermer(i, m);
   });
+  S.titreMenu = titreMenu;   // pour les autres modèles (menus des propriétés, 2026-12-08)
   const menuCreer = async () => {
-    const m = new OBS.Menu(), raccourcis = await lireRaccourcis();
+    // Menu d'Obsidian plutôt que menu natif de macOS (2026-11-26; nouveauMenu, comme tous les menus, le 2026-12-08) : le
+    // menu natif réduit le titre à du texte et colle le raccourci au libellé. Le menu d'Obsidian affiche le raccourci à
+    // droite, en gris.
+    const m = nouveauMenu(), raccourcis = await lireRaccourcis();
     titreMenu(m, "Créer");
-    // Menu d'Obsidian plutôt que menu natif de macOS (2026-11-26) : le menu natif réduit le titre à du texte et colle
-    // le raccourci au libellé. Le menu d'Obsidian affiche le raccourci à droite, en gris.
-    if (typeof m.setUseNativeMenu === "function") m.setUseNativeMenu(false);
     // Sans filet entre les groupes (2026-12-03) : un espace de 8 px au-dessus du premier élément de chaque groupe suivant
     // (classe portulan-menu-espace, github-primer.css).
     groupesCreer().forEach((g, n) => {
@@ -5105,7 +5151,7 @@ if (MODULE && !S.interfaceInscrite) {
   // Consulter (2026-12-03; Suivre, Explorer et Tableaux avant) : icône du ruban, sous Créer. Son menu ouvre chaque tableau de Portulan/Tableaux (.base et .md) et, si
   // idees_actif, la note Idées (À trier et la base des idées), dans l'ordre alphabétique.
   const menuTableaux = () => {
-    const m = new OBS.Menu(), d = trouver(DOSSIER_PORTULAN + "/Tableaux");
+    const m = nouveauMenu(), d = trouver(DOSSIER_PORTULAN + "/Tableaux");   // menu d'Obsidian (2026-12-08), comme Créer
     const x = (d instanceof OBS.TFolder ? d.children : []).filter(f => f instanceof OBS.TFile && ["base", "md"].includes(f.extension))
       .map(f => ({ titre: f.basename, icone: ({ "Projets": IC.projet, "Échéances": IC.echeances })[nfc(f.basename)] || (f.extension === "base" ? IC.tableau : IC.page), ouvrir: () => ouvrirNote(f.path) }));
     // Icônes du menu Consulter (2026-12-03; Octicons depuis le 2026-12-08) : Projets, project; Échéances, un chronomètre
@@ -5125,8 +5171,7 @@ if (MODULE && !S.interfaceInscrite) {
   // (la fenêtre Créer une idée) et Liste (la page Idées, créée au besoin). Le tableau Idées.base reste dans le dossier
   // des idées.
   const menuIdees = async () => {
-    const m = new OBS.Menu(), raccourcis = await lireRaccourcis();
-    if (typeof m.setUseNativeMenu === "function") m.setUseNativeMenu(false);
+    const m = nouveauMenu(), raccourcis = await lireRaccourcis();
     titreMenu(m, "Idées");
     m.addItem(i => i.setTitle(titreAvecTouche("Créer", toucheDe(raccourcis, idCommande("portulan-idee")))).setIcon(IC.ideeCreer).onClick(() => lancer(() => S.ajouterIdee())));
     m.addItem(i => i.setTitle("Liste").setIcon(IC.liste).onClick(() => lancer(async () => { const f = await assurerPageIdees(); await ouvrirEnHaut(f); })));
@@ -5176,10 +5221,10 @@ if (MODULE && !S.interfaceInscrite) {
       try {
         const ruban = iconeCreer?.closest?.(".workspace-ribbon"), logo = ruban?.querySelector(":scope > .portulan-ruban-logo");
         if (!logo) return;
-        const champ = [...document.querySelectorAll(".portulan-explorateur-recherche")].find(x => x.getBoundingClientRect().height > 0);
+        const champ = partout(".portulan-explorateur-recherche").find(x => x.getBoundingClientRect().height > 0);
         // Première ligne visible de l'arborescence (la racine du coffre et les dossiers masqués n'ont pas de hauteur) : la
-        // plus haute à l'écran, pas la première dans la page (2026-12-03 : « À classer », placé en tête par order, est la
-        // dernière dans la page).
+        // plus haute à l'écran, pas la première dans la page (2026-12-03 : « À classer », placé en tête par order, était la
+        // dernière dans la page; en tête dans l'ordre d'Obsidian depuis le 2026-12-08, aClasserEnTete).
         const bas = champ ? champ.getBoundingClientRect().bottom : 0;
         const ligne = champ && [...(champ.closest(".workspace-leaf-content")?.querySelectorAll(".nav-files-container .tree-item-self") || [])]
           .map(x => [x, x.getBoundingClientRect()]).filter(([, r]) => r.height > 0 && r.top >= bas)
@@ -5280,10 +5325,10 @@ if (MODULE && !S.interfaceInscrite) {
   // rien n'est écrit dans la note. Colonnes verrouillées (2026-12-05) : sans clic; on modifie par l'action Avancement. Sauf
   // État (projet, idée) et Évaluation (ressource) (2026-12-06) : un clic ouvre le menu de leurs valeurs, celui des menus des
   // propriétés (window.__portulanModifierUne, script « Démarrage — modifier une propriété »).
-  // Jalons : le prochain jalon du tableau Avancement (premier sans ✓) et le nombre des suivants (+2); au survol, si le texte
-  // est coupé ou s'il y a des suivants, la liste entière des jalons à venir, datés (de même pour Attente, 2026-12-05);
-  // « Aucun » sans jalon à venir. Attente : la première attente du prochain jalon (propriété attentes) et le nombre des
-  // autres; masquée s'il n'y en a pas. État, Échéance et Priorité sont toujours là (« Aucune » en gris). Le panneau des
+  // Jalons : le prochain jalon du tableau Avancement (premier sans ✓) et le nombre des suivants (+2), dont la liste est
+  // dans la section Avancement de la note; « Aucun » sans jalon à venir. Attente : les attentes du prochain jalon
+  // (propriété attentes), une par ligne; masquée s'il n'y en a pas. Aucune bulle (2026-12-08) : le Tooltip de Primer est
+  // réservé aux éléments interactifs, et Primer préfère un contenu toujours visible; les valeurs longues vont à la ligne. État, Échéance et Priorité sont toujours là (« Aucune » en gris). Le panneau des
   // propriétés est masqué (classe portulan-tdb-actif, github-primer.css); Propriétés l'affiche jusqu'à l'ouverture d'une
   // autre note dans l'onglet. Les jalons, lus dans le texte, sont gardés par note (S.jalons) : le tableau se redessine
   // sans attendre la lecture.
@@ -5296,7 +5341,7 @@ if (MODULE && !S.interfaceInscrite) {
     if (!l) return null;
     const p = prochainJalon(l);
     const venir = trierJalons(l).filter(x => !x.fait);
-    return p ? { jalon: p.jalon, date: p.date, reste: venir.length - 1, liste: venir.map(x => (x.date ? x.date + " " : "") + x.jalon) } : null;
+    return p ? { jalon: p.jalon, date: p.date, reste: venir.length - 1 } : null;
   };
   const estProjetTdb = f => {
     if (!(f instanceof OBS.TFile) || f.extension !== "md" || horsNotes(f.path)) return false;
@@ -5404,21 +5449,6 @@ if (MODULE && !S.interfaceInscrite) {
       c.createSpan({ cls: "portulan-tdb-libelle", text: libelle });
       return c.createSpan({ cls: "portulan-tdb-valeur" });
     };
-    // Texte entier au survol : seulement si la valeur est coupée ou suivie d'un « +N ». Bulle de Portulan (2026-12-05),
-    // d'après Tooltip de Primer (fond bgColor-emphasis, texte blanc de 12 px, coins de 6 px), sous la colonne, une valeur
-    // par ligne. L'attribut title et l'infobulle d'Obsidian (setTooltip) ne paraissaient pas sur le tableau de bord.
-    const survol = (val, lignes) => {
-      const c = val.parentElement;
-      c.addEventListener("mouseenter", () => {
-        document.querySelectorAll(".portulan-bulle").forEach(x => x.remove());
-        if (!(lignes.length > 1 || val.scrollWidth > val.clientWidth)) return;
-        const b = document.body.createDiv({ cls: "portulan-bulle", text: lignes.join("\n") });
-        const r = c.getBoundingClientRect();
-        b.style.left = Math.max(8, Math.min(r.left, window.innerWidth - b.offsetWidth - 8)) + "px";
-        b.style.top = (r.bottom + 6) + "px";
-      });
-      c.addEventListener("mouseleave", () => document.querySelectorAll(".portulan-bulle").forEach(x => x.remove()));
-    };
     // Valeur vide (2026-12-07) : « Aucun » pour un libellé masculin (Poste, Participants…), « Aucune » sinon.
     const MASCULINS_TDB = ["Poste", "Participants", "Avec", "Organisateur", "Partage", "Type", "État", "Projet"];
     const videDe = libelle => MASCULINS_TDB.includes(libelle) ? "Aucun" : "Aucune";
@@ -5428,7 +5458,9 @@ if (MODULE && !S.interfaceInscrite) {
     // Clic droit (2026-12-07, option A) : un lien offre Ouvrir, Ouvrir sur le Web (lien Teams) et Copier l'adresse (plusieurs
     // adresses : chacune, puis Copier les adresses), et Espaces pour OneDrive, Teams, Infonuagique, GitHub et Code.
     // Échéance, Priorité, Jalons et Attente : « Modifier », qui ouvre Avancement sur ce champ, si l'action est offerte. Le
-    // titre du menu nomme la colonne : l'entrée ne le répète pas (2026-12-07, lot avC92).
+    // titre du menu nomme la colonne : l'entrée ne le répète pas (2026-12-07, lot avC92). Jalon (2026-12-08) : le menu du
+    // prochain jalon, celui de la liste Avancement de la note (menuJalon : son nom en titre, Terminer, Modifier, Retirer);
+    // « Modifier » seul sans jalon à venir.
     const espaces = actions.find(x => x.titre === "Espaces"), avecAvancementTdb = actions.some(x => x.titre === "Avancement");
     const menuAvancement = (val, titre, champ = "") => {   // titre : celui du menu, à défaut du libellé de la colonne
       const c = val?.closest?.(".portulan-tdb-colonne");
@@ -5454,29 +5486,32 @@ if (MODULE && !S.interfaceInscrite) {
       return m;
     };
     if (cfg) for (const [libelle, x, large = false, picto = null, cle = null, bruts = null] of cfg.colonnes) {
-      // Autres notes (2026-12-05) : une liste montre sa première valeur et « +N », la liste entière au survol.
+      // Autres notes (2026-12-08) : une liste montre toutes ses valeurs, séparées par des virgules (la première et « +N »
+      // avant, la liste dans une bulle au survol).
       const val = colonne(libelle, large, cle), l = Array.isArray(x) ? x : [x].filter(Boolean);
       if (picto && l.length) pictogramme(val, picto);
-      // Personnes (2026-12-07, colGens) : la première est un lien vers sa fiche (Link de Primer), qui porte la bulle « Poste,
-      // Unité » des liens, au survol et au focus du clavier; sans fiche, son nom seul. Primer, Tooltip : « A Tooltip may only
-      // be used on an element that is interactive »; la bulle de la colonne garde la liste des noms.
-      const fiche = bruts ? ficheContact(bruts[0], f.path) : null;
-      if (fiche) {
-        const a = val.createEl("a", { cls: "internal-link", text: l[0], href: fiche.path, attr: { "data-href": fiche.path } });
+      if (!l.length) { valeur(val, "", videDe(libelle)); continue; }
+      // Personnes (2026-12-07, colGens; toutes depuis le 2026-12-08) : chacune est un lien vers sa fiche (Link de Primer),
+      // qui porte la bulle « Poste, Unité » des liens, au survol et au focus du clavier; sans fiche, son nom seul. Primer,
+      // Tooltip : « A Tooltip may only be used on an element that is interactive ». bruts et l ont le même ordre (gens, noms).
+      l.forEach((nom, i) => {
+        if (i) val.appendText(", ");
+        const fiche = bruts ? ficheContact(bruts[i], f.path) : null;
+        if (!fiche) return valeur(val, nom);
+        const a = val.createEl("a", { cls: "internal-link", text: nom, href: fiche.path, attr: { "data-href": fiche.path } });
         a.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); app.workspace.openLinkText(fiche.path, f.path, OBS.Keymap.isModEvent(e)); });
-      } else valeur(val, l[0] || "", videDe(libelle));
-      plus(val, l.length - 1);
-      if (l.length) survol(val, l);
+      });
     }
     if (!cfg) {
     // En retard (2026-12-06) : état affiché seulement, jamais écrit ni proposé dans les listes. Il remplace l'état inscrit
     // quand l'échéance est passée et que le projet n'est ni Terminé ni Annulé : pictogramme alert, rouge (fgColor-danger,
-    // comme un jalon en retard sur GitHub). Au survol, l'état inscrit et l'échéance.
+    // comme un jalon en retard sur GitHub). L'état inscrit suit, en gris (2026-12-08; dans une bulle au survol avant);
+    // l'échéance dépassée est dans sa colonne, en rouge.
     const etat = nfc(texte(fm.etat)), ech = dateISO(fm.echeance), e = colonne("État", false, "etat");
     if (ech && ech < aujourdhui() && !["Terminé", "Annulé"].includes(etat)) {
       pictogramme(e, ["alert", "danger"]);
       valeur(e, "En retard");
-      survol(e, ["État inscrit" + N_ESP + ": " + (etat || "aucun"), "Échéance dépassée" + N_ESP + ": " + ech]);
+      if (etat) e.createSpan({ cls: "portulan-tdb-vide", text: "· " + etat });
     } else {
       if (etat) pictogramme(e, ETATS_TDB[etat] || ["circle", "neutre"]);
       valeur(e, etat, videDe("État"));
@@ -5491,11 +5526,14 @@ if (MODULE && !S.interfaceInscrite) {
     const jalon = S.jalons.get(f.path);
     // Singulier pour un ou aucun jalon à venir, pluriel à partir de deux (2026-12-06), comme « Complété(s) » dans Avancement.
     const cj = colonne(jalon && jalon.reste > 0 ? "Jalons" : "Jalon", true);
-    valeur(cj, jalon?.jalon || "", "Aucun");
-    menuAvancement(cj, "Jalons");
-    if (jalon) { plus(cj, jalon.reste); survol(cj, jalon.liste || [jalon.jalon]); }
+    // Liens du jalon et des attentes (2026-12-08) : comme dans la liste Avancement de la note (texteAvecLiens), [[Note]]
+    // et [texte](adresse) deviennent des liens, sans crochets.
+    if (jalon) texteAvecLiens(cj.createSpan(), jalon.jalon, f.path); else valeur(cj, "", "Aucun");
+    if (jalon) { const c = cj.closest(".portulan-tdb-colonne"); if (c) c.__portulanMenu = () => menuJalon(f, { jalon: jalon.jalon, date: jalon.date, fait: false }, true); }
+    else menuAvancement(cj, "Jalons");
+    if (jalon) plus(cj, jalon.reste);
     const attentes = liste(fm.attentes).map(texte).filter(Boolean);
-    if (attentes.length) { const ca = colonne(attentes.length > 1 ? "Attentes" : "Attente", true); ca.createSpan({ text: attentes[0] }); plus(ca, attentes.length - 1); survol(ca, attentes);
+    if (attentes.length) { const ca = colonne(attentes.length > 1 ? "Attentes" : "Attente", true); for (const a of attentes) texteAvecLiens(ca.createDiv(), a, f.path);
       menuAvancement(ca, attentes.length > 1 ? "Attentes" : "Attente"); }
     app.vault.cachedRead(f).then(t => {
       const d = resumeJalons(t);
@@ -5513,9 +5551,7 @@ if (MODULE && !S.interfaceInscrite) {
       a.addEventListener("click", ev => {
         ev.preventDefault();
         if (l.length === 1) return ouvrirAdresse(l[0], ev);
-        const m = new OBS.Menu();
-        for (const x of l) m.addItem(i => i.setTitle(decoder(x).replace(/\/+$/, "").replace(/^.*\//, "") || x).onClick(evt => ouvrirAdresse(x, evt)));
-        m.showAtMouseEvent(ev);
+        menuLiens(titre, l).showAtMouseEvent(ev);   // plusieurs adresses : le menu du clic droit (2026-12-08)
       });
     };
     if (cfg) for (const [titre, adresses] of cfg.liens) lien(titre, adresses);
@@ -5577,25 +5613,26 @@ if (MODULE && !S.interfaceInscrite) {
   // (« label »); la phrase va dans la description. Le libellé en français vient de github-primer.css; à défaut, la clé.
   const nomReglage = p => {
     try {
-      const c = getComputedStyle(p.querySelector(".metadata-property-key"), "::after").content;
+      const c = styleDe(p.querySelector(".metadata-property-key"), "::after").content;
       if (c && c !== "none" && c !== "normal") return c.replace(/^["']|["']$/g, "");
     } catch (e) { /* libellé introuvable : la clé */ }
     return p.dataset.propertyKey;
   };
-  const aidesReglages = () => document.querySelectorAll(".portulan-reglages .metadata-property[data-property-key]").forEach(p => {
+  const aidesReglages = () => partout(".portulan-reglages .metadata-property[data-property-key]").forEach(p => {
     const texteBulle = BULLES_REGLAGES[p.dataset.propertyKey];
     if (!texteBulle || p.querySelector(":scope > .portulan-reglage-aide")) return;
     const bouton = p.createEl("button", { cls: "portulan-reglage-aide", attr: { type: "button", "aria-label": "Description" + N_ESP + ": " + nomReglage(p), "aria-description": texteBulle } });
     OBS.setIcon(bouton, IC.info);
     let bulle = null;
     const cacher = () => { bulle?.remove(); bulle = null; };
-    const montrer = () => {
-      document.querySelectorAll(".portulan-bulle").forEach(x => x.remove());
-      bulle = document.body.createDiv({ cls: "portulan-bulle", text: texteBulle });
+    const montrer = () => {   // dans la page du bouton (fenêtre séparée comprise)
+      retirerBulles();
+      const page = bouton.ownerDocument || document, vue = page.defaultView || window;
+      bulle = page.body.createDiv({ cls: "portulan-bulle", text: texteBulle });
       const r = bouton.getBoundingClientRect();
-      bulle.style.left = Math.max(8, Math.min(r.right - bulle.offsetWidth, window.innerWidth - bulle.offsetWidth - 8)) + "px";
+      bulle.style.left = Math.max(8, Math.min(r.right - bulle.offsetWidth, vue.innerWidth - bulle.offsetWidth - 8)) + "px";
       bulle.style.top = (r.bottom + 6) + "px";
-      window.addEventListener("scroll", cacher, { capture: true, once: true });
+      vue.addEventListener("scroll", cacher, { capture: true, once: true });
     };
     // Le clic n'ouvre pas l'éditeur de la propriété; le focus à la souris ne double pas la bulle du survol.
     for (const t of ["mousedown", "pointerdown"]) bouton.addEventListener(t, e => e.stopPropagation());
@@ -5608,10 +5645,10 @@ if (MODULE && !S.interfaceInscrite) {
   });
   // Nom d'un tableau Bases (2026-12-06) : un clic dans la cellule ouvre la note; ⌘-clic (Ctrl-clic), dans un nouvel onglet.
   // Projets communs : la colonne Nom est la formule projet (la note du projet, sinon sa fiche).
-  document.removeEventListener("click", window.__portulanNomTableau, true);
+  document.removeEventListener("click", window.__portulanNomTableau, true);   // version précédente, page principale seulement
   window.__portulanNomTableau = e => {
     if (e.button > 0) return;
-    const td = e.target instanceof Element ? e.target.closest('.bases-view :is(.bases-td[data-property="file.name"], .bases-td[data-property="formula.projet"])') : null;
+    const td = estElement(e.target) ? e.target.closest('.bases-view :is(.bases-td[data-property="file.name"], .bases-td[data-property="formula.projet"])') : null;
     const lien = td?.querySelector(".internal-link[data-href]")?.getAttribute("data-href");
     if (!lien) return;
     const note = app.vault.getAbstractFileByPath(lien) || app.metadataCache.getFirstLinkpathDest(lien.replace(/\.md$/, ""), "");
@@ -5619,8 +5656,7 @@ if (MODULE && !S.interfaceInscrite) {
     e.preventDefault(); e.stopPropagation();
     if (e.metaKey || e.ctrlKey) app.workspace.getLeaf("tab").openFile(note); else ouvrirNote(note.path);
   };
-  document.addEventListener("click", window.__portulanNomTableau, true);
-  MODULE.register?.(() => document.removeEventListener("click", window.__portulanNomTableau, true));
+  surChaquePage("nom-tableau", page => ecouterPage(page, ["click"], window.__portulanNomTableau));
   // Poste au survol d'un nom (2026-12-07) : le pointeur posé une demi-seconde sur un lien vers une fiche de contact montre
   // une bulle « Poste, Unité » (bulle de Portulan, sous le lien), partout où le nom renvoie à la fiche : texte de la note,
   // en lecture comme en édition, propriétés, tableaux Bases, tableau de bord. Deux sources : l'évènement hover-link
@@ -5629,8 +5665,8 @@ if (MODULE && !S.interfaceInscrite) {
   // ni unité, ni pour une autre note. Comme le Tooltip de Primer (« appear on mouse hover or keyboard focus »), la bulle
   // paraît aussi, sans attendre, quand le lien reçoit le focus au clavier, et le lien la décrit (role tooltip,
   // aria-describedby). Elle part quand le pointeur ou le focus quitte le lien, au clic, au clavier (Échap compris) et au
-  // défilement.
-  window.__portulanBulleNom?.();
+  // défilement. Dans chaque page, fenêtres séparées comprises (2026-12-08, surChaquePage).
+  window.__portulanBulleNom?.();   // retrait des écouteurs d'une version précédente (page principale seulement)
   {
     const SELECTEUR_NOM = ".internal-link, .cm-hmd-internal-link, .multi-select-pill-content";
     const etat = { el: null, lien: "", source: "", minuterie: 0, bulle: null };
@@ -5645,15 +5681,16 @@ if (MODULE && !S.interfaceInscrite) {
       if (!el?.isConnected) return annuler();
       const texteBulle = posteDe(etat.lien, etat.source);
       if (!texteBulle) return;
-      document.querySelectorAll(".portulan-bulle").forEach(x => x.remove());
-      const b = etat.bulle = document.body.createDiv({ cls: "portulan-bulle", text: texteBulle, attr: { id: "portulan-bulle-nom", role: "tooltip" } });
+      retirerBulles();
+      const page = el.ownerDocument || document, vue = page.defaultView || window;
+      const b = etat.bulle = page.body.createDiv({ cls: "portulan-bulle", text: texteBulle, attr: { id: "portulan-bulle-nom", role: "tooltip" } });
       if (!el.hasAttribute("aria-describedby")) el.setAttribute("aria-describedby", b.id);
       const r = el.getBoundingClientRect();
-      b.style.left = Math.max(8, Math.min(r.left, window.innerWidth - b.offsetWidth - 8)) + "px";
-      b.style.top = (r.bottom + 6 + b.offsetHeight > window.innerHeight - 8 ? r.top - b.offsetHeight - 6 : r.bottom + 6) + "px";
+      b.style.left = Math.max(8, Math.min(r.left, vue.innerWidth - b.offsetWidth - 8)) + "px";
+      b.style.top = (r.bottom + 6 + b.offsetHeight > vue.innerHeight - 8 ? r.top - b.offsetHeight - 6 : r.bottom + 6) + "px";
     };
     const prevoir = (el, lien, source, exact, delai = 500) => {
-      if (!(el instanceof Element) || !lien) return;
+      if (!estElement(el) || !lien) return;
       if (etat.el && (etat.el === el || etat.el.contains(el) || el.contains(etat.el))) {
         if (exact) Object.assign(etat, { lien, source });
         return;
@@ -5663,29 +5700,30 @@ if (MODULE && !S.interfaceInscrite) {
     };
     const lienDe = el => texte(el.getAttribute("data-href") || el.getAttribute("href") || el.textContent);
     const surNom = e => {
-      const el = e.target instanceof Element ? e.target.closest(SELECTEUR_NOM) : null;
+      const el = estElement(e.target) ? e.target.closest(SELECTEUR_NOM) : null;
       if (el) prevoir(el, lienDe(el), app.workspace.getActiveFile()?.path || "", false);
     };
     const horsNom = e => {
-      if (etat.el && e.target instanceof Node && etat.el.contains(e.target) && !(e.relatedTarget instanceof Node && etat.el.contains(e.relatedTarget))) annuler();
+      if (etat.el && estNoeud(e.target) && etat.el.contains(e.target) && !(estNoeud(e.relatedTarget) && etat.el.contains(e.relatedTarget))) annuler();
     };
     const surFocus = e => {
-      const el = e.target instanceof Element ? e.target.closest(SELECTEUR_NOM) : null;
+      const el = estElement(e.target) ? e.target.closest(SELECTEUR_NOM) : null;
       if (el && e.target.matches(":focus-visible")) prevoir(el, lienDe(el), app.workspace.getActiveFile()?.path || "", false, 0);
     };
-    const horsFocus = e => { if (etat.el && e.target instanceof Node && etat.el.contains(e.target)) annuler(); };
-    const ecouteurs = [[document, "mouseover", surNom], [document, "mouseout", horsNom], [document, "focusin", surFocus], [document, "focusout", horsFocus],
-      [document, "mousedown", annuler], [document, "keydown", annuler], [window, "scroll", annuler]];
-    for (const [cible, t, fn] of ecouteurs) cible.addEventListener(t, fn, true);
-    window.__portulanBulleNom = () => { annuler(); for (const [cible, t, fn] of ecouteurs) cible.removeEventListener(t, fn, true); window.__portulanBulleNom = null; };
-    MODULE.register?.(() => window.__portulanBulleNom?.());
+    const horsFocus = e => { if (etat.el && estNoeud(e.target) && etat.el.contains(e.target)) annuler(); };
+    surChaquePage("bulle-nom", page => {
+      const ecouteurs = [[page, "mouseover", surNom], [page, "mouseout", horsNom], [page, "focusin", surFocus], [page, "focusout", horsFocus],
+        [page, "mousedown", annuler], [page, "keydown", annuler], [page.defaultView, "scroll", annuler]].filter(([cible]) => cible);
+      for (const [cible, t, fn] of ecouteurs) cible.addEventListener(t, fn, true);
+      return () => { annuler(); for (const [cible, t, fn] of ecouteurs) cible.removeEventListener(t, fn, true); };
+    });
     S.refs.push([app.workspace, app.workspace.on("hover-link", d => prevoir(d?.targetEl || d?.event?.target, texte(d?.linktext), texte(d?.sourcePath), true))]);
   }
   // Nouveau, dans la barre d'outils des tableaux Projets et Projets communs (2026-12-06) : ouvre la fenêtre Créer un projet de Portulan, au lieu
   // d'une note « Sans titre » créée par Bases. Le bouton : un élément .bases-toolbar-item avec le pictogramme plus; le
   // tableau : le fichier de l'onglet. Les autres tableaux gardent le Nouveau de Bases.
   const estNouveauProjets = cible => {
-    const item = cible instanceof Element ? cible.closest(".bases-toolbar-item") : null;
+    const item = estElement(cible) ? cible.closest(".bases-toolbar-item") : null;
     if (!item || !item.querySelector("svg.lucide-plus")) return false;
     let chemin = null;
     app.workspace.iterateAllLeaves(l => { if (chemin === null && l.view?.containerEl?.contains(item)) chemin = l.view?.file?.path || ""; });
@@ -5697,8 +5735,7 @@ if (MODULE && !S.interfaceInscrite) {
     e.preventDefault(); e.stopPropagation();
     if (e.type === "click") app.commands.executeCommandById(idCommande("portulan-projet"));
   };
-  for (const t of ["pointerdown", "mousedown", "click"]) document.addEventListener(t, window.__portulanNouveauProjet, true);
-  MODULE.register?.(() => { for (const t of ["pointerdown", "mousedown", "click"]) document.removeEventListener(t, window.__portulanNouveauProjet, true); });
+  surChaquePage("nouveau-projet", page => ecouterPage(page, ["pointerdown", "mousedown", "click"], window.__portulanNouveauProjet));
   // Projets communs (2026-12-06) : les fiches des collègues se lisent seulement; ses propres projets se modifient, mais dans
   // leur note, que la fiche suit (sens unique note → fiche). Rangée à soi : le lien de la colonne Nom mène à une note de type
   // projet. Dans ses rangées, l'état, la priorité, le volet, le secteur, le rôle et les collaborateurs ouvrent les menus de
@@ -5717,7 +5754,7 @@ if (MODULE && !S.interfaceInscrite) {
   const menusDesProprietes = () => { const r = trouver(CHEMIN_REGLAGES); return r instanceof OBS.TFile && app.metadataCache.getFileCache(r)?.frontmatter?.menus_proprietes === true; };
   for (const t of EVENEMENTS_COMMUN) document.removeEventListener(t, window.__portulanCommunLecture, true);
   window.__portulanCommunLecture = e => {
-    const td = e.target instanceof Element ? e.target.closest(".bases-view .bases-tbody .bases-td[data-property]") : null;
+    const td = estElement(e.target) ? e.target.closest(".bases-view .bases-tbody .bases-td[data-property]") : null;
     if (!td) return;
     const prop = td.getAttribute("data-property");
     if (prop === "file.name" || prop === "formula.projet" || fichierDeVue(td) !== TABLEAU_COMMUN) return;
@@ -5737,8 +5774,7 @@ if (MODULE && !S.interfaceInscrite) {
         .catch(err => console.error("Portulan, statistiques internes (Projets communs)", err));
     }
   };
-  for (const t of EVENEMENTS_COMMUN) document.addEventListener(t, window.__portulanCommunLecture, true);
-  MODULE.register?.(() => { for (const t of EVENEMENTS_COMMUN) document.removeEventListener(t, window.__portulanCommunLecture, true); });
+  surChaquePage("commun-lecture", page => ecouterPage(page, EVENEMENTS_COMMUN, window.__portulanCommunLecture));
   // Tableau Projets (2026-12-06) : Projets.base est conservé à la mise à jour. Quand sa formule portulan_disposition
   // n'est pas DISPOSITION_PROJETS, le script y remet la disposition de Portulan : « Priorité », formules de l'état
   // (pictogramme, « En retard ») et de l'échéance, ordre et largeur des colonnes des vues de Portulan (Nom, État,
@@ -5779,8 +5815,12 @@ if (MODULE && !S.interfaceInscrite) {
     aidesPrevues = true;
     requestAnimationFrame(() => { aidesPrevues = false; aidesReglages(); });
   });
-  app.workspace.onLayoutReady(() => { aidesReglages(); aidesObs.observe(app.workspace.containerEl, { childList: true, subtree: true }); });
-  MODULE.register?.(() => { aidesObs.disconnect(); document.querySelectorAll(".portulan-reglage-aide, .portulan-bulle").forEach(x => x.remove()); });
+  // Chaque page (surChaquePage) : l'espace de travail de la page principale, le corps d'une fenêtre séparée.
+  app.workspace.onLayoutReady(() => surChaquePage("aides-reglages", page => {
+    aidesObs.observe(page === document ? app.workspace.containerEl : page.body, { childList: true, subtree: true });
+    aidesReglages();
+  }));
+  MODULE.register?.(() => { aidesObs.disconnect(); partout(".portulan-reglage-aide, .portulan-bulle").forEach(x => x.remove()); });
   const bannieresGerees = () => app.workspace.getLeavesOfType("markdown").forEach(l => {
     try {
       const v = l.view, genre = genreGeree(v.file);
@@ -5797,7 +5837,7 @@ if (MODULE && !S.interfaceInscrite) {
       // Un bouton paraît seulement dans le type de note et au moment où son action a du sens, et remplace l'entrée de menu
       // de la même action (les commandes de la palette et leurs raccourcis restent). actionsDe donne la logique.
       v.containerEl.querySelectorAll(".portulan-actions, .portulan-tdb").forEach(x => x.remove());
-      document.querySelectorAll(".portulan-bulle").forEach(x => x.remove());   // bulle d'un tableau de bord redessiné
+      retirerBulles();   // bulle « Poste, Unité » d'un lien du tableau de bord redessiné
       // Note de projet (2026-12-04) : le tableau de bord, avec ses actions, remplace la barre de boutons.
       // Toute note d'un type connu (2026-12-05) : son tableau de bord (tdbDe), à la place de la barre de boutons.
       const projet = !genre && estProjetTdb(v.file), cfgTdb = !genre && !projet ? tdbDe(v.file) : null, avecTdb = projet || !!cfgTdb;
@@ -6086,10 +6126,9 @@ if (MODULE && !S.interfaceInscrite) {
   app.workspace.onLayoutReady(surReglages);
   MODULE.registerEvent(app.metadataCache.on("changed", f => { if (nfc(f.path) === nfc(CHEMIN_REGLAGES)) surReglages(); }));
   etatPortulan.addEventListener("click", evt => {
-    const m = new OBS.Menu(), visible = portulanVisible();
+    const m = nouveauMenu(), visible = portulanVisible();
     // Titre gris et menu d'Obsidian (2026-12-01), comme les menus Créer et Explorer. Accueil : le phare.
     titreMenu(m, "Portulan");
-    if (typeof m.setUseNativeMenu === "function") m.setUseNativeMenu(false);
     m.addItem(i => i.setTitle("Lisez-moi").setIcon(IC.lisezMoi).onClick(() => ouvrirNote(CHEMIN_ACCUEIL)));
     // « Mises à jour » (2026-12-06) : le journal des modifications, avec l'état de la mise à jour en haut.
     m.addItem(i => i.setTitle("Mises à jour").setIcon(IC.historique).onClick(() => ouvrirNote(JOURNAL)));
@@ -6254,7 +6293,7 @@ if (MODULE && !S.interfaceInscrite) {
       conteneur.__portulanPassage = true;
       conteneur.addEventListener("mousedown", e => {
         if (fen.contains(e.target)) return;
-        const dessous = document.elementsFromPoint(e.clientX, e.clientY).find(el => !conteneur.contains(el));
+        const dessous = conteneur.ownerDocument.elementsFromPoint(e.clientX, e.clientY).find(el => !conteneur.contains(el));
         const autre = dessous?.closest?.(".portulan-passerelle-recherche, .portulan-explorateur-recherche");
         if (!autre) return;
         e.preventDefault(); e.stopPropagation();
@@ -6273,7 +6312,7 @@ if (MODULE && !S.interfaceInscrite) {
       // Résultats plus larges que le champ (barre latérale, 2026-12-02) : la fenêtre garde la largeur du champ, et le
       // menu des résultats prend la largeur demandée, sans dépasser l'écran (variable --portulan-omni-large,
       // github-primer.css). Essai du 2026-12-02 : élargir la fenêtre élargissait aussi le champ.
-      if (cible.large) fen.style.setProperty("--portulan-omni-large", Math.max(r.width, Math.min(cible.large, window.innerWidth - r.left - 16)) + "px");
+      if (cible.large) fen.style.setProperty("--portulan-omni-large", Math.max(r.width, Math.min(cible.large, (fen.ownerDocument.defaultView || window).innerWidth - r.left - 16)) + "px");
       Object.assign(fen.style, { left: (r.left - dx) + "px", top: (r.top - dy) + "px", width: (r.width + 2 * dx) + "px" });
       // Correction mesurée (2026-12-01) : le champ d'Omnisearch couvre exactement celui de la Passerelle, au pixel près.
       for (let n = 0; n < 2; n++) {
@@ -6307,7 +6346,7 @@ if (MODULE && !S.interfaceInscrite) {
       const o = app.internalPlugins?.getPluginById?.("daily-notes")?.instance?.options || {};
       existe = trouver(OBS.normalizePath((o.folder ? o.folder + "/" : "") + window.moment().format(o.format || "YYYY-MM-DD") + ".md")) instanceof OBS.TFile;
     } catch (e) { /* module absent */ }
-    for (const b of document.querySelectorAll(".portulan-explorateur-jour")) {
+    for (const b of partout(".portulan-explorateur-jour")) {
       if (b.dataset.existe === String(existe)) continue;
       b.dataset.existe = String(existe);
       b.empty(); OBS.setIcon(b, existe ? IC.noteJour : IC.noteJourCreer);
@@ -6369,11 +6408,11 @@ if (MODULE && !S.interfaceInscrite) {
   const nomSansNumero = el => {
     const m = (el.textContent || "").match(RE_NUMERO);
     if (m) {
-      if (el.dataset.portulanNom === undefined) el.style.setProperty("--portulan-taille", getComputedStyle(el).fontSize);
+      if (el.dataset.portulanNom === undefined) el.style.setProperty("--portulan-taille", styleDe(el).fontSize);
       if (el.dataset.portulanNom !== m[1]) el.dataset.portulanNom = m[1];
     } else if (el.dataset.portulanNom !== undefined) delete el.dataset.portulanNom;
   };
-  const numerosMasques = () => document.querySelectorAll(".nav-folder-title-content, .view-header-breadcrumb").forEach(nomSansNumero);
+  const numerosMasques = () => partout(".nav-folder-title-content, .view-header-breadcrumb").forEach(nomSansNumero);
   let numerosPrevus = false;
   window.__portulanNumeros?.disconnect?.();
   const numerosObs = window.__portulanNumeros = new MutationObserver(() => {
@@ -6381,11 +6420,15 @@ if (MODULE && !S.interfaceInscrite) {
     numerosPrevus = true;
     requestAnimationFrame(() => { numerosPrevus = false; numerosMasques(); });
   });
-  app.workspace.onLayoutReady(() => { numerosMasques(); numerosObs.observe(app.workspace.containerEl, { childList: true, subtree: true, characterData: true }); });
+  // Chaque page (surChaquePage) : l'espace de travail de la page principale, le corps d'une fenêtre séparée.
+  app.workspace.onLayoutReady(() => surChaquePage("numeros", page => {
+    numerosObs.observe(page === document ? app.workspace.containerEl : page.body, { childList: true, subtree: true, characterData: true });
+    numerosMasques();
+  }));
   MODULE.register?.(() => numerosObs.disconnect());
   app.workspace.onLayoutReady(champsExplorateur);
   MODULE.registerEvent(app.workspace.on("layout-change", champsExplorateur));
-  MODULE.register?.(() => document.querySelectorAll(".portulan-explorateur-boite").forEach(x => {
+  MODULE.register?.(() => partout(".portulan-explorateur-boite").forEach(x => {
     // Tout réduire retourne dans la rangée d'icônes d'Obsidian avant que la rangée de Portulan soit retirée.
     const r = x.querySelector(".nav-action-button"), nav = x.closest(".workspace-leaf-content")?.querySelector(".nav-buttons-container");
     if (r && nav) { r.removeClass("portulan-explorateur-journal"); nav.appendChild(r); }
@@ -6405,12 +6448,39 @@ if (MODULE && !S.interfaceInscrite) {
   };
   document.removeEventListener("dragstart", window.__portulanVerrouDossiers, true);
   window.__portulanVerrouDossiers = e => {
-    const t = e.target instanceof Element ? e.target.closest(".nav-folder-title[data-path]") : null;
+    const t = estElement(e.target) ? e.target.closest(".nav-folder-title[data-path]") : null;
     if (!t || !dossierVerrouille(t.getAttribute("data-path"))) return;
     e.preventDefault(); e.stopPropagation();
   };
-  document.addEventListener("dragstart", window.__portulanVerrouDossiers, true);
-  MODULE.register?.(() => document.removeEventListener("dragstart", window.__portulanVerrouDossiers, true));
+  surChaquePage("verrou-dossiers", page => ecouterPage(page, ["dragstart"], window.__portulanVerrouDossiers));
+  // « À classer » en tête de l'explorateur (2026-12-08) : Obsidian dessine l'explorateur en liste virtuelle (lu dans
+  // app.js 1.15.1) : il place chaque élément d'après les hauteurs de ceux qui le précèdent dans son ordre, retire de la page
+  // ceux qui sont hors de la zone visible, et mesure un élément jusqu'au suivant. L'ordre CSS (order, 2026-12-03) déplaçait
+  // le dossier à l'écran seulement : des notes disparaissaient, avec un vide à leur place. Le dossier passe maintenant en
+  // tête dans l'ordre même d'Obsidian : getSortedFolderItems de la vue de l'explorateur (méthode interne, lue dans
+  // 1.15.1), enveloppée pour la racine du coffre, puis requestSort. Si elle change, le dossier reste à sa place
+  // alphabétique, à la fin.
+  const aClasserEnTete = () => {
+    for (const l of app.workspace.getLeavesOfType("file-explorer")) {
+      const v = l.view, trier = v?.getSortedFolderItems;
+      if (typeof trier !== "function" || trier.portulan) continue;
+      const g = function (dossier, ...a) {
+        const r = trier.call(this, dossier, ...a);
+        try {
+          if (!dossier?.isRoot?.() || !Array.isArray(r)) return r;
+          const k = r.findIndex(x => nfc(x?.file?.path || "") === nfc(DOSSIER_A_CLASSER));
+          if (k > 0) r.unshift(r.splice(k, 1)[0]);
+        } catch (e) { /* ordre d'Obsidian gardé */ }
+        return r;
+      };
+      g.portulan = true;
+      v.getSortedFolderItems = g;
+      MODULE.register?.(() => { if (v.getSortedFolderItems === g) { delete v.getSortedFolderItems; v.requestSort?.(); } });
+      v.requestSort?.();
+    }
+  };
+  app.workspace.onLayoutReady(aClasserEnTete);
+  MODULE.registerEvent(app.workspace.on("layout-change", aClasserEnTete));
   const dossiersARemettre = new Set();
   MODULE.registerEvent(app.vault.on("rename", (f, ancien) => {
     if (!(f instanceof OBS.TFolder) || !dossierVerrouille(ancien) || nfc(f.path) === nfc(ancien)) return;
@@ -6444,7 +6514,7 @@ if (MODULE && !S.interfaceInscrite) {
       essayer();
     }
   });
-  omniObs.observe(document.body, { childList: true });
+  surChaquePage("omnisearch", page => { if (page.body) omniObs.observe(page.body, { childList: true }); });   // fenêtres séparées comprises
   MODULE.register?.(() => omniObs.disconnect());
   // Recherche d'Obsidian retirée (2026-12-01) : Omnisearch la remplace (⇧ ⌘ O et ⇧ ⌘ F). Le module de base « Recherche »
   // (global-search) est désactivé dans core-plugins.json; ses onglets restés dans la disposition sont fermés.
@@ -6468,14 +6538,14 @@ if (MODULE && !S.interfaceInscrite) {
     const f = await app.fileManager.createNewMarkdownFile(d, "Sans titre");
     await ouvrirDansNouvelOnglet(f);
   };
-  MODULE.registerDomEvent(document, "click", evt => {
+  surChaquePage("nouvel-onglet", page => ecouterPage(page, ["click"], evt => {   // fenêtres séparées comprises
     if (!evt.target?.closest?.(".workspace-tab-header-new-tab") || !(trouver(DOSSIER_A_CLASSER) instanceof OBS.TFolder)) return;
     evt.preventDefault(); evt.stopImmediatePropagation();
     noteRapide().catch(e => console.error("Portulan, note rapide", e));
-  }, { capture: true });
+  }));
   const infobullesPlus = () => {
     if (trouver(DOSSIER_A_CLASSER) instanceof OBS.TFolder)
-      document.querySelectorAll(".workspace-tab-header-new-tab").forEach(b => b.setAttribute("aria-label", "Nouvelle note à classer"));
+      partout(".workspace-tab-header-new-tab").forEach(b => b.setAttribute("aria-label", "Nouvelle note à classer"));
   };
   MODULE.registerEvent(app.workspace.on("layout-change", infobullesPlus));
   app.workspace.onLayoutReady(infobullesPlus);
@@ -6536,11 +6606,11 @@ if (MODULE && !S.interfaceInscrite) {
     app.workspace.onLayoutReady(() => setTimeout(() => { S.unSeulOnglet = true; }, 1500));
     const OPTIONS_OUVERTURE = new Set(["Ouvrir dans un nouvel onglet", "Ouvrir vers la droite", "Ouvrir dans une nouvelle fenêtre",
       "Open in new tab", "Open to the right", "Open in new window"]);
-    MODULE.registerDomEvent(document, "click", evt => {
+    surChaquePage("ouverture", page => ecouterPage(page, ["click"], evt => {   // menus des fenêtres séparées compris
       const item = evt.target?.closest?.(".menu-item");
       const t = item?.querySelector?.(".menu-item-title")?.textContent;
       if (t && OPTIONS_OUVERTURE.has(nfc(t).trim())) S.ouvertureChoisie = Date.now();
-    }, { capture: true });
+    }));
   }
   // Au démarrage (2026-12-01) : la Passerelle passe devant la note du jour. Si la case journal_quotidien_au_demarrage
   // n'est pas décochée, le modèle « Démarrage — replier les sections » ouvre le journal; la Passerelle attend qu'il soit
@@ -6760,77 +6830,101 @@ if (MODULE && !S.interfaceInscrite) {
     const priorites = [1, 2, 3, 4, 5, 6].map(n => [String(n), String(n)]);
     const jalons0 = lireAvancement(await app.vault.cachedRead(f)) || [];
     const prochain = prochainJalon(jalons0), suivants = trierJalons(jalons0).filter(j => !j.fait && j !== prochain);
-    const J = { atteint: false, nouveaux: [], attenteSaisie: "", jalonSaisi: "", dateSaisie: "",
+    const J = { atteint: false, nouveaux: [], modifs: new Map(), retraits: new Set(), edition: null, brouillon: null, lignes: [],
       attentes: [...liste(fm.attentes).map(texte).filter(Boolean).map(x => ({ texte: x, recue: false })),
                  ...liste(fm.attentes_recues).map(texte).filter(Boolean).map(x => ({ texte: x, recue: true }))] };
     const court = s => texte(s).replace(/\s+/g, " ").trim();
-    const entree = (el, action) => el.addEventListener("keydown", e => {
-      if (e.key !== "Enter" || e.isComposing) return;
-      e.preventDefault(); e.stopPropagation(); action();
-    });
     // Modifier, rouvrir, retirer (2026-12-06) : chaque jalon a un menu « ··· » au bout de sa ligne (Primer, ActionList :
-    // action en fin de ligne). Modifier remplace la ligne par sa date et son texte, gardés par ✓ ou Entrée. Les jalons
-    // terminés sont sous « Jalons terminés », repliés. Tout s'applique à Mettre à jour (ou Terminer); Annuler n'écrit
-    // rien. Un jalon est reconnu par son état, sa date et son texte d'avant (cleJalon). Things n'est pas mis à jour pour
-    // un jalon modifié ou retiré. Les liens [[…]] s'affichent sans crochets.
+    // action en fin de ligne). Les jalons terminés sont sous « Complétés », repliés. Tout s'applique à Mettre à jour (ou
+    // Terminer); Annuler n'écrit rien. Un jalon est reconnu par son état, sa date et son texte d'avant (cleJalon). Things
+    // n'est pas mis à jour pour un jalon modifié ou retiré. Les liens [[…]] s'affichent sans crochets.
+    // Formulaire de la fenêtre Documents (2026-12-08, lot avC107) : un seul formulaire, un seul enregistrement (Primer,
+    // Saving : « start with an explicit saving pattern »). L'encadré du bas, titré « Ajouter », reçoit un jalon (date et
+    // texte) et, s'il y a un jalon courant, une attente. Modifier (menu « ··· », ou clic droit dans la note : aModifier)
+    // y charge le jalon ou l'attente, titré « Modifier « … » »; sa ligne porte l'étiquette « En modification » et les
+    // menus des autres lignes attendent. « Annuler la modification » revient à Ajouter, avec ce qui y était inscrit. Avant :
+    // la modification sur la ligne, gardée par ✓, et l'ajout par + sur une ligne de saisie.
+    // Menus « ··· » (2026-12-08) : ceux du clic droit dans la note (menuJalon) : titre gris, pictogrammes, Retirer en
+    // rouge, à la fin. Un jalon complété rouvert porte l'étiquette « Rouvert »; son menu offre alors Terminer.
     const cleJalon = j => (j.fait ? "1" : "0") + "|" + j.date + "|" + j.jalon;
-    // Jalon en modification (2026-12-07) : J.enCours garde la fonction ✓ de chaque ligne ouverte; Mettre à jour (ou
-    // Terminer) l'applique, comme Enregistrer dans Documents. aModifier : jalon ouvert en modification (clic droit).
-    J.modifs = new Map(); J.retraits = new Set(); J.enCours = new Map();
     const affiche = t => texte(t).replace(/\[\[(?:[^\]|]*\/)?([^\]|#]*)(?:#[^\]|]*)?(?:\|([^\]]*))?\]\]/g, (m, a, b) => b || a)
       .replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1");
-    let valider0 = () => {};
-    const rangee = (parent, j, fort = false, gerable = false) => {
-      const r = parent.createDiv({ cls: "portulan-jalons-rangee" });
-      const k = cleJalon(j);
+    const jalonDe = k => J.modifs.get(k) || jalons0.find(j => cleJalon(j) === k);
+    let valider0 = () => {}, blocJalons = null;
+    const terminer = () => { J.atteint = true; valider0(); };
+    // Encadré du bas : celui des champs Date, Jalon et Attente, dessiné par dialogue après la liste des jalons.
+    const formulaire = () => {
+      const sec = blocJalons?.closest(".portulan-corps")?.querySelector(".portulan-section-encadree");
+      if (!sec) return null;
+      const [d, n, a] = sec.querySelectorAll(".portulan-saisie");
+      let annuler = sec.querySelector(".portulan-documents-annuler");
+      if (!annuler) {
+        annuler = (sec.querySelector(".portulan-pile") || sec).createEl("button", { cls: "portulan-documents-annuler", text: "Annuler la modification", attr: { type: "button" } });
+        annuler.addEventListener("click", () => passer(null));
+      }
+      return { titre: sec.querySelector(".portulan-section-titre"), d, n, a, ligne: d?.closest(".portulan-ligne"), blocA: a?.closest(".portulan-champ"), annuler };
+    };
+    const remplir = (F, valeurs) => [F.d, F.n, F.a].forEach((i, x) => { if (i) { i.value = valeurs[x]; i.dispatchEvent(new Event("input", { bubbles: true })); } });
+    // sel : null (Ajouter), { jalon: sa clé } ou { attente: l'attente, dans J.attentes }.
+    const passer = sel => {
+      const F = formulaire();
+      if (!F || !F.d || !F.n) return;
+      if (sel && !J.edition) J.brouillon = [F.d.value, F.n.value, F.a?.value || ""];
+      J.edition = sel;
+      F.ligne?.toggle(!sel || !!sel.jalon);
+      F.blocA?.toggle(!sel || !!sel.attente);
+      if (sel?.jalon) {
+        const m = jalonDe(sel.jalon);
+        F.titre.setText("Modifier « " + affiche(m.jalon) + " »");
+        remplir(F, [m.date || "", m.jalon, ""]);
+      } else if (sel?.attente) {
+        F.titre.setText("Modifier « " + sel.attente.texte + " »");
+        remplir(F, ["", "", sel.attente.texte]);
+      } else {
+        F.titre.setText("Ajouter");
+        remplir(F, J.brouillon || ["", "", ""]);
+        J.brouillon = null;
+      }
+      F.annuler.toggle(!!sel);
+      for (const x of J.lignes) x();
+      if (sel) (sel.jalon ? F.n : F.a)?.focus();
+    };
+    const rangee = (parent, j, fort = false) => {
+      const r = parent.createDiv({ cls: "portulan-jalons-rangee" }), k = cleJalon(j);
       const dessiner = () => {
+        if (J.retraits.has(k)) return;
         r.empty();
-        r.removeClass("portulan-jalons-ajout");
-        J.enCours.delete(k);
-        const m = J.modifs.get(k) || j;
+        const m = jalonDe(k), enCours = J.edition?.jalon === k;
+        r.toggleClass("portulan-documents-en-cours", enCours);
         r.createSpan({ cls: "portulan-jalons-date", text: m.date || "" });
         r.createSpan({ cls: "portulan-jalons-nom" + (fort ? " portulan-jalons-fort" : ""), text: affiche(m.jalon) });
+        if (enCours) { r.createSpan({ cls: "portulan-etiquette", text: "En modification" }); return; }
+        if (j.fait && !m.fait) r.createSpan({ cls: "portulan-etiquette", text: "Rouvert" });
         if (fort) {
           const t = r.createEl("button", { cls: "portulan-jalons-action", text: "Terminer", attr: { type: "button" } });
-          t.addEventListener("click", () => { J.atteint = true; valider0(); });
+          t.disabled = !!J.edition;
+          t.addEventListener("click", terminer);
         }
-        if (!gerable) return;
         const menu = r.createEl("button", { cls: "portulan-jalons-menu", attr: { type: "button", "aria-label": "Actions du jalon" } });
         OBS.setIcon(menu, "octicon-kebab-horizontal");
+        menu.disabled = !!J.edition;
         menu.addEventListener("click", e => {
-          const mn = new OBS.Menu();
-          mn.addItem(i => i.setTitle("Modifier").onClick(editer));
-          if (j.fait) mn.addItem(i => i.setTitle((J.modifs.get(k) || j).fait ? "Rouvrir" : "Garder terminé")
-            .onClick(() => { const x = J.modifs.get(k) || { ...j }; J.modifs.set(k, { ...x, fait: !x.fait }); dessiner(); }));
-          mn.addItem(i => i.setTitle("Retirer").onClick(() => { J.retraits.add(k); r.remove(); }));
+          const mn = nouveauMenu();
+          titreContexte(mn, affiche(m.jalon));
+          if (fort) mn.addItem(i => i.setSection("action").setTitle("Terminer").setIcon(IC.ok).onClick(terminer));
+          if (j.fait) mn.addItem(i => i.setSection("action").setTitle(m.fait ? "Rouvrir" : "Terminer").setIcon(m.fait ? IC.rouvrir : IC.ok)
+            .onClick(() => { J.modifs.set(k, { ...m, fait: !m.fait }); dessiner(); }));
+          mn.addItem(i => i.setSection("action").setTitle("Modifier").setIcon(IC.modifier).onClick(() => passer({ jalon: k })));
+          mn.addItem(i => {
+            i.setSection("danger").setTitle("Retirer").setIcon(IC.supprimer).onClick(() => { J.retraits.add(k); r.remove(); });
+            if (typeof i.setWarning === "function") i.setWarning(true);
+          });
           mn.showAtMouseEvent(e);
         });
       };
-      const editer = () => {
-        const m = J.modifs.get(k) || j;
-        r.empty();
-        r.addClass("portulan-jalons-ajout");
-        const d = r.createEl("input", { type: "date", cls: "portulan-saisie portulan-jalons-champ-date", value: m.date || "" });
-        d.addEventListener("click", () => { try { d.showPicker?.(); } catch (e) { /* saisie au clavier */ } });
-        const n = r.createEl("input", { type: "text", cls: "portulan-saisie", value: m.jalon, attr: { "aria-label": "Texte du jalon" } });
-        const ok = r.createEl("button", { cls: "portulan-jalons-plus", attr: { type: "button", "aria-label": "Garder la modification" } });
-        OBS.setIcon(ok, IC.coche);
-        const garder = () => {
-          const x = court(n.value);
-          if (!x) { n.focus(); return false; }
-          if (!dateISO(d.value)) { d.addClass("portulan-jalons-erreur"); d.focus(); return false; }
-          J.modifs.set(k, { ...m, jalon: x, date: dateISO(d.value) });
-          dessiner();
-          return true;
-        };
-        J.enCours.set(k, garder);
-        ok.addEventListener("click", garder);
-        entree(n, garder);
-        entree(d, garder);
-        n.focus();
-      };
+      J.lignes.push(dessiner);
       dessiner();
-      if (gerable && aModifier && k === aModifier) setTimeout(editer, 50);   // après le premier champ de dialogue
+      if (aModifier && k === aModifier) setTimeout(() => passer({ jalon: k }), 50);   // après le premier champ de dialogue
       return r;
     };
     const v = await dialogue({ titre: "Avancement", icone: IC.projet, bouton: "Mettre à jour",
@@ -6845,20 +6939,29 @@ if (MODULE && !S.interfaceInscrite) {
         { cle: "jalons", type: "rendu", rendu: (bloc, val, valider) => {
           val.jalons = J;
           valider0 = valider;
+          blocJalons = bloc;
           const boite = bloc.createDiv({ cls: "portulan-jalons" });
           // Titres (2026-12-06) : « Courant » (le prochain jalon), « Suivant(s) », « Complété(s) ».
           boite.createDiv({ cls: "portulan-jalons-titre", text: "Courant" });
           if (prochain) {
             const p = boite.createDiv({ cls: "portulan-jalons-prochain" });
-            rangee(p, prochain, true, true);
+            rangee(p, prochain, true);
             const att = p.createDiv({ cls: "portulan-jalons-attentes" });
             att.createDiv({ cls: "portulan-jalons-libelle", text: "Attente" });
             const lst = att.createDiv({ cls: "portulan-jalons-liste" });
+            // Attentes (2026-12-05) : une case à cocher (reçue) et un menu « ··· » (Modifier, Retirer), comme un jalon. Sans
+            // attente, la rubrique est masquée : on en ajoute dans l'encadré du bas.
             const dessinerAttentes = () => {
               lst.empty();
-              // Modifier, retirer une attente (2026-12-06) : menu « ··· » au bout de sa ligne, comme un jalon.
+              att.toggle(J.attentes.length > 0);
               for (const a of J.attentes) {
                 const r = lst.createDiv({ cls: "portulan-jalons-attente-rangee" });
+                if (J.edition?.attente === a) {
+                  r.addClass("portulan-documents-en-cours");
+                  r.createSpan({ cls: "portulan-jalons-nom", text: a.texte });
+                  r.createSpan({ cls: "portulan-etiquette", text: "En modification" });
+                  continue;
+                }
                 const l = r.createEl("label", { cls: "portulan-jalons-attente" + (a.recue ? " portulan-jalons-recue" : "") });
                 const c = l.createEl("input", { type: "checkbox" });
                 c.checked = a.recue;
@@ -6866,47 +6969,27 @@ if (MODULE && !S.interfaceInscrite) {
                 l.createSpan({ text: a.texte });
                 const menu = r.createEl("button", { cls: "portulan-jalons-menu", attr: { type: "button", "aria-label": "Actions de l'attente" } });
                 OBS.setIcon(menu, "octicon-kebab-horizontal");
+                menu.disabled = !!J.edition;
                 menu.addEventListener("click", e => {
-                  const mn = new OBS.Menu();
-                  mn.addItem(i => i.setTitle("Modifier").onClick(() => {
-                    r.empty();
-                    r.addClass("portulan-jalons-ajout");
-                    const n = r.createEl("input", { type: "text", cls: "portulan-saisie", value: a.texte, attr: { "aria-label": "Texte de l'attente" } });
-                    const ok = r.createEl("button", { cls: "portulan-jalons-plus", attr: { type: "button", "aria-label": "Garder la modification" } });
-                    OBS.setIcon(ok, IC.coche);
-                    const garder = () => { const x = court(n.value); if (!x) { n.focus(); return; } a.texte = x; dessinerAttentes(); };
-                    ok.addEventListener("click", garder);
-                    entree(n, garder);
-                    n.focus();
-                  }));
-                  mn.addItem(i => i.setTitle("Retirer").onClick(() => { J.attentes.splice(J.attentes.indexOf(a), 1); dessinerAttentes(); }));
+                  const mn = nouveauMenu();
+                  titreContexte(mn, a.texte);
+                  mn.addItem(i => i.setSection("action").setTitle("Modifier").setIcon(IC.modifier).onClick(() => passer({ attente: a })));
+                  mn.addItem(i => {
+                    i.setSection("danger").setTitle("Retirer").setIcon(IC.supprimer).onClick(() => { J.attentes.splice(J.attentes.indexOf(a), 1); dessinerAttentes(); });
+                    if (typeof i.setWarning === "function") i.setWarning(true);
+                  });
                   mn.showAtMouseEvent(e);
                 });
               }
             };
+            J.lignes.push(dessinerAttentes);
             dessinerAttentes();
-            // Plusieurs attentes (2026-12-05) : le champ et son +, comme la rangée des jalons.
-            const rangA = att.createDiv({ cls: "portulan-jalons-ajout" });
-            const ajout = rangA.createEl("input", { type: "text", cls: "portulan-saisie", attr: { placeholder: "Ajouter" } });
-            const plusA = rangA.createEl("button", { cls: "portulan-jalons-plus", attr: { type: "button", "aria-label": "Ajouter l'attente" } });
-            OBS.setIcon(plusA, IC.ajouter);
-            ajout.addEventListener("input", () => { J.attenteSaisie = ajout.value; });
-            const ajouterAttente = () => {
-              const x = court(ajout.value);
-              if (!x) { ajout.focus(); return; }
-              J.attentes.push({ texte: x, recue: false });
-              ajout.value = J.attenteSaisie = "";
-              dessinerAttentes();
-              ajout.focus();
-            };
-            plusA.addEventListener("click", ajouterAttente);
-            entree(ajout, ajouterAttente);
           } else boite.createDiv({ cls: "portulan-jalons-vide", text: "Aucun jalon à venir." });
           if (suivants.length) {
             boite.createDiv({ cls: "portulan-jalons-filet" });
             boite.createDiv({ cls: "portulan-jalons-titre", text: suivants.length > 1 ? "Suivants" : "Suivant" });
             const s = boite.createDiv({ cls: "portulan-jalons-suivants" });
-            for (const j of suivants) rangee(s, j, false, true);
+            for (const j of suivants) rangee(s, j);
           }
           const faits = trierJalons(jalons0).filter(j => j.fait);
           if (faits.length) {
@@ -6917,39 +7000,36 @@ if (MODULE && !S.interfaceInscrite) {
             const lf = boite.createDiv({ cls: "portulan-jalons-suivants portulan-jalons-faits" });
             lf.hide();
             if (aModifier && faits.some(j => cleJalon(j) === aModifier)) { lf.show(); bascule.setAttr("aria-expanded", "true"); }
-            for (const j of faits) rangee(lf, j, false, true);
+            for (const j of faits) rangee(lf, j);
             bascule.addEventListener("click", () => { const o = !lf.isShown(); lf.toggle(o); bascule.setAttr("aria-expanded", String(o)); });
           }
-          const ajoutes = boite.createDiv({ cls: "portulan-jalons-suivants" });
-          const ligne = boite.createDiv({ cls: "portulan-jalons-ajout" });
-          const d = ligne.createEl("input", { type: "date", cls: "portulan-saisie portulan-jalons-champ-date" });
-          const n = ligne.createEl("input", { type: "text", cls: "portulan-saisie", attr: { placeholder: "Ajouter", "aria-label": "Ajouter un jalon" } });
-          // Date étroite (2026-12-05) : la colonne des dates, sans l'icône du calendrier; un clic ouvre le calendrier.
-          d.addEventListener("click", () => { try { d.showPicker?.(); } catch (e) { /* ouverture refusée : saisie au clavier */ } });
-          const plus = ligne.createEl("button", { cls: "portulan-jalons-plus", attr: { type: "button", "aria-label": "Ajouter le jalon" } });
-          OBS.setIcon(plus, IC.ajouter);
-          // Date obligatoire (2026-12-05) : Things exige une date complète (date limite AAAA-MM-JJ).
-          for (const ev of ["input", "change"]) d.addEventListener(ev, () => { J.dateSaisie = d.value; d.removeClass("portulan-jalons-erreur"); });
-          n.addEventListener("input", () => { J.jalonSaisi = n.value; });
-          const ajouter = () => {
-            const x = court(n.value);
-            if (!x) { n.focus(); return; }
-            if (!dateISO(d.value)) { d.addClass("portulan-jalons-erreur"); d.focus(); return; }
-            const j = { jalon: x, date: dateISO(d.value), fait: false };
-            J.nouveaux.push(j);
-            rangee(ajoutes, j);
-            n.value = d.value = J.jalonSaisi = J.dateSaisie = "";
-            n.focus();
-          };
-          plus.addEventListener("click", ajouter);
-          entree(n, ajouter);
-        } }],
-      verifier: x => [...J.enCours.values()].some(g => !g()) ? { cle: "jalons", message: "Inscrire le texte et la date du jalon en modification." }
-        : !/^[1-6]$/.test(texte(x.priorite)) ? { cle: "priorite", message: "Choisir la priorité." }
-        : court(J.jalonSaisi) && !dateISO(J.dateSaisie) ? { cle: "jalons", message: "Choisir la date du jalon, ou effacer son texte." } : null });
+        } },
+        // Encadré « Ajouter » (2026-12-08), ou « Modifier « … » » : la date est obligatoire (Things exige une date complète,
+        // date limite AAAA-MM-JJ, 2026-12-05). L'attente va au jalon courant.
+        { section: "Ajouter", encadre: true, champs: [
+          { cote: [
+            { cle: "date", type: "date", libelle: "Date" },
+            { cle: "jalon", type: "texte", libelle: "Jalon", indice: "Ex. Dépôt dans Borealis" }],
+            gabarit: "minmax(0, 1fr) minmax(0, 2fr)" },
+          prochain ? { cle: "attente", type: "texte", libelle: "Attente", indice: "Ex. Approbation du comité" } : null] }],
+      verifier: x => {
+        const ed = J.edition, d = dateISO(x.date), n = court(x.jalon);
+        const err = !/^[1-6]$/.test(texte(x.priorite)) ? { cle: "priorite", message: "Choisir la priorité." }
+          : ed?.attente ? (court(x.attente) ? null : { cle: "attente", message: "Inscrire l'attente." })
+          : n && !d ? { cle: "date", message: ed ? "Choisir la date du jalon." : "Choisir la date du jalon, ou effacer son texte." }
+          : !n && (d || ed) ? { cle: "jalon", message: ed ? "Inscrire le jalon." : "Inscrire le jalon, ou effacer sa date." } : null;
+        if (err) J.atteint = false;   // Terminer arrêté par une erreur : Mettre à jour, ensuite, ne termine pas le jalon
+        return err;
+      } });
     if (!v) return;
-    if (court(J.attenteSaisie)) J.attentes.push({ texte: court(J.attenteSaisie), recue: false });
-    if (court(J.jalonSaisi)) J.nouveaux.push({ jalon: court(J.jalonSaisi), date: dateISO(J.dateSaisie), fait: false });
+    // Le formulaire : la modification en cours, sinon un jalon et une attente à ajouter.
+    const ed = J.edition, dateF = dateISO(v.date), jalonF = court(v.jalon), attenteF = court(v.attente);
+    if (ed?.jalon) J.modifs.set(ed.jalon, { ...jalonDe(ed.jalon), jalon: jalonF, date: dateF });
+    else if (ed?.attente) ed.attente.texte = attenteF;
+    else {
+      if (jalonF) J.nouveaux.push({ jalon: jalonF, date: dateF, fait: false });
+      if (attenteF) J.attentes.push({ texte: attenteF, recue: false });
+    }
     const atteint = J.atteint && prochain ? prochain : null;
     const ouvertes = J.attentes.filter(a => !a.recue).map(a => a.texte), recues = J.attentes.filter(a => a.recue).map(a => a.texte);
     await app.fileManager.processFrontMatter(f, x => {
@@ -7136,10 +7216,20 @@ if (MODULE && !S.interfaceInscrite) {
           const menu = r.createEl("button", { cls: "portulan-jalons-menu", attr: { type: "button", "aria-label": "Actions du document" } });
           OBS.setIcon(menu, "octicon-kebab-horizontal");
           menu.disabled = !!D.edition;
+          // Menu « ··· » (2026-12-08) : celui du clic droit dans la note (menuDocument) : Ouvrir, Ouvrir sur le Web, Copier
+          // l'adresse, puis Modifier et Retirer, en rouge, à la fin; titre gris, pictogrammes.
           menu.addEventListener("click", e => {
-            const mn = new OBS.Menu();
-            mn.addItem(i => i.setTitle("Modifier").onClick(() => passer(k)));
-            mn.addItem(i => i.setTitle("Retirer").onClick(() => { D.retraits.add(k); r.remove(); }));
+            const mn = nouveauMenu();
+            titreContexte(mn, titreBrut(m.titre));
+            mn.addItem(i => i.setSection("open").setTitle("Ouvrir").setIcon(IC.ouvrir).onClick(() => ouvrirDocument(m.adresse, null)));
+            if (/^https?:\/\//i.test(m.adresse) && (fichierLocal(m.adresse) || teamsEnApplication(m.adresse)))
+              mn.addItem(i => i.setSection("open").setTitle("Ouvrir sur le Web").setIcon(IC.web).onClick(() => window.open(m.adresse)));
+            mn.addItem(i => i.setSection("open").setTitle("Copier l'adresse").setIcon(IC.copier).onClick(() => copierTexte(m.adresse, "adresse copiée.")));
+            mn.addItem(i => i.setSection("action").setTitle("Modifier").setIcon(IC.modifier).onClick(() => passer(k)));
+            mn.addItem(i => {
+              i.setSection("danger").setTitle("Retirer").setIcon(IC.supprimer).onClick(() => { D.retraits.add(k); r.remove(); });
+              if (typeof i.setWarning === "function") i.setWarning(true);
+            });
             mn.showAtMouseEvent(e);
           });
         };
@@ -7357,8 +7447,8 @@ if (MODULE && !S.interfaceInscrite) {
   // vont à la fin du menu et les entrées retirées réapparaissent; rien d'autre ne change. Les entrées du module Git et
   // du composeur de notes (« Fusionner », « Extraire ») sont retirées par leurs réglages, sans code.
   const SECTION_PORTULAN = "portulan";
-  const enTete = menu => {
-    try { if (Array.isArray(menu.sections) && !menu.sections.includes(SECTION_PORTULAN)) menu.sections.unshift(SECTION_PORTULAN); }
+  const enTete = menu => {   // après le titre gris (SECTION_TITRE), s'il est déjà là (2026-12-08)
+    try { if (Array.isArray(menu.sections) && !menu.sections.includes(SECTION_PORTULAN)) menu.sections.splice(menu.sections[0] === SECTION_TITRE ? 1 : 0, 0, SECTION_PORTULAN); }
     catch (e) { /* structure changée : entrées à la fin du menu */ }
   };
   // Titres en français et en anglais; Linter n'a pas de traduction française.
@@ -7369,9 +7459,18 @@ if (MODULE && !S.interfaceInscrite) {
   // les menus Créer et Explorer; plusieurs éléments : leur nombre. Groupe placé en tête de la liste sections du menu
   // (structure interne lue dans Obsidian 1.15.1, comme enTete). Si elle change, le titre va à la fin du menu.
   const SECTION_TITRE = "portulan-titre";
+  // Un seul titre par menu (2026-12-08) : le premier posé. Dans le texte, le lien sous le pointeur (file-menu, url-menu)
+  // passe avant la note (editor-menu), qu'Obsidian annonce après. Le titre va toujours en tête, devant le groupe de
+  // Portulan (enTete).
   const titreContexte = (menu, libelle) => {
-    try { if (Array.isArray(menu.sections) && !menu.sections.includes(SECTION_TITRE)) menu.sections.unshift(SECTION_TITRE); }
-    catch (e) { /* structure changée */ }
+    if (!libelle || menu.__portulanTitre) return;
+    menu.__portulanTitre = true;
+    try {
+      if (Array.isArray(menu.sections)) {
+        const k = menu.sections.indexOf(SECTION_TITRE);
+        if (k !== 0) { if (k > 0) menu.sections.splice(k, 1); menu.sections.unshift(SECTION_TITRE); }
+      }
+    } catch (e) { /* structure changée */ }
     menu.addItem(i => {
       i.setSection(SECTION_TITRE).setTitle(libelle);
       if (typeof i.setIsLabel === "function") i.setIsLabel(true); else i.setDisabled?.(true);
@@ -7388,6 +7487,17 @@ if (MODULE && !S.interfaceInscrite) {
   }));
   MODULE.registerEvent(app.workspace.on("files-menu", (menu, fichiers) => {
     if (Array.isArray(fichiers) && fichiers.length > 1) titreContexte(menu, fichiers.length + " éléments");
+  }));
+  // Clic droit dans le texte d'une note et sur une adresse web (2026-12-08, passage de cohérence) : un titre gris, comme
+  // tous les menus. Texte : « Texte sélectionné » s'il y a une sélection, sinon le nom de la note. Adresse : son domaine,
+  // ou l'adresse d'un courriel. Évènements editor-menu et url-menu de l'API d'Obsidian.
+  MODULE.registerEvent(app.workspace.on("url-menu", (menu, url) => {
+    let t = texte(url);
+    try { const u = new URL(t); t = u.protocol === "mailto:" ? decodeURIComponent(u.pathname) : u.hostname.replace(/^www\./, "") || t; } catch (e) { /* adresse telle quelle */ }
+    titreContexte(menu, t);
+  }));
+  MODULE.registerEvent(app.workspace.on("editor-menu", (menu, ed, vue) => {
+    titreContexte(menu, nfc(ed?.getSelection?.() || "").trim() ? "Texte sélectionné" : texte(vue?.file?.basename));
   }));
   // Menus contextuels de Portulan (2026-12-07, option A) : le clic droit sur un élément dessiné par Portulan (blocs des
   // notes, tableau de bord, Accueil) n'ouvre plus le menu de l'éditeur d'Obsidian (Formater, Paragraphe, Couper, Coller),
@@ -7433,7 +7543,7 @@ if (MODULE && !S.interfaceInscrite) {
       if (/^[a-z][\w+.-]*:/i.test(url)) { m = menuAdresse(url, x.textContent.trim()); break; }
     }
     if (!m) {
-      const sel = window.getSelection?.(), t = sel ? String(sel) : "";
+      const sel = (zone.ownerDocument?.defaultView || window).getSelection?.(), t = sel ? String(sel) : "";
       if (t.trim() && sel.anchorNode && zone.contains(sel.anchorNode)) {
         m = nouveauMenu();
         titreContexte(m, "Texte sélectionné");
@@ -7540,7 +7650,7 @@ if (MODULE && !S.interfaceInscrite) {
     // (handleNoNetworkError, lu dans son main.js) : cet avis est remplacé par un avis en français.
     const texteAvis = x => (x.querySelector(".notice-message") || x).textContent.trim();
     const decorer = n => {
-      if (!(n instanceof HTMLElement) || !n.classList.contains("notice")) return;
+      if (!estElement(n) || !n.classList.contains("notice")) return;
       const message = n.querySelector(".notice-message");
       if (message && /Going into offline mode/.test(message.textContent)) message.setText("Hors ligne. La synchronisation reprendra d'elle-même.");
       if ([...(n.parentElement?.children || [])].some(o => o !== n && o.classList.contains("notice") && texteAvis(o) === texteAvis(n))) { n.remove(); return; }
@@ -7554,20 +7664,22 @@ if (MODULE && !S.interfaceInscrite) {
     };
     const suivis = new WeakSet();
     const suivre = c => {
-      if (!(c instanceof HTMLElement) || !c.classList.contains("notice-container") || suivis.has(c)) return;
+      if (!estElement(c) || !c.classList.contains("notice-container") || suivis.has(c)) return;
       suivis.add(c);
       [...c.children].forEach(decorer);
       const o = new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(decorer)));
       o.observe(c, { childList: true });
       observateurs.push(o);
     };
-    try {
-      document.body.querySelectorAll(":scope > .notice-container").forEach(suivre);
-      const corps = new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(suivre)));
-      corps.observe(document.body, { childList: true });
-      observateurs.push(corps);
-      MODULE.register?.(() => observateurs.forEach(o => o.disconnect()));
-    } catch (e) { /* page sans corps */ }
+    // Chaque fenêtre a son conteneur d'avis (Notice, lu dans Obsidian 1.15.1) : le corps de chaque page est suivi.
+    const corps = new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(suivre)));
+    observateurs.push(corps);
+    surChaquePage("avis", page => {
+      if (!page.body) return;   // page sans corps
+      page.body.querySelectorAll(":scope > .notice-container").forEach(suivre);
+      corps.observe(page.body, { childList: true });
+    });
+    MODULE.register?.(() => observateurs.forEach(o => o.disconnect()));
   }
   {
     // Ajouter au suivi et Ajouter un jalon (2026-11-29) : boutons de la note de projet (actionsDe) jusqu'au 2026-12-04, et

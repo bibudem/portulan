@@ -23,6 +23,10 @@ const TYPES = [["projet", "Projet"], ["dossier", "Dossier"], ["ressource de trav
 const CATEGORIES = ["formation", "atelier", "conférence", "journée d'études", "présentation", "autre"];        // de Script.md, CATEGORIES
 const reglagesCommuns = () => fmDe("Portulan/Commun/Réglages communs.md");
 const fmDe = chemin => { const f = app.vault.getAbstractFileByPath(chemin); return (f && app.metadataCache.getFileCache(f)?.frontmatter) || {}; };
+// Fenêtres séparées (2026-12-08) : une note ouverte dans une nouvelle fenêtre est dans une autre page; les écouteurs et
+// l'observateur sont posés sur la page principale et sur celle de chaque fenêtre séparée (floatingSplit, champ doc, lu
+// dans Obsidian 1.15.1; évènement window-open de l'API), comme dans Script.md.
+const pagesOuvertes = () => [document, ...[...(app.workspace.floatingSplit?.children || [])].map(w => w?.doc).filter(d => d && d !== document)];
 const lienEnNom = v => nfc(Array.isArray(v) ? v[0] : v).replace(/^\[\[|\]\]$/g, "").split("|")[0].trim();
 const choisir = (items, indice) => new Promise(resolve => {
   class Choix extends OBS.FuzzySuggestModal {
@@ -109,11 +113,23 @@ const noteDuPanneau = el => {
 };
 const versListe = v => (Array.isArray(v) ? v : v ? [v] : []).map(lienEnNom).filter(Boolean);
 // Menu déroulant d'Obsidian (classe Menu de l'API publique), ouvert sous la valeur cliquée. La coche marque la valeur actuelle.
+// Comme tous les menus (2026-12-08, passage de cohérence) : menu d'Obsidian plutôt que natif, le nom de la propriété en
+// titre gris avec × (S.nouveauMenu et S.titreMenu de Script.md, s'ils sont là), groupes séparés par un espace
+// (portulan-menu-espace) : Ouvrir en tête, les valeurs, puis Nouveau… à la fin; pictogrammes d'Octicons (inscrits par
+// Script.md; ceux d'Obsidian s'ils manquent).
 let menuCourant = null;
-const menuDeroulant = (ancre, items) => {
+const iconeOcticon = (nom, repli) => OBS.getIcon?.("octicon-" + nom) ? "octicon-" + nom : repli;
+const menuDeroulant = (ancre, titre, items) => {
   if (menuCourant) menuCourant.hide();
-  const m = new OBS.Menu();
-  for (const it of items) m.addItem(i => { i.setTitle(it.libelle).setChecked(!!it.coche).onClick(it.action); });
+  const S = window.__suiviRCS;
+  const m = typeof S?.nouveauMenu === "function" ? S.nouveauMenu() : new OBS.Menu();
+  if (typeof m.setUseNativeMenu === "function") m.setUseNativeMenu(false);
+  if (titre && typeof S?.titreMenu === "function") S.titreMenu(m, titre);
+  for (const it of items) m.addItem(i => {
+    i.setTitle(it.libelle).setChecked(!!it.coche).onClick(it.action);
+    if (it.icone) i.setIcon(it.icone);
+    if (it.espace) i.dom?.addClass?.("portulan-menu-espace");
+  });
   m.onHide(() => { if (menuCourant === m) menuCourant = null; });
   const r = ancre.getBoundingClientRect();
   m.showAtPosition({ x: r.left, y: r.bottom + 4 });
@@ -136,7 +152,7 @@ const collaborateurs = note => {
 // Les noms déjà inscrits hors de la liste commune sont gardés.
 const modifierCollaborateurs = async (note, ancre) => {
   const { actuels, options, ecrire } = collaborateurs(note);
-  if (ancre && OBS.Menu) return menuDeroulant(ancre, options.map(n => ({ libelle: n, coche: actuels.includes(n),
+  if (ancre && OBS.Menu) return menuDeroulant(ancre, "Collaborateurs internes", options.map(n => ({ libelle: n, coche: actuels.includes(n),
     action: () => ecrire(actuels.includes(n) ? actuels.filter(x => x !== n) : [...actuels, n]).catch(erreurMenu) })));
   const S = window.__suiviRCS;
   if (!S?.dialogue) return modifier(note);
@@ -159,7 +175,7 @@ const modifierParticipants = async (note, ancre) => {
     if (duo && actuels[0] && lienEnNom(f.avec) === actuels[0] && noms[0]) f.avec = noms[0];   // gestionnaire : « avec » suit le participant
     f.participants = noms.length ? noms : null;
   });
-  if (ancre && OBS.Menu) return menuDeroulant(ancre, options.map(n => ({ libelle: n, coche: actuels.includes(n),
+  if (ancre && OBS.Menu) return menuDeroulant(ancre, "Participants", options.map(n => ({ libelle: n, coche: actuels.includes(n),
     action: () => ecrire(basculer(n)).catch(erreurMenu) })));
   const c = await choisir(options.map(n => ({ valeur: n, libelle: n + (actuels.includes(n) ? " — inscrit" : "") })), "Participants : choisir un nom");
   if (c) await ecrire(basculer(c.valeur));
@@ -192,8 +208,13 @@ const modifierUne = async (note, cle, ancre) => {
     }
     return ecrire(valeur);
   };
-  if (ancre && OBS.Menu) return menuDeroulant(ancre, [...extras, ...p.choix].map(x => ({ libelle: x.libelle, coche: x.valeur === actuelle,
-    action: () => agir(x.valeur).catch(erreurMenu) })));
+  if (ancre && OBS.Menu) {
+    const ouvrir = extras.filter(x => x.valeur === "@ouvrir"), nouveau = extras.filter(x => x.valeur === "@nouveau");
+    return menuDeroulant(ancre, p.libelle, [
+      ...ouvrir.map(x => ({ libelle: x.libelle, icone: iconeOcticon("link-external", "lucide-external-link"), action: () => agir(x.valeur).catch(erreurMenu) })),
+      ...p.choix.map((x, n) => ({ libelle: x.libelle, coche: x.valeur === actuelle, espace: n === 0 && ouvrir.length > 0, action: () => agir(x.valeur).catch(erreurMenu) })),
+      ...nouveau.map(x => ({ libelle: x.libelle, icone: iconeOcticon("plus", "lucide-plus"), espace: true, action: () => agir(x.valeur).catch(erreurMenu) }))]);
+  }
   const c = await choisir([...extras, ...p.choix].map(x => ({ ...x, libelle: x.libelle + (x.valeur === actuelle ? " — valeur actuelle" : "") })),
     p.libelle + " : choisir une valeur");
   if (c) await agir(c.valeur);
@@ -261,7 +282,8 @@ const CLES_EFFACABLES = { contact: ["courriel", "teams"], projet: ["code", "tach
 const ajouterBoutonsEffacer = () => {
   if (!menusActifs()) return;
   const toutes = [...new Set(Object.values(CLES_EFFACABLES).flat())];
-  for (const prop of document.querySelectorAll(toutes.map(c => '.metadata-property[data-property-key="' + c + '"]').join(","))) {
+  const selecteur = toutes.map(c => '.metadata-property[data-property-key="' + c + '"]').join(",");
+  for (const prop of pagesOuvertes().flatMap(p => [...p.querySelectorAll(selecteur)])) {
     const note = noteDuPanneau(prop), cle = prop.getAttribute("data-property-key");
     const valeur = note ? app.metadataCache.getFileCache(note)?.frontmatter?.[cle] : null;
     const bouton = prop.querySelector(":scope > .portulan-effacer");
@@ -282,11 +304,16 @@ if (MODULE && !window.__portulanMenus) {
   window.__portulanMenus = true;
   MODULE.register(() => { delete window.__portulanMenus; });
   const observateur = new MutationObserver(planifierBoutons);
-  observateur.observe(app.workspace.containerEl, { childList: true, subtree: true });
   MODULE.register(() => observateur.disconnect());
+  // Chaque page : l'espace de travail de la page principale, le corps d'une fenêtre séparée (2026-12-08).
+  const surPage = page => {
+    observateur.observe(page === document ? app.workspace.containerEl : page.body, { childList: true, subtree: true });
+    MODULE.registerDomEvent(page, "pointerdown", surPointeur, { capture: true });
+    MODULE.registerDomEvent(page, "click", surClic, { capture: true });
+  };
+  pagesOuvertes().forEach(surPage);
+  MODULE.registerEvent(app.workspace.on("window-open", (ww, win) => { const d = ww?.doc || win?.document; if (d && d !== document && d.body) { surPage(d); planifierBoutons(); } }));
   planifierBoutons();
-  MODULE.registerDomEvent(document, "pointerdown", surPointeur, { capture: true });
-  MODULE.registerDomEvent(document, "click", surClic, { capture: true });
   MODULE.registerEvent(app.workspace.on("file-open", verifierStructure));
 }
 // Menu d'une colonne du tableau de bord (2026-12-06) : le script de Portulan ouvre ce même menu sous la colonne État

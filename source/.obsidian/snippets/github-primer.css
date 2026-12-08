@@ -2449,10 +2449,13 @@ body:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-line.HyperM
 /* Pastilles à bordure (2026-11-30, option C) :
    chaque valeur d'une propriété en liste est entourée d'une bordure à coins ronds (Token de Primer), dans la police des autres
    valeurs. Toutes les propriétés en liste, sauf les étiquettes (tags). Déclarations explicites : à l'essai du 2026-11-30, les
-   variables --pill-* d'Obsidian 1.15.1 changeaient la police, mais la bordure ne paraissait pas. */
+   variables --pill-* d'Obsidian 1.15.1 changeaient la police, mais la bordure ne paraissait pas.
+   Coins de 11 px (2026-12-08; 999 px avant) : la moitié de la hauteur d'une pastille d'une ligne (22 px), donc la même
+   pilule; une valeur longue qui va à la ligne (adresse OneDrive) reste entière dans un rectangle aux coins arrondis, au
+   lieu d'un ovale, presque un cercle, autour du texte. */
 body:is(.theme-dark, .theme-light) .metadata-property:not([data-property-key="tags"]) .metadata-property-value .multi-select-pill {
   border: 1px solid var(--gh-borderColor-default) !important;
-  border-radius: 999px !important;
+  border-radius: 11px !important;
   background: transparent !important;
   padding: 0 2px 0 8px !important;
   min-height: 22px;
@@ -2867,6 +2870,7 @@ body .portulan-tdb :is(button, div).portulan-tdb-colonne {
   align-items: flex-start;
   gap: 4px;
   min-width: 0;
+  max-width: 100%;   /* une valeur plus longue que la rangée va à la ligne (2026-12-08) */
   height: auto;
   padding: 4px 20px;
   border-radius: 6px;
@@ -2891,8 +2895,13 @@ body .portulan-tdb button.portulan-tdb-colonne:hover { background: var(--gh-bgCo
 body .portulan-tdb button.portulan-tdb-colonne:focus-visible { outline: 2px solid var(--gh-focus-outlineColor); outline-offset: -2px; }
 body .portulan-tdb .portulan-tdb-colonne.portulan-tdb-large { flex: 1 1 0; }
 body .portulan-tdb .portulan-tdb-libelle { color: var(--gh-fgColor-muted); }
-body .portulan-tdb .portulan-tdb-valeur { display: flex; align-items: center; gap: 8px; max-width: 100%; height: 20px; white-space: nowrap; overflow: hidden; }
-body .portulan-tdb .portulan-tdb-large .portulan-tdb-valeur { display: block; text-overflow: ellipsis; }
+/* Valeurs entières (2026-12-08) : rien n'est coupé ni mis dans une bulle (Tooltip de Primer : « If possible, persist the
+   content so it's always available rather than using a Tooltip »). Une valeur longue va à la ligne; une valeur avec
+   pictogramme (État) reste sur une rangée flexible. */
+body .portulan-tdb .portulan-tdb-valeur { display: block; max-width: 100%; min-height: 20px; overflow-wrap: anywhere; }
+body .portulan-tdb .portulan-tdb-valeur:has(> .portulan-tdb-etat) { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; }
+/* Attentes, une par ligne : 4 px entre deux attentes, pour les distinguer d'une attente qui va à la ligne. */
+body .portulan-tdb .portulan-tdb-valeur > div + div { margin-top: 4px; }
 body .portulan-tdb .portulan-tdb-vide { color: var(--gh-fgColor-muted); }
 /* État : pictogramme d'Octicons de 16 px, couleur de StateLabel de Primer (2026-12-05; point de 8 px avant). */
 body .portulan-tdb .portulan-tdb-etat { flex: none; display: flex; width: 16px; height: 16px; color: var(--gh-fgColor-muted); }
@@ -2918,8 +2927,9 @@ body .portulan-tdb button.portulan-tdb-action:hover { text-decoration: underline
 body .portulan-tdb button.portulan-tdb-action:focus-visible { outline: 2px solid var(--gh-focus-outlineColor); outline-offset: 2px; border-radius: 3px; }
 
 /* Encadré « Jalons » de la fenêtre Avancement (2026-12-04, maquette B) : filet de 1 px et coins de 6 px, comme les
-   propriétés; le prochain jalon en semi-gras, avec « Jalon atteint » en texte à droite et ses attentes dessous (cochée :
-   barrée, en gris); les jalons suivants sous un filet; une rangée pour en ajouter. */
+   propriétés; le prochain jalon en semi-gras, avec « Terminer » en texte à droite et ses attentes dessous (cochée :
+   barrée, en gris); les jalons suivants sous un filet. L'ajout et la modification sont dans l'encadré du bas, comme dans
+   la fenêtre Documents (2026-12-08; une rangée de saisie avec + et ✓ avant). */
 body .portulan-dialogue .portulan-jalons { display: flex; flex-direction: column; gap: 12px; padding: 16px; border: 1px solid var(--gh-borderColor-default); border-radius: 6px; }
 body .portulan-dialogue .portulan-jalons-titre { color: var(--gh-fgColor-muted); font-weight: 600; }
 body .portulan-dialogue .portulan-jalons-prochain { display: flex; flex-direction: column; gap: 10px; }
@@ -2936,16 +2946,8 @@ body .portulan-dialogue .portulan-jalons-liste:empty, body .portulan-dialogue .p
 body .portulan-dialogue .portulan-jalons-attente { display: flex; align-items: center; gap: 8px; cursor: pointer; }
 body .portulan-dialogue .portulan-jalons-recue span { color: var(--gh-fgColor-muted); text-decoration: line-through; }
 body .portulan-dialogue .portulan-jalons-filet { height: 1px; background: var(--gh-borderColor-muted); }
-body .portulan-dialogue .portulan-jalons-ajout { display: flex; gap: 8px; }
-/* Date d'un nouveau jalon (2026-12-05) : dans la colonne des dates (112 px, puis 16 px jusqu'au texte; 88 px coupaient la date), comme les rangées
-   au-dessus; le champ « Ajouter » est ainsi aligné sur celui des attentes. Sans icône de calendrier, police du texte. */
-body .portulan-dialogue .portulan-jalons-ajout .portulan-jalons-champ-date { flex: none; width: 112px; margin-right: 8px; padding: 0 6px !important; font-family: inherit; }
-body .portulan-dialogue .portulan-jalons-ajout .portulan-jalons-champ-date::-webkit-calendar-picker-indicator { display: none; }
-body .portulan-dialogue .portulan-jalons-ajout input.portulan-jalons-erreur { border-color: var(--text-error); }
-body .portulan-dialogue .portulan-jalons-ajout input[type="text"] { flex: 1; min-width: 0; }
-body .portulan-dialogue button.portulan-jalons-plus { flex: none; width: 32px; height: 32px; padding: 0; display: flex; align-items: center; justify-content: center; }
 /* Menu « ··· » d'un jalon ou d'un document (2026-12-06, ActionList de Primer : action en fin de ligne), jalons terminés
-   repliés sous un bouton en texte, ligne de document en modification (titre, adresse, description, ✓). */
+   repliés sous un bouton en texte. */
 body .portulan-dialogue button.portulan-jalons-menu { all: unset; flex: none; display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; align-self: center; border-radius: 6px; color: var(--gh-fgColor-muted); cursor: pointer; }
 body .portulan-dialogue button.portulan-jalons-menu:hover { background: var(--gh-bgColor-muted); color: var(--gh-fgColor-default); }
 body .portulan-dialogue button.portulan-jalons-menu:focus-visible { outline: 2px solid var(--gh-focus-outlineColor); }
@@ -2958,7 +2960,7 @@ body .portulan-dialogue .portulan-section-encadree { gap: 12px; margin-top: 0; p
 body .portulan-dialogue .portulan-section-encadree > .portulan-section-titre { color: var(--gh-fgColor-muted); font-size: inherit; font-weight: 600; padding: 0; border: 0; }
 body .portulan-dialogue .portulan-jalons-attente-rangee { display: flex; align-items: center; gap: 8px; }
 body .portulan-dialogue .portulan-jalons-attente-rangee > .portulan-jalons-attente { flex: 1; min-width: 0; }
-/* Fenêtre Documents, Modifier (2026-12-07, option A) : la ligne du document en modification, sur le fond Info de Primer,
+/* Fenêtres Documents (2026-12-07, option A) et Avancement (2026-12-08), Modifier : la ligne en modification, sur le fond Info de Primer,
    avec l'étiquette « En modification » (Label de Primer : bordure, coins arrondis, 12 px); « Annuler la modification »
    en bouton texte, comme « Complétés ». La modification sur la ligne (trois champs et ✓) est retirée. */
 body .portulan-dialogue .portulan-documents-en-cours { margin: 0 -8px; padding: 2px 8px; border-radius: 6px; background: var(--portulan-info-bg); }
@@ -2974,6 +2976,8 @@ body .portulan-dialogue button.portulan-documents-annuler { all: unset; align-se
 body .portulan-dialogue button.portulan-documents-annuler:hover { color: var(--gh-fgColor-default); text-decoration: underline; }
 body .portulan-dialogue button.portulan-documents-annuler:focus-visible { outline: 2px solid var(--gh-focus-outlineColor); outline-offset: 2px; border-radius: 3px; }
 body .portulan-dialogue button.portulan-jalons-menu:disabled { opacity: .4; cursor: default; }
+/* Terminer, pendant une modification (2026-12-08) : inactif, comme les menus des autres lignes. */
+body .portulan-dialogue button.portulan-jalons-action:disabled { color: var(--gh-fgColor-disabled); text-decoration: none; cursor: default; }
 
 /* Barre d'actions sous les propriétés (2026-11-29) : boutons par défaut de Primer, taille moyenne
    (32 px, --control-medium-size de @primer/primitives), de la largeur de leur libellé, alignés à gauche, avec le
@@ -3048,17 +3052,11 @@ body:is(.theme-dark, .theme-light) :is(.modal, .menu, .suggestion-container, .pr
   font-size: 14px;
 }
 
-/* --- Explorateur : « À classer » en tête (2026-12-03) ----------------------------------------------
-   Le dossier s'appelait « + À classer » : le + le plaçait avant « 0. Journal » dans l'ordre alphabétique. Sans le +, il
-   est placé en tête par order : la liste de la racine devient une colonne flexible (même disposition). Nom en NFC et en
-   NFD : le Finder et certains outils enregistrent les accents décomposés. */
-.nav-files-container > div:has(> .tree-item.nav-folder > .nav-folder-title:is([data-path="À classer"], [data-path="À classer"])) {
-  display: flex;
-  flex-direction: column;
-}
-.nav-files-container > div > .tree-item.nav-folder:has(> .nav-folder-title:is([data-path="À classer"], [data-path="À classer"])) {
-  order: -1;
-}
+/* --- Explorateur : « À classer » en tête (2026-12-03; 2026-12-08) ---------------------------------------
+   Le dossier s'appelait « + À classer » : le + le plaçait avant « 0. Journal » dans l'ordre alphabétique. Du 2026-12-03
+   au 2026-12-08, la propriété order le mettait en tête à l'écran seulement : l'explorateur d'Obsidian, une liste
+   virtuelle, place et mesure ses éléments dans son propre ordre, et des notes disparaissaient. Le script le met
+   maintenant en tête dans l'ordre d'Obsidian (aClasserEnTete, Script.md); plus de règle ici. */
 /* --- Explorateur sans lignes d'indentation (2026-12-03) : aucun trait vertical sous un dossier ouvert. */
 body:is(.theme-dark, .theme-light) .nav-files-container {
   --nav-indentation-guide-color: transparent;
@@ -3102,9 +3100,21 @@ body:is(.theme-dark, .theme-light) .modal:not(.mod-sidebar-layout):not(.omnisear
 
 /* Valeurs liées des propriétés : en blanc quelques minutes le 2026-12-03, de nouveau en bleu, comme tous les liens. */
 
-/* --- Menu Créer : espace de 8 px entre les groupes, à la place du filet (2026-12-03; classe posée par le script). */
+/* --- Menu Créer : espace de 8 px entre les groupes, à la place du filet (2026-12-03; classe posée par le script). */
 body:is(.theme-dark, .theme-light) .menu-item.portulan-menu-espace {
   margin-top: 8px;
+}
+/* --- Tous les menus, comme Créer (2026-12-08) : le séparateur des sections d'un menu (.menu-separator d'Obsidian,
+   hauteur 0, marges de 6 px et bordure du bas dans app.css 1.15.1) devient un espace de 8 px, sans filet; sous le titre
+   gris (portulan-menu-titre, seul dans sa section), aucun : la première entrée suit le titre, comme dans Créer. Clic
+   droit de Portulan (titreContexte) et menus d'Obsidian. Sur téléphone, Obsidian met déjà un espace sans filet. */
+body:is(.theme-dark, .theme-light):not(.is-phone) .menu-separator {
+  height: 8px;
+  margin: 0;
+  border: 0;
+}
+body:is(.theme-dark, .theme-light) .menu-item.is-label.portulan-menu-titre + .menu-separator {
+  display: none;
 }
 /* --- Sans bleu (2026-12-03) : l'accent bleu de Primer devient un gris neutre, partout : liens, texte d'accent,
    contour du champ actif, case cochée, sélection du texte, encadrés « Note ». Thème sombre : fgColor-muted
