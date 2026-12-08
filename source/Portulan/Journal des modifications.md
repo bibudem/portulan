@@ -3,7 +3,14 @@ Les changements de Portulan, de la version la plus récente à la plus ancienne.
 ```portulan
 mise à jour
 ```
-> [!version]+ 2026.12.8 (2026-12-07)
+> [!version]+ 2026.12.9 (2026-12-08)
+> - **Mises à jour** : Portulan cherche une nouvelle version à chaque démarrage d'Obsidian, et non plus une fois par jour.
+> - **Démarrage** : la note « Raccourcis clavier » ne s'ouvre plus dans la barre latérale droite au démarrage.
+> - **Projets** : dans la liste Documents, un lien vers une note, dans la description d'un document, s'ouvre d'un clic. Un document de votre OneDrive, synchronisé sur l'ordinateur, s'ouvre dans son application, par exemple draw.io ou Word; Option-clic (Alt sous Windows) ouvre la version web. Dans la fenêtre Documents, **Modifier** ouvre le document dans l'encadré du bas, avec des champs en pleine largeur; **Enregistrer** applique la modification.
+> - **Teams** : les liens Teams ouverts par Portulan, dans la liste Documents, le tableau de bord ou l'avis d'archivage, s'ouvrent dans l'application Teams plutôt que sur le Web. Le réglage **Ouvrir Teams dans l'application**, sous Intégrations, coché par défaut, permet de revenir au Web; Option-clic (Alt sous Windows) ouvre aussi le Web.
+> - **Menus** : le clic droit sur une ligne des listes Avancement et Documents, sur un lien ou une colonne du tableau de bord, ou sur une note récente de l'Accueil, ouvre un menu propre à l'élément, par exemple **Ouvrir sur le Web**, **Copier l'adresse**, **Terminer**, **Modifier** ou **Retirer**, avec **Annuler** dans l'avis. Le menu d'édition d'Obsidian (Formater, Couper, Coller) ne paraît plus sur les éléments de Portulan. Dans la fenêtre Avancement, **Mettre à jour** garde aussi un jalon en modification. Les entrées des menus ne répètent plus leur titre : **Modifier** sous « Échéance », **Installer la version**, **Afficher le dossier** et **Masquer le dossier** dans le menu de la version.
+
+> [!version]- 2026.12.8 (2026-12-07)
 > - **Contacts** : **Modifier**, dans le tableau de bord d'une fiche, ouvre une fenêtre avec ses propriétés de base : poste, unité, organisation, courriel et téléphone d'une personne, ou adresse d'une organisation. Une nouvelle fiche commence son historique par « Fiche créée », dans un tableau au style des autres tableaux de Portulan. Au survol du nom d'une personne, une bulle montre son poste et son unité.
 > - **Interface** : au clic droit, Créer un contact et Créer une idée portent le pictogramme de leur type, comme le menu Créer. Dans le tableau de bord, une valeur vide s'accorde avec son libellé (Poste : « Aucun »). Tout champ d'adresse web affiche « Adresse URL ». Une note ouverte depuis la page Journal, la page Idées ou une fiche du tableau commun s'ouvre de nouveau en mode d'édition.
 > - **Projets** : le tableau de bord nomme ses liens d'après leur service : OneDrive, Teams, GitHub. **Espaces** : cochez OneDrive, Teams ou GitHub, puis donnez son adresse URL, ou créez le dossier qui manque; à l'archivage, Portulan rappelle d'archiver l'équipe Teams.
