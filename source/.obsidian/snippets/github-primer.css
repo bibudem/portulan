@@ -1827,6 +1827,7 @@ body:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-line.HyperM
 .metadata-property[data-property-key="journal_quotidien_au_demarrage"] .metadata-property-key,
 .metadata-property[data-property-key="dossier_onedrive"] .metadata-property-key,
 .metadata-property[data-property-key="adresse_onedrive"] .metadata-property-key,
+.metadata-property[data-property-key="teams_application"] .metadata-property-key,
 .metadata-property[data-property-key="things_actif"] .metadata-property-key,
 .metadata-property[data-property-key="archivage_actif"] .metadata-property-key,
 .metadata-property[data-property-key="suppression_active"] .metadata-property-key,
@@ -1847,6 +1848,7 @@ body:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-line.HyperM
 .metadata-property[data-property-key="journal_quotidien_au_demarrage"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
 .metadata-property[data-property-key="dossier_onedrive"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
 .metadata-property[data-property-key="adresse_onedrive"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="teams_application"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
 .metadata-property[data-property-key="things_actif"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
 .metadata-property[data-property-key="archivage_actif"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
 .metadata-property[data-property-key="suppression_active"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
@@ -1869,6 +1871,7 @@ body:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-line.HyperM
 .metadata-property[data-property-key="journal_quotidien_au_demarrage"] .metadata-property-key:not(:focus-within)::after,
 .metadata-property[data-property-key="dossier_onedrive"] .metadata-property-key:not(:focus-within)::after,
 .metadata-property[data-property-key="adresse_onedrive"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="teams_application"] .metadata-property-key:not(:focus-within)::after,
 .metadata-property[data-property-key="things_actif"] .metadata-property-key:not(:focus-within)::after,
 .metadata-property[data-property-key="archivage_actif"] .metadata-property-key:not(:focus-within)::after,
 .metadata-property[data-property-key="suppression_active"] .metadata-property-key:not(:focus-within)::after,
@@ -1897,6 +1900,7 @@ body:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-line.HyperM
 .metadata-property[data-property-key="journal_quotidien_au_demarrage"] .metadata-property-key::after { content: "Note du jour au démarrage"; }
 .metadata-property[data-property-key="dossier_onedrive"] .metadata-property-key::after { content: "Dossier OneDrive sur cet ordinateur"; }
 .metadata-property[data-property-key="adresse_onedrive"] .metadata-property-key::after { content: "Adresse web des Documents OneDrive"; }
+.metadata-property[data-property-key="teams_application"] .metadata-property-key::after { content: "Ouvrir Teams dans l'application"; }   /* 2026-12-07 */
 .metadata-property[data-property-key="things_actif"] .metadata-property-key::after { content: "Things"; }
 .metadata-property[data-property-key="archivage_actif"] .metadata-property-key::after { content: "Archivage"; }
 .metadata-property[data-property-key="suppression_active"] .metadata-property-key::after { content: "Suppression des espaces"; }
@@ -1978,7 +1982,8 @@ body:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-line.HyperM
   [data-property-key="menus_proprietes"], [data-property-key="journal_quotidien_au_demarrage"], [data-property-key="dev"],
   [data-property-key="dossier_developer"], [data-property-key="github_proprietaire"], [data-property-key="roles"],
   [data-property-key="types_idees"], [data-property-key="onedrive_actif"], [data-property-key="dossier_onedrive"],
-  [data-property-key="adresse_onedrive"], [data-property-key="things_actif"], [data-property-key="zotero_actif"],
+  [data-property-key="adresse_onedrive"], [data-property-key="teams_application"], [data-property-key="things_actif"],
+  [data-property-key="zotero_actif"],
   [data-property-key="archivage_actif"], [data-property-key="suppression_active"], [data-property-key="suppression_onedrive"],
   [data-property-key="suppression_zotero"])) {
   display: none;
@@ -2565,7 +2570,16 @@ body .portulan-dialogue .portulan-section-encadree { gap: 12px; margin-top: 0; p
 body .portulan-dialogue .portulan-section-encadree > .portulan-section-titre { color: var(--gh-fgColor-muted); font-size: inherit; font-weight: 600; padding: 0; border: 0; }
 body .portulan-dialogue .portulan-jalons-attente-rangee { display: flex; align-items: center; gap: 8px; }
 body .portulan-dialogue .portulan-jalons-attente-rangee > .portulan-jalons-attente { flex: 1; min-width: 0; }
-body .portulan-dialogue .portulan-documents-edition { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) 32px; gap: 8px; }
+/* Fenêtre Documents, Modifier (2026-12-07, option A) : la ligne du document en modification, sur le fond Info de Primer,
+   avec l'étiquette « En modification » (Label de Primer : bordure, coins arrondis, 12 px); « Annuler la modification »
+   en bouton texte, comme « Complétés ». La modification sur la ligne (trois champs et ✓) est retirée. */
+body .portulan-dialogue .portulan-documents-en-cours { margin: 0 -8px; padding: 2px 8px; border-radius: 6px; background: var(--portulan-info-bg); }
+body .portulan-dialogue .portulan-documents-en-cours .portulan-jalons-nom { font-weight: 600; }
+body .portulan-dialogue .portulan-etiquette { flex: none; padding: 0 8px; border: 1px solid var(--gh-borderColor-default); border-radius: 999px; font-size: 12px; line-height: 18px; color: var(--gh-fgColor-muted); }
+body .portulan-dialogue button.portulan-documents-annuler { all: unset; align-self: flex-start; color: var(--gh-fgColor-muted); font-weight: 600; cursor: pointer; }
+body .portulan-dialogue button.portulan-documents-annuler:hover { color: var(--gh-fgColor-default); text-decoration: underline; }
+body .portulan-dialogue button.portulan-documents-annuler:focus-visible { outline: 2px solid var(--gh-focus-outlineColor); outline-offset: 2px; border-radius: 3px; }
+body .portulan-dialogue button.portulan-jalons-menu:disabled { opacity: .4; cursor: default; }
 
 /* Barre d'actions sous les propriétés (2026-11-29) : boutons par défaut de Primer, taille moyenne
    (32 px, --control-medium-size de @primer/primitives), de la largeur de leur libellé, alignés à gauche, avec le

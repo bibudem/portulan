@@ -460,6 +460,25 @@ S.tachesActives = () => {
 // sur ordinateur, écrit hors du coffre; l'iPhone ne l'a pas.
 const nodeRequire = OBS.Platform?.isDesktopApp && typeof window.require === "function" ? window.require : null;
 const fmReglages = () => { const f = trouver(CHEMIN_REGLAGES); return (f && app.metadataCache.getFileCache(f)?.frontmatter) || {}; };
+// Liens Teams dans l'application (2026-12-07, choix B) : un lien profond Teams (https://teams.microsoft.com/l/...) que
+// Portulan ouvre (documents, liens du tableau de bord et des descriptions, avis d'archivage) passe par le protocole
+// msteams://, qui ouvre l'application Teams sans l'écran de choix du navigateur (Microsoft Learn, « Deep links »). Seuls
+// les liens en teams.microsoft.com/l/ sont des liens profonds : une adresse copiée du navigateur reste sur le Web.
+// Réglage teams_application (Intégrations), absent = coché; décoché : le Web. Option-clic (Alt sous Windows) : le Web.
+// Sur ordinateur seulement (shell.openExternal d'Electron); si l'ouverture échoue, par exemple sans l'application, le
+// Web. Les liens écrits dans le texte des notes et la propriété teams restent à Obsidian, donc au Web.
+const RE_LIEN_TEAMS = /^https:\/\/teams\.microsoft\.com\/l\//i;
+const teamsEnApplication = x => !!nodeRequire && RE_LIEN_TEAMS.test(x) && fmReglages().teams_application !== false;
+const ouvrirLien = (x, e) => {
+  if (!e?.altKey && teamsEnApplication(x)) {
+    nodeRequire("electron").shell.openExternal("msteams://" + x.slice("https://".length)).catch(err => {
+      console.warn("Portulan, ouverture dans Teams", err);
+      window.open(x);
+    });
+    return;
+  }
+  window.open(/^[a-z][\w+.-]*:/i.test(x) ? x : "file://" + encodeURI(x));
+};
 // Chemin de OneDrive sur cet ordinateur, « ~ » remplacé par le dossier personnel; null si le réglage est vide ou le chemin absent.
 // Case onedrive_actif (2026-12-02) : décochée, OneDrive n'a aucun effet. Absente (coffre d'avant 2026.12.1, jusqu'à
 // ce que le script l'ajoute au démarrage) : le dossier rempli suffit, comme avant.
@@ -936,7 +955,7 @@ S.archiverProjet = async (f, etat, options = {}) => {
       e => { if (e) avis("projet Things non mis à jour. " + e.message, 10000); });
   }
   // 5. Teams (2026-12-07) : l'équipe reste à archiver dans Teams; l'avis l'ouvre.
-  if (teamsProjet.length) avis("« " + nom + " » archivé. Archivez aussi son équipe dans Teams.", 0, null, { libelle: "Ouvrir Teams", faire: () => window.open(teamsProjet[0]) });
+  if (teamsProjet.length) avis("« " + nom + " » archivé. Archivez aussi son équipe dans Teams.", 0, null, { libelle: "Ouvrir Teams", faire: () => ouvrirLien(teamsProjet[0]) });
   else avis("« " + nom + " » archivé.", 6000);
 };
 
@@ -1722,9 +1741,9 @@ app.workspace.onLayoutReady(() => setTimeout(() => {
 }, 4000));
 
 // --- Mise à jour depuis Obsidian (2026-12-06, version 2026.12.4) ---------------------------------------------------
-// Au démarrage (au plus une fois par jour) et par le menu de la version, Portulan demande à GitHub la dernière version
+// À chaque démarrage (2026-12-07; au plus une fois par jour avant) et par le menu de la version, Portulan demande à GitHub la dernière version
 // publiée de bibudem/portulan (API « Get the latest release »). Une version plus récente que Version.md est signalée par
-// un point sur le numéro de version et par une notification, une fois par version. « Installer Portulan ‹v› » télécharge
+// un point sur le numéro de version et par une notification, une fois par version. « Installer la version ‹v› » télécharge
 // le manifeste de la version et sa signature, vérifie la signature avec une des clés publiques de CLES_SIGNATURE (clés
 // du responsable du projet, dans la Secure Enclave de ses Mac : outils/signature/signer.swift; décision du 2026-11-30),
 // puis télécharge le paquet de configuration (standard ou minimale, selon le coffre) et vérifie son empreinte SHA-256
@@ -1935,7 +1954,7 @@ const proposerMiseAJour = async m => {
     avis("mise à jour impossible : " + e.message + ". Rien n'a été changé si l'erreur précède l'écriture; sinon, utilisez l'installateur.");
   }
 };
-// Menu de la version : « Installer Portulan ‹v› » ou « Rechercher une mise à jour ».
+// Menu de la version : « Installer la version ‹v› » ou « Rechercher une mise à jour ».
 // Encadré « mise à jour », en haut du journal des modifications (2026-12-06, choix B; il remplace « Rechercher une mise
 // à jour » du menu) : l'état, vérifié à l'ouverture de la note, et Installer quand une version signée est disponible.
 // Bannière de Primer : succès (à jour), info (recherche, version signée disponible), attention (serveur muet). Une
@@ -1963,10 +1982,12 @@ const blocMiseAJour = el => {
     montrer("", IC.attention, "Portulan " + actuelle + ". Le serveur ne répond pas\u00a0: réessayez plus tard.");
   });
 };
-// Au démarrage : au plus une fois par jour; la notification, une fois par version.
+// Au démarrage : à chaque démarrage (2026-12-07, choix A); la notification, une fois par version. Avant, au plus une fois par
+// jour : une version publiée le matin n'était pas annoncée à qui avait cherché la veille ou le matin même. Une recherche fait
+// une demande à l'API de GitHub (60 par heure sans connexion), puis télécharge le manifeste et sa signature.
 if (OBS.Platform.isDesktopApp) app.workspace.onLayoutReady(() => setTimeout(async () => {
   try {
-    if (Date.now() - Number(lireMemoire(CLE_MAJ_VERIFIEE) || 0) > 864e5) await chercherMiseAJour();
+    await chercherMiseAJour();
     majPortulan.signaler();
     const v = majDisponible();
     if (v && lireMemoire(CLE_MAJ_ANNONCEE) !== v) {
@@ -4393,27 +4414,30 @@ const notesDuJour = jour => {
 const TYPES_JOURNAL = { "": ["Note du jour", IC.noteJour], "rencontre": ["Rencontre", IC.rencontre], "rencontre en duo": ["Duo", IC.duo],
   "réunion interne": ["Réunion interne", IC.reunion], "évènement": ["Évènement", IC.evenement] };
 // Abréviations des mois : celles de la Banque de dépannage linguistique de l'Office québécois de la langue française.
-// Ligne d'une page Journal ou Idées (2026-12-03) : elle se comporte comme un lien vers sa note. Clic : la note
-// s'ouvre dans l'onglet; ⌘ clic ou clic du milieu : dans un nouvel onglet (Keymap.isModEvent d'Obsidian). Clic droit :
-// le menu d'une note, avec son nom en titre (événement file-menu : titre et Supprimer de Portulan, entrées des modules)
-// et les ouvertures d'un lien d'Obsidian : nouvel onglet, vers la droite, nouvelle fenêtre, puis Renommer.
+// Menu d'une note (2026-12-03 pour les pages Journal et Idées; menuNote le 2026-12-07) : le nom de la note en titre
+// (événement file-menu : titre et Supprimer de Portulan, entrées des modules) et les ouvertures d'un lien d'Obsidian :
+// nouvel onglet, vers la droite, nouvelle fenêtre, puis Renommer. Aussi pour les notes récentes de l'Accueil et les liens
+// vers une note des blocs de Portulan (menus contextuels de Portulan, plus bas). Menu d'Obsidian plutôt que menu natif.
+const nouveauMenu = () => { const m = new OBS.Menu(); if (typeof m.setUseNativeMenu === "function") m.setUseNativeMenu(false); return m; };
+const menuNote = (f, ouvrir = ou => app.workspace.getLeaf(ou).openFile(f)) => {
+  const m = nouveauMenu();
+  m.addItem(i => i.setSection("open").setTitle("Ouvrir dans un nouvel onglet").setIcon("lucide-file-plus").onClick(() => ouvrir("tab")));
+  m.addItem(i => i.setSection("open").setTitle("Ouvrir vers la droite").setIcon("lucide-separator-vertical").onClick(() => ouvrir("split")));
+  m.addItem(i => i.setSection("open").setTitle("Ouvrir dans une nouvelle fenêtre").setIcon("lucide-picture-in-picture-2").onClick(() => ouvrir("window")));
+  if (typeof app.fileManager.promptForFileRename === "function")
+    m.addItem(i => i.setSection("action").setTitle("Renommer…").setIcon("lucide-pencil").onClick(() => app.fileManager.promptForFileRename(f)));
+  app.workspace.trigger("file-menu", m, f, "link-context-menu");
+  return m;
+};
+// Ligne d'une page Journal ou Idées (2026-12-03) : elle se comporte comme un lien vers sa note. Clic : la note
+// s'ouvre dans l'onglet; ⌘ clic ou clic du milieu : dans un nouvel onglet (Keymap.isModEvent d'Obsidian). Clic droit :
+// le menu de la note (menuNote), donné aux menus contextuels de Portulan par la propriété __portulanMenu (2026-12-07).
 const ligneFichier = (ligne, f) => {
   const ouvrir = (ou = false) => app.workspace.getLeaf(ou).openFile(f);
   ligne.onclick = e => ouvrir(OBS.Keymap?.isModEvent?.(e) || false);
   ligne.onauxclick = e => { if (e.button === 1) { e.preventDefault(); ouvrir("tab"); } };
   ligne.onkeydown = e => { if (e.key === "Enter") ouvrir(OBS.Keymap?.isModEvent?.(e) || false); };
-  ligne.oncontextmenu = e => {
-    e.preventDefault(); e.stopPropagation();
-    const m = new OBS.Menu();
-    if (typeof m.setUseNativeMenu === "function") m.setUseNativeMenu(false);
-    m.addItem(i => i.setSection("open").setTitle("Ouvrir dans un nouvel onglet").setIcon("lucide-file-plus").onClick(() => ouvrir("tab")));
-    m.addItem(i => i.setSection("open").setTitle("Ouvrir vers la droite").setIcon("lucide-separator-vertical").onClick(() => ouvrir("split")));
-    m.addItem(i => i.setSection("open").setTitle("Ouvrir dans une nouvelle fenêtre").setIcon("lucide-picture-in-picture-2").onClick(() => ouvrir("window")));
-    if (typeof app.fileManager.promptForFileRename === "function")
-      m.addItem(i => i.setSection("action").setTitle("Renommer…").setIcon("lucide-pencil").onClick(() => app.fileManager.promptForFileRename(f)));
-    app.workspace.trigger("file-menu", m, f, "link-context-menu");
-    m.showAtMouseEvent(e);
-  };
+  ligne.__portulanMenu = () => menuNote(f, ouvrir);
 };
 let anneeJournal = null;
 const blocJournal = (el, ctx) => {
@@ -5339,15 +5363,19 @@ if (MODULE && !S.interfaceInscrite) {
       default: return null;
     }
   };
-  const ouvrirAdresse = x => window.open(/^[a-z][\w+.-]*:/i.test(x) ? x : "file://" + encodeURI(x));
+  // ouvrirLien (2026-12-07), plus haut : les liens Teams passent par l'application. Option-clic : le Web.
+  const ouvrirAdresse = ouvrirLien;
   const tableauDeBord = (v, f, actions, cfg = null) => {
     const fm = app.metadataCache.getFileCache(f)?.frontmatter || {};
     const tdb = createDiv({ cls: "portulan-tdb" }), cols = tdb.createDiv({ cls: "portulan-tdb-colonnes" });
+    tdb.addEventListener("contextmenu", e => menuContextuel(e));   // menus contextuels (2026-12-07, lot avC91)
     const colonne = (libelle, large = false, cle = null) => {
       const menu = cle && typeof window.__portulanModifierUne === "function";
       const c = menu ? cols.createEl("button", { cls: "portulan-tdb-colonne" + (large ? " portulan-tdb-large" : ""), attr: { type: "button", "aria-haspopup": "menu" } })
         : cols.createDiv({ cls: "portulan-tdb-colonne portulan-tdb-fixe" + (large ? " portulan-tdb-large" : "") });
       if (menu) c.addEventListener("click", () => window.__portulanModifierUne(f, cle, c));
+      // Clic droit (2026-12-07) : le même menu que le clic (Primer, « Action menu »).
+      if (menu) c.__portulanMenu = () => { window.__portulanModifierUne(f, cle, c); return null; };
       c.createSpan({ cls: "portulan-tdb-libelle", text: libelle });
       return c.createSpan({ cls: "portulan-tdb-valeur" });
     };
@@ -5372,6 +5400,34 @@ if (MODULE && !S.interfaceInscrite) {
     const valeur = (val, x, vide = "Aucune") => { const s = val.createSpan({ text: x || vide }); if (!x) s.addClass("portulan-tdb-vide"); return s; };
     const plus = (val, n) => { if (n > 0) val.createSpan({ cls: "portulan-tdb-vide", text: " +" + n }); };
     const pictogramme = (val, [ic, coul]) => OBS.setIcon(val.createSpan({ cls: "portulan-tdb-etat portulan-tdb-" + coul }), "octicon-" + ic);
+    // Clic droit (2026-12-07, option A) : un lien offre Ouvrir, Ouvrir sur le Web (lien Teams) et Copier l'adresse (plusieurs
+    // adresses : chacune, puis Copier les adresses), et Espaces pour OneDrive, Teams, Infonuagique, GitHub et Code.
+    // Échéance, Priorité, Jalons et Attente : « Modifier », qui ouvre Avancement sur ce champ, si l'action est offerte. Le
+    // titre du menu nomme la colonne : l'entrée ne le répète pas (2026-12-07, lot avC92).
+    const espaces = actions.find(x => x.titre === "Espaces"), avecAvancementTdb = actions.some(x => x.titre === "Avancement");
+    const menuAvancement = (val, titre, champ = "") => {   // titre : celui du menu, à défaut du libellé de la colonne
+      const c = val?.closest?.(".portulan-tdb-colonne");
+      if (!c || !avecAvancementTdb) return;
+      c.__portulanMenu = () => {
+        const m = nouveauMenu();
+        titreContexte(m, c.querySelector(".portulan-tdb-libelle")?.textContent || titre);
+        m.addItem(i => i.setSection("action").setTitle("Modifier").setIcon("lucide-pencil").onClick(() => S.avancement(f, champ).catch(e => console.error("Portulan, avancement", e))));
+        return m;
+      };
+    };
+    const menuLiens = (titre, l) => {
+      const m = nouveauMenu();
+      if (l.length === 1) menuAdresse(l[0], titre, m);
+      else {
+        titreContexte(m, titre);
+        for (const x of l) m.addItem(i => i.setSection("open").setTitle(decoder(x).replace(/\/+$/, "").replace(/^.*\//, "") || x).setIcon("lucide-external-link")
+          .onClick(evt => ouvrirAdresse(x, evt)));
+        m.addItem(i => i.setSection("open").setTitle("Copier les adresses").setIcon("lucide-copy").onClick(() => copierTexte(l.join("\n"), "adresses copiées.")));
+      }
+      if (espaces && ["OneDrive", "Teams", "Infonuagique", "GitHub", "Code"].includes(titre))
+        m.addItem(i => i.setSection("action").setTitle("Espaces").setIcon("lucide-pencil").onClick(() => espaces.action()));
+      return m;
+    };
     if (cfg) for (const [libelle, x, large = false, picto = null, cle = null, bruts = null] of cfg.colonnes) {
       // Autres notes (2026-12-05) : une liste montre sa première valeur et « +N », la liste entière au survol.
       const val = colonne(libelle, large, cle), l = Array.isArray(x) ? x : [x].filter(Boolean);
@@ -5404,15 +5460,18 @@ if (MODULE && !S.interfaceInscrite) {
     // Projets communs; sans couleur pour un projet Terminé ou Annulé.
     const couleurEch = ech && !["Terminé", "Annulé"].includes(etat) ? (ech < aujourdhui() ? "danger" : ech === aujourdhui() ? "attention" : "") : "";
     const valEch = valeur(colonne("Échéance"), ech);
+    menuAvancement(valEch, "Échéance", "echeance");
     if (couleurEch) valEch.addClass("portulan-tdb-" + couleurEch);
-    valeur(colonne("Priorité"), texte(fm.priorite));
+    menuAvancement(valeur(colonne("Priorité"), texte(fm.priorite)), "Priorité", "priorite");
     const jalon = S.jalons.get(f.path);
     // Singulier pour un ou aucun jalon à venir, pluriel à partir de deux (2026-12-06), comme « Complété(s) » dans Avancement.
     const cj = colonne(jalon && jalon.reste > 0 ? "Jalons" : "Jalon", true);
     valeur(cj, jalon?.jalon || "", "Aucun");
+    menuAvancement(cj, "Jalons");
     if (jalon) { plus(cj, jalon.reste); survol(cj, jalon.liste || [jalon.jalon]); }
     const attentes = liste(fm.attentes).map(texte).filter(Boolean);
-    if (attentes.length) { const ca = colonne(attentes.length > 1 ? "Attentes" : "Attente", true); ca.createSpan({ text: attentes[0] }); plus(ca, attentes.length - 1); survol(ca, attentes); }
+    if (attentes.length) { const ca = colonne(attentes.length > 1 ? "Attentes" : "Attente", true); ca.createSpan({ text: attentes[0] }); plus(ca, attentes.length - 1); survol(ca, attentes);
+      menuAvancement(ca, attentes.length > 1 ? "Attentes" : "Attente"); }
     app.vault.cachedRead(f).then(t => {
       const d = resumeJalons(t);
       if (JSON.stringify(d) === JSON.stringify(jalon ?? null)) return;
@@ -5425,11 +5484,12 @@ if (MODULE && !S.interfaceInscrite) {
       const l = liste(adresses).map(texte).filter(Boolean);
       if (!l.length) return;
       const a = liens.createEl("a", { cls: "portulan-tdb-lien", text: titre, href: l[0] });
+      a.__portulanMenu = () => menuLiens(titre, l);
       a.addEventListener("click", ev => {
         ev.preventDefault();
-        if (l.length === 1) return ouvrirAdresse(l[0]);
+        if (l.length === 1) return ouvrirAdresse(l[0], ev);
         const m = new OBS.Menu();
-        for (const x of l) m.addItem(i => i.setTitle(decoder(x).replace(/\/+$/, "").replace(/^.*\//, "") || x).onClick(() => ouvrirAdresse(x)));
+        for (const x of l) m.addItem(i => i.setTitle(decoder(x).replace(/\/+$/, "").replace(/^.*\//, "") || x).onClick(evt => ouvrirAdresse(x, evt)));
         m.showAtMouseEvent(ev);
       });
     };
@@ -5479,6 +5539,7 @@ if (MODULE && !S.interfaceInscrite) {
     onedrive_actif: "La création d'un projet ou d'un dossier crée son dossier OneDrive, déplacé à l'archivage.",
     dossier_onedrive: "Dossier OneDrive sur cet ordinateur, où sont créés les dossiers des projets.",
     adresse_onedrive: "Adresse web de vos Documents OneDrive, jusqu'à Documents; la note reçoit le lien du dossier créé.",
+    teams_application: "Les liens Teams ouverts par Portulan, dans les documents et le tableau de bord, s'ouvrent dans l'application Teams plutôt que sur le Web.",
     things_actif: "Sur Mac : la création d'un projet crée son projet Things, avec l'échéance et les jalons.",
     zotero_actif: "La création d'un projet offre de créer sa collection Zotero (Zotero 10 ou plus récent).",
     archivage_actif: "Quand un projet passe à Terminé ou Annulé, Portulan propose d'archiver sa note et ses espaces.",
@@ -5912,23 +5973,25 @@ if (MODULE && !S.interfaceInscrite) {
   app.workspace.onLayoutReady(() => appliquerVisibilite());
   MODULE.registerEvent(app.metadataCache.on("changed", f => { if (nfc(f.path) === nfc(CHEMIN_REGLAGES)) appliquerVisibilite(); }));
   // Réglages en groupes (2026-12-02) : Identité, Fonctionnalités (dont Développement et ses deux champs), Listes
-  // personnalisables, Intégrations (OneDrive et ses deux champs, Things, Zotero), Clôture des projets. Les titres des
+  // personnalisables, Intégrations (OneDrive et ses deux champs, Teams, Things, Zotero), Clôture des projets. Les titres des
   // groupes et les champs dépendants sont dans github-primer.css; l'ordre des propriétés, ici. Au démarrage, la note
-  // Réglages est remise dans cet ordre, et la case onedrive_actif est ajoutée, cochée si le dossier OneDrive est rempli.
+  // Réglages est remise dans cet ordre, et la case onedrive_actif est ajoutée, cochée si le dossier OneDrive est rempli;
+  // la case teams_application (2026-12-07), cochée.
   // Une propriété inconnue de Portulan va avant portulan_visible; elle est masquée dans la note.
   const ORDRE_REGLAGES = ["type", "responsable", "suivi_actif", "taches_actives", "contacts_actif", "idees_actif", "menus_proprietes",
     "journal_quotidien_au_demarrage", "dev", "dossier_developer", "github_proprietaire", "roles", "types_idees", "onedrive_actif",
-    "dossier_onedrive", "adresse_onedrive", "things_actif", "zotero_actif", "archivage_actif", "suppression_active",
-    "suppression_onedrive", "suppression_zotero", "*", "portulan_visible", "creation", "maj"];
+    "dossier_onedrive", "adresse_onedrive", "teams_application", "things_actif", "zotero_actif", "archivage_actif",
+    "suppression_active", "suppression_onedrive", "suppression_zotero", "*", "portulan_visible", "creation", "maj"];
   const rangerReglages = async () => {
     const f = trouver(CHEMIN_REGLAGES);
     if (!(f instanceof OBS.TFile)) return;
     const fm = app.metadataCache.getFileCache(f)?.frontmatter;
     if (!fm || fm.type !== "réglages") return;
     const cles = Object.keys(fm);
-    if ("onedrive_actif" in fm && ordreVoulu(cles, ORDRE_REGLAGES).join("|") === cles.join("|")) return;
+    if ("onedrive_actif" in fm && "teams_application" in fm && ordreVoulu(cles, ORDRE_REGLAGES).join("|") === cles.join("|")) return;
     await app.fileManager.processFrontMatter(f, x => {
       if (!("onedrive_actif" in x)) x.onedrive_actif = !!texte(x.dossier_onedrive);
+      if (!("teams_application" in x)) x.teams_application = true;
       ordonner(x, ORDRE_REGLAGES);
     });
   };
@@ -6009,12 +6072,13 @@ if (MODULE && !S.interfaceInscrite) {
     // Installer (2026-12-06), sur ordinateur, seulement quand une version plus récente est connue; sinon, la recherche se
     // fait dans « Mises à jour ».
     const v = OBS.Platform.isDesktopApp ? majDisponible() : "";
-    if (v) m.addItem(i => i.setTitle("Installer Portulan " + v).setIcon("download").onClick(() =>
+    if (v) m.addItem(i => i.setTitle("Installer la version " + v).setIcon("download").onClick(() =>
       (majPortulan.derniere?.version === v ? Promise.resolve(majPortulan.derniere) : chercherMiseAJour())
         .then(proposerMiseAJour).catch(e => { console.error("Portulan, mise à jour", e); avis("le serveur ne répond pas\u00a0: réessayez plus tard."); })));
-    // Séparateur, puis Afficher ou Masquer Portulan (2026-11-29).
+    // Séparateur, puis Afficher ou Masquer le dossier Portulan (2026-11-29). Libellés sans « Portulan », déjà le titre du
+    // menu (2026-12-07, lot avC92), comme « Installer la version ‹v› ».
     m.addSeparator();
-    m.addItem(i => i.setTitle(visible ? "Masquer Portulan" : "Afficher Portulan").setIcon(IC.dossier).onClick(() => {
+    m.addItem(i => i.setTitle(visible ? "Masquer le dossier" : "Afficher le dossier").setIcon(IC.dossier).onClick(() => {
       appliquerVisibilite(!visible);
       const f = trouver(CHEMIN_REGLAGES);
       if (f instanceof OBS.TFile) app.fileManager.processFrontMatter(f, fm => { fm.portulan_visible = !visible; })
@@ -6079,6 +6143,7 @@ if (MODULE && !S.interfaceInscrite) {
     hote.querySelectorAll(":scope > .portulan-passerelle").forEach(x => x.remove());
     hote.addClass("portulan-passerelle-hote");
     const p = hote.createDiv({ cls: "portulan-passerelle" });
+    p.addEventListener("contextmenu", e => menuContextuel(e));   // menus contextuels (2026-12-07, lot avC91)
     const logo = p.createDiv({ cls: "portulan-passerelle-logo" });
     for (const [theme, chemin] of LOGOS_PASSERELLE) {
       const f = trouver(chemin);
@@ -6112,6 +6177,7 @@ if (MODULE && !S.interfaceInscrite) {
       el.createSpan({ cls: "portulan-passerelle-meta", text: [type ? majuscule(type) : "", dateRecente(f.stat.mtime)].filter(Boolean).join(" · ") });
       // Passerelle épinglée (celle du démarrage) : la note s'ouvre dans un nouvel onglet, la Passerelle reste.
       el.onclick = () => revelerSiOuvert(f) || (vue.leaf && !vue.leaf.getViewState?.()?.pinned ? vue.leaf.openFile(f) : ouvrirDansNouvelOnglet(f));
+      el.__portulanMenu = () => menuNote(f);   // clic droit (2026-12-07) : le menu de la note, comme dans le Journal
     }
   };
   const passerelles = (forcer = false) => app.workspace.iterateAllLeaves(l => {
@@ -6654,7 +6720,7 @@ if (MODULE && !S.interfaceInscrite) {
       as(["if exists " + td + " then set status of " + td + " to completed"], "tâche Things non marquée faite.");
     }
   };
-  S.avancement = async (f, champ = "") => {
+  S.avancement = async (f, champ = "", aModifier = "") => {
     const fm = app.metadataCache.getFileCache(f)?.frontmatter || {}, L = listesCommunes();
     const etats = (Array.isArray(L.etats) && L.etats.length ? L.etats : ["À commencer", "En cours", "En attente", "Terminé", "Annulé"])
       .map(x => nfc(texte(x))).filter(Boolean);
@@ -6680,7 +6746,9 @@ if (MODULE && !S.interfaceInscrite) {
     // rien. Un jalon est reconnu par son état, sa date et son texte d'avant (cleJalon). Things n'est pas mis à jour pour
     // un jalon modifié ou retiré. Les liens [[…]] s'affichent sans crochets.
     const cleJalon = j => (j.fait ? "1" : "0") + "|" + j.date + "|" + j.jalon;
-    J.modifs = new Map(); J.retraits = new Set();
+    // Jalon en modification (2026-12-07) : J.enCours garde la fonction ✓ de chaque ligne ouverte; Mettre à jour (ou
+    // Terminer) l'applique, comme Enregistrer dans Documents. aModifier : jalon ouvert en modification (clic droit).
+    J.modifs = new Map(); J.retraits = new Set(); J.enCours = new Map();
     const affiche = t => texte(t).replace(/\[\[(?:[^\]|]*\/)?([^\]|#]*)(?:#[^\]|]*)?(?:\|([^\]]*))?\]\]/g, (m, a, b) => b || a)
       .replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1");
     let valider0 = () => {};
@@ -6690,6 +6758,7 @@ if (MODULE && !S.interfaceInscrite) {
       const dessiner = () => {
         r.empty();
         r.removeClass("portulan-jalons-ajout");
+        J.enCours.delete(k);
         const m = J.modifs.get(k) || j;
         r.createSpan({ cls: "portulan-jalons-date", text: m.date || "" });
         r.createSpan({ cls: "portulan-jalons-nom" + (fort ? " portulan-jalons-fort" : ""), text: affiche(m.jalon) });
@@ -6720,17 +6789,20 @@ if (MODULE && !S.interfaceInscrite) {
         OBS.setIcon(ok, "check");
         const garder = () => {
           const x = court(n.value);
-          if (!x) { n.focus(); return; }
-          if (!dateISO(d.value)) { d.addClass("portulan-jalons-erreur"); d.focus(); return; }
+          if (!x) { n.focus(); return false; }
+          if (!dateISO(d.value)) { d.addClass("portulan-jalons-erreur"); d.focus(); return false; }
           J.modifs.set(k, { ...m, jalon: x, date: dateISO(d.value) });
           dessiner();
+          return true;
         };
+        J.enCours.set(k, garder);
         ok.addEventListener("click", garder);
         entree(n, garder);
         entree(d, garder);
         n.focus();
       };
       dessiner();
+      if (gerable && aModifier && k === aModifier) setTimeout(editer, 50);   // après le premier champ de dialogue
       return r;
     };
     const v = await dialogue({ titre: "Avancement", icone: IC.projet, bouton: "Mettre à jour",
@@ -6816,6 +6888,7 @@ if (MODULE && !S.interfaceInscrite) {
               attr: { type: "button", "aria-expanded": "false" } });
             const lf = boite.createDiv({ cls: "portulan-jalons-suivants portulan-jalons-faits" });
             lf.hide();
+            if (aModifier && faits.some(j => cleJalon(j) === aModifier)) { lf.show(); bascule.setAttr("aria-expanded", "true"); }
             for (const j of faits) rangee(lf, j, false, true);
             bascule.addEventListener("click", () => { const o = !lf.isShown(); lf.toggle(o); bascule.setAttr("aria-expanded", String(o)); });
           }
@@ -6843,7 +6916,8 @@ if (MODULE && !S.interfaceInscrite) {
           plus.addEventListener("click", ajouter);
           entree(n, ajouter);
         } }],
-      verifier: x => !/^[1-6]$/.test(texte(x.priorite)) ? { cle: "priorite", message: "Choisir la priorité." }
+      verifier: x => [...J.enCours.values()].some(g => !g()) ? { cle: "jalons", message: "Inscrire le texte et la date du jalon en modification." }
+        : !/^[1-6]$/.test(texte(x.priorite)) ? { cle: "priorite", message: "Choisir la priorité." }
         : court(J.jalonSaisi) && !dateISO(J.dateSaisie) ? { cle: "jalons", message: "Choisir la date du jalon, ou effacer son texte." } : null });
     if (!v) return;
     if (court(J.attenteSaisie)) J.attentes.push({ texte: court(J.attenteSaisie), recue: false });
@@ -6879,6 +6953,63 @@ if (MODULE && !S.interfaceInscrite) {
     thingsAvancement(f.basename, dateISO(fm.echeance), dateISO(v.echeance), J.nouveaux, atteint ? atteint.jalon : "");
     avis(atteint ? "jalon terminé : « " + atteint.jalon + " »." : "avancement mis à jour.", 4000);
   };
+  // Jalons depuis le clic droit d'une ligne du bloc Avancement (2026-12-07, option A) : les mêmes effets que la fenêtre.
+  // Terminer : le jalon courant reçoit ✓, avec ses attentes entre parenthèses; les attentes quittent les propriétés et la
+  // tâche Things du jalon est marquée faite. Rouvrir et Retirer : comme le menu « ··· » de la fenêtre, sans Things.
+  // Retirer laisse Annuler dans l'avis, qui remet le jalon. La date de mise à jour (maj) devient celle du jour, comme
+  // Mettre à jour. Un jalon est reconnu par son état, sa date et son texte (cleDeJalon, comme cleJalon de la fenêtre).
+  const cleDeJalon = j => (j.fait ? "1" : "0") + "|" + j.date + "|" + j.jalon;
+  const texteJalon = t => texte(t).replace(/\[\[(?:[^\]|]*\/)?([^\]|#]*)(?:#[^\]|]*)?(?:\|([^\]]*))?\]\]/g, (m, a, b) => b || a)
+    .replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1");
+  const changerJalons = async (f, changer) => {
+    let r = null;
+    await app.vault.process(f, t0 => {
+      const t = notePartagee(f) ? t0 : convertirHistorique(t0) ?? convertirAvancement(t0) ?? t0;
+      const l = lireAvancement(t) || [];
+      r = changer(l);
+      return r ? avecAvancement(t, l) : t0;
+    });
+    return r;
+  };
+  const majProjet = f => app.fileManager.processFrontMatter(f, x => { x.maj = aujourdhui(); ordonner(x, ORDRE_PROJET); });
+  S.terminerJalon = async (f, cle) => {
+    const fm = app.metadataCache.getFileCache(f)?.frontmatter || {};
+    const attentes = [...liste(fm.attentes), ...liste(fm.attentes_recues)].map(texte).filter(Boolean);
+    let avant = "";
+    const fait = await changerJalons(f, l => {
+      const p = prochainJalon(l);
+      if (!p || cleDeJalon(p) !== cle) return null;
+      avant = p.jalon;
+      p.fait = true;
+      if (attentes.length) p.jalon += " (attente" + N_ESP + ": " + attentes.join(", ") + ")";
+      return p;
+    });
+    if (!fait) return avis("jalon introuvable : la note a changé.", 6000);
+    await app.fileManager.processFrontMatter(f, x => {
+      delete x.attentes; delete x.attentes_recues; delete x.attendu; delete x.prochaine_etape;
+      x.maj = aujourdhui();
+      ordonner(x, ORDRE_PROJET);
+    });
+    thingsAvancement(f.basename, dateISO(fm.echeance), dateISO(fm.echeance), [], avant);
+    avis("jalon terminé : « " + texteJalon(avant) + " ».", 4000);
+  };
+  S.rouvrirJalon = async (f, cle) => {
+    const j = await changerJalons(f, l => { const x = l.find(y => cleDeJalon(y) === cle); if (x) x.fait = false; return x || null; });
+    if (!j) return avis("jalon introuvable : la note a changé.", 6000);
+    await majProjet(f);
+    avis("jalon rouvert : « " + texteJalon(j.jalon) + " ».", 4000);
+  };
+  S.retirerJalon = async (f, cle) => {
+    let rang = -1;
+    const j = await changerJalons(f, l => { rang = l.findIndex(y => cleDeJalon(y) === cle); return rang < 0 ? null : l.splice(rang, 1)[0]; });
+    if (!j) return avis("jalon introuvable : la note a changé.", 6000);
+    await majProjet(f);
+    avis("jalon retiré : « " + texteJalon(j.jalon) + " ».", 0, null, { libelle: "Annuler", faire: () => changerJalons(f, l => {
+      if (l.some(y => cleDeJalon(y) === cle)) return null;
+      l.splice(Math.min(rang, l.length), 0, j);
+      return j;
+    }).then(x => { if (x) avis("jalon remis : « " + texteJalon(j.jalon) + " ».", 4000); }).catch(e => console.error("Portulan, remettre un jalon", e)) });
+  };
   MODULE.addCommand({ id: "portulan-etat", name: "Avancement", checkCallback: verif => {
     const f = noteJalon();
     if (!f) return false;
@@ -6902,77 +7033,107 @@ if (MODULE && !S.interfaceInscrite) {
     }
     return avecDocuments(t, [...(lireDocuments(t) || []), doc]);
   };
-  // Modifier et retirer (2026-12-06) : la fenêtre liste aussi les documents de la note (encadré « Joint » ou « Joints »), chacun avec son menu « ··· »
-  // (Modifier : titre, adresse et description sur la ligne, gardés par ✓; Retirer). Le bouton devient Enregistrer. Tout
-  // s'applique à l'enregistrement; Annuler n'écrit rien. Seulement pour un bloc « documents », ou une liste de liens
-  // convertible (note non partagée). Un document est reconnu par son titre et son adresse d'avant.
-  S.ajouterDocument = async f => {
+  // Modifier et retirer (2026-12-06) : la fenêtre liste aussi les documents de la note (encadré « Joint » ou « Joints »), chacun
+  // avec son menu « ··· » (Modifier, Retirer). Le bouton devient Enregistrer. Tout s'applique à l'enregistrement; Annuler
+  // n'écrit rien. Seulement pour un bloc « documents », ou une liste de liens convertible (note non partagée). Un document
+  // est reconnu par son titre et son adresse d'avant.
+  // Modifier (2026-12-07, option A) : un seul formulaire, un seul enregistrement (Primer, Saving : « start with an explicit
+  // saving pattern », sans en mélanger deux; Dialog : « Prefer single-column layouts »). Modifier charge le document dans
+  // l'encadré du bas, titré « Modifier « … » » : titre, adresse et description en pleine largeur, la description en zone de
+  // texte qui grandit. La ligne du document porte l'étiquette « En modification »; les menus des autres lignes attendent.
+  // « Annuler la modification » revient à Ajouter, avec ce qui y était inscrit. Enregistrer applique la modification (et
+  // les retraits). Avant : les trois champs côte à côte sur la ligne, gardés par un ✓ que Enregistrer ignorait.
+  S.ajouterDocument = async (f, aModifier = "") => {
     const t0 = await app.vault.cachedRead(f);
     const s0 = lignesSection(t0, RE_DOCUMENTS, "documents", ligneListeDocument);
     const gerable = !!s0 && (s0.bloc || (!notePartagee(f) && convertirDocuments(t0) !== null));
     const docs0 = gerable ? (lireDocuments(t0) || []) : [];
-    const D = { modifs: new Map(), retraits: new Set() };
+    const D = { modifs: new Map(), retraits: new Set(), edition: null, brouillon: null, lignes: [] };
     const cleDoc = d => d.titre + "|" + d.adresse;
     const titreBrut = t => texte(t).replace(/\\([\[\]])/g, "$1");
     const pourTitre = t => texte(t).replace(/\s+/g, " ").trim().replace(/([\[\]])/g, "\\$1");
     const pourAdresse = a => texte(a).trim().replace(/ /g, "%20").replace(/\(/g, "%28").replace(/\)/g, "%29");
+    const docDe = k => D.modifs.get(k) || docs0.find(d => cleDoc(d) === k);
     const existants = docs0.length ? [{ cle: "existants", type: "rendu", rendu: bloc => {
       const boite = bloc.createDiv({ cls: "portulan-jalons" });
       boite.createDiv({ cls: "portulan-jalons-titre", text: docs0.length > 1 ? "Joints" : "Joint" });
       const l = boite.createDiv({ cls: "portulan-jalons-suivants" });
+      // Encadré du bas : celui des champs Titre, Adresse et Description, dessiné par dialogue après cette liste.
+      const formulaire = () => {
+        const sec = bloc.closest(".portulan-corps")?.querySelector(".portulan-section-encadree");
+        if (!sec) return null;
+        const [ti, ad, de] = sec.querySelectorAll(".portulan-saisie");
+        let annuler = sec.querySelector(".portulan-documents-annuler");
+        if (!annuler) {
+          annuler = (sec.querySelector(".portulan-pile") || sec).createEl("button", { cls: "portulan-documents-annuler", text: "Annuler la modification", attr: { type: "button" } });
+          annuler.addEventListener("click", () => passer(null));
+        }
+        return { sec, titre: sec.querySelector(".portulan-section-titre"), ti, ad, de, annuler };
+      };
+      const remplir = (F, valeurs) => [F.ti, F.ad, F.de].forEach((i, n) => { i.value = valeurs[n]; i.dispatchEvent(new Event("input", { bubbles: true })); });
+      const passer = k => {
+        const F = formulaire();
+        if (!F || !F.de) return;
+        if (k && !D.edition) D.brouillon = [F.ti.value, F.ad.value, F.de.value];
+        D.edition = k;
+        if (k) {
+          const m = docDe(k);
+          F.titre.setText("Modifier « " + titreBrut(m.titre) + " »");
+          remplir(F, [titreBrut(m.titre), decoder(m.adresse), m.description || ""]);
+        } else {
+          F.titre.setText("Ajouter");
+          remplir(F, D.brouillon || ["", "", ""]);
+          D.brouillon = null;
+        }
+        F.annuler.toggle(!!k);
+        for (const x of D.lignes) x();
+        (k ? F.ti : null)?.focus();
+      };
       for (const d of docs0) {
         const k = cleDoc(d), r = l.createDiv({ cls: "portulan-jalons-rangee" });
         const dessiner = () => {
+          if (D.retraits.has(k)) return;
           r.empty();
-          r.removeClass("portulan-documents-edition");
-          const m = D.modifs.get(k) || d;
+          const m = D.modifs.get(k) || d, enCours = D.edition === k;
+          r.toggleClass("portulan-documents-en-cours", enCours);
           r.createSpan({ cls: "portulan-jalons-nom", text: titreBrut(m.titre) });
+          if (enCours) { r.createSpan({ cls: "portulan-etiquette", text: "En modification" }); return; }
           if (m.description) r.createSpan({ cls: "portulan-jalons-date portulan-documents-description", text: m.description });
           const menu = r.createEl("button", { cls: "portulan-jalons-menu", attr: { type: "button", "aria-label": "Actions du document" } });
           OBS.setIcon(menu, "octicon-kebab-horizontal");
+          menu.disabled = !!D.edition;
           menu.addEventListener("click", e => {
             const mn = new OBS.Menu();
-            mn.addItem(i => i.setTitle("Modifier").onClick(editer));
+            mn.addItem(i => i.setTitle("Modifier").onClick(() => passer(k)));
             mn.addItem(i => i.setTitle("Retirer").onClick(() => { D.retraits.add(k); r.remove(); }));
             mn.showAtMouseEvent(e);
           });
         };
-        const editer = () => {
-          const m = D.modifs.get(k) || d;
-          r.empty();
-          r.addClass("portulan-documents-edition");
-          const ti = r.createEl("input", { type: "text", cls: "portulan-saisie", value: titreBrut(m.titre), attr: { "aria-label": "Titre" } });
-          const ad = r.createEl("input", { type: "text", cls: "portulan-saisie", value: decoder(m.adresse), attr: { "aria-label": "Adresse", placeholder: "Adresse URL" } });
-          const de = r.createEl("input", { type: "text", cls: "portulan-saisie", value: m.description || "", attr: { "aria-label": "Description", placeholder: "Description" } });
-          const ok = r.createEl("button", { cls: "portulan-jalons-plus", attr: { type: "button", "aria-label": "Garder la modification" } });
-          OBS.setIcon(ok, "check");
-          const garder = () => {
-            if (!texte(ti.value).trim()) { ti.focus(); return; }
-            if (!/^https?:\/\/\S/i.test(texte(ad.value).trim())) { ad.addClass("portulan-jalons-erreur"); ad.focus(); return; }
-            D.modifs.set(k, { titre: pourTitre(ti.value), adresse: pourAdresse(ad.value), description: texte(de.value).replace(/\s+/g, " ").trim() });
-            dessiner();
-          };
-          ok.addEventListener("click", garder);
-          for (const x of [ti, ad, de]) x.addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); e.stopPropagation(); garder(); } });
-          ti.focus();
-        };
+        D.lignes.push(dessiner);
         dessiner();
       }
+      // Modifier depuis le clic droit d'un document (2026-12-07) : la fenêtre s'ouvre, ce document en modification.
+      if (aModifier && docs0.some(d => cleDoc(d) === aModifier)) setTimeout(() => passer(aModifier), 50);
     } }] : [];
     const v = await dialogue({ titre: "Documents", icone: IC.page, bouton: docs0.length ? "Enregistrer" : "Ajouter",
-      // Encadrés « Joint » (« Joints » à partir de deux) et « Ajouter » (2026-12-06).
+      // Encadrés « Joint » (« Joints » à partir de deux) et « Ajouter » (2026-12-06), ou « Modifier « … » » (2026-12-07).
       champs: [...existants, { section: "Ajouter", encadre: true, champs: [
                { cle: "titre", type: "texte", libelle: "Titre", requis: !docs0.length, indice: "Ex. Plan de projet" },
                { cle: "adresse", type: "texte", libelle: "Adresse", requis: !docs0.length, indice: "Adresse URL" },
-               { cle: "description", type: "texte", libelle: "Description", indice: "Ex. Version soumise au comité" }] }],
+               { cle: "description", type: "texte", multiligne: true, libelle: "Description", indice: "Ex. Version soumise au comité" }] }],
       verifier: x => {
         const ti = texte(x.titre).trim(), ad = texte(x.adresse).trim();
-        if (!ti && !ad && !texte(x.description).trim() && (D.modifs.size || D.retraits.size)) return null;
+        if (!D.edition && !ti && !ad && !texte(x.description).trim() && (D.modifs.size || D.retraits.size)) return null;
         return !ti ? { cle: "titre", message: "Inscrire le titre." }
-          : !/^https?:\/\/\S/i.test(ad) ? { cle: "adresse", message: "Inscrire une adresse URL qui commence par http." } : null;
+          : !/^(https?|file):\/\/\S/i.test(ad) ? { cle: "adresse", message: "Inscrire une adresse URL qui commence par http ou file." } : null;
       } });
     if (!v) return;
-    const doc = texte(v.titre).trim() ? { titre: pourTitre(v.titre), adresse: pourAdresse(v.adresse), description: texte(v.description).replace(/\s+/g, " ").trim() } : null;
+    // Adresse inchangée : gardée telle qu'écrite dans la note (le champ la montre décodée).
+    const avant = D.edition ? docDe(D.edition) : null;
+    const saisi = { titre: pourTitre(v.titre), adresse: avant && texte(v.adresse).trim() === decoder(avant.adresse) ? avant.adresse : pourAdresse(v.adresse),
+      description: texte(v.description).replace(/\s+/g, " ").trim() };
+    if (D.edition) D.modifs.set(D.edition, saisi);
+    const doc = !D.edition && texte(v.titre).trim() ? saisi : null;
     if (D.modifs.size || D.retraits.size) await app.vault.process(f, t => {
       t = convertirDocuments(t) ?? t;
       const docs = (lireDocuments(t) || []).flatMap(d => D.retraits.has(cleDoc(d)) ? [] : [D.modifs.get(cleDoc(d)) || d]);
@@ -6980,6 +7141,27 @@ if (MODULE && !S.interfaceInscrite) {
     });
     else if (doc) await app.vault.process(f, t => avecDocument(t, doc, !notePartagee(f)));
     avis(doc && !D.modifs.size && !D.retraits.size ? "document ajouté." : "documents mis à jour.", 4000);
+  };
+  // Retirer un document depuis le clic droit (2026-12-07, option A) : tout de suite; l'avis offre Annuler, qui le remet à sa
+  // place. Un document est reconnu par son titre et son adresse (cleDocument, comme cleDoc de la fenêtre).
+  const cleDocument = (titre, adresse) => titre + "|" + adresse;
+  S.retirerDocument = async (f, cle) => {
+    let rang = -1, retire = null;
+    await app.vault.process(f, t0 => {
+      const t = convertirDocuments(t0) ?? t0, docs = lireDocuments(t) || [];
+      rang = docs.findIndex(d => cleDocument(d.titre, d.adresse) === cle);
+      if (rang < 0) return t0;
+      retire = docs.splice(rang, 1)[0];
+      return avecDocuments(t, docs);
+    });
+    if (!retire) return avis("document introuvable : la note a changé.", 6000);
+    const nom = retire.titre.replace(/\\([\[\]])/g, "$1");
+    avis("document retiré : « " + nom + " ».", 0, null, { libelle: "Annuler", faire: () => app.vault.process(f, t => {
+      const docs = lireDocuments(t) || [];
+      if (docs.some(d => cleDocument(d.titre, d.adresse) === cle)) return t;
+      docs.splice(Math.min(rang, docs.length), 0, retire);
+      return avecDocuments(t, docs);
+    }).then(() => avis("document remis : « " + nom + " ».", 4000)).catch(e => console.error("Portulan, remettre un document", e)) });
   };
   MODULE.addCommand({ id: "portulan-document", name: "Documents", checkCallback: verif => {
     const f = noteJalon();
@@ -7173,6 +7355,59 @@ if (MODULE && !S.interfaceInscrite) {
   MODULE.registerEvent(app.workspace.on("files-menu", (menu, fichiers) => {
     if (Array.isArray(fichiers) && fichiers.length > 1) titreContexte(menu, fichiers.length + " éléments");
   }));
+  // Menus contextuels de Portulan (2026-12-07, option A) : le clic droit sur un élément dessiné par Portulan (blocs des
+  // notes, tableau de bord, Accueil) n'ouvre plus le menu de l'éditeur d'Obsidian (Formater, Paragraphe, Couper, Coller),
+  // sans effet sur ces éléments. L'élément le plus proche qui a un menu (propriété __portulanMenu, une fonction qui rend
+  // un menu, ou null) le donne : ligne d'une note (Journal, Idées, Récents de l'Accueil), d'un document ou d'un jalon,
+  // lien ou colonne du tableau de bord. Un lien vers une note : le menu de la note (menuNote); une adresse web : Ouvrir,
+  // Ouvrir sur le Web (lien Teams ouvert dans l'application), Copier l'adresse. Ailleurs : aucun menu, sauf Copier quand
+  // du texte y est sélectionné. Apple, Human Interface Guidelines, « Context menus » : les commandes les plus probables
+  // pour l'élément, peu nombreuses, offertes partout de la même façon et aussi ailleurs dans l'interface; celles qui
+  // détruisent à la fin; une commande sans effet est masquée, pas grisée. Primer, « Action menu » : un menu peut s'ouvrir
+  // d'un clic droit sur un élément de liste. Titre gris et × comme les autres menus de Portulan (titreContexte).
+  // Écouteur menuContextuel, posé sur chaque zone de Portulan (lot avC91) : les processeurs des blocs « portulan » et
+  // « portulan-recu », le tableau de bord et l'Accueil, en bouillonnement, comme les lignes du Journal (ligneFichier) :
+  // il arrête le clic droit avant l'éditeur seulement. Du lot avC89 au lot avC90, un écouteur de la fenêtre, en capture,
+  // arrêtait l'évènement avant tous les écouteurs d'Obsidian : après un clic droit, chaque clic suivant agissait comme
+  // un clic droit. Son nom, window.__portulanMenusContextuels, est retiré s'il reste (window.__portulanMenus est le
+  // drapeau du modèle « Démarrage — modifier une propriété »).
+  const copierTexte = (t, message) => navigator.clipboard.writeText(t).then(() => avis(message, 3000), e => avis("copie impossible : " + e.message, 6000));
+  const menuAdresse = (url, titre = "", m = nouveauMenu()) => {
+    if (titre) titreContexte(m, titre);
+    m.addItem(i => i.setSection("open").setTitle("Ouvrir").setIcon("lucide-external-link").onClick(() => ouvrirLien(url)));
+    if (teamsEnApplication(url)) m.addItem(i => i.setSection("open").setTitle("Ouvrir sur le Web").setIcon("lucide-globe").onClick(() => window.open(url)));
+    m.addItem(i => i.setSection("open").setTitle("Copier l'adresse").setIcon("lucide-copy").onClick(() => copierTexte(url, "adresse copiée.")));
+    return m;
+  };
+  if (typeof window.__portulanMenusContextuels === "function") window.removeEventListener("contextmenu", window.__portulanMenusContextuels, true);
+  delete window.__portulanMenusContextuels;
+  const menuContextuel = e => {
+    const zone = e.currentTarget;
+    if (!zone?.contains) return;
+    e.preventDefault();
+    e.stopPropagation();
+    let m = null;
+    for (let x = e.target; x && x !== zone.parentElement; x = x.parentElement) {
+      if (typeof x.__portulanMenu === "function") { m = x.__portulanMenu(e); break; }
+      if (x.matches?.("a.internal-link")) {
+        const lien = x.getAttribute("data-href") || x.getAttribute("href") || "";
+        const n = trouver(lien) || app.metadataCache.getFirstLinkpathDest((OBS.getLinkpath || (s => s))(lien), app.workspace.getActiveFile()?.path || "");
+        m = n instanceof OBS.TFile ? menuNote(n) : null;
+        break;
+      }
+      const url = x.matches?.("a.external-link") ? x.getAttribute("href") || "" : "";
+      if (/^[a-z][\w+.-]*:/i.test(url)) { m = menuAdresse(url, x.textContent.trim()); break; }
+    }
+    if (!m) {
+      const sel = window.getSelection?.(), t = sel ? String(sel) : "";
+      if (t.trim() && sel.anchorNode && zone.contains(sel.anchorNode)) {
+        m = nouveauMenu();
+        titreContexte(m, "Texte sélectionné");
+        m.addItem(i => i.setSection("action").setTitle("Copier").setIcon("lucide-copy").onClick(() => copierTexte(t, "texte copié.")));
+      }
+    }
+    if (m) m.showAtMouseEvent(e);
+  };
   const titreEntree = i => { try { return nfc(String(i?.titleEl?.getText?.() ?? "")).replace(/…/g, "...").trim(); } catch (e) { return ""; } };
   const entreeRetiree = i => MENU_RETIREES.has(titreEntree(i)) || /^view\.linked(\.|$)/.test(String(i?.section ?? ""));
   // Entrée « Supprimer » déjà présente : titre d'Obsidian en français ou en anglais.
@@ -7426,6 +7661,7 @@ if (MODULE && !S.interfaceInscrite) {
   // Le clic ne passe pas à l'éditeur : le bloc ne s'ouvre pas en code et ne se modifie pas.
   MODULE.registerMarkdownCodeBlockProcessor("portulan-recu", (source, el, ctx) => {
     for (const t of ["mousedown", "pointerdown", "mouseup", "click"]) el.addEventListener(t, e => e.stopPropagation());
+    el.addEventListener("contextmenu", e => menuContextuel(e));   // menus contextuels (2026-12-07, lot avC91)
     const [tete, ...reste] = source.split("\n");
     const boite = el.createDiv({ cls: "portulan-recu" });
     const entete = boite.createDiv({ cls: "portulan-recu-entete" });
@@ -7458,7 +7694,7 @@ if (MODULE && !S.interfaceInscrite) {
         cls: cible ? "internal-link" : "external-link", attr: { href: cible || url, ...(cible ? { "data-href": cible } : {}) } });
       a.addEventListener("click", e => {
         e.preventDefault(); e.stopPropagation();
-        if (cible) app.workspace.openLinkText(cible, source || "", !!(e.metaKey || e.ctrlKey)); else ouvrirAdresse(url);
+        if (cible) app.workspace.openLinkText(cible, source || "", !!(e.metaKey || e.ctrlKey)); else ouvrirAdresse(url, e);
       });
       i = re.lastIndex;
     }
@@ -7469,12 +7705,29 @@ if (MODULE && !S.interfaceInscrite) {
     OBS.setIcon(r.createSpan({ cls: "portulan-journal-icone" }), icone);
     const s = r.createSpan({ cls: "portulan-journal-nom" });
     if (source !== null) texteAvecLiens(s, nom, source); else s.setText(nom);
-    if (meta) r.createSpan({ cls: "portulan-journal-meta", text: meta });
+    // Détail à droite (2026-12-07) : ses liens aussi, avec une source (description d'un document).
+    if (meta) { const d = r.createSpan({ cls: "portulan-journal-meta" }); if (source !== null) texteAvecLiens(d, meta, source); else d.setText(meta); }
     if (action) {
       r.addEventListener("click", action);
-      r.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); action(); } });
+      r.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); action(e); } });
     } else r.addClass("portulan-bloc-inerte");
     return r;
+  };
+  // Menu d'un jalon (2026-12-07, option A) : au clic droit d'une ligne du bloc Avancement. Terminer (jalon courant),
+  // Rouvrir (jalon complété), Modifier (la fenêtre Avancement, ce jalon en modification), puis Retirer, en rouge, à la fin.
+  // Seulement quand l'action Avancement est offerte (projet actif, ni terminé ni annulé); sinon, aucun menu.
+  const menuJalon = (f, j, courant) => {
+    if (!(f instanceof OBS.TFile) || !actionsDe(f).some(a => a.titre === "Avancement")) return null;
+    const m = nouveauMenu(), cle = cleDeJalon(j), erreur = e => console.error("Portulan, avancement", e);
+    titreContexte(m, texteJalon(j.jalon));
+    if (courant) m.addItem(i => i.setSection("action").setTitle("Terminer").setIcon(IC.ok).onClick(() => S.terminerJalon(f, cle).catch(erreur)));
+    if (j.fait) m.addItem(i => i.setSection("action").setTitle("Rouvrir").setIcon("lucide-rotate-ccw").onClick(() => S.rouvrirJalon(f, cle).catch(erreur)));
+    m.addItem(i => i.setSection("action").setTitle("Modifier").setIcon("lucide-pencil").onClick(() => S.avancement(f, "", cle).catch(erreur)));
+    m.addItem(i => {
+      i.setSection("danger").setTitle("Retirer").setIcon(IC.supprimer).onClick(() => S.retirerJalon(f, cle).catch(erreur));
+      if (typeof i.setWarning === "function") i.setWarning(true);
+    });
+    return m;
   };
   // Jalons atteints repliés (2026-12-06) : au bas de la liste, sous « Complétés (n) », comme dans la fenêtre Avancement; un
   // clic sur ce titre les déplie. L'état déplié est gardé pour chaque note jusqu'au redémarrage.
@@ -7487,6 +7740,7 @@ if (MODULE && !S.interfaceInscrite) {
     const aVenir = jalons.filter(j => !j.fait), faits = jalons.filter(j => j.fait), chemin = f?.path || "";
     for (const j of aVenir) {
       const r = ligneBloc(racine, j === aVenir[0] ? IC.prochain : IC.aVenir, j.jalon, j.date, action, "", chemin);
+      r.__portulanMenu = () => menuJalon(f, j, j === aVenir[0]);
       r.querySelector(".portulan-journal-icone")?.addClass(j === aVenir[0] ? "portulan-bloc-open" : "portulan-bloc-neutre");
     }
     if (!aVenir.length) racine.createDiv({ cls: "portulan-journal-vide", text: "Aucun jalon à venir." });
@@ -7495,7 +7749,11 @@ if (MODULE && !S.interfaceInscrite) {
     const bascule = racine.createEl("button", { cls: "portulan-bloc-bascule", text: (faits.length > 1 ? "Complétés" : "Complété") + " (" + faits.length + ")",
       attr: { type: "button", "aria-expanded": String(deplie) } });
     const lf = racine.createDiv({ cls: "portulan-bloc-faits" });
-    for (const j of faits) ligneBloc(lf, IC.fait, j.jalon, j.date, action, "", chemin).querySelector(".portulan-journal-icone")?.addClass("portulan-bloc-done");
+    for (const j of faits) {
+      const r = ligneBloc(lf, IC.fait, j.jalon, j.date, action, "", chemin);
+      r.querySelector(".portulan-journal-icone")?.addClass("portulan-bloc-done");
+      r.__portulanMenu = () => menuJalon(f, j, false);
+    }
     lf.toggle(deplie);
     bascule.addEventListener("click", () => {
       const o = !lf.isShown();
@@ -7503,11 +7761,70 @@ if (MODULE && !S.interfaceInscrite) {
       if (o) avancementDeplie.add(chemin); else avancementDeplie.delete(chemin);
     });
   };
-  const blocDocuments = (el, lignes) => {
+  // Document de son OneDrive (2026-12-07, choix A) : un clic ouvre le fichier synchronisé sur l'ordinateur dans son
+  // application par défaut (shell.openPath d'Electron : « Open the given file in the desktop's default manner »), par exemple
+  // un .drawio dans draw.io; ses modifications s'enregistrent dans OneDrive. Reconnu quand l'adresse commence comme
+  // adresse_onedrive des Réglages (même serveur, même « /personal/<compte>/Documents », quelle que soit la lettre du lien :
+  // « :f: », « :w: », « :p: »…) : le reste du chemin, décodé, est cherché dans dossier_onedrive (S.dossierOneDrive). Un lien
+  // de partage sans chemin (« /:wb:/g/… »), une adresse d'un autre compte ou un fichier absent de l'ordinateur s'ouvrent
+  // comme avant, dans le navigateur. Option-clic (Alt) : toujours la version web. Une adresse file:// s'ouvre aussi par
+  // shell.openPath. La note garde l'adresse web : elle sert ailleurs (Windows, téléphone, collègues).
+  const cheminOneDrive = u => {
+    try {
+      const x = new URL(texte(u));
+      return { hote: x.hostname.toLowerCase(), chemin: decodeURIComponent(x.pathname).replace(/^\/:[a-z]+:\/[a-z](?=\/)/i, "").replace(/\/+$/, "") };
+    } catch (e) { return null; }
+  };
+  const fichierLocal = adresse => {
+    if (!nodeRequire) return null;
+    const fs = nodeRequire("fs"), path = nodeRequire("path");
+    try {
+      if (/^file:\/\//i.test(adresse)) { const p = nodeRequire("url").fileURLToPath(adresse); return fs.existsSync(p) ? p : null; }
+      const racine = S.dossierOneDrive(), base = cheminOneDrive(fmReglages().adresse_onedrive), doc = cheminOneDrive(adresse);
+      if (!racine || !base || !doc || doc.hote !== base.hote || !nfc(doc.chemin).toLowerCase().startsWith(nfc(base.chemin).toLowerCase() + "/")) return null;
+      const parties = doc.chemin.slice(base.chemin.length + 1).split("/").filter(Boolean);
+      if (!parties.length || parties.some(x => x === ".." || x === ".")) return null;
+      const p = path.join(racine, ...parties);
+      return fs.existsSync(p) ? p : null;
+    } catch (e) { return null; }
+  };
+  const ouvrirDocument = async (adresse, e) => {
+    const local = e?.altKey ? null : fichierLocal(adresse);
+    if (local) {
+      const erreur = await nodeRequire("electron").shell.openPath(local).catch(err => err.message);
+      if (!erreur) return;
+      console.warn("Portulan, ouverture du fichier local", local, erreur);
+    }
+    if (/^file:\/\//i.test(adresse)) { avis("fichier introuvable sur cet ordinateur : « " + decoder(adresse).replace(/^.*\//, "") + " ».", 8000); return; }
+    ouvrirAdresse(adresse, e);
+  };
+  // Menu d'un document (2026-12-07, option A) : au clic droit d'une ligne du bloc Documents. Ouvrir (comme le clic), Ouvrir
+  // sur le Web (seulement si le clic ouvre une application : document OneDrive synchronisé, lien Teams), Copier l'adresse;
+  // puis, si l'action Documents est offerte, Modifier (la fenêtre Documents, ce document en modification) et Retirer, en
+  // rouge, à la fin.
+  const menuDocument = (f, titre, adresse) => {
+    const m = nouveauMenu();
+    titreContexte(m, titre.replace(/\\([\[\]])/g, "$1"));
+    m.addItem(i => i.setSection("open").setTitle("Ouvrir").setIcon("lucide-external-link").onClick(() => ouvrirDocument(adresse, null)));
+    if (/^https?:\/\//i.test(adresse) && (fichierLocal(adresse) || teamsEnApplication(adresse)))
+      m.addItem(i => i.setSection("open").setTitle("Ouvrir sur le Web").setIcon("lucide-globe").onClick(() => window.open(adresse)));
+    m.addItem(i => i.setSection("open").setTitle("Copier l'adresse").setIcon("lucide-copy").onClick(() => copierTexte(adresse, "adresse copiée.")));
+    if (f instanceof OBS.TFile && actionsDe(f).some(a => a.titre === "Documents")) {
+      const cle = cleDocument(titre, adresse), erreur = e => console.error("Portulan, documents", e);
+      m.addItem(i => i.setSection("action").setTitle("Modifier").setIcon("lucide-pencil").onClick(() => S.ajouterDocument(f, cle).catch(erreur)));
+      m.addItem(i => {
+        i.setSection("danger").setTitle("Retirer").setIcon(IC.supprimer).onClick(() => S.retirerDocument(f, cle).catch(erreur));
+        if (typeof i.setWarning === "function") i.setWarning(true);
+      });
+    }
+    return m;
+  };
+  const blocDocuments = (el, lignes, source = "") => {
     const racine = el.createDiv({ cls: "portulan-bloc-liste" });
     const docs = lignes.map(x => x.trim().match(RE_DOCUMENT)).filter(Boolean);
     if (!docs.length) return racine.createDiv({ cls: "portulan-journal-vide", text: "Aucun document." });
-    for (const m of docs) ligneBloc(racine, IC.fichier, m[1].replace(/\\([\[\]])/g, "$1"), m[3].trim(), () => ouvrirAdresse(m[2]), decoder(m[2]));
+    for (const m of docs) ligneBloc(racine, IC.fichier, m[1].replace(/\\([\[\]])/g, "$1"), m[3].trim(), e => ouvrirDocument(m[2], e), decoder(m[2]), source)
+      .__portulanMenu = () => menuDocument(trouver(source), m[1], m[2]);
   };
   // Bloc ```portulan``` : « créer » (note du jour), « partager » (rencontre en duo), « synchroniser » (Réglages
   // d'avant le 2026-11-29, encore reconnu : la note Réglages d'un coffre est conservée à la mise à jour).
@@ -7515,13 +7832,14 @@ if (MODULE && !S.interfaceInscrite) {
     // En mode d'édition (aperçu en direct), un clic dans le bloc déplace le curseur de l'éditeur, qui
     // affiche alors le code au lieu des boutons (2026-11-05). Le clic reste aux boutons et aux liens.
     for (const t of ["mousedown", "pointerdown", "mouseup", "click"]) el.addEventListener(t, e => e.stopPropagation());
+    el.addEventListener("contextmenu", e => menuContextuel(e));   // menus contextuels (2026-12-07, lot avC91)
     const bouton = (parent, libelle, action) => { const b = parent.createEl("button", { text: libelle, cls: "portulan-bouton" }); b.onclick = action; return b; };
     const f = trouver(ctx.sourcePath);
     // Avancement et Documents (2026-12-05) : la première ligne nomme le bloc, les suivantes sont ses données.
     const lignesBloc = source.split("\n"), premiere = lignesBloc.findIndex(x => x.trim());
     const genreBloc = premiere < 0 ? "" : nfc(lignesBloc[premiere].trim());
     if (genreBloc === "avancement") return blocAvancement(el, f, lignesBloc.slice(premiere + 1));
-    if (genreBloc === "documents") return blocDocuments(el, lignesBloc.slice(premiere + 1));
+    if (genreBloc === "documents") return blocDocuments(el, lignesBloc.slice(premiere + 1), ctx.sourcePath || "");
     for (const ligne of source.split("\n").map(x => nfc(x.trim())).filter(Boolean)) {
       if (ligne === "créer") blocCreer(el, ctx);
       else if (ligne === "raccourcis") blocRaccourcis(el);

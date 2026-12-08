@@ -25,6 +25,7 @@ roles:
 types_idees:
 dossier_onedrive:
 adresse_onedrive:
+teams_application: true
 things_actif: false
 zotero_actif: false
 archivage_actif: false

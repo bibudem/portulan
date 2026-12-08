@@ -51,6 +51,7 @@ REGLAGES_DEFAUT = {
     "suppression_active": "false", "suppression_onedrive": "false", "suppression_zotero": "false",
     "zotero_actif": "false", "menus_proprietes": "true", "contacts_actif": "false",   # menus : par défaut le 2026-11-28
     "dossier_onedrive": "", "adresse_onedrive": "", "dev": "false", "dossier_developer": "", "github_proprietaire": "",   # dev : mode développeur (2026-11-29)
+    "teams_application": "true",   # liens Teams dans l'application (2026-12-07)
 }
 INTERDITS = [  # (chemin relatif, motif)
     ("Portulan/Machines/.cle-privee.json", "clé privée d'un coffre"),

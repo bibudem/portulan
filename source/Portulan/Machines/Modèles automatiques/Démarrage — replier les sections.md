@@ -12,7 +12,7 @@
  * Au démarrage : Échéances dans un onglet épinglé, puis la note du jour par-dessus (2026-11-05).
  * Depuis le 2026-11-19 : « Projets actifs » remplace Échéances dans l'onglet épinglé; la note du jour
  * ne s'ouvre plus si la case journal_quotidien_au_demarrage est décochée dans Réglages.
- * Depuis le 2026-11-21 : l'aide-mémoire des raccourcis s'ouvre dans la barre latérale droite, épinglé.
+ * Du 2026-11-21 au 2026-12-07 : l'aide-mémoire des raccourcis s'ouvrait dans la barre latérale droite, épinglé; retiré.
  * Depuis le 2026-11-30 : le tableau des projets ne s'ouvre plus au démarrage; l'icône Tableaux du ruban l'ouvre.
  * Patron « Progressive disclosure » de Primer : visible d'un coup d'œil,
  * le détail derrière le chevron. Ne modifie jamais le texte des notes.
@@ -149,34 +149,10 @@ const allegerRuban = async () => {
     console.warn("Démarrage — ruban :", e);
   }
 };
-// Aide-mémoire des raccourcis dans la barre latérale droite, au démarrage (2026-11-21) : à côté de la
-// note en cours, en mode lecture, épinglé, sans prendre le focus. S'il y est déjà (disposition restaurée), il est
-// ramené devant, sans prendre le focus (2026-11-28, choix A : un autre module, comme les cartes de révision,
-// pouvait occuper l'onglet affiché). API publique : getRightLeaf (nouvel onglet dans la barre), openFile, setPinned, revealLeaf.
-const ouvrirAideMemoire = async () => {
-  try {
-    const chemin = "Système/Raccourcis clavier.md".normalize("NFC");
-    const f = app.vault.getMarkdownFiles().find((x) => x.path.normalize("NFC") === chemin);
-    if (!f) return;
-    let deja = null;
-    app.workspace.iterateAllLeaves((l) => {
-      const s = l.getViewState && l.getViewState();
-      const p = String((s && s.state && s.state.file) || "").normalize("NFC");
-      if (p === chemin && l.getRoot && l.getRoot() === app.workspace.rightSplit) deja = l;
-    });
-    if (deja) { app.workspace.revealLeaf(deja); return; }
-    const leaf = app.workspace.getRightLeaf(false);
-    if (!leaf) return;
-    await leaf.openFile(f, { state: { mode: "preview" }, active: false });
-    leaf.setPinned(true);
-    app.workspace.revealLeaf(leaf);
-  } catch (e) {
-    console.warn("Démarrage — aide-mémoire :", e);
-  }
-};
+// Aide-mémoire des raccourcis (2026-11-21) : la note « Système/Raccourcis clavier », propre au coffre réel, s'ouvrait
+// épinglée dans la barre latérale droite au démarrage. Retiré le 2026-12-07, à la demande de l'utilisateur.
 app.workspace.onLayoutReady(() => {
   setTimeout(allegerRuban, 100);
-  setTimeout(ouvrirAideMemoire, 1800);
   setTimeout(ouvrirJournal, 1200);
   setTimeout(traiterOuverts, 500);
   setTimeout(traiterOuverts, 2500);

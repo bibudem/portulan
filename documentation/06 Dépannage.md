@@ -9,7 +9,7 @@ Vous pouvez ajouter d'autres modules complémentaires et changer le thème et le
 - Git : envoie et récupère les fichiers du dossier `Portulan/Commun`.
 - Omnisearch : recherche dans le coffre, depuis l'Accueil, le champ en haut de l'explorateur de fichiers ou au clavier.
 
-Dans le dossier `Portulan`, modifiez seulement la note `Réglages`. Le dossier est masqué dans l'explorateur de fichiers : ouvrez `Réglages` par le menu de la version, en bas à droite, ou sélectionnez **Afficher Portulan** dans ce menu.
+Dans le dossier `Portulan`, modifiez seulement la note `Réglages`. Le dossier est masqué dans l'explorateur de fichiers : ouvrez `Réglages` par le menu de la version, en bas à droite, ou sélectionnez **Afficher le dossier** dans ce menu.
 ## Note vide
 Une note créée par le menu **Créer** reste vide, sans propriétés : Templater n'est pas activé. Effectuez l'étape 2 du [[01 Installation#Premier lancement|premier lancement]], puis créez la note de nouveau.
 ## Commandes absentes

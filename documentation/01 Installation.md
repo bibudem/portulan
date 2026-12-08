@@ -61,7 +61,7 @@ En cas de problème, voir [[06 Dépannage]].
 ## Mise à jour
 La mise à jour conserve vos notes et vos réglages. Sur ordinateur, elle se fait depuis Obsidian.
 1. Quand une nouvelle version est publiée, une notification l'annonce, avec **Installer**, et un point vert suit le numéro de version, en bas à droite. Fermez d'abord Obsidian sur vos autres appareils.
-2. Sélectionnez **Installer**, dans la notification, ou le numéro de version, puis **Installer Portulan ‹version›**. Pour vérifier vous-même, sélectionnez **Mises à jour** : le haut du journal des modifications indique si une version est disponible, avec **Installer**.
+2. Sélectionnez **Installer**, dans la notification, ou le numéro de version, puis **Installer la version ‹version›**. Pour vérifier vous-même, sélectionnez **Mises à jour** : le haut du journal des modifications indique si une version est disponible, avec **Installer**.
 3. Lisez les notes de la version, cochez la case, puis sélectionnez **Installer**. Portulan vérifie la signature de la version, puis copie les fichiers qu'il remplace dans `Documents/Sauvegardes Obsidian`.
 4. Sélectionnez **Redémarrer**. La note `Journal des modifications` apparaît une fois. Elle reste accessible par l'Accueil ou par le numéro de version.
 

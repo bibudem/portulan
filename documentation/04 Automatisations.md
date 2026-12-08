@@ -47,7 +47,7 @@ Après la suppression d'une note de projet, la fenêtre « Suppression des espa
 La fenêtre **Espaces** d'un projet (voir [[02 Fonctionnalités#Espaces]]) ajoute un espace oublié ou créé ailleurs. Ce que l'archivage, la réactivation et la suppression en font dépend de l'espace, non de la façon dont l'adresse a été ajoutée :
 - **OneDrive** : ces automatisations cherchent le dossier `1. Projets/<nom de la note>`, ou `4. Archives/<nom de la note>`, dans le dossier OneDrive de cet ordinateur. Un dossier à cet endroit, au nom exact de la note, est traité; un dossier placé ailleurs, ou d'un autre nom, reste un lien. L'adresse suit le dossier seulement si c'est celle que Portulan calcule d'après l'**Adresse web des Documents OneDrive**; un lien de partage ne change pas.
 - **GitHub**, sur Mac, en mode développeur : avec l'adresse du répertoire, l'archivage offre **Archiver GitHub**, la réactivation **Désarchiver GitHub**, et la suppression offre de le supprimer s'il appartient au **Compte GitHub**. Le dossier de code est retrouvé dans le **Dossier de développement** d'après le nom de la note ou celui du répertoire.
-- **Teams** : Portulan n'agit pas dans Teams. L'archivage rappelle d'archiver l'équipe, avec un lien qui l'ouvre.
+- **Teams** : Portulan n'agit pas dans Teams. L'archivage rappelle d'archiver l'équipe, avec un lien qui l'ouvre. Les liens Teams s'ouvrent dans l'application Teams, sauf si le réglage **Ouvrir Teams dans l'application** est décoché.
 ## Fonctions de développement
 Sur Mac seulement. Les installateurs ne les offrent pas, et la case **Développement** (`dev`) de `Portulan/Réglages` est décochée par défaut. Tant qu'elle l'est, les réglages **Dossier de développement** et **Compte GitHub** sont masqués dans la note et n'ont aucun effet.
 
