@@ -3,7 +3,12 @@ Les changements de Portulan, de la version la plus récente à la plus ancienne.
 ```portulan
 mise à jour
 ```
-> [!version]+ 2026.12.9 (2026-12-08)
+> [!version]+ 2026.12.10 (2026-12-08)
+> - **Projets** : dans la liste Documents et dans la fenêtre Documents, chaque document montre son type, d'après son adresse : un pictogramme au début de la ligne et une étiquette après le titre, par exemple Word, Excel, PDF, Dossier, Teams ou Page web.
+> - **Pictogrammes** : ceux de Portulan et la plupart de ceux d'Obsidian viennent maintenant d'Octicons, le jeu de pictogrammes de GitHub : ruban, explorateur, barres d'outils, menus, propriétés et fenêtres. Ils ont la même taille partout, dans l'interface comme dans les notes; le champ **Rechercher** de l'explorateur est un peu plus grand. Le logo de Portulan ne change pas.
+> - **Explorateur** : les lignes de l'explorateur, des signets, de la recherche et du plan sont un peu plus hautes, comme l'arborescence des fichiers de GitHub.
+
+> [!version]- 2026.12.9 (2026-12-08)
 > - **Mises à jour** : Portulan cherche une nouvelle version à chaque démarrage d'Obsidian, et non plus une fois par jour.
 > - **Démarrage** : la note « Raccourcis clavier » ne s'ouvre plus dans la barre latérale droite au démarrage.
 > - **Projets** : dans la liste Documents, un lien vers une note, dans la description d'un document, s'ouvre d'un clic. Un document de votre OneDrive, synchronisé sur l'ordinateur, s'ouvre dans son application, par exemple draw.io ou Word; Option-clic (Alt sous Windows) ouvre la version web. Dans la fenêtre Documents, **Modifier** ouvre le document dans l'encadré du bas, avec des champs en pleine largeur; **Enregistrer** applique la modification.
