@@ -3,7 +3,16 @@ Les changements de Portulan, de la version la plus récente à la plus ancienne.
 ```portulan
 mise à jour
 ```
-> [!version]+ 2026.12.10 (2026-12-08)
+> [!version]+ 2026.12.11 (2026-12-08)
+> - **Fenêtres séparées** : dans une note ouverte dans une nouvelle fenêtre, Portulan fonctionne comme dans la fenêtre principale (ordre des propriétés, poste au survol d'un nom, tableaux Projets et Projets communs, boutons ⓘ des Réglages, recherche, avis).
+> - **Tableau de bord** : plus de bulle au survol des colonnes, tout est visible. Une valeur longue va à la ligne; toutes les attentes et toutes les personnes paraissent, chaque personne en lien vers sa fiche; un projet en retard montre aussi son état inscrit, en gris. Au clic droit, le prochain jalon offre le même menu que dans la liste Avancement de la note : **Terminer**, **Modifier**, qui ouvre Avancement sur ce jalon, et **Retirer**. Un lien vers plusieurs adresses ouvre le même menu au clic qu'au clic droit. Un lien dans un jalon ou une attente s'y affiche en lien, sans crochets, comme dans la liste Avancement.
+> - **Fenêtre Avancement** : comme la fenêtre Documents, l'ajout et la modification d'un jalon ou d'une attente se font dans l'encadré du bas, puis **Mettre à jour**; plus de ✓ ni de + sur les lignes. Les menus « ··· » des fenêtres Avancement et Documents sont ceux du clic droit dans la note, avec leur titre et leurs pictogrammes; Documents y offre aussi **Ouvrir** et **Copier l'adresse**.
+> - **Menus** : chaque menu a son titre gris et son ×, y compris le clic droit dans le texte d'une note (« Texte sélectionné » ou le nom de la note), sur une adresse web et dans les menus des propriétés (le nom de la propriété); un espace sépare les groupes d'entrées, sans trait, comme dans le menu Créer. Les menus des propriétés fonctionnent aussi dans une nouvelle fenêtre.
+> - **Explorateur** : des notes et des dossiers pouvaient disparaître de l'explorateur, avec un vide à leur place, quand « À classer » contenait beaucoup de notes. Corrigé : « À classer » reste en tête, sans disparition.
+> - **Propriétés** : une valeur longue dans une liste, comme une adresse OneDrive, reste entière dans un rectangle aux coins arrondis, au lieu d'un ovale autour du texte.
+> - **Mise à jour** : la mise à jour depuis Obsidian remplace aussi le texte des licences du style (LICENCES-TIERS.txt).
+
+> [!version]- 2026.12.10 (2026-12-08)
 > - **Projets** : dans la liste Documents et dans la fenêtre Documents, chaque document montre son type, d'après son adresse : un pictogramme au début de la ligne et une étiquette après le titre, par exemple Word, Excel, PDF, Dossier, Teams ou Page web.
 > - **Pictogrammes** : ceux de Portulan et la plupart de ceux d'Obsidian viennent maintenant d'Octicons, le jeu de pictogrammes de GitHub : ruban, explorateur, barres d'outils, menus, propriétés et fenêtres. Ils ont la même taille partout, dans l'interface comme dans les notes; le champ **Rechercher** de l'explorateur est un peu plus grand. Le logo de Portulan ne change pas.
 > - **Explorateur** : les lignes de l'explorateur, des signets, de la recherche et du plan sont un peu plus hautes, comme l'arborescence des fichiers de GitHub.
