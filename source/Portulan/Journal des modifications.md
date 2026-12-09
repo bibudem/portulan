@@ -3,7 +3,12 @@ Les changements de Portulan, de la version la plus récente à la plus ancienne.
 ```portulan
 mise à jour
 ```
-> [!version]+ 2026.12.11 (2026-12-08)
+> [!version]+ 2026.12.12 (2026-12-08)
+> - **Deux appareils** : à l'ouverture d'Obsidian, Portulan attend que le dossier commun soit récupéré avant d'y écrire, et en cas de conflit, la version déjà envoyée par l'autre appareil est gardée. Un appareil resté fermé longtemps ne bloque plus la récupération du dossier commun.
+> - **Things** : un jalon n'est pas une tâche. **Avancement** ne crée plus de tâches « Jalon : … » dans Things, et **Terminer** n'en marque plus; les jalons restent dans la section « Avancement » de la note. **Avancement** met toujours à jour l'échéance du projet Things. À la création d'un projet, les notes du projet Things reçoivent le lien vers la note de projet dans Obsidian.
+> - **Barre d'état** : le crochet vert de la synchronisation est de nouveau dans un cercle, comme dans Obsidian; il se distingue du crochet gris du module Git.
+
+> [!version]- 2026.12.11 (2026-12-08)
 > - **Fenêtres séparées** : dans une note ouverte dans une nouvelle fenêtre, Portulan fonctionne comme dans la fenêtre principale (ordre des propriétés, poste au survol d'un nom, tableaux Projets et Projets communs, boutons ⓘ des Réglages, recherche, avis).
 > - **Tableau de bord** : plus de bulle au survol des colonnes, tout est visible. Une valeur longue va à la ligne; toutes les attentes et toutes les personnes paraissent, chaque personne en lien vers sa fiche; un projet en retard montre aussi son état inscrit, en gris. Au clic droit, le prochain jalon offre le même menu que dans la liste Avancement de la note : **Terminer**, **Modifier**, qui ouvre Avancement sur ce jalon, et **Retirer**. Un lien vers plusieurs adresses ouvre le même menu au clic qu'au clic droit. Un lien dans un jalon ou une attente s'y affiche en lien, sans crochets, comme dans la liste Avancement.
 > - **Fenêtre Avancement** : comme la fenêtre Documents, l'ajout et la modification d'un jalon ou d'une attente se font dans l'encadré du bas, puis **Mettre à jour**; plus de ✓ ni de + sur les lignes. Les menus « ··· » des fenêtres Avancement et Documents sont ceux du clic droit dans la note, avec leur titre et leurs pictogrammes; Documents y offre aussi **Ouvrir** et **Copier l'adresse**.
