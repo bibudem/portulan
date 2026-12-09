@@ -414,7 +414,7 @@ function TypeVersionTexte($coffre) {
 }
 # Copie un dossier dans un autre, fichier par fichier, en remplaçant les fichiers présents.
 # Les chemins se construisent par les noms des éléments : %TEMP% peut être écrit sous sa forme courte
-# (HUGOBE~1) alors que Windows renvoie la forme longue, ce qui faussait un calcul de position.
+# (nom 8.3 du dossier d'utilisateur, comme PRENOM~1) alors que Windows renvoie la forme longue, ce qui faussait un calcul de position.
 function CopierDossier($de, $vers, $exclus) {
     New-Item -ItemType Directory -Force -Path $vers | Out-Null
     foreach ($e in Get-ChildItem -LiteralPath $de -Force) {
