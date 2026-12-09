@@ -116,6 +116,10 @@ const OCTICONS = {
   "copy": '<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"></path><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"></path>',
   "issue-reopened": '<path d="M5.029 2.217a6.5 6.5 0 0 1 9.437 5.11.75.75 0 1 0 1.492-.154 8 8 0 0 0-14.315-4.03L.427 1.927A.25.25 0 0 0 0 2.104V5.75A.25.25 0 0 0 .25 6h3.646a.25.25 0 0 0 .177-.427L2.715 4.215a6.491 6.491 0 0 1 2.314-1.998ZM1.262 8.169a.75.75 0 0 0-1.22.658 8.001 8.001 0 0 0 14.315 4.03l1.216 1.216a.25.25 0 0 0 .427-.177V10.25a.25.25 0 0 0-.25-.25h-3.646a.25.25 0 0 0-.177.427l1.358 1.358a6.501 6.501 0 0 1-11.751-3.11.75.75 0 0 0-.272-.506Z"></path><path d="M9.06 9.06a1.5 1.5 0 1 1-2.12-2.12 1.5 1.5 0 0 1 2.12 2.12Z"></path>',
   "download": '<path d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14Z"></path><path d="M7.25 7.689V2a.75.75 0 0 1 1.5 0v5.689l1.97-1.969a.749.749 0 1 1 1.06 1.06l-3.25 3.25a.749.749 0 0 1-1.06 0L4.22 6.78a.749.749 0 1 1 1.06-1.06l1.97 1.969Z"></path>',
+  "grabber": '<path d="M10 13a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm0-4a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm-4 4a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm5-9a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM7 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM6 5a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path>',
+  "arrow-up": '<path d="M3.47 7.78a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 0l4.25 4.25a.751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018L9 4.81v7.44a.75.75 0 0 1-1.5 0V4.81L4.53 7.78a.75.75 0 0 1-1.06 0Z"></path>',
+  "arrow-down": '<path d="M13.03 8.22a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L3.47 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l2.97 2.97V3.75a.75.75 0 0 1 1.5 0v7.44l2.97-2.97a.75.75 0 0 1 1.06 0Z"></path>',
+  "move-to-top": '<path d="M3 2.25a.75.75 0 0 1 .75-.75h8.5a.75.75 0 0 1 0 1.5h-8.5A.75.75 0 0 1 3 2.25Zm5.53 2.97 3.75 3.75a.749.749 0 1 1-1.06 1.06L8.75 7.561v6.689a.75.75 0 0 1-1.5 0V7.561L4.78 10.03a.749.749 0 1 1-1.06-1.06l3.75-3.75a.749.749 0 0 1 1.06 0Z"></path>',
   "chat": '<path d="m1.594 10.822-.795 3.481a.75.75 0 0 0 .898.898l3.481-.795a7 7 0 1 0-3.584-3.584m1.52.085a.75.75 0 0 0-.054-.488l-.058-.124a5.5 5.5 0 1 1 2.703 2.703l-.124-.058a.75.75 0 0 0-.488-.054l-2.566.587Z"></path>'
 };
 for (const [nom, contenu] of Object.entries(OCTICONS))
@@ -134,7 +138,9 @@ const IC = { creer: "octicon-plus-circle", jour: "octicon-log", rencontre: "octi
   // menus du clic droit et boutons des fenêtres (2026-12-08; noms Lucide, ceux d'Obsidian, avant)
   nouvelOnglet: "octicon-plus", versLaDroite: "octicon-columns", nouvelleFenetre: "octicon-browser", modifier: "octicon-pencil",
   ouvrir: "octicon-link-external", web: "octicon-globe", copier: "octicon-copy", rouvrir: "octicon-issue-reopened",
-  installer: "octicon-download" };   // pas « portulan-passerelle » : Obsidian donne le nom de l'icône en classe à son image, et .portulan-passerelle est la page
+  installer: "octicon-download",
+  // ordre des documents (2026-12-08) : poignée de glisser-déposer et entrées du menu « ··· »
+  poignee: "octicon-grabber", monter: "octicon-arrow-up", descendre: "octicon-arrow-down", enTete: "octicon-move-to-top" };   // pas « portulan-passerelle » : Obsidian donne le nom de l'icône en classe à son image, et .portulan-passerelle est la page
 // Notifications (2026-11-29) : le pictogramme de Portulan, avec sa voile et sa
 // gomme rouges (github-primer.css, .portulan-avis), remplace le préfixe « Portulan : » du message.
 // Notifications (2026-11-29) : un X ferme toute notification de Portulan. Avec une cible (chemin ou
@@ -761,10 +767,15 @@ S.creerDossierDocuments = (bloc, nom) => {
 // (chemin : la note, depuis la racine du coffre; action open, vault et file, sans .md : « Obsidian URI » de l'aide
 // d'Obsidian; paramètre notes d'add-project : « Things URL scheme »). Le lien d'Obsidian vers Things est la propriété
 // taches. Un jalon n'est pas une tâche : les jalons restent dans la section Avancement de la note.
+// Lien obsidian:// d'une note (chemin depuis la racine du coffre, sans .md); vide sans chemin. Aussi pour la commande
+// « Ajouter le lien vers la note aux projets Things » (2026-12-08).
+const lienObsidian = chemin => {
+  const note = texte(chemin).replace(/\.md$/i, "");
+  return note ? "obsidian://open?vault=" + encodeURIComponent(app.vault.getName()) + "&file=" + encodeURIComponent(nfc(note)) : "";
+};
 S.creerProjetThings = (nom, domaine, chemin = "") => {
   if (fmReglages().things_actif !== true || !nodeRequire || !nom || nodeRequire("os").platform() !== "darwin") return false;
-  const note = texte(chemin).replace(/\.md$/i, "");
-  const lien = note ? "obsidian://open?vault=" + encodeURIComponent(app.vault.getName()) + "&file=" + encodeURIComponent(nfc(note)) : "";
+  const lien = lienObsidian(chemin);
   const url = "things:///add-project?title=" + encodeURIComponent(nfc(nom)) + (domaine ? "&area=" + encodeURIComponent(nfc(domaine)) : "")
     + (lien ? "&notes=" + encodeURIComponent(lien) : "");
   nodeRequire("child_process").execFile("open", ["-g", url], e => { if (e) avis("projet Things non créé. " + e.message, 10000); });
@@ -6742,6 +6753,39 @@ if (MODULE && !S.interfaceInscrite) {
     if (!f || !fm || fm.type !== "projet") { avis("ouvrir d'abord une note de projet.", 8000); return; }
     await S.collectionZoteroPour(f);
   } });
+  // Liens de Things vers Obsidian des projets existants (2026-12-08) : les projets Things créés avant la 2026.12.12 n'ont
+  // pas le lien obsidian:// de leur note. Commande à lancer une fois (Mac, things_actif) : pour chaque note de projet de
+  // « 1. Projets » (estProjetActif), le lien va à la fin des notes du projet Things du même nom (AppleScript, propriété
+  // notes), sans remplacer leur contenu. Noms et liens passent en arguments de « on run argv » : aucun échappement. Un
+  // projet dont les notes contiennent déjà le lien ne change pas. Une note sans projet Things est ignorée, comme un projet
+  // Things terminé, hors de portée de « project "…" ». À la fin : le nombre de projets mis à jour et la liste des notes
+  // sans projet Things (aussi dans la console).
+  const SCRIPT_LIENS_THINGS = ["on run argv", "set sortie to {}", 'tell application "Things3"',
+    "repeat with i from 1 to (count argv) by 2", "set nom to item i of argv", "set lien to item (i + 1) of argv",
+    "if exists project nom then", "set n to notes of project nom", 'if n is missing value then set n to ""',
+    "if n contains lien then", 'set end of sortie to "deja"', "else",
+    'if n is "" then', "set notes of project nom to lien", "else", "set notes of project nom to n & linefeed & lien", "end if",
+    'set end of sortie to "ajoute"', "end if", "else", 'set end of sortie to "absent"', "end if", "end repeat", "end tell",
+    "set AppleScript's text item delimiters to linefeed", "return sortie as text", "end run"];
+  S.liensThings = async () => {
+    const notes = app.vault.getMarkdownFiles().filter(estProjetActif).sort((a, b) => a.basename.localeCompare(b.basename, "fr"));
+    if (!notes.length) return avis("aucune note de projet dans « " + DOSSIER_PROJETS + " ».", 6000);
+    const r = await lancer1("osascript", [...SCRIPT_LIENS_THINGS.flatMap(x => ["-e", x]), ...notes.flatMap(f => [nfc(f.basename), lienObsidian(f.path)])], 120000);
+    if (r.e) { console.error("Portulan, liens Things", r.e); throw new Error(r.e.killed ? "Things n'a pas répondu à temps." : "AppleScript n'a pas pu lire Things."); }
+    const etats = r.sortie.split(/\r?\n/);
+    if (etats.length !== notes.length) throw new Error("réponse inattendue de Things");
+    const ajoutes = notes.filter((x, i) => etats[i] === "ajoute"), sans = notes.filter((x, i) => etats[i] === "absent");
+    const deja = notes.length - ajoutes.length - sans.length, pl = n => n > 1 ? "s" : "";
+    console.log("Portulan, liens Things", { ajoutes: ajoutes.map(x => x.basename), deja, sans: sans.map(x => x.basename) });
+    avis("liens vers les notes : " + ajoutes.length + " projet" + pl(ajoutes.length) + " Things mis à jour"
+      + (deja ? ", " + deja + " déjà à jour" : "") + "."
+      + (sans.length ? " Sans projet Things (" + sans.length + ") : " + sans.map(x => x.basename).join(", ") + "." : ""), 0);
+  };
+  MODULE.addCommand({ id: "portulan-things-liens", name: "Ajouter le lien vers la note aux projets Things", checkCallback: verif => {
+    if (!S.thingsActif()) return false;
+    if (!verif) S.liensThings().catch(e => avis("liens Things non ajoutés. " + (e?.message || e), 10000));
+    return true;
+  } });
   // Contact depuis la sélection (2026-11-27, module Contacts, étape 4) : clic droit « Créer un contact »
   // et commande « Créer un contact depuis la sélection » (⌥ ⌘ C), offerts si contacts_actif, pour une sélection d'une
   // ligne, hors du dossier Système. La sélection devient [[Nom]] (crochets d'un lien et caractères interdits retirés).
@@ -7189,6 +7233,65 @@ if (MODULE && !S.interfaceInscrite) {
     }
     return avecDocuments(t, [...(lireDocuments(t) || []), doc]);
   };
+  // Glisser pour ordonner (2026-12-08, avC122) : fenêtre Documents et liste de la note. Remplace le glisser-déposer HTML
+  // (avC119, avC120), saccadé et imprécis : les lignes bougeaient sous la souris et l'image fantôme du navigateur chevauchait
+  // les titres. Événements de pointeur, avec capture (Pointer Events) : aucune ligne ne bouge pendant le glissement; la
+  // ligne saisie reste teintée à sa place (position d'origine) et un trait montre la nouvelle position (Primer, Drag and
+  // Drop : « provide visual cues for the moved item, its original position, and its new position »). La position se calcule
+  // d'après le milieu des lignes, immobiles : plusieurs lignes d'un coup, sans va-et-vient. Échap annule. Au relâchement,
+  // les lignes prennent le nouvel ordre et deposer(ordre) le reçoit. preventDefault du pointerdown : ni sélection de
+  // texte ni événements de souris pour l'éditeur (norme Pointer Events, compatibility mouse events).
+  const glisserPourOrdonner = (liste, poignee, ligne, { actif = () => true, deposer }) => {
+    poignee.addEventListener("pointerdown", e => {
+      if (e.button !== 0 || !actif()) return;
+      const lignes = [...liste.children].filter(x => !x.hasClass("portulan-ordre-trait")), depart = lignes.indexOf(ligne);
+      if (depart < 0 || lignes.length < 2) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const page = liste.ownerDocument, trait = liste.createDiv({ cls: "portulan-ordre-trait" });
+      let cible = depart, fini = false;
+      ligne.addClass("portulan-ordre-glisse");
+      liste.addClass("portulan-ordre-en-cours");
+      try { poignee.setPointerCapture(e.pointerId); } catch (x) { /* pointeur déjà relâché */ }
+      const placer = y => {
+        const b = lignes.map(x => x.getBoundingClientRect()), haut = liste.getBoundingClientRect().top, n = lignes.length;
+        let i = b.findIndex(x => y < x.top + x.height / 2);
+        if (i < 0) i = n;
+        cible = i;
+        const inutile = i === depart || i === depart + 1;
+        trait.toggleClass("is-visible", !inutile);
+        if (inutile) return;
+        const yy = i === 0 ? b[0].top - 2 : i === n ? b[n - 1].bottom + 1 : (b[i - 1].bottom + b[i].top) / 2;
+        trait.style.top = Math.round(yy - haut - 1) + "px";
+      };
+      const bouger = ev => { if (ev.pointerId !== e.pointerId) return; ev.preventDefault(); placer(ev.clientY); };
+      const finir = valider => {
+        if (fini) return;
+        fini = true;
+        poignee.removeEventListener("pointermove", bouger);
+        poignee.removeEventListener("pointerup", lacher);
+        poignee.removeEventListener("pointercancel", annuler);
+        page.removeEventListener("keydown", touche, true);
+        try { poignee.releasePointerCapture(e.pointerId); } catch (x) { /* déjà relâché */ }
+        trait.remove();
+        ligne.removeClass("portulan-ordre-glisse");
+        liste.removeClass("portulan-ordre-en-cours");
+        if (!valider || cible === depart || cible === depart + 1) return;
+        const ordre = lignes.filter(x => x !== ligne);
+        ordre.splice(cible > depart ? cible - 1 : cible, 0, ligne);
+        ordre.forEach(x => liste.appendChild(x));
+        deposer(ordre);
+      };
+      const lacher = ev => { if (ev.pointerId === e.pointerId) finir(true); };
+      const annuler = () => finir(false);
+      const touche = ev => { if (ev.key !== "Escape") return; ev.preventDefault(); ev.stopPropagation(); finir(false); };
+      poignee.addEventListener("pointermove", bouger);
+      poignee.addEventListener("pointerup", lacher);
+      poignee.addEventListener("pointercancel", annuler);
+      page.addEventListener("keydown", touche, true);
+      placer(e.clientY);
+    });
+  };
   // Modifier et retirer (2026-12-06) : la fenêtre liste aussi les documents de la note (encadré « Joint » ou « Joints »), chacun
   // avec son menu « ··· » (Modifier, Retirer). Le bouton devient Enregistrer. Tout s'applique à l'enregistrement; Annuler
   // n'écrit rien. Seulement pour un bloc « documents », ou une liste de liens convertible (note non partagée). Un document
@@ -7204,7 +7307,9 @@ if (MODULE && !S.interfaceInscrite) {
     const s0 = lignesSection(t0, RE_DOCUMENTS, "documents", ligneListeDocument);
     const gerable = !!s0 && (s0.bloc || (!notePartagee(f) && convertirDocuments(t0) !== null));
     const docs0 = gerable ? (lireDocuments(t0) || []) : [];
-    const D = { modifs: new Map(), retraits: new Set(), edition: null, brouillon: null, lignes: [] };
+    // Ordre manuel (2026-12-08, option A) : D.ordre suit les lignes de la fenêtre (glisser par la poignée, ou
+    // Monter, Descendre, Mettre en tête au menu « ··· »); D.deplace, s'il diffère de l'ordre de la note.
+    const D = { modifs: new Map(), retraits: new Set(), edition: null, brouillon: null, lignes: [], ordre: [], deplace: false };
     const cleDoc = d => d.titre + "|" + d.adresse;
     const titreBrut = t => texte(t).replace(/\\([\[\]])/g, "$1");
     const pourTitre = t => texte(t).replace(/\s+/g, " ").trim().replace(/([\[\]])/g, "\\$1");
@@ -7245,13 +7350,32 @@ if (MODULE && !S.interfaceInscrite) {
         for (const x of D.lignes) x();
         (k ? F.ti : null)?.focus();
       };
+      // Ordre des lignes (2026-12-08) : relu dans la fenêtre après chaque déplacement; une ligne retirée en sort.
+      const ordre0 = docs0.map(cleDoc).join("\n");
+      const majOrdre = () => { D.ordre = [...l.children].map(x => x.__portulanCle).filter(Boolean); D.deplace = D.ordre.join("\n") !== ordre0; };
+      // Repère du document déplacé (Primer, Drag and Drop : « provide visual cues for the moved item »).
+      const marquer = r => { r.addClass("portulan-documents-deplace"); setTimeout(() => r.removeClass("portulan-documents-deplace"), 1200); };
+      const deplacer = (r, vers) => {
+        const freres = [...l.children], i = freres.indexOf(r);
+        if (vers === "tete") l.insertBefore(r, l.firstChild);
+        else if (vers < 0 && i > 0) l.insertBefore(r, freres[i - 1]);
+        else if (vers > 0 && i < freres.length - 1) l.insertBefore(r, freres[i + 1].nextSibling);
+        majOrdre();
+        marquer(r);
+      };
       for (const d of docs0) {
         const k = cleDoc(d), r = l.createDiv({ cls: "portulan-jalons-rangee" });
+        r.__portulanCle = k;
         const dessiner = () => {
           if (D.retraits.has(k)) return;
           r.empty();
           const m = D.modifs.get(k) || d, enCours = D.edition === k;
           r.toggleClass("portulan-documents-en-cours", enCours);
+          r.toggleClass("portulan-documents-glissable", !D.edition);
+          // Poignée (2026-12-08) : glisserPourOrdonner; pas pendant une modification. L'ordre s'applique à Enregistrer.
+          const poignee = r.createSpan({ cls: "portulan-documents-poignee", attr: { "aria-hidden": "true" } });
+          OBS.setIcon(poignee, IC.poignee);
+          glisserPourOrdonner(l, poignee, r, { actif: () => !D.edition, deposer: () => { majOrdre(); marquer(r); } });
           // Type du document (2026-12-08, option C) : pictogramme en tête, étiquette après le titre, comme dans la note.
           const type = typeDocument(m.adresse);
           r.addClass("portulan-documents-ligne");
@@ -7273,9 +7397,14 @@ if (MODULE && !S.interfaceInscrite) {
             if (/^https?:\/\//i.test(m.adresse) && (fichierLocal(m.adresse) || teamsEnApplication(m.adresse)))
               mn.addItem(i => i.setSection("open").setTitle("Ouvrir sur le Web").setIcon(IC.web).onClick(() => window.open(m.adresse)));
             mn.addItem(i => i.setSection("open").setTitle("Copier l'adresse").setIcon(IC.copier).onClick(() => copierTexte(m.adresse, "adresse copiée.")));
+            // Ordre (2026-12-08) : seulement les déplacements possibles; groupe entre les liens et Modifier.
+            const freres = [...l.children], rang = freres.indexOf(r);
+            if (rang > 0) mn.addItem(i => i.setSection("ordre").setTitle("Monter").setIcon(IC.monter).onClick(() => deplacer(r, -1)));
+            if (rang >= 0 && rang < freres.length - 1) mn.addItem(i => i.setSection("ordre").setTitle("Descendre").setIcon(IC.descendre).onClick(() => deplacer(r, 1)));
+            if (rang > 1) mn.addItem(i => i.setSection("ordre").setTitle("Mettre en tête").setIcon(IC.enTete).onClick(() => deplacer(r, "tete")));
             mn.addItem(i => i.setSection("action").setTitle("Modifier").setIcon(IC.modifier).onClick(() => passer(k)));
             mn.addItem(i => {
-              i.setSection("danger").setTitle("Retirer").setIcon(IC.supprimer).onClick(() => { D.retraits.add(k); r.remove(); });
+              i.setSection("danger").setTitle("Retirer").setIcon(IC.supprimer).onClick(() => { D.retraits.add(k); r.remove(); majOrdre(); });
               if (typeof i.setWarning === "function") i.setWarning(true);
             });
             mn.showAtMouseEvent(e);
@@ -7295,7 +7424,7 @@ if (MODULE && !S.interfaceInscrite) {
                { cle: "description", type: "texte", multiligne: true, libelle: "Description", indice: "Ex. Version soumise au comité" }] }],
       verifier: x => {
         const ti = texte(x.titre).trim(), ad = texte(x.adresse).trim();
-        if (!D.edition && !ti && !ad && !texte(x.description).trim() && (D.modifs.size || D.retraits.size)) return null;
+        if (!D.edition && !ti && !ad && !texte(x.description).trim() && (D.modifs.size || D.retraits.size || D.deplace)) return null;
         return !ti ? { cle: "titre", message: "Inscrire le titre." }
           : !/^(https?|file):\/\/\S/i.test(ad) ? { cle: "adresse", message: "Inscrire une adresse URL qui commence par http ou file." } : null;
       } });
@@ -7306,13 +7435,21 @@ if (MODULE && !S.interfaceInscrite) {
       description: texte(v.description).replace(/\s+/g, " ").trim() };
     if (D.edition) D.modifs.set(D.edition, saisi);
     const doc = !D.edition && texte(v.titre).trim() ? saisi : null;
-    if (D.modifs.size || D.retraits.size) await app.vault.process(f, t => {
+    // Ordre de la fenêtre (2026-12-08) : appliqué aux documents de la note, relus à l'enregistrement; un document absent de
+    // la fenêtre (ajouté ailleurs entre-temps) garde sa place relative, à la fin.
+    const ordre = D.deplace ? D.ordre : null;
+    if (D.modifs.size || D.retraits.size || ordre) await app.vault.process(f, t => {
       t = convertirDocuments(t) ?? t;
-      const docs = (lireDocuments(t) || []).flatMap(d => D.retraits.has(cleDoc(d)) ? [] : [D.modifs.get(cleDoc(d)) || d]);
+      let lus = lireDocuments(t) || [];
+      if (ordre) {
+        const rang = d => { const i = ordre.indexOf(cleDoc(d)); return i < 0 ? ordre.length : i; };
+        lus = lus.map((d, i) => [d, i]).sort((a, b) => rang(a[0]) - rang(b[0]) || a[1] - b[1]).map(x => x[0]);
+      }
+      const docs = lus.flatMap(d => D.retraits.has(cleDoc(d)) ? [] : [D.modifs.get(cleDoc(d)) || d]);
       return avecDocuments(t, doc ? [...docs, doc] : docs);
     });
     else if (doc) await app.vault.process(f, t => avecDocument(t, doc, !notePartagee(f)));
-    avis(doc && !D.modifs.size && !D.retraits.size ? "document ajouté." : "documents mis à jour.", 4000);
+    avis(doc && !D.modifs.size && !D.retraits.size && !ordre ? "document ajouté." : "documents mis à jour.", 4000);
   };
   // Retirer un document depuis le clic droit (2026-12-07, option A) : tout de suite; l'avis offre Annuler, qui le remet à sa
   // place. Un document est reconnu par son titre et son adresse (cleDocument, comme cleDoc de la fenêtre).
@@ -7335,6 +7472,26 @@ if (MODULE && !S.interfaceInscrite) {
       return avecDocuments(t, docs);
     }).then(() => avis("document remis : « " + nom + " ».", 4000)).catch(e => console.error("Portulan, remettre un document", e)) });
   };
+  // Ordre dans la note (2026-12-08, ajout à l'option A) : Monter, Descendre, Mettre en tête au clic droit d'un document, et
+  // glisser-déposer dans la liste de la note. L'ordre s'écrit tout de suite, comme Retirer. Un document est reconnu par son
+  // titre et son adresse (cleDocument); un document absent de l'ordre demandé (ajouté ailleurs entre-temps) garde sa place
+  // relative, à la fin. Rien n'est écrit si l'ordre ne change pas.
+  const ordonnerDans = (f, calcul) => app.vault.process(f, t0 => {
+    const t = convertirDocuments(t0) ?? t0, docs = lireDocuments(t) || [], cles = l => l.map(d => cleDocument(d.titre, d.adresse)).join("\n");
+    const apres = calcul(docs);
+    return !apres || cles(apres) === cles(docs) ? t0 : avecDocuments(t, apres);
+  });
+  S.deplacerDocument = (f, cle, vers) => ordonnerDans(f, docs => {
+    const i = docs.findIndex(d => cleDocument(d.titre, d.adresse) === cle);
+    if (i < 0) return null;
+    const j = vers === "tete" ? 0 : Math.max(0, Math.min(docs.length - 1, i + vers)), l = [...docs];
+    l.splice(j, 0, l.splice(i, 1)[0]);
+    return l;
+  });
+  S.ordonnerDocuments = (f, cles) => ordonnerDans(f, docs => {
+    const rang = d => { const i = cles.indexOf(cleDocument(d.titre, d.adresse)); return i < 0 ? cles.length : i; };
+    return docs.map((d, i) => [d, i]).sort((a, b) => rang(a[0]) - rang(b[0]) || a[1] - b[1]).map(x => x[0]);
+  });
   MODULE.addCommand({ id: "portulan-document", name: "Documents", checkCallback: verif => {
     const f = noteJalon();
     if (!f) return false;
@@ -7996,9 +8153,9 @@ if (MODULE && !S.interfaceInscrite) {
   };
   // Menu d'un document (2026-12-07, option A) : au clic droit d'une ligne du bloc Documents. Ouvrir (comme le clic), Ouvrir
   // sur le Web (seulement si le clic ouvre une application : document OneDrive synchronisé, lien Teams), Copier l'adresse;
-  // puis, si l'action Documents est offerte, Modifier (la fenêtre Documents, ce document en modification) et Retirer, en
-  // rouge, à la fin.
-  const menuDocument = (f, titre, adresse) => {
+  // puis, si l'action Documents est offerte, Monter, Descendre et Mettre en tête (2026-12-08, selon le rang du document dans
+  // la liste), Modifier (la fenêtre Documents, ce document en modification) et Retirer, en rouge, à la fin.
+  const menuDocument = (f, titre, adresse, rang = -1, total = 0) => {
     const m = nouveauMenu();
     titreContexte(m, titre.replace(/\\([\[\]])/g, "$1"));
     m.addItem(i => i.setSection("open").setTitle("Ouvrir").setIcon(IC.ouvrir).onClick(() => ouvrirDocument(adresse, null)));
@@ -8007,6 +8164,9 @@ if (MODULE && !S.interfaceInscrite) {
     m.addItem(i => i.setSection("open").setTitle("Copier l'adresse").setIcon(IC.copier).onClick(() => copierTexte(adresse, "adresse copiée.")));
     if (f instanceof OBS.TFile && actionsDe(f).some(a => a.titre === "Documents")) {
       const cle = cleDocument(titre, adresse), erreur = e => console.error("Portulan, documents", e);
+      if (rang > 0) m.addItem(i => i.setSection("ordre").setTitle("Monter").setIcon(IC.monter).onClick(() => S.deplacerDocument(f, cle, -1).catch(erreur)));
+      if (rang >= 0 && rang < total - 1) m.addItem(i => i.setSection("ordre").setTitle("Descendre").setIcon(IC.descendre).onClick(() => S.deplacerDocument(f, cle, 1).catch(erreur)));
+      if (rang > 1) m.addItem(i => i.setSection("ordre").setTitle("Mettre en tête").setIcon(IC.enTete).onClick(() => S.deplacerDocument(f, cle, "tete").catch(erreur)));
       m.addItem(i => i.setSection("action").setTitle("Modifier").setIcon(IC.modifier).onClick(() => S.ajouterDocument(f, cle).catch(erreur)));
       m.addItem(i => {
         i.setSection("danger").setTitle("Retirer").setIcon(IC.supprimer).onClick(() => S.retirerDocument(f, cle).catch(erreur));
@@ -8019,11 +8179,24 @@ if (MODULE && !S.interfaceInscrite) {
     const racine = el.createDiv({ cls: "portulan-bloc-liste" });
     const docs = lignes.map(x => x.trim().match(RE_DOCUMENT)).filter(Boolean);
     if (!docs.length) return racine.createDiv({ cls: "portulan-journal-vide", text: "Aucun document." });
-    for (const m of docs) {
+    // Glisser dans la note (2026-12-08, ajout à l'option A; glisserPourOrdonner depuis avC122) : la poignée paraît au survol
+    // d'un document, à gauche; l'ordre s'écrit au relâchement (S.ordonnerDocuments). Seulement si l'action Documents est
+    // offerte, comme Modifier et Retirer, et à partir de deux documents.
+    const note = trouver(source);
+    const ordonnable = docs.length > 1 && note instanceof OBS.TFile && actionsDe(note).some(a => a.titre === "Documents");
+    if (ordonnable) racine.addClass("portulan-documents-ordonnables");
+    docs.forEach((m, rang) => {
       const type = typeDocument(m[2]);   // pictogramme et étiquette du type (2026-12-08, option C)
-      ligneBloc(racine, type.icone, m[1].replace(/\\([\[\]])/g, "$1"), m[3].trim(), e => ouvrirDocument(m[2], e), decoder(m[2]), source, type.libelle)
-        .__portulanMenu = () => menuDocument(trouver(source), m[1], m[2]);
-    }
+      const r = ligneBloc(racine, type.icone, m[1].replace(/\\([\[\]])/g, "$1"), m[3].trim(), e => ouvrirDocument(m[2], e), decoder(m[2]), source, type.libelle);
+      r.__portulanMenu = () => menuDocument(trouver(source), m[1], m[2], rang, docs.length);
+      if (!ordonnable) return;
+      r.__portulanCle = cleDocument(m[1], m[2]);
+      const poignee = r.createSpan({ cls: "portulan-documents-poignee", attr: { "aria-hidden": "true" } });
+      OBS.setIcon(poignee, IC.poignee);
+      poignee.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); });   // la poignée n'ouvre pas le document
+      glisserPourOrdonner(racine, poignee, r, { deposer: ordre => S.ordonnerDocuments(note, ordre.map(x => x.__portulanCle))
+        .catch(err => console.error("Portulan, ordre des documents", err)) });
+    });
   };
   // Bloc ```portulan``` : « créer » (note du jour), « partager » (rencontre en duo), « synchroniser » (Réglages
   // d'avant le 2026-11-29, encore reconnu : la note Réglages d'un coffre est conservée à la mise à jour).

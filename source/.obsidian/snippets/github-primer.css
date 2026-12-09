@@ -2970,6 +2970,37 @@ body .portulan-dialogue .portulan-documents-en-cours .portulan-jalons-nom { font
 body .portulan-dialogue .portulan-documents-ligne { align-items: center; gap: 10px; }
 body .portulan-dialogue .portulan-documents-ligne .portulan-jalons-nom { flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 body .portulan-dialogue .portulan-documents-espace { flex: 1; }
+/* Ordre manuel des documents (2026-12-08, option A) : poignée grabber d'Octicons au début de chaque ligne de la fenêtre
+   Documents, comme celle des listes réordonnables de Primer (Accessibility, Drag and Drop : « grab » icon, six points).
+   La ligne déplacée prend le fond de la ligne en modification, sans changer de hauteur (Primer : « provide visual cues
+   for the moved item »). */
+body .portulan-dialogue .portulan-documents-poignee, body .portulan-dialogue .portulan-documents-poignee svg { flex: none; display: flex; width: 16px; height: 16px; color: var(--gh-fgColor-muted); }
+body .portulan-dialogue .portulan-documents-glissable .portulan-documents-poignee { cursor: grab; }
+body .portulan-dialogue .portulan-documents-glissable .portulan-documents-poignee:hover { color: var(--gh-fgColor-default); }
+body .portulan-dialogue .portulan-documents-deplace { margin: 0 -8px; padding: 0 8px; border-radius: 6px; background: var(--portulan-info-bg); }
+/* Ordre dans la liste de la note (2026-12-08, ajout à l'option A) : la poignée paraît au survol d'un document, dans la marge
+   de gauche, comme sur GitHub, où l'on survole la gauche d'une tâche pour la glisser (GitHub Blog, « Drag-and-drop tasks in
+   Markdown task lists »). Le bloc ne coupe plus ce qui dépasse à gauche : dans l'éditeur, Obsidian limite le dessin de
+   chaque bloc à sa boîte (contain: paint sur .cm-content > [contenteditable=false]) et met overflow: hidden sur un bloc
+   intégré survolé (.cm-embed-block:hover), lus dans app.css (2026-12-08, avC121 : la poignée ne paraissait pas). */
+.markdown-source-view.mod-cm6 .cm-content > .cm-embed-block:has(.portulan-documents-ordonnables) { contain: none !important; }
+.markdown-source-view.mod-cm6 .cm-embed-block:has(.portulan-documents-ordonnables):hover { overflow: visible !important; }
+.portulan-documents-ordonnables .portulan-journal-ligne { position: relative; }
+.portulan-documents-ordonnables .portulan-documents-poignee { position: absolute; left: -16px; top: 10px; display: flex; width: 16px; height: 16px; color: var(--gh-fgColor-muted); opacity: 0; cursor: grab; }
+.portulan-documents-ordonnables .portulan-documents-poignee svg { width: 16px; height: 16px; }
+.portulan-documents-ordonnables .portulan-journal-ligne:hover .portulan-documents-poignee, .portulan-documents-ordonnables .portulan-ordre-glisse .portulan-documents-poignee { opacity: 1; }
+.portulan-documents-ordonnables .portulan-documents-poignee:hover { color: var(--gh-fgColor-default); }
+/* Glisser pour ordonner (2026-12-08, avC122) : fenêtre Documents et liste de la note. La ligne saisie reste à sa place,
+   teintée; un trait bleu de 2 px montre où elle ira (Primer, Drag and Drop : position d'origine et nouvelle position). Ni
+   sélection de texte ni défilement tactile pendant le glissement. */
+.portulan-ordre-en-cours { position: relative; user-select: none; }
+.portulan-documents-poignee { touch-action: none; }
+.portulan-ordre-en-cours .portulan-documents-poignee { cursor: grabbing !important; }
+.portulan-ordre-trait { position: absolute; left: 0; right: 0; height: 2px; border-radius: 1px; background: var(--portulan-info-fg); pointer-events: none; z-index: 1; display: none; }
+.portulan-ordre-trait.is-visible { display: block; }
+.portulan-documents-ordonnables .portulan-ordre-glisse { background: var(--portulan-info-bg); }
+body .portulan-dialogue .portulan-ordre-glisse { margin: 0 -8px; padding: 0 8px; border-radius: 6px; background: var(--portulan-info-bg); }
+body .portulan-dialogue .portulan-ordre-en-cours .portulan-ordre-trait { left: -8px; right: -8px; }
 body .portulan-dialogue .portulan-documents-icone, body .portulan-dialogue .portulan-documents-icone svg { flex: none; display: flex; width: 16px; height: 16px; color: var(--gh-fgColor-muted); }
 body .portulan-dialogue .portulan-etiquette { flex: none; padding: 0 8px; border: 1px solid var(--gh-borderColor-default); border-radius: 999px; font-size: 12px; line-height: 18px; color: var(--gh-fgColor-muted); }
 body .portulan-dialogue button.portulan-documents-annuler { all: unset; align-self: flex-start; color: var(--gh-fgColor-muted); font-weight: 600; cursor: pointer; }
