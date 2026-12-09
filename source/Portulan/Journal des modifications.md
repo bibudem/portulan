@@ -3,7 +3,11 @@ Les changements de Portulan, de la version la plus récente à la plus ancienne.
 ```portulan
 mise à jour
 ```
-> [!version]+ 2026.12.12 (2026-12-08)
+> [!version]+ 2026.12.13 (2026-12-08)
+> - **Documents** : changez l'ordre des documents en glissant un document par sa poignée, à sa gauche (au survol, dans la note), ou par **Monter**, **Descendre** et **Mettre en tête**. Pendant le glissement, un trait bleu montre la nouvelle place. Dans la liste de la note, le nouvel ordre s'enregistre tout de suite; dans la fenêtre **Documents**, il s'applique à **Enregistrer**.
+> - **Things** : la commande « Ajouter le lien vers la note aux projets Things » ajoute le lien vers la note de projet aux projets Things créés avant la version 2026.12.12, à la fin de leurs notes, sans remplacer leur contenu. Un avis donne ensuite le nombre de projets mis à jour et les notes sans projet Things.
+
+> [!version]- 2026.12.12 (2026-12-08)
 > - **Deux appareils** : à l'ouverture d'Obsidian, Portulan attend que le dossier commun soit récupéré avant d'y écrire, et en cas de conflit, la version déjà envoyée par l'autre appareil est gardée. Un appareil resté fermé longtemps ne bloque plus la récupération du dossier commun.
 > - **Things** : un jalon n'est pas une tâche. **Avancement** ne crée plus de tâches « Jalon : … » dans Things, et **Terminer** n'en marque plus; les jalons restent dans la section « Avancement » de la note. **Avancement** met toujours à jour l'échéance du projet Things. À la création d'un projet, les notes du projet Things reçoivent le lien vers la note de projet dans Obsidian.
 > - **Barre d'état** : le crochet vert de la synchronisation est de nouveau dans un cercle, comme dans Obsidian; il se distingue du crochet gris du module Git.
