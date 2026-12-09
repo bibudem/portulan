@@ -757,9 +757,16 @@ S.creerDossierDocuments = (bloc, nom) => {
   return adresse ? adresse + "/" + [bloc, nom].map(x => encodeURIComponent(nfc(x))).join("/") : "";
 };
 // Crée le projet Things du même nom, dans un domaine existant (Things ne crée pas de domaine par lien). Mac seulement.
-S.creerProjetThings = (nom, domaine) => {
+// Lien de Things vers Obsidian (2026-12-08) : les notes du projet Things reçoivent le lien obsidian:// de la note de projet
+// (chemin : la note, depuis la racine du coffre; action open, vault et file, sans .md : « Obsidian URI » de l'aide
+// d'Obsidian; paramètre notes d'add-project : « Things URL scheme »). Le lien d'Obsidian vers Things est la propriété
+// taches. Un jalon n'est pas une tâche : les jalons restent dans la section Avancement de la note.
+S.creerProjetThings = (nom, domaine, chemin = "") => {
   if (fmReglages().things_actif !== true || !nodeRequire || !nom || nodeRequire("os").platform() !== "darwin") return false;
-  const url = "things:///add-project?title=" + encodeURIComponent(nfc(nom)) + (domaine ? "&area=" + encodeURIComponent(nfc(domaine)) : "");
+  const note = texte(chemin).replace(/\.md$/i, "");
+  const lien = note ? "obsidian://open?vault=" + encodeURIComponent(app.vault.getName()) + "&file=" + encodeURIComponent(nfc(note)) : "";
+  const url = "things:///add-project?title=" + encodeURIComponent(nfc(nom)) + (domaine ? "&area=" + encodeURIComponent(nfc(domaine)) : "")
+    + (lien ? "&notes=" + encodeURIComponent(lien) : "");
   nodeRequire("child_process").execFile("open", ["-g", url], e => { if (e) avis("projet Things non créé. " + e.message, 10000); });
   return true;
 };
@@ -1158,6 +1165,51 @@ const traiter = async (cfg, fichier) => {
   return "creee";
 };
 
+// Première récupération du dossier commun (2026-12-08) : un appareil resté fermé longtemps réécrivait les fiches à
+// l'ouverture d'Obsidian, d'après les notes reçues par Obsidian Sync, avant d'avoir récupéré celles de l'autre appareil;
+// Git refusait ensuite la récupération (« would be overwritten by merge ») ou s'arrêtait sur un conflit. Avant toute
+// écriture dans le dossier commun (fiches, clé publique, duos, réunions, projets partagés, notes communes), Portulan
+// attend la fin d'une récupération : la commande Pull du module Git, puis une tâche placée juste après elle dans la file
+// du module (promiseQueue, interne : une tâche à la fois, dans l'ordre; le module doit être prêt, gitReady; lus dans
+// obsidian-git 2.44.0). Au plus 2 minutes, puis on écrit comme avant (module qui ne devient pas prêt, ou file changée).
+// Sans attente (2026-12-08) quand il n'y a rien à récupérer : module Git désactivé (absent de enabledPlugins), ou
+// module sans dépôt dans le dossier commun (repositoryMissing, posé par le module après sa vérification; lu dans
+// obsidian-git 2.44.0) : coffre d'essai, appareil sans clone. Une fois par session d'Obsidian (S.premierPull).
+const premierPull = () => S.premierPull || (S.premierPull = new Promise(resolve => {
+  let fini = false;
+  const ouvrir = () => { if (!fini) { fini = true; clearTimeout(limite); resolve(); } };
+  const limite = setTimeout(ouvrir, 2 * 60 * 1000);
+  const essayer = () => {
+    if (fini) return;
+    const git = app.plugins?.plugins?.["obsidian-git"];
+    const actifs = app.plugins?.enabledPlugins;
+    if ((typeof actifs?.has === "function" && !actifs.has("obsidian-git")) || git?.repositoryMissing === true) { ouvrir(); return; }
+    if (!git?.gitReady || typeof git.promiseQueue?.addTask !== "function" || !app.commands?.commands?.["obsidian-git:pull"]) {
+      setTimeout(essayer, 1000);   // module pas encore prêt (ou absent) : la limite de 2 minutes s'applique
+      return;
+    }
+    try {
+      S.dernierPull = Date.now();
+      app.commands.executeCommandById("obsidian-git:pull");
+      git.promiseQueue.addTask(() => Promise.resolve(), ouvrir);
+    } catch (e) { ouvrir(); }
+  };
+  essayer();
+}));
+// Conflits du dossier commun (2026-12-08) : réglage « Merge strategy on conflicts » du module Git à « Their changes »
+// (mergeStrategy theirs) : une récupération qui trouve un conflit garde la version déjà envoyée par l'autre appareil
+// (git merge --strategy-option=theirs, lu dans obsidian-git 2.44.0) au lieu de s'arrêter. Les fiches sont refaites à
+// partir des notes : Portulan réécrit une fiche à la prochaine modification de sa note. Réglé dans le paquet
+// (data.json) et ici, au démarrage, s'il est encore à « None » (coffres installés avant 2026.12.12); « Our changes »,
+// choisi par l'utilisateur, est gardé.
+app.workspace.onLayoutReady(() => setTimeout(async () => {
+  try {
+    const git = app.plugins?.plugins?.["obsidian-git"];
+    if (!git?.settings || (git.settings.mergeStrategy ?? "none") !== "none") return;
+    git.settings.mergeStrategy = "theirs";
+    await (typeof git.saveSettings === "function" ? git.saveSettings() : git.saveData?.(git.settings));
+  } catch (e) { console.warn("Portulan, réglage du module Git", e); }
+}, 5000));
 const planifier = fichier => {
   if (!(fichier instanceof OBS.TFile) || fichier.extension !== "md") return;
   clearTimeout(S.minuteries[fichier.path]);
@@ -1166,6 +1218,7 @@ const planifier = fichier => {
     const cfg = reglages();
     if (!cfg) return;
     try {
+      await premierPull();   // dossier commun récupéré d'abord (2026-12-08)
       const r = await traiter(cfg, fichier);
       // Fiche validée et envoyée tout de suite (2026-12-01), comme les duos et les réunions. Avec deux appareils
       // ouverts, chacun réécrit la fiche quand la note de projet arrive par Obsidian Sync. Une fiche non validée
@@ -1595,7 +1648,7 @@ const planifierEnvoiReunion = f => {
   S.minuteries[cle] = setTimeout(async () => {
     delete S.minuteries[cle];
     S.envoisReunion.set(f.path, Date.now());
-    try { await envoyerReunion(cfg, f); } catch (e) { console.error("Portulan, réunion RCS", e); }
+    try { await premierPull(); await envoyerReunion(cfg, f); } catch (e) { console.error("Portulan, réunion RCS", e); }
   }, Math.max(5 * 1000, (S.envoisReunion.get(f.path) || 0) + 30 * 1000 - Date.now()));
 };
 // Réception : le texte des autres, réunion par réunion. La note de réunion est créée à l'arrivée du premier texte.
@@ -1754,6 +1807,7 @@ app.workspace.onLayoutReady(() => setTimeout(() => {
 S.toutSynchroniser = async () => {
   const cfg = reglages();
   if (!cfg) return null;
+  await premierPull();   // dossier commun récupéré d'abord (2026-12-08)
   const bilan = { creee: 0, modifiee: 0, retiree: 0, inchangee: 0, ignoree: 0, orphelines: [] };
   for (const f of app.vault.getMarkdownFiles()) {
     if (horsPortee(cfg, f.path)) continue;
@@ -3148,7 +3202,7 @@ const maCle = async cfg => {
   if (!(await a.exists(DOSSIER_MEMBRES + "/" + cfg.responsable))) await a.mkdir(DOSSIER_MEMBRES + "/" + cfg.responsable);
   // Clé nouvelle ou changée : envoyée tout de suite à GitHub (2026-11-05), pour que l'autre membre du duo
   // puisse chiffrer pour elle sans attendre l'envoi automatique de Git, aux dix minutes.
-  if (!(await a.exists(chemin)) || (await a.read(chemin)) !== voulue) { await a.write(chemin, voulue); envoyerGit(); }
+  if (!(await a.exists(chemin)) || (await a.read(chemin)) !== voulue) { await premierPull(); await a.write(chemin, voulue); envoyerGit(); }
   return paire;
 };
 const clesPubliques = async () => {
@@ -3182,6 +3236,7 @@ const dechiffrer = async (enveloppe, privee) => {
   return null;
 };
 const deposer = async (contenu, destinataires, nom, dossier = DOSSIER_DUOS) => {
+  await premierPull();   // dossier commun récupéré d'abord (2026-12-08)
   const a = app.vault.adapter;
   if (!(await a.exists(dossier))) await a.mkdir(dossier);
   const fichier = dossier + "/" + (nom || window.crypto.randomUUID()) + ".json";
@@ -4058,7 +4113,7 @@ const planifierEquipe = f => {
   clearTimeout(S.minuteries[cle]);
   S.minuteries[cle] = setTimeout(async () => {
     delete S.minuteries[cle];
-    try { await envoyerEquipe(cfg, f); } catch (e) { console.error("Portulan, note commune", e); }
+    try { await premierPull(); await envoyerEquipe(cfg, f); } catch (e) { console.error("Portulan, note commune", e); }
   }, Math.max(5 * 1000, (S.dernierEnvoi.get(f.path) || 0) + 30 * 1000 - Date.now()));
 };
 S.refs.push([app.metadataCache, app.metadataCache.on("changed", f => planifierEquipe(f))]);
@@ -5601,7 +5656,7 @@ if (MODULE && !S.interfaceInscrite) {
     dossier_onedrive: "Dossier OneDrive sur cet ordinateur, où sont créés les dossiers des projets.",
     adresse_onedrive: "Adresse web de vos Documents OneDrive, jusqu'à Documents; la note reçoit le lien du dossier créé.",
     teams_application: "Les liens Teams ouverts par Portulan, dans les documents et le tableau de bord, s'ouvrent dans l'application Teams plutôt que sur le Web.",
-    things_actif: "Sur Mac : la création d'un projet crée son projet Things, avec l'échéance et les jalons.",
+    things_actif: "Sur Mac : la création d'un projet crée son projet Things, avec un lien vers la note; Avancement en met à jour l'échéance.",
     zotero_actif: "La création d'un projet offre de créer sa collection Zotero (Zotero 10 ou plus récent).",
     archivage_actif: "Quand un projet passe à Terminé ou Annulé, Portulan propose d'archiver sa note et ses espaces.",
     suppression_active: "Sur Mac : la suppression d'une note de projet offre de supprimer aussi son projet Things, son dossier de code et son répertoire GitHub.",
@@ -6795,28 +6850,22 @@ if (MODULE && !S.interfaceInscrite) {
   // note de projet (actionsDe), commande de la palette (⌥ ⌘ A) et clic sur une colonne du tableau de bord (champ). Une
   // seule fenêtre : État, Échéance et Priorité sur une ligne, puis l'encadré « Jalons » : le prochain jalon (premier sans ✓
   // du tableau Avancement), avec « Terminer » (« Jalon atteint » jusqu'au 2026-12-05) et ses attentes (cases; cochée = reçue, gardée barrée jusqu'au jalon
-  // atteint, + pour en ajouter); les jalons suivants; une rangée pour ajouter un jalon (date prévue obligatoire, texte, +). Mettre à jour écrit l'état,
+  // atteint); les jalons suivants; l'encadré du bas pour ajouter ou modifier un jalon (date obligatoire) ou une attente (2026-12-08). Mettre à jour écrit l'état,
   // l'échéance, la priorité, maj, attentes et attentes_recues, et ajoute les nouveaux jalons au tableau. Jalon atteint fait
   // de même, puis marque le prochain jalon ✓, avec ses attentes entre parenthèses, et vide les attentes. Un passage à
   // Terminé ou Annulé ouvre ensuite la fenêtre d'archivage, comme une modification des propriétés.
-  // Things (things_actif, Mac) : une échéance changée devient la date limite du projet Things (AppleScript); chaque jalon
-  // ajouté devient une tâche « Jalon : … » du projet, datée (things:///add, list et deadline); Jalon atteint la marque faite.
-  const JALON_THINGS = "Jalon" + N_ESP + ": ";
+  // Things (things_actif, Mac) : une échéance changée devient la date limite du projet Things (AppleScript). Un jalon n'est
+  // pas une tâche (2026-12-08) : plus de tâche « Jalon : … » créée (things:///add) ni marquée faite par Terminer; les jalons
+  // restent dans la section Avancement de la note, et Things contient seulement des tâches.
   const dateAppleScript = d => ["set d to current date", "set day of d to 1", "set year of d to " + Number(d.slice(0, 4)),
     "set month of d to " + Number(d.slice(5, 7)), "set day of d to " + Number(d.slice(8, 10))];
-  const thingsAvancement = (nom, ancienne, nouvelle, nouveaux, atteint) => {
+  const thingsAvancement = (nom, ancienne, nouvelle) => {
     if (!S.thingsActif()) return;
     const cp = nodeRequire("child_process"), p = projetThings(nom);
     const as = (lignes, message) => cp.execFile("osascript", ["-e", 'tell application "Things3"', ...lignes.flatMap(x => ["-e", x]), "-e", "end tell"],
       e => { if (e) avis(message + " " + e.message, 10000); });
     if (ancienne !== nouvelle) as(["if exists " + p + " then", ...(nouvelle ? [...dateAppleScript(nouvelle), "set due date of " + p + " to d"] : ["set due date of " + p + " to missing value"]), "end if"],
       "échéance Things non mise à jour.");
-    for (const j of nouveaux) cp.execFile("open", ["-g", "things:///add?title=" + encodeURIComponent(JALON_THINGS + j.jalon) + "&list=" + encodeURIComponent(nfc(nom))
-      + (j.date ? "&deadline=" + j.date : "")], e => { if (e) avis("tâche Things non créée. " + e.message, 10000); });
-    if (atteint) {
-      const td = 'to do "' + (JALON_THINGS + atteint).replace(/\\/g, "\\\\").replace(/"/g, '\\"') + '" of ' + p;
-      as(["if exists " + td + " then set status of " + td + " to completed"], "tâche Things non marquée faite.");
-    }
   };
   S.avancement = async (f, champ = "", aModifier = "") => {
     const fm = app.metadataCache.getFileCache(f)?.frontmatter || {}, L = listesCommunes();
@@ -7058,7 +7107,7 @@ if (MODULE && !S.interfaceInscrite) {
       });
       return avecAvancement(t, [...l, ...J.nouveaux]);
     });
-    thingsAvancement(f.basename, dateISO(fm.echeance), dateISO(v.echeance), J.nouveaux, atteint ? atteint.jalon : "");
+    thingsAvancement(f.basename, dateISO(fm.echeance), dateISO(v.echeance));
     avis(atteint ? "jalon terminé : « " + atteint.jalon + " »." : "avancement mis à jour.", 4000);
   };
   // Jalons depuis le clic droit d'une ligne du bloc Avancement (2026-12-07, option A) : les mêmes effets que la fenêtre.
@@ -7098,7 +7147,6 @@ if (MODULE && !S.interfaceInscrite) {
       x.maj = aujourdhui();
       ordonner(x, ORDRE_PROJET);
     });
-    thingsAvancement(f.basename, dateISO(fm.echeance), dateISO(fm.echeance), [], avant);
     avis("jalon terminé : « " + texteJalon(avant) + " ».", 4000);
   };
   S.rouvrirJalon = async (f, cle) => {

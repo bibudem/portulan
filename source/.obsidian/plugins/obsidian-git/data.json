@@ -8,5 +8,6 @@
   "disablePopupsForNoChanges": true,
   "basePath": "Portulan/Commun",
   "showBranchStatusBar": false,
-  "showFileMenu": false
+  "showFileMenu": false,
+  "mergeStrategy": "theirs"
 }

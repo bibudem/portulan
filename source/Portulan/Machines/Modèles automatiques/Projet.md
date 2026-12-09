@@ -52,7 +52,8 @@ const adresseDocuments = nomProjet && p.dossiers_en_ligne === "onedrive" && P.cr
 const nomDossier = (p.dossier || "").replace(/^\[\[|\]\]$/g, "");
 const noteDossier = nomDossier ? app.metadataCache.getFirstLinkpathDest(nomDossier, "") : null;
 const domaine = noteDossier && noteDossier.path.startsWith("2. Dossiers/") ? noteDossier.path.split("/")[1] : nomDossier;
-const things = nomProjet && P.creerProjetThings ? P.creerProjetThings(nomProjet, domaine) : false;
+// Lien de Things vers la note (2026-12-08) : le chemin de la note, renommée plus haut, va dans les notes du projet Things.
+const things = nomProjet && P.creerProjetThings ? P.creerProjetThings(nomProjet, domaine, tp.config.target_file?.path || "") : false;
 // Dossier de code (2026-11-26) : case de la fenêtre « Créer un projet ». Dossier dans dossier_developer, sous la forme
 // technique du nom, et répertoire GitHub privé chez github_proprietaire (Réglages).
 const adresseCode = nomProjet && p.code && P.creerDossierCode ? (P.creerDossierCode(nomProjet) || "") : "";
