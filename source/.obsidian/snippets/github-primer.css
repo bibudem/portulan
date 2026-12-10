@@ -552,18 +552,19 @@ body:is(.theme-dark, .theme-light) {
    *    https://docs.obsidian.md/Reference/CSS+variables/Editor/Bases
    * ------------------------------------------------------------------ */
   --bases-embed-border-color: var(--gh-borderColor-default);
-  --bases-embed-border-radius: var(--gh-radius-medium);
-  --bases-table-container-border-width: 0;   /* sans cadre, comme le tableau de bord des notes (2026-12-06) */
-  --bases-table-container-border-radius: var(--gh-radius-medium);
+  --bases-embed-radius: var(--gh-radius-medium);   /* la variable lue par Obsidian 1.15.1 (--bases-embed-border-radius avant le 2026-12-10 : non lue) */
+  /* Cadre (2026-12-10) : --bases-table-container-border-* (réglées ici du 2026-10-14 au 2026-12-09) ne sont pas lues par
+     Obsidian 1.15.1; le cadre d'un tableau ouvert dans un onglet est dessiné plus bas (« Tableaux Bases comme Archives »). */
   --bases-table-border-color: var(--gh-borderColor-default);
   --bases-table-column-border-width: 0;   /* filets entre les rangées seulement, comme le tableau de bord des notes (2026-12-06) */
   --bases-table-row-border-width: 1px;
-  --bases-table-header-weight: 400;   /* libellés du tableau de bord des notes : gris, sans gras (2026-12-06) */
+  --bases-table-header-weight: 600;   /* demi-gras, comme les tableaux Contacts et Archives (2026-12-10; 400 du 2026-12-06 au 2026-12-09) */
   --bases-table-header-color: var(--gh-fgColor-muted);
-  --bases-table-header-background: transparent;
+  --bases-table-header-background: var(--gh-bgColor-muted);   /* fond gris, comme Contacts et Archives (2026-12-10) */
   --bases-table-header-background-hover: var(--gh-control-transparent-bgColor-hover);
   --bases-table-row-background-hover: var(--gh-bgColor-muted);
-  --bases-table-text-size: 14px;   /* texte du DataTable de Primer */
+  --bases-table-font-size: 14px;   /* texte du DataTable de Primer (--bases-table-text-size avant le 2026-12-10 : Obsidian ne la lit pas) */
+  --bases-table-row-height: 37px;   /* comme les rangées de Contacts et Archives (2026-12-10; 30 px d'Obsidian avant) */
   --bases-table-cell-shadow-active: inset 0 0 0 2px var(--gh-borderColor-accent-emphasis);
   --bases-table-header-icon-display: none;   /* le DataTable de Primer n'a pas d'icône d'en-tête */
 
@@ -2429,6 +2430,9 @@ body:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-line.HyperM
 .bases-embed[alt~="no-toolbar"] :has(> .bases-toolbar-item) {
   display: none;
 }
+/* En-tête vide (2026-12-10) : sans ses boutons, l'en-tête du tableau (.bases-header, 40 px de haut, --bases-header-height
+   lu dans app.css) laissait un espace vide au-dessus du tableau. */
+.bases-embed[alt~="no-toolbar"] .bases-header { display: none; }
 
 /* « × » des valeurs en liste cachés en mode lecture (2026-11-06) : un clic par erreur ne retire plus
    une personne d'un projet. En mode édition, ils restent. Source : forum d'Obsidian, « Minimal Properties ». */
@@ -2999,6 +3003,11 @@ body .portulan-dialogue .portulan-documents-deplace { margin: 0 -8px; padding: 0
 .portulan-ordre-trait { position: absolute; left: 0; right: 0; height: 2px; border-radius: 1px; background: var(--portulan-info-fg); pointer-events: none; z-index: 1; display: none; }
 .portulan-ordre-trait.is-visible { display: block; }
 .portulan-documents-ordonnables .portulan-ordre-glisse { background: var(--portulan-info-bg); }
+/* Ressources rattachées au projet (2026-12-09) : groupe sous les documents, titré comme un groupe d'ActionList de Primer
+   (GroupHeading : petit, en gras, atténué), séparé des documents par un filet. */
+.portulan-ressources-rattachees { margin-top: 4px; }
+.portulan-bloc-groupe { margin: 8px 0 4px; padding-top: 12px; border-top: 1px solid var(--gh-borderColor-muted); font-size: 12px; line-height: 18px;
+  font-weight: 600; color: var(--gh-fgColor-muted); }
 body .portulan-dialogue .portulan-ordre-glisse { margin: 0 -8px; padding: 0 8px; border-radius: 6px; background: var(--portulan-info-bg); }
 body .portulan-dialogue .portulan-ordre-en-cours .portulan-ordre-trait { left: -8px; right: -8px; }
 body .portulan-dialogue .portulan-documents-icone, body .portulan-dialogue .portulan-documents-icone svg { flex: none; display: flex; width: 16px; height: 16px; color: var(--gh-fgColor-muted); }
@@ -3054,6 +3063,79 @@ body .portulan-dialogue button.portulan-jalons-action:disabled { color: var(--gh
 .portulan-sans-contacts .nav-files-container .tree-item.nav-folder:has(> .nav-folder-title[data-path="5. Contacts"]) {
   display: none;
 }
+
+/* Pages Contacts et Archives (2026-12-09) : tableau d'après DataTable de Primer (en-têtes sur fond atténué, filets entre
+   les rangées, cadre aux coins arrondis, nombres alignés à droite) et, au-dessus, la barre du modèle Filter de Primer :
+   champ de recherche de 32 px avec sa loupe, puis Trier, Filtrer et Nouveau (depuis le 2026-12-09, avC130), nombre de résultats,
+   filtres actifs et Effacer les filtres. Sans résultat : un encadré centré (Blankslate de Primer). Les
+   sélecteurs portent la classe du tableau : les styles des tableaux de notes d'Obsidian ne s'y appliquent pas. Liens et
+   Effacer les filtres dans le bleu des liens (--link-color), comme les liens des notes : l'accent de Primer est gris. */
+.portulan-tableau { font-family: var(--font-interface); font-size: 14px; line-height: 20px; color: var(--gh-fgColor-default); }
+/* Barre (2026-12-09, avC132) : comme la barre des tableaux Bases, le nombre à gauche (petit, atténué), à droite le champ
+   et les boutons, en un groupe; le champ rétrécit d'abord, puis le groupe passe dessous, toujours à droite. */
+.portulan-tableau-outils { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 4px; margin: 0 0 12px; }
+.portulan-tableau-droite { flex: 1 1 0; min-width: min(100%, 400px); display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px 4px; }
+.portulan-tableau-champ { flex: 1 1 0; min-width: 120px; max-width: 240px; display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; box-sizing: border-box;
+  background-color: var(--gh-bgColor-default); border: 1px solid var(--gh-borderColor-default); border-radius: var(--gh-radius-medium); }
+.portulan-tableau-champ:focus-within { outline: 2px solid var(--gh-focus-outlineColor); outline-offset: -1px; }
+.portulan-tableau .portulan-tableau-champ input { flex: 1; min-width: 0; height: 30px; padding: 0; border: 0; background: transparent; box-shadow: none; font: inherit; color: inherit; }
+.portulan-tableau .portulan-tableau-champ input:focus { box-shadow: none; outline: none; }
+.portulan-tableau-loupe, .portulan-tableau-loupe svg { display: flex; flex: none; width: 16px; height: 16px; color: var(--gh-fgColor-muted); }
+/* Trier, Filtrer, Nouveau (2026-12-09) : les boutons texte et icône d'Obsidian (text-icon-button, barre des tableaux Bases),
+   à la hauteur du champ (32 px, comme les boutons de la boîte de l'explorateur); sans le fond ni l'ombre des boutons d'Obsidian. */
+.portulan-tableau-boutons { flex: none; display: flex; align-items: center; gap: 4px; }
+.portulan-tableau button.text-icon-button.portulan-tableau-outil { height: 32px; margin: 0; padding: 0 8px; border: 0; background-color: transparent; box-shadow: none; }
+.portulan-tableau button.text-icon-button.portulan-tableau-outil:hover, .portulan-tableau button.text-icon-button.portulan-tableau-outil.has-active-menu { background-color: var(--background-modifier-hover); }
+.portulan-tableau .portulan-tableau-outil .text-button-icon svg { width: 16px; height: 16px; }
+.portulan-tableau .portulan-tableau-compte { font-size: var(--font-ui-smaller); opacity: .61; padding-inline-end: var(--size-2-1); }
+.portulan-tableau-statut { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0; padding-inline-end: 8px;
+  font-size: var(--font-ui-smaller); color: var(--gh-fgColor-muted); }
+/* Une ligne par rangée (2026-12-09, avC135) : comme les tableaux Bases (.bases-td : nowrap, overflow hidden, ellipsis),
+   chaque rangée a la hauteur d'une ligne; le texte trop long finit par « … », l'infobulle le donne en entier. Largeurs des
+   colonnes : cfg.largeurs (col), table-layout fixed. Avant : le texte passait à la ligne, les rangées avaient des hauteurs inégales. */
+.portulan-tableau table.portulan-tableau-table > tbody > tr > td, .portulan-tableau table.portulan-tableau-table > thead > tr > th {
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.portulan-tableau .portulan-tableau-ligne { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.portulan-tableau .portulan-tableau-ligne > a.portulan-tableau-lien { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.portulan-tableau .portulan-tableau-ligne > .portulan-tableau-plus { flex: none; margin-left: 0; }
+.portulan-tableau .portulan-tableau-type, .portulan-tableau .portulan-tableau-type svg { display: flex; flex: none; width: 16px; height: 16px; color: var(--gh-fgColor-muted); }
+/* Pleine largeur (2026-12-09, avC135) : une note qui contient un tableau de Portulan (pages Contacts et Archives) prend toute
+   la largeur de l'onglet, comme un tableau Bases ouvert dans un onglet; la largeur de lecture (« Largeur de ligne lisible »,
+   is-readable-line-width, --file-line-width, lus dans app.css) ne s'y applique pas. Lecture et aperçu en direct. */
+/* Échéances aussi (2026-12-10) : une note qui contient un tableau intégré sans barre (« no-toolbar »). */
+.markdown-preview-view.is-readable-line-width .markdown-preview-sizer:is(:has(.portulan-tableau), :has(.bases-embed[alt~="no-toolbar"])),
+.markdown-source-view.mod-cm6.is-readable-line-width .cm-sizer:is(:has(.portulan-tableau), :has(.bases-embed[alt~="no-toolbar"])),
+.markdown-source-view.mod-cm6.is-readable-line-width .cm-sizer:is(:has(.portulan-tableau), :has(.bases-embed[alt~="no-toolbar"])) .cm-content { max-width: none; }
+.portulan-tableau button.portulan-tableau-effacer { all: unset; color: var(--link-color); cursor: pointer; }
+.portulan-tableau button.portulan-tableau-effacer:hover { text-decoration: underline; }
+.portulan-tableau button.portulan-tableau-effacer:focus-visible { outline: 2px solid var(--gh-focus-outlineColor); outline-offset: 2px; border-radius: 3px; }
+.portulan-tableau table.portulan-tableau-table { width: 100%; margin: 0; border-collapse: separate; border-spacing: 0; table-layout: fixed;
+  border: 1px solid var(--gh-borderColor-default); border-radius: var(--gh-radius-medium); overflow: hidden; }
+/* Sélecteurs par enfants directs : plus forts que les rangées et colonnes alternées des tableaux de notes d'Obsidian
+   (.markdown-rendered tbody tr:nth-child(2n+1), thead tr > th:nth-child(2n+2), lus dans app.css). */
+.portulan-tableau table.portulan-tableau-table > thead > tr, .portulan-tableau table.portulan-tableau-table > tbody > tr { background: transparent; }
+.portulan-tableau table.portulan-tableau-table > thead > tr > th, .portulan-tableau table.portulan-tableau-table > tbody > tr > td { padding: 8px 12px; text-align: left;
+  vertical-align: middle; border: 0; border-bottom: 1px solid var(--gh-borderColor-muted); background: transparent; font-size: 14px; line-height: 20px; }
+.portulan-tableau table.portulan-tableau-table > thead > tr > th { background-color: var(--gh-bgColor-muted); color: var(--gh-fgColor-muted); font-weight: 600;
+  white-space: nowrap; border-bottom-color: var(--gh-borderColor-default); }
+.portulan-tableau table.portulan-tableau-table > tbody > tr:last-child > td { border-bottom: 0; }
+.portulan-tableau table.portulan-tableau-table > tbody > tr:hover > td { background-color: var(--gh-bgColor-muted); }
+.portulan-tableau table.portulan-tableau-table > * > tr > .portulan-tableau-nombre { text-align: right; }
+.portulan-tableau button.portulan-tableau-tri { all: unset; display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
+.portulan-tableau button.portulan-tableau-tri:hover, .portulan-tableau button.portulan-tableau-tri.is-active { color: var(--gh-fgColor-default); }
+.portulan-tableau button.portulan-tableau-tri:focus-visible { outline: 2px solid var(--gh-focus-outlineColor); outline-offset: 2px; border-radius: 3px; }
+.portulan-tableau-fleche, .portulan-tableau-fleche svg { display: flex; width: 16px; height: 16px; }
+.portulan-tableau .portulan-tableau-nombre { font-variant-numeric: tabular-nums; }
+/* Projets actifs (2026-12-09, variante C) : bouton +N, l'étiquette grise de Portulan (Label de Primer), cliquable. */
+.portulan-tableau button.portulan-tableau-plus { margin-left: 8px; height: auto; padding: 0 8px; background: transparent; box-shadow: none; font: inherit; font-size: 12px; line-height: 18px; cursor: pointer; vertical-align: 1px; }
+.portulan-tableau button.portulan-tableau-plus:hover { background-color: var(--gh-control-bgColor-hover); color: var(--text-normal); }
+.portulan-tableau button.portulan-tableau-plus:focus-visible { outline: 2px solid var(--gh-focus-outlineColor); outline-offset: 2px; }
+.portulan-tableau .portulan-tableau-date { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.portulan-tableau a.portulan-tableau-lien { color: var(--link-color); text-decoration: none; cursor: pointer; }
+.portulan-tableau a.portulan-tableau-lien:hover { text-decoration: underline; }
+.portulan-tableau-vide { padding: 32px 16px; text-align: center; border: 1px solid var(--gh-borderColor-default); border-radius: var(--gh-radius-medium); }
+.portulan-tableau-vide-titre { font-size: 16px; font-weight: 600; margin: 0 0 4px; }
+.portulan-tableau-vide-texte { color: var(--gh-fgColor-muted); margin: 0 0 12px; }
 /* Dossier du journal masqué dans l'explorateur (2026-12-02) : on navigue dans ses notes par la page Journal (icône
    Journal du ruban, le livre ouvert depuis le 2026-12-03; choix confirmé le 2026-12-07). Les notes du jour et les rencontres continuent d'y être rangées. */
 .nav-files-container .tree-item.nav-folder:has(> .nav-folder-title[data-path="0. Journal"]) {
@@ -3316,6 +3398,13 @@ body .portulan-reglages button.portulan-reglage-aide:focus-visible { outline: 2p
 /* Tableaux à la largeur de leurs colonnes (2026-12-06, vérifié dans Obsidian 1.15.1) : le tableau s'arrête après sa
    dernière colonne, au lieu de s'étendre jusqu'au bord. */
 .bases-view[data-view-type="table"] { width: fit-content; max-width: 100%; }
+/* Tableaux Bases comme Archives (2026-12-10) : cadre de 1 px aux coins de 6 px autour du tableau ouvert dans un onglet,
+   comme Contacts, Archives et le tableau intégré d'Échéances (cadre des intégrations d'Obsidian). La vue (.bases-view :
+   overflow auto, flex-grow 1 dans app.css) prend la hauteur de son contenu, au plus celle de l'onglet, pour que le cadre
+   s'arrête après la dernière rangée; Bases fixe la hauteur de .bases-table-container (app.js d'Obsidian 1.15.1). */
+.workspace-leaf-content[data-type="bases"] .bases-view[data-view-type="table"] { flex-grow: 0; height: fit-content; max-height: 100%;
+  margin: 0 var(--size-4-3) var(--size-4-3); max-width: calc(100% - 2 * var(--size-4-3));
+  border: 1px solid var(--gh-borderColor-default); border-radius: var(--gh-radius-medium); }
 
 /* Tout réduire (2026-12-06) : le script place le bouton au bout de la rangée du champ Rechercher; la rangée d'icônes
    d'Obsidian, alors vide, est masquée. Si le bouton n'a pas pu être déplacé, la rangée reste affichée. */

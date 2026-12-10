@@ -61,7 +61,7 @@ La même note nomme les personnes : **Équipe interne** (`equipe_interne`), dan
 ### Mois actifs
 Le tableau compte une colonne par mois de l'année de suivi. Le script coche le mois courant à chaque modification d'une note à l'état En cours. Une case cochée le demeure, même si l'état change. Pour cocher un autre mois, ajoutez-le à la propriété `mois`, au format `AAAA-MM`.
 ## Clôture
-Pour clore un projet, passez son état à Terminé ou Annulé. L'archivage, s'il est activé, est décrit dans [[04 Automatisations#Clôture|Automatisations]] : si vous le remettez à plus tard, le bouton **Archiver le projet** reste sous les propriétés de la note. Pour reprendre un projet archivé, voir [[04 Automatisations#Reprise|Reprise]].
+Pour clore un projet, passez son état à Terminé ou Annulé. L'archivage, s'il est activé, est décrit dans [[04 Automatisations#Clôture|Automatisations]] : si vous le remettez à plus tard, le bouton **Archiver le projet** reste sous les propriétés de la note, et dans son menu, au clic droit. Pour reprendre un projet archivé, voir [[04 Automatisations#Reprise|Reprise]].
 
 Le projet reste dans le tableau. La vue principale, nommée d'après l'année de suivi, le montre seulement si sa note a été modifiée pendant cette année; les vues « Par responsable », « Par volet », « Par secteur » et « Kanban par état » montrent tous les projets clos.
 ## Suppression

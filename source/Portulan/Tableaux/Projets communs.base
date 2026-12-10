@@ -117,7 +117,7 @@ views:
       note.volet: 104
       note.secteur: 107
       note.stats_rcs: 150
-      formula.commentaire_signe: 283
+      formula.commentaire_signe: 110
   - type: table
     name: Mois actifs
     filters:

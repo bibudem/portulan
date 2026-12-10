@@ -120,6 +120,12 @@ const OCTICONS = {
   "arrow-up": '<path d="M3.47 7.78a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 0l4.25 4.25a.751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018L9 4.81v7.44a.75.75 0 0 1-1.5 0V4.81L4.53 7.78a.75.75 0 0 1-1.06 0Z"></path>',
   "arrow-down": '<path d="M13.03 8.22a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L3.47 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l2.97 2.97V3.75a.75.75 0 0 1 1.5 0v7.44l2.97-2.97a.75.75 0 0 1 1.06 0Z"></path>',
   "move-to-top": '<path d="M3 2.25a.75.75 0 0 1 .75-.75h8.5a.75.75 0 0 1 0 1.5h-8.5A.75.75 0 0 1 3 2.25Zm5.53 2.97 3.75 3.75a.749.749 0 1 1-1.06 1.06L8.75 7.561v6.689a.75.75 0 0 1-1.5 0V7.561L4.78 10.03a.749.749 0 1 1-1.06-1.06l3.75-3.75a.749.749 0 0 1 1.06 0Z"></path>',
+  "archive": '<path d="M0 2.75C0 1.784.784 1 1.75 1h12.5c.966 0 1.75.784 1.75 1.75v1.5A1.75 1.75 0 0 1 14.25 6H1.75A1.75 1.75 0 0 1 0 4.25ZM1.75 7a.75.75 0 0 1 .75.75v5.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-5.5a.75.75 0 0 1 1.5 0v5.5A1.75 1.75 0 0 1 13.25 15H2.75A1.75 1.75 0 0 1 1 13.25v-5.5A.75.75 0 0 1 1.75 7Zm0-4.5a.25.25 0 0 0-.25.25v1.5c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25v-1.5a.25.25 0 0 0-.25-.25ZM6.25 8h3.5a.75.75 0 0 1 0 1.5h-3.5a.75.75 0 0 1 0-1.5Z"></path>',
+  "triangle-down": '<path d="m4.427 7.427 3.396 3.396a.25.25 0 0 0 .354 0l3.396-3.396A.25.25 0 0 0 11.396 7H4.604a.25.25 0 0 0-.177.427Z"></path>',
+  "sort-asc": '<path d="m12.927 2.573 3 3A.25.25 0 0 1 15.75 6H13.5v6.75a.75.75 0 0 1-1.5 0V6H9.75a.25.25 0 0 1-.177-.427l3-3a.25.25 0 0 1 .354 0ZM0 12.25a.75.75 0 0 1 .75-.75h7.5a.75.75 0 0 1 0 1.5H.75a.75.75 0 0 1-.75-.75Zm0-4a.75.75 0 0 1 .75-.75h4.5a.75.75 0 0 1 0 1.5H.75A.75.75 0 0 1 0 8.25Zm0-4a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5H.75A.75.75 0 0 1 0 4.25Z"></path>',
+  "sort-desc": '<path d="M0 4.25a.75.75 0 0 1 .75-.75h7.5a.75.75 0 0 1 0 1.5H.75A.75.75 0 0 1 0 4.25Zm0 4a.75.75 0 0 1 .75-.75h4.5a.75.75 0 0 1 0 1.5H.75A.75.75 0 0 1 0 8.25Zm0 4a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5H.75a.75.75 0 0 1-.75-.75ZM13.5 10h2.25a.25.25 0 0 1 .177.427l-3 3a.25.25 0 0 1-.354 0l-3-3A.25.25 0 0 1 9.75 10H12V3.75a.75.75 0 0 1 1.5 0V10Z"></path>',
+  "filter": '<path d="M.75 3h14.5a.75.75 0 0 1 0 1.5H.75a.75.75 0 0 1 0-1.5ZM3 7.75A.75.75 0 0 1 3.75 7h8.5a.75.75 0 0 1 0 1.5h-8.5A.75.75 0 0 1 3 7.75Zm3 4a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Z"></path>',
+  "mail": '<path d="M1.75 2h12.5c.966 0 1.75.784 1.75 1.75v8.5A1.75 1.75 0 0 1 14.25 14H1.75A1.75 1.75 0 0 1 0 12.25v-8.5C0 2.784.784 2 1.75 2ZM1.5 12.251c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25V5.809L8.38 9.397a.75.75 0 0 1-.76 0L1.5 5.809v6.442Zm13-8.181v-.32a.25.25 0 0 0-.25-.25H1.75a.25.25 0 0 0-.25.25v.32L8 7.88Z"></path>',
   "chat": '<path d="m1.594 10.822-.795 3.481a.75.75 0 0 0 .898.898l3.481-.795a7 7 0 1 0-3.584-3.584m1.52.085a.75.75 0 0 0-.054-.488l-.058-.124a5.5 5.5 0 1 1 2.703 2.703l-.124-.058a.75.75 0 0 0-.488-.054l-2.566.587Z"></path>'
 };
 for (const [nom, contenu] of Object.entries(OCTICONS))
@@ -136,9 +142,13 @@ const IC = { creer: "octicon-plus-circle", jour: "octicon-log", rencontre: "octi
   code: "octicon-code", tableau: "octicon-table", page: "octicon-file", accueil: "octicon-home",
   chevron: "octicon-chevron-right", liste: "octicon-list-unordered",
   // menus du clic droit et boutons des fenêtres (2026-12-08; noms Lucide, ceux d'Obsidian, avant)
-  nouvelOnglet: "octicon-plus", versLaDroite: "octicon-columns", nouvelleFenetre: "octicon-browser", modifier: "octicon-pencil",
+  nouvelOnglet: "octicon-file", nouveau: "octicon-plus", versLaDroite: "octicon-columns", nouvelleFenetre: "octicon-browser", modifier: "octicon-pencil",
   ouvrir: "octicon-link-external", web: "octicon-globe", copier: "octicon-copy", rouvrir: "octicon-issue-reopened",
   installer: "octicon-download",
+  // pages Contacts et Archives (2026-12-09) : Archives de Consulter, triangle des boutons de filtre (ActionMenu de Primer),
+  // sens du tri (sort-asc, sort-desc, comme DataTable de Primer), Écrire et Teams au clic droit d'un contact
+  archives: "octicon-archive", ouvrirMenu: "octicon-triangle-down", triCroissant: "octicon-sort-asc", triDecroissant: "octicon-sort-desc", trier: "octicon-sort-desc", filtrer: "octicon-filter",
+  courriel: "octicon-mail", teams: "octicon-chat",
   // ordre des documents (2026-12-08) : poignée de glisser-déposer et entrées du menu « ··· »
   poignee: "octicon-grabber", monter: "octicon-arrow-up", descendre: "octicon-arrow-down", enTete: "octicon-move-to-top" };   // pas « portulan-passerelle » : Obsidian donne le nom de l'icône en classe à son image, et .portulan-passerelle est la page
 // Notifications (2026-11-29) : le pictogramme de Portulan, avec sa voile et sa
@@ -2338,12 +2348,21 @@ const dialogue = ({ titre, intro = "", champs, bouton, verifier, danger = false,
           const q = boite.createEl("input", { type: "text" });
           const liste = bloc.createDiv({ cls: "portulan-suggestions" });
           let actif = 0, items = [];
-          const publier = () => { v[ch.cle] = choisis.slice(); if (choisis.length) bloc.removeClass("portulan-erreur"); };
+          // Personne ou organisation (2026-12-09, option types : Organisateur, Demandeur) : un nouveau nom s'ajoute par l'une
+          // de deux lignes, « comme personne » ou « comme organisation ». orgs : les nouveaux noms choisis comme organisation,
+          // publiés dans v[cle + "Organisations"] pour que la fenêtre crée leur fiche dans Organisations.
+          const orgs = new Set();
+          const publier = () => {
+            v[ch.cle] = choisis.slice();
+            if (ch.types) v[ch.cle + "Organisations"] = choisis.filter(n => !connu(n) && orgs.has(plat(n)));
+            if (choisis.length) bloc.removeClass("portulan-erreur");
+          };
           const dessinerJetons = () => {
             boite.querySelectorAll(".portulan-jeton").forEach(e => e.remove());
             for (const n of choisis) {
               const j = boite.createSpan({ cls: "portulan-jeton" + (connu(n) ? "" : " portulan-jeton-nouveau") });
-              if (!connu(n)) j.setAttr("title", ch.titreNouveau || "Nom absent des contacts : une fiche sera créée");
+              if (!connu(n)) j.setAttr("title", orgs.has(plat(n)) ? "Organisation absente des contacts : une fiche sera créée dans Organisations"
+                : ch.titreNouveau || "Nom absent des contacts : une fiche sera créée");
               j.createSpan({ text: n });
               const x = j.createEl("button", { cls: "portulan-jeton-retirer", attr: { type: "button", "aria-label": "Retirer " + n } });
               OBS.setIcon(x, IC.fermer);
@@ -2363,19 +2382,24 @@ const dialogue = ({ titre, intro = "", champs, bouton, verifier, danger = false,
             for (const o of opts) if (!pris.has(plat(o.valeur)) && plat(o.libelle + " " + (o.meta || "")).includes(x)) items.push({ texte: o.libelle, meta: o.meta, valeur: o.valeur });
             if (!tous) items = items.slice(0, 8);
             const n = ch.libre ? nettoyer(q.value) : "";
-            if (n && !connu(n) && !pris.has(plat(n))) items.push({ ajout: true, texte: "Ajouter « " + n + " »", valeur: n });
+            if (n && !connu(n) && !pris.has(plat(n))) {
+              if (ch.types) items.push({ ajout: true, texte: "Ajouter « " + n + " » comme personne", valeur: n, sorte: "personne" },
+                { ajout: true, texte: "Ajouter « " + n + " » comme organisation", valeur: n, sorte: "organisation" });
+              else items.push({ ajout: true, texte: "Ajouter « " + n + " »", valeur: n });
+            }
             if (!items.length) liste.createDiv({ cls: "portulan-suggestion-vide", text: pris.has(x) ? "Déjà choisi" : "Aucun résultat" });
             actif = Math.min(actif, Math.max(items.length - 1, 0));
             items.forEach((it, k) => {
               it.l = liste.createDiv({ cls: "portulan-suggestion" + (it.ajout ? " portulan-suggestion-ajout" : "") + (k === actif ? " is-active" : "") });
               it.l.createSpan({ text: it.texte });
               if (it.meta) it.l.createEl("small", { text: it.meta });
-              it.l.addEventListener("mousedown", e => { e.preventDefault(); ajouter(it.valeur); });
+              it.l.addEventListener("mousedown", e => { e.preventDefault(); ajouter(it.valeur, it.sorte); });
             });
             liste.show();
           };
-          const ajouter = n => {
+          const ajouter = (n, sorte = "") => {
             if (!n) return;
+            if (sorte === "organisation") orgs.add(plat(n)); else orgs.delete(plat(n));
             if (!choisis.some(c => plat(c) === plat(n))) { if (ch.unique) choisis.length = 0; choisis.push(n); }
             q.value = ""; actif = 0; publier(); dessinerJetons(); suggerer(); q.focus();
           };
@@ -2388,7 +2412,7 @@ const dialogue = ({ titre, intro = "", champs, bouton, verifier, danger = false,
               items.forEach((it, k) => it.l.toggleClass("is-active", k === actif));
             } else if (e.key === "Enter" && !e.isComposing) {
               e.preventDefault(); e.stopPropagation();
-              if (items[actif]) ajouter(items[actif].valeur);
+              if (items[actif]) ajouter(items[actif].valeur, items[actif].sorte);
             } else if (e.key === "Backspace" && !q.value && choisis.length) {
               e.preventDefault(); q.value = choisis.pop(); publier(); dessinerJetons(); suggerer();
             }
@@ -2609,6 +2633,11 @@ S.formulaireProjet = async ({ note = null, fm = {}, nom = "", intro = "" } = {})
     for (const n of noms) if (n && !o.some(x => pareilCasse(x.valeur, n))) o.push({ valeur: n, libelle: n, meta: "" });
     return o;
   };
+  // Demandeur (2026-12-09) : personnes et organisations; un nouveau nom s'ajoute comme personne ou comme organisation.
+  const choixDemandeur = (...noms) => {
+    const g = optionsOrganisations();
+    return [...choixContacts(...noms).filter(o => !g.some(x => pareilCasse(x.valeur, o.valeur))), ...g];
+  };
   const creerAussi = [
     S.zoteroActif() ? { valeur: "zotero", libelle: "Zotero", aide: "« 1. Projets »" } : null,
     S.dossierDeveloper() ? { valeur: "code", libelle: "GitHub", aide: "~/Developer" } : null
@@ -2662,7 +2691,7 @@ S.formulaireProjet = async ({ note = null, fm = {}, nom = "", intro = "" } = {})
           valeur: resp, autre: "Nom du responsable", valeurAutre: respAutre },
         // Demandeur (2026-12-01) : une personne, obligatoire, dans Créer un projet et Ajouter au suivi.
         avecContacts ? { cle: "demandeur", type: "filtre", libelle: "Demandeur", unique: true, libre: true, requis: true,
-          indice: "Rechercher ou ajouter", options: choixContacts(demandeur0), valeur: demandeur0 ? [demandeur0] : [] }
+          indice: "Rechercher ou ajouter", types: true, options: choixDemandeur(demandeur0), valeur: demandeur0 ? [demandeur0] : [] }
         : { cle: "demandeur", type: "texte", libelle: "Demandeur", requis: true, indice: "Prénom et nom", valeur: demandeur0 },
         // Bibliothécaire disciplinaire retiré de la fenêtre (2026-12-01) : la propriété s'ajoute dans la
         // note, par « Ajouter une propriété ». Ajouter au suivi conserve une valeur déjà inscrite.
@@ -2699,7 +2728,12 @@ S.formulaireProjet = async ({ note = null, fm = {}, nom = "", intro = "" } = {})
   const choisi = (x, a) => Array.isArray(x) ? texte(x[0] ?? "") : x === "@autre" ? texte(a) : texte(x);
   const b0 = Array.isArray(v.bibliothecaire) ? "" : nettoyer(texte(v.bibliothecaire)), r0 = nettoyer(choisi(v.responsable, v.responsableAutre)), r = contacts.find(c => pareilCasse(c, r0)) || r0, b = contacts.find(c => pareilCasse(c, b0)) || b0;
   const d0 = nettoyer(Array.isArray(v.demandeur) ? texte(v.demandeur[0] ?? "") : texte(v.demandeur)), d = contacts.find(c => pareilCasse(c, d0)) || d0;
-  if (avecContacts) await S.creerFichesContacts([r, d]);
+  // Demandeur nouveau choisi « comme organisation » (2026-12-09) : sa fiche va dans Organisations, sans courriel.
+  const dOrga = !!d && (v.demandeurOrganisations || []).some(n => pareilCasse(nettoyer(n), d0));
+  if (avecContacts) {
+    await S.creerFichesContacts(dOrga ? [r] : [r, d]);
+    if (dOrga) await S.creerFichesOrganisations([d]);
+  }
   return {
     nom: nettoyer(texte(v.nom).replace(/\s+[-–—]\s+/g, " ")),
     dossier: v.dossier ? "[" + "[" + v.dossier + "]" + "]" : "",
@@ -2726,6 +2760,14 @@ const notesDuType = type => app.vault.getMarkdownFiles().filter(x => !horsNotes(
   && app.metadataCache.getFileCache(x)?.frontmatter?.type === type).sort((a, b) => a.basename.localeCompare(b.basename, "fr"));
 const nomPris = nom => app.vault.getMarkdownFiles().some(x => pareilCasse(x.basename, nom));
 const nomPropre = s => nettoyer(texte(s).replace(/\s+[-–—]\s+/g, " "));
+// Prénom et nom (2026-12-09) : une fiche de personne a les propriétés prenom et nom (carnet de contacts en « Nom, Prénom »,
+// trié par nom de famille). Sans elles, d'après le nom de la note « Prénom Nom » : le premier mot est le prénom, le reste le
+// nom de famille. Un nom à trois mots peut s'y tromper : on corrige dans la fiche, par Modifier.
+const partagerNom = s => { const m = nettoyer(texte(s)).split(" ").filter(Boolean); return m.length < 2 ? { prenom: "", nom: m.join(" ") } : { prenom: m[0], nom: m.slice(1).join(" ") }; };
+const prenomNomDe = f => {
+  const fm = app.metadataCache.getFileCache(f)?.frontmatter || {}, p = nettoyer(texte(fm.prenom)), n = nettoyer(texte(fm.nom));
+  return p || n ? { prenom: p, nom: n } : partagerNom(f.basename);
+};
 const champNom = (libelle, indice, aide = "") => ({ cle: "nom", type: "texte", libelle, requis: true, indice, aide });
 const verifierNom = (quoi, unique = true) => x => !nomPropre(x.nom) ? { cle: "nom", message: "Inscrire " + quoi + "." }
   : unique && nomPris(nomPropre(x.nom)) ? { cle: "nom", message: "Une note porte déjà ce nom. Choisir un autre nom." } : null;
@@ -2739,6 +2781,9 @@ const optionsContacts = () => notesDuType("contact").map(f => {
   const fm = app.metadataCache.getFileCache(f)?.frontmatter || {};
   return { valeur: nfc(f.basename), libelle: nfc(f.basename), meta: texte(fm.unite) || "" };
 });
+// Organisations (2026-12-09) : proposées avec les personnes dans Organisateur et Demandeur, avec « Organisation » en détail.
+const optionsOrganisations = () => notesDuType("organisation").map(f => ({ valeur: nfc(f.basename), libelle: nfc(f.basename), meta: "Organisation" }));
+const optionsPersonnesEtOrganisations = () => [...optionsContacts(), ...optionsOrganisations()];
 // Sorte de rencontre (2026-11-21) : depuis le menu +, la fenêtre commence par un choix entre Rencontre, Réunion RCS
 // et Duo, si le suivi est actif. Réunion RCS et Duo ouvrent ensuite leur propre fenêtre de date : le bouton devient
 // « Continuer ». Le modèle Rencontre appelle la fenêtre sans ce choix. Retourne { sorte, … } ou null.
@@ -2808,13 +2853,18 @@ S.formulaireEvenement = async ({ date = "" } = {}) => {
       { section: "Contacts", champs: [
        S.contactsActif() ? { cle: "formateur", type: "filtre", libelle: "Formateur", libre: true, indice: "Rechercher ou ajouter", options: optionsContacts(), valeur: [] }
        : { cle: "formateur", type: "texte", libelle: "Formateur", indice: "Nom ou organisme" },
-       S.contactsActif() ? { cle: "organisateur", type: "filtre", libelle: "Organisateur", libre: true, indice: "Rechercher ou ajouter", options: optionsContacts(), valeur: [] }
+       S.contactsActif() ? { cle: "organisateur", type: "filtre", libelle: "Organisateur", libre: true, types: true, indice: "Rechercher ou ajouter", options: optionsPersonnesEtOrganisations(), valeur: [] }
        : { cle: "organisateur", type: "texte", libelle: "Organisateur", indice: "Ex. Bibliothèques, RH" }] }
     ].filter(Boolean),
     verifier: verifierNom("le nom") });
   if (!v) return null;
   const noms = x => x.map(n => nettoyer(n)).filter(Boolean).map(n => contacts.find(c => pareilCasse(c, n)) || n);
-  if (Array.isArray(v.formateur)) await S.creerFichesContacts([...v.formateur, ...(v.organisateur || [])]);
+  // Organisateur (2026-12-09) : un nouveau nom choisi « comme organisation » reçoit sa fiche dans Organisations, sans courriel.
+  const orgasNouvelles = v.organisateurOrganisations || [];
+  if (Array.isArray(v.formateur)) {
+    await S.creerFichesContacts([...v.formateur, ...(v.organisateur || []).filter(n => !orgasNouvelles.includes(n))]);
+    await S.creerFichesOrganisations(orgasNouvelles);
+  }
   return { nom: nomPropre(v.nom), categorie: v.categorie, seance: texte(v.seance) || aujourdhui(), organisateur: Array.isArray(v.organisateur) ? noms(v.organisateur) : texte(v.organisateur).trim(),
     formateur: Array.isArray(v.formateur) ? (v.formateur.length ? { contacts: v.formateur.map(n => nettoyer(n)).filter(Boolean).map(n => contacts.find(c => pareilCasse(c, n)) || n) } : null)
       : (t => !t ? null : (c => c ? { contact: c } : { texte: t })(contacts.find(c => pareilCasse(c, t))))(texte(v.formateur).trim()),
@@ -2919,6 +2969,25 @@ S.creerFichesContacts = async noms => {
   }
   return creees;
 };
+// Organisation créée sans fenêtre (2026-12-09) : choix « comme organisation » dans Organisateur ou Demandeur. Fiche dans
+// « 5. Contacts/Organisations », type organisation, sans courriel ni lien Teams : une organisation n'en a pas (une adresse
+// proposée d'après son nom portait à confusion). Point bleu (nouveau), section Historique avec « Fiche créée ».
+S.creerFichesOrganisations = async noms => {
+  if (!S.contactsActif()) return [];
+  const creees = [];
+  for (const n of noms || []) {
+    const nom = nettoyer(texte(n));
+    if (!nom || app.metadataCache.getFirstLinkpathDest(nom, "")) continue;
+    try {
+      await creerDossiers(DOSSIER_ORGANISATIONS);
+      const jour = aujourdhui();
+      await app.vault.create(DOSSIER_ORGANISATIONS + "/" + nom + ".md",
+        ["---", "type: organisation", "creation: " + JSON.stringify(jour), "nouveau: true", "---", "", S.historiqueCree(jour), ""].join("\n"));
+      creees.push(nom);
+    } catch (e) { console.warn("Portulan, fiche d'organisation « " + nom + " »", e); }
+  }
+  return creees;
+};
 // --- Liste de personnes collée (2026-11-27, outil 1) ---------------------------------------------
 // Pour peupler ses contacts depuis Teams ou Outlook : une sélection qui contient plusieurs personnes ou des adresses.
 // Formes reconnues : « Nom <adresse> » (ce qu'Outlook copie de « De », « À », « Cc »; guillemets facultatifs; « Nom,
@@ -2954,10 +3023,12 @@ const lirePersonnes = texteBrut => {
 S.lirePersonnes = lirePersonnes;
 // Fiche de contact créée sans fenêtre : propriétés remplies seulement; bannière selon l'origine des données (courriel
 // proposé d'après le nom, ou nom tiré de l'adresse); point bleu.
-const creerFicheContact = async (nom, { courriel = "", organisation = "", bloc = "" } = {}) => {
+// Prénom et nom (2026-12-09) : d'après le nom (partagerNom), sauf s'ils sont donnés.
+const creerFicheContact = async (nom, { courriel = "", organisation = "", bloc = "", prenom = null, nomFamille = null } = {}) => {
   await creerDossiers(DOSSIER_CONTACTS);
-  const jour = aujourdhui();
-  const entete = S.sansVides(["type: contact", "organisation: " + (organisation ? JSON.stringify(organisation) : ""), "courriel: " + courriel,
+  const jour = aujourdhui(), q = x => x ? JSON.stringify(x) : "";
+  const pn = prenom === null && nomFamille === null ? partagerNom(nom) : { prenom: texte(prenom), nom: texte(nomFamille) };
+  const entete = S.sansVides(["type: contact", "prenom: " + q(pn.prenom), "nom: " + q(pn.nom), "organisation: " + (organisation ? JSON.stringify(organisation) : ""), "courriel: " + courriel,
     "teams: " + (courriel ? "https://teams.microsoft.com/l/chat/0/0?users=" + courriel : ""), "creation: " + JSON.stringify(jour), "nouveau: true"].join("\n"));
   // Corps jamais vide (2026-11-27 : une fiche sans bannière ouvrait « Créer un contact ») : Templater
   // 2.27.0 (on_file_creation) applique le modèle du dossier à toute note dont le corps est vide après les propriétés;
@@ -3003,13 +3074,13 @@ const lireVCard = brut => {
     const v = /QUOTED-PRINTABLE/.test(params) ? qp(valeur, charset && charset.toLowerCase()) : valeur;
     const pref = /PREF/.test(params);
     if (nom === "FN") c.fn = desechapper(v);
-    else if (nom === "N") { const p = parties(v).map(desechapper); c.n = [p[1], p[0]].filter(Boolean).join(" "); }
+    else if (nom === "N") { const p = parties(v).map(desechapper); c.n = [p[1], p[0]].filter(Boolean).join(" "); c.prenom = p[1] || ""; c.nomFamille = p[0] || ""; }
     else if (nom === "ORG") { const p = parties(v).map(desechapper).filter(Boolean); c.org = p[0] || ""; c.unite = p[1] || ""; }
     else if (nom === "TITLE") c.titre = desechapper(v);
     else if (nom === "EMAIL") c.emails[pref ? "unshift" : "push"](desechapper(v));
     else if (nom === "TEL") c.tels[pref ? "unshift" : "push"](desechapper(v).replace(/^tel:/i, ""));
   }
-  return cartes.map(x => ({ nom: nettoyer(x.fn || x.n || ""), organisation: x.org || "", unite: x.unite || "", poste: x.titre || "",
+  return cartes.map(x => ({ nom: nettoyer(x.fn || x.n || ""), prenom: x.prenom || "", nomFamille: x.nomFamille || "", organisation: x.org || "", unite: x.unite || "", poste: x.titre || "",
     courriel: (x.emails[0] || "").replace(/^mailto:/i, ""), telephone: x.tels[0] || "" }));
 };
 S.lireVCard = lireVCard;
@@ -3048,7 +3119,8 @@ S.importerVCard = async () => {
   let crees = 0, completees = 0;
   for (const k of nouveaux) {
     const q = x => x ? JSON.stringify(x) : "";
-    const entete = S.sansVides(["type: contact", "poste: " + q(k.poste), "unite: " + q(k.unite), "organisation: " + q(k.organisation),
+    const pn = k.prenom || k.nomFamille ? { prenom: k.prenom, nom: k.nomFamille } : partagerNom(k.nom);   // champ N de la carte, sinon le nom
+    const entete = S.sansVides(["type: contact", "prenom: " + q(pn.prenom), "nom: " + q(pn.nom), "poste: " + q(k.poste), "unite: " + q(k.unite), "organisation: " + q(k.organisation),
       "courriel: " + k.courriel, "teams: " + (k.courriel ? "https://teams.microsoft.com/l/chat/0/0?users=" + k.courriel : ""),
       "telephone: " + q(k.telephone), "creation: " + JSON.stringify(jour), "nouveau: true"].join("\n"));
     try { await app.vault.create(DOSSIER_CONTACTS + "/" + k.nom + ".md", ["---", entete, "---", "```portulan\nimportée " + jour + " " + source + "\n```", "", S.historiqueCree(jour), ""].join("\n")); crees++; }
@@ -3058,6 +3130,7 @@ S.importerVCard = async () => {
     let change = false;
     await app.fileManager.processFrontMatter(f, fm => {
       const mettre = (c, x) => { if (x && (fm[c] === undefined || fm[c] === null || fm[c] === "")) { fm[c] = x; change = true; } };
+      mettre("prenom", k.prenom); mettre("nom", k.nomFamille);
       mettre("organisation", k.organisation); mettre("unite", k.unite); mettre("poste", k.poste); mettre("courriel", k.courriel);
       if (k.courriel) mettre("teams", "https://teams.microsoft.com/l/chat/0/0?users=" + k.courriel);
       mettre("telephone", k.telephone);
@@ -3071,18 +3144,22 @@ S.formulaireContact = async ({ projet = "", rencontre = "", nom = "" } = {}) => 
   // Lien avec la note ouverte (2026-11-27 : case mal placée) : pour un projet, une seule liste « Rôle dans « … » »,
   // « Aucun » pour ne pas lier, au lieu d'une case suivie d'une liste; pour une rencontre, une case seule, à la fin.
   const lier = x => projet ? !!x.role : x.lier === true;
+  // Prénom et nom (2026-12-09) : deux champs; la note se nomme « Prénom Nom ». Un nom reçu (classement) est partagé.
+  const pn0 = partagerNom(nom), complet = x => nomPropre((texte(x.prenom) + " " + texte(x.nom)).trim());
   const v = await dialogue({ titre: "Créer une personne", icone: IC.contact, bouton: "Créer",   // « Créer un contact » avant le 2026-12-01
-    champs: [{ ...champNom("Nom", "Prénom et nom", ""), valeur: nom },
+    champs: [[{ cle: "prenom", type: "texte", libelle: "Prénom", indice: "Ex. Camille", valeur: pn0.prenom },
+       { cle: "nom", type: "texte", libelle: "Nom", requis: true, indice: "Ex. Roy", valeur: pn0.nom }],
       // Propriétés du contact (2026-11-26). Le courriel est proposé d'après le nom : à vérifier avant de créer.
       [{ cle: "poste", type: "texte", libelle: "Poste", indice: "Ex. Bibliothécaire" },
        { cle: "unite", type: "texte", libelle: "Unité", indice: "Ex. Faculté de droit" }],
       [{ cle: "organisation", type: "texte", libelle: "Organisation", valeur: ORGANISATION_DEFAUT },
-       { cle: "courriel", type: "texte", libelle: "Courriel", aide: "Adresse proposée d'après le nom. À vérifier.", calcul: x => courrielPropose(x.nom) }],
+       { cle: "courriel", type: "texte", libelle: "Courriel", aide: "Adresse proposée d'après le nom. À vérifier.", calcul: x => courrielPropose(complet(x)) }],
       projet ? { cle: "role", type: "liste", libelle: "Rôle dans « " + projet + " »", valeur: "participants",
         options: [ ["", "Aucun"], ...ROLES_CONTACT.map(([valeur, libelle]) => [valeur, libelle])] } : null,
       rencontre ? { cle: "lier", type: "case", libelle: "Ajouter aux participants de « " + rencontre + " »", valeur: true } : null].filter(Boolean),
-    verifier: verifierNom("le nom") });
-  return v ? { nom: nomPropre(v.nom), lier: lier(v), role: v.role || "", poste: texte(v.poste).trim(), unite: texte(v.unite).trim(),
+    verifier: x => !nomPropre(x.nom) ? { cle: "nom", message: "Inscrire le nom." }
+      : nomPris(complet(x)) ? { cle: "nom", message: "Une note porte déjà ce nom. Choisir un autre nom." } : null });
+  return v ? { nom: complet(v), prenom: nomPropre(v.prenom), nomFamille: nomPropre(v.nom), lier: lier(v), role: v.role || "", poste: texte(v.poste).trim(), unite: texte(v.unite).trim(),
     organisation: texte(v.organisation).trim(), courriel: texte(v.courriel).trim() } : null;
 };
 // Organisation (2026-12-01) : nom, adresse, puis les personnes liées, comme membres ou comme
@@ -4318,7 +4395,7 @@ S.classerJournal = async f => {
   if (!choix) return retourAClasser(f, nom);
   if (choix.sorte === "rencontre") {
     const modele = trouver(MODELE_RENCONTRE);
-    if (!T?.write_template_to_file || !(modele instanceof OBS.TFile)) { avis("modèle introuvable : Rencontre"); return retourAClasser(f, nom); }
+    if (!T?.write_template_to_file || !(modele instanceof OBS.TFile)) { avis("modèle introuvable : Rencontre."); return retourAClasser(f, nom); }
     const libre = OBS.normalizePath(dossier + "/" + nom + " (à classer).md");
     if (!trouver(libre)) { try { await app.fileManager.renameFile(f, libre); } catch (e) { console.error("Portulan, classement", e); } }
     const v = await S.formulaireRencontre({ titre: nom });
@@ -4414,10 +4491,42 @@ properties:
   file.mtime:
     displayName: Modifiée
 `;
+// Disposition du tableau Idées (2026-12-09, passage de cohérence) : comme le tableau Projets, l'état avec son pictogramme
+// (formule etat_label, classes portulan-statut de github-primer.css; ceux du tableau de bord d'une idée, ETATS_IDEE_TDB :
+// À explorer, brouillon; En réflexion, horloge; Retenue, coché; Abandonnée, barré) et la première colonne « Nom » (« Idée »
+// avant). Appliquée au tableau neuf et, une fois, à un tableau existant (formule portulan_disposition, comme Projets.base);
+// les vues ajoutées, les filtres et les tris restent.
+const DISPOSITION_IDEES = "2026120901";
+const FORMULES_IDEES = {
+  statut: 'if(!etat, "", if(etat == "À explorer", "draft", if(etat == "En réflexion", "queued", if(etat == "Retenue", "done", if(etat == "Abandonnée", "notplanned", "autre")))))',
+  etat_label: `if(!etat, "", html("<span class='portulan-statut portulan-statut-" + formula.statut + "'>" + escapeHTML(etat) + "</span>"))`,
+  portulan_disposition: DISPOSITION_IDEES };
+const disposerIdees = async f => {
+  let fait = false;
+  await app.vault.process(f, t => {
+    const b = OBS.parseYaml(t);
+    if (!b || String(b.formulas?.portulan_disposition ?? "") === DISPOSITION_IDEES) return t;
+    b.formulas = { ...(b.formulas || {}), ...FORMULES_IDEES };
+    b.properties = b.properties || {};
+    b.properties["formula.idee"] = { ...(b.properties["formula.idee"] || {}), displayName: "Nom" };
+    b.properties["formula.etat_label"] = { ...(b.properties["formula.etat_label"] || {}), displayName: "État" };
+    for (const v of b.views || []) {
+      if (v.type !== "table" || !Array.isArray(v.order)) continue;
+      v.order = v.order.map(x => x === "etat" || x === "note.etat" ? "formula.etat_label" : x);
+      if (v.columnSize && "note.etat" in v.columnSize) { v.columnSize["formula.etat_label"] = Math.max(160, Number(v.columnSize["note.etat"]) || 0); delete v.columnSize["note.etat"]; }
+    }
+    fait = true;
+    return OBS.stringifyYaml(b);
+  });
+  return fait;
+};
 const assurerIdees = async () => {
   if (!(trouver(DOSSIER_IDEES) instanceof OBS.TFolder)) await app.vault.createFolder(DOSSIER_IDEES).catch(() => {});
   const f = trouver(BASE_IDEES);
-  return f instanceof OBS.TFile ? f : app.vault.create(BASE_IDEES, CONTENU_BASE_IDEES);
+  if (f instanceof OBS.TFile) return f;
+  const n = await app.vault.create(BASE_IDEES, CONTENU_BASE_IDEES);
+  await disposerIdees(n).catch(e => console.warn("Portulan, Idées.base", e));
+  return n;
 };
 // Types d'idées (2026-12-02) : liste « types_idees » de la note Réglages. Le champ Type, facultatif, propose ces types
 // et accepte un nouveau type, ajouté alors à la liste. La propriété de la note est « categorie » : « type » sert déjà à
@@ -4553,7 +4662,8 @@ const menuNote = (f, ouvrir = ou => app.workspace.getLeaf(ou).openFile(f)) => {
   m.addItem(i => i.setSection("open").setTitle("Ouvrir vers la droite").setIcon(IC.versLaDroite).onClick(() => ouvrir("split")));
   m.addItem(i => i.setSection("open").setTitle("Ouvrir dans une nouvelle fenêtre").setIcon(IC.nouvelleFenetre).onClick(() => ouvrir("window")));
   if (typeof app.fileManager.promptForFileRename === "function")
-    m.addItem(i => i.setSection("action").setTitle("Renommer…").setIcon(IC.modifier).onClick(() => app.fileManager.promptForFileRename(f)));
+    // Renommer (2026-12-09) : comme dans l'explorateur, sans points de suspension, dans le groupe de Supprimer (section danger).
+    m.addItem(i => i.setSection("danger").setTitle("Renommer").setIcon(IC.modifier).onClick(() => app.fileManager.promptForFileRename(f)));
   app.workspace.trigger("file-menu", m, f, "link-context-menu");
   return m;
 };
@@ -4663,6 +4773,314 @@ const blocIdees = (el, ctx) => {
   enfant.registerEvent(app.metadataCache.on("changed", plusTard));
   rendre();
 };
+// Pages Contacts et Archives (2026-12-09) : Portulan/Tableaux/Contacts.md et Archives.md, blocs ```portulan contacts``` et
+// ```portulan archives```, ouvertes par Consulter (créées au besoin); « 5. Contacts » et « 4. Archives » ne sont plus dans
+// l'explorateur. Tableau d'après DataTable de Primer (« each row is an item, and each column is a data point about the
+// item »; « If a table is sortable, one column must be sorted by default »). Au-dessus, la barre de tableauFiltre (champ
+// Rechercher, Trier, Filtrer, Nouveau; le nombre de résultats annoncé, role="status"), filtres appliqués tout de suite; sans
+// résultat (modèle Filter de Primer), les filtres actifs sont nommés et Effacer les filtres ramène à l'état initial. La recherche ignore accents et casse, chaque mot doit paraître. L'état (recherche, filtres, tri)
+// reste pour la session d'Obsidian (S.etatTableaux). La page se redessine quand une note change.
+const CHEMIN_PAGE_CONTACTS = DOSSIER_PORTULAN + "/Tableaux/Contacts.md", CHEMIN_PAGE_ARCHIVES = DOSSIER_PORTULAN + "/Tableaux/Archives.md";
+const assurerPage = async (chemin, bloc) => {
+  const f = trouver(chemin);
+  if (f instanceof OBS.TFile) return f;
+  const d = chemin.slice(0, chemin.lastIndexOf("/"));
+  if (!trouver(d)) await app.vault.createFolder(d).catch(() => {});
+  return app.vault.create(chemin, "```portulan\n" + bloc + "\n```\n");
+};
+const platTableau = s => nfc(texte(s)).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const comparerFr = (a, b) => texte(a).localeCompare(texte(b), "fr", { sensitivity: "base" });
+const sansLienTableau = x => nfc(texte(x)).replace(/^\[\[(?:[^\]|]*\/)?([^\]|]*)(?:\|([^\]]*))?\]\]$/, (m, a, b) => b || a);
+const tableauFiltre = (el, ctx, cfg) => {
+  const enfant = new OBS.MarkdownRenderChild(el);
+  ctx.addChild(enfant);
+  const etats = S.etatTableaux || (S.etatTableaux = {});
+  const etat = etats[cfg.cle] || (etats[cfg.cle] = { q: "", filtres: {}, tri: cfg.tri, sens: cfg.sens || 1 });
+  const racine = el.createDiv({ cls: "portulan-tableau" });
+  // Barre d'outils (2026-12-09, passage de cohérence) : une rangée, comme la barre des tableaux d'Obsidian (Bases) : à gauche,
+  // le nombre de résultats (role="status") et Effacer les filtres; à droite, le champ « Rechercher » de 32 px avec sa loupe,
+  // sans étiquette visible (cfg.etiquette en aria-label, comme la boîte de l'explorateur), puis Trier, Filtrer et Nouveau,
+  // boutons texte et icône (classe text-icon-button d'Obsidian). Avant, du 2026-12-09 au lot avC131 : une étiquette, un
+  // texte indicatif, un bouton par filtre, puis le nombre et les filtres actifs sous la barre.
+  const outils = racine.createDiv({ cls: "portulan-tableau-outils" });
+  const statut = outils.createDiv({ cls: "portulan-tableau-statut", attr: { role: "status" } });
+  // Le champ et les boutons forment un groupe, à droite : le champ rétrécit d'abord; trop étroit, le groupe passe dessous.
+  const droite = outils.createDiv({ cls: "portulan-tableau-droite" });
+  const champ = droite.createDiv({ cls: "portulan-tableau-champ" });
+  OBS.setIcon(champ.createSpan({ cls: "portulan-tableau-loupe" }), IC.chercher);
+  const q = champ.createEl("input", { type: "search", attr: { placeholder: "Rechercher", "aria-label": cfg.etiquette, spellcheck: "false", autocomplete: "off" } });
+  q.value = etat.q;
+  const boutons = droite.createDiv({ cls: "portulan-tableau-boutons" });
+  const zone = racine.createDiv({ cls: "portulan-tableau-zone" });
+  let rangees = [];
+  const actifs = () => cfg.filtres.filter(x => Object.prototype.hasOwnProperty.call(etat.filtres, x.cle));
+  const redessiner = () => { dessinerBoutons(); dessiner(); };
+  const effacer = () => { etat.q = ""; q.value = ""; etat.filtres = {}; redessiner(); q.focus(); };
+  // Bouton de la barre : pictogramme, libellé et, au besoin, un compte (toolbar-badge de Bases); son menu s'ouvre dessous,
+  // le bouton garde has-active-menu tant que le menu est ouvert, comme dans Obsidian.
+  const bouton = (icone, texteB, menu, compte = 0) => {
+    const b = boutons.createEl("button", { cls: "text-icon-button portulan-tableau-outil", attr: { type: "button", "aria-haspopup": "true" } });
+    OBS.setIcon(b.createSpan({ cls: "text-button-icon" }), icone);
+    b.createSpan({ cls: "text-button-label", text: texteB });
+    if (compte) b.createSpan({ cls: "portulan-tableau-compte", text: String(compte) });
+    b.addEventListener("click", () => {
+      const m = nouveauMenu(), r = b.getBoundingClientRect();
+      menu(m);
+      b.addClass("has-active-menu");
+      m.onHide?.(() => b.removeClass("has-active-menu"));
+      m.showAtPosition({ x: r.left, y: r.bottom + 4 }, b.ownerDocument);
+    });
+  };
+  // Liste de valeurs à une seule coche (Tous, puis chaque valeur), dans un sous-menu (MenuItem.setSubmenu d'Obsidian) ou, sans
+  // lui, à la suite dans le menu, sous un titre.
+  const sousMenu = (m, titre, remplir) => {
+    let sous = null;
+    m.addItem(i => { i.setTitle(titre); if (typeof i.setSubmenu === "function") sous = i.setSubmenu(); });
+    if (sous) { sous.setUseNativeMenu?.(false); remplir(sous); return; }
+    m.items?.pop?.();
+    S.titreMenu?.(m, titre);
+    remplir(m);
+  };
+  const dessinerBoutons = () => {
+    boutons.empty();
+    // Trier : chaque tri (colonnes et Prénom), coche sur le tri actif; puis l'ordre. Un clic sur un en-tête trie aussi.
+    bouton(IC.trier, "Trier", m => {
+      for (const u of cfg.tris) m.addItem(i => i.setSection("tri").setTitle(u.libelle || u.titre).setChecked(etat.tri === u.cle)
+        .onClick(() => { etat.tri = u.cle; etat.sens = u.sens || 1; redessiner(); }));
+      m.addItem(i => i.setSection("ordre").setTitle("Croissant").setChecked(etat.sens > 0).onClick(() => { etat.sens = 1; redessiner(); }));
+      m.addItem(i => i.setSection("ordre").setTitle("Décroissant").setChecked(etat.sens < 0).onClick(() => { etat.sens = -1; redessiner(); }));
+    });
+    // Filtrer : un sous-menu par filtre; le compte des filtres actifs suit le libellé.
+    if (cfg.filtres.length) bouton(IC.filtrer, "Filtrer", m => {
+      for (const x of cfg.filtres) {
+        const pris = Object.prototype.hasOwnProperty.call(etat.filtres, x.cle), val = etat.filtres[x.cle];
+        sousMenu(m, x.libelle + (pris ? " : " + (val || x.vide) : ""), sm => {
+          sm.addItem(i => i.setTitle(x.tous).setChecked(!pris).onClick(() => { delete etat.filtres[x.cle]; redessiner(); }));
+          const valeurs = [...new Set(rangees.flatMap(r => x.valeurs(r)))].sort(x.ordre || ((a, b) => (a ? 0 : 1) - (b ? 0 : 1) || comparerFr(a, b)));
+          for (const v of valeurs) sm.addItem(i => i.setTitle(v || x.vide).setChecked(pris && val === v).onClick(() => { etat.filtres[x.cle] = v; redessiner(); }));
+        });
+      }
+    }, actifs().length);
+    if (cfg.nouveau) bouton(IC.nouveau, "Nouveau", cfg.nouveau);
+  };
+  const dessiner = () => {
+    zone.empty();
+    statut.empty();
+    const mots = platTableau(etat.q).split(/\s+/).filter(Boolean), filtres = actifs();
+    const vus = rangees.filter(r => mots.every(m => r.cherche.includes(m)) && filtres.every(x => x.valeurs(r).includes(etat.filtres[x.cle])));
+    const t = cfg.tris.find(u => u.cle === etat.tri) || cfg.tris[0];
+    vus.sort((a, b) => t.cmp(a, b) * etat.sens);
+    const filtre = mots.length > 0 || filtres.length > 0;
+    statut.createSpan({ text: filtre ? cfg.nombre(vus.length) + " sur " + rangees.length : cfg.nombre(rangees.length) });
+    if (filtre && vus.length) statut.createEl("button", { cls: "portulan-tableau-effacer", text: "Effacer les filtres", attr: { type: "button" } }).onclick = effacer;
+    if (!rangees.length) { zone.createDiv({ cls: "portulan-tableau-vide" }).createDiv({ cls: "portulan-tableau-vide-titre", text: cfg.aucun }); return; }
+    if (!vus.length) {
+      // Sans résultat (Primer, Filter : l'état vide nomme les filtres actifs et rend évident le retour à l'état initial).
+      const v = zone.createDiv({ cls: "portulan-tableau-vide" });
+      v.createDiv({ cls: "portulan-tableau-vide-titre", text: cfg.aucunResultat });
+      const conds = [...(mots.length ? ["« " + etat.q.trim() + " »"] : []), ...filtres.map(x => x.libelle + " : " + (etat.filtres[x.cle] || x.vide))];
+      v.createDiv({ cls: "portulan-tableau-vide-texte", text: "Recherche et filtres : " + conds.join(", ") + "." });
+      v.createEl("button", { cls: "portulan-tableau-effacer", text: "Effacer les filtres", attr: { type: "button" } }).onclick = effacer;
+      return;
+    }
+    const table = zone.createEl("table", { cls: "portulan-tableau-table" });
+    // Largeurs des colonnes (2026-12-09) : cfg.largeurs, en pourcentages de la largeur de la note (table-layout fixed).
+    if (cfg.largeurs) { const cg = table.createEl("colgroup"); for (const l of cfg.largeurs) cg.createEl("col", { attr: { style: "width: " + l } }); }
+    const tete = table.createEl("thead").createEl("tr");
+    for (const c of cfg.colonnes) {
+      const th = tete.createEl("th", { cls: c.classe || "" });
+      if (!c.tri) { th.setText(c.titre); continue; }
+      const actif = c.actif ? c.actif(etat.tri) : etat.tri === c.tri;
+      if (actif) th.setAttr("aria-sort", etat.sens > 0 ? "ascending" : "descending");
+      const b = th.createEl("button", { cls: "portulan-tableau-tri" + (actif ? " is-active" : ""), attr: { type: "button" } });
+      b.createSpan({ text: c.titre });
+      if (actif) OBS.setIcon(b.createSpan({ cls: "portulan-tableau-fleche" }), etat.sens > 0 ? IC.triCroissant : IC.triDecroissant);
+      b.onclick = () => { if (actif) etat.sens = -etat.sens; else { etat.tri = c.tri; etat.sens = c.sens || 1; } redessiner(); };
+    }
+    // Infobulle d'un texte coupé (2026-12-10) : celle d'Obsidian (aria-label, comme les autres infobulles de Portulan), posée
+    // seulement quand la cellule ou son lien est coupé, ou quand elle l'exige (data-toujours : « +N »). Mesurée après le dessin
+    // et à chaque survol (la coupure suit la largeur de l'onglet). Avant : l'attribut title, affiché loin du pointeur.
+    const infobulle = td => {
+      if (!td?.dataset?.complet) return;
+      const coupe = td.dataset.toujours === "1" || [td, ...td.querySelectorAll(".portulan-tableau-ligne > a")].some(x => x.scrollWidth > x.clientWidth + 1);
+      if (coupe) td.setAttribute("aria-label", td.dataset.complet); else td.removeAttribute("aria-label");
+    };
+    table.addEventListener("mouseover", e => { const td = e.target?.closest?.("td"); if (td && table.contains(td)) infobulle(td); });
+    requestAnimationFrame(() => table.querySelectorAll("td").forEach(infobulle));
+    const corps = table.createEl("tbody");
+    for (const r of vus) {
+      const tr = corps.createEl("tr");
+      for (const c of cfg.colonnes) {
+        const td = tr.createEl("td", { cls: c.classe || "" });
+        c.cellule(td, r);
+        // Une ligne par rangée (2026-12-09), comme Bases : le texte trop long finit par « … »; son texte entier dans dataset.complet.
+        if (!td.dataset.complet && td.textContent.trim()) td.dataset.complet = td.textContent.trim();
+      }
+      tr.__portulanMenu = () => cfg.menu(r);
+    }
+  };
+  q.addEventListener("input", () => { etat.q = q.value; dessiner(); });
+  let attente = null, version = 0;
+  const charger = async () => {
+    const n = ++version, l = await cfg.rangees();
+    if (n !== version) return;
+    rangees = l;
+    redessiner();
+  };
+  const plusTard = () => { clearTimeout(attente); attente = setTimeout(() => charger().catch(e => console.error("Portulan, " + cfg.cle, e)), 400); };
+  enfant.registerEvent(app.vault.on("create", plusTard));
+  enfant.registerEvent(app.vault.on("delete", plusTard));
+  enfant.registerEvent(app.vault.on("rename", plusTard));
+  enfant.registerEvent(app.metadataCache.on("changed", plusTard));
+  charger().catch(e => console.error("Portulan, " + cfg.cle, e));
+};
+// Nom d'une rangée : un lien vers la note (clic : l'onglet; ⌘ clic ou clic du milieu : un nouvel onglet).
+const lienTableau = (td, f, texteL) => {
+  const a = td.createEl("a", { cls: "portulan-tableau-lien", text: texteL, href: "#" });
+  a.onclick = e => { e.preventDefault(); app.workspace.getLeaf(OBS.Keymap?.isModEvent?.(e) || false).openFile(f); };
+  a.onauxclick = e => { if (e.button === 1) { e.preventDefault(); app.workspace.getLeaf("tab").openFile(f); } };
+  return a;
+};
+// Contacts : personnes (type contact) et organisations (type organisation), où qu'elles soient rangées. Nom en « Nom, Prénom »
+// (prenomNomDe), trié par nom de famille, ou par prénom (Trier); une organisation n'a qu'un nom, sur lequel elle se classe
+// dans les deux cas. Projets actifs : les notes de projet de « 1. Projets » qui mènent à la fiche (2026-12-09, variante C : les
+// deux premières nommées, par ordre alphabétique, les autres dans le menu du bouton « +N »; tri par nombre). La recherche porte aussi
+// sur la section « À retenir » de la fiche. Clic droit : le menu de la note, puis Écrire, Teams et Copier le courriel.
+const blocContacts = (el, ctx) => tableauFiltre(el, ctx, {
+  cle: "contacts", etiquette: "Rechercher dans les contacts",
+  nombre: n => n + " contact" + (n > 1 ? "s" : ""), aucun: "Aucun contact.", aucunResultat: "Aucun contact ne correspond.",
+  // Nouveau (2026-12-09) : les entrées de Créer, Contact, du ruban (mêmes commandes, mêmes fenêtres). Organisation seulement si
+  // son modèle existe, comme dans le menu Créer. La page se met à jour d'elle-même à la création de la fiche.
+  nouveau: m => {
+    m.addItem(i => i.setTitle("Personne").setIcon(IC.personne).onClick(() => S.lancerCommande?.("portulan-contact")));
+    if (trouver(MODELES_AUTO + "Organisation.md") instanceof OBS.TFile)
+      m.addItem(i => i.setTitle("Organisation").setIcon(IC.organisation).onClick(() => S.lancerCommande?.("portulan-organisation")));
+  },
+  tri: "nom",
+  tris: [
+    { cle: "nom", libelle: "Nom de famille", menu: true, cmp: (a, b) => comparerFr(a.cleNom, b.cleNom) || comparerFr(a.clePrenom, b.clePrenom) },
+    { cle: "prenom", libelle: "Prénom", menu: true, cmp: (a, b) => comparerFr(a.clePrenom, b.clePrenom) || comparerFr(a.cleNom, b.cleNom) },
+    { cle: "poste", titre: "Poste", cmp: (a, b) => (a.poste ? 0 : 1) - (b.poste ? 0 : 1) || comparerFr(a.poste, b.poste) || comparerFr(a.cleNom, b.cleNom) },
+    { cle: "unite", titre: "Unité", cmp: (a, b) => (a.unite ? 0 : 1) - (b.unite ? 0 : 1) || comparerFr(a.unite, b.unite) || comparerFr(a.cleNom, b.cleNom) },
+    { cle: "organisation", titre: "Organisation", cmp: (a, b) => (a.organisation ? 0 : 1) - (b.organisation ? 0 : 1) || comparerFr(a.organisation, b.organisation) || comparerFr(a.cleNom, b.cleNom) },
+    { cle: "projets", titre: "Projets actifs", cmp: (a, b) => a.projets - b.projets || comparerFr(a.cleNom, b.cleNom) }],
+  filtres: [
+    { cle: "type", libelle: "Type", tous: "Personnes et organisations", valeurs: r => [r.orga ? "Organisations" : "Personnes"] },
+    { cle: "unite", libelle: "Unité", tous: "Toutes les unités", vide: "Sans unité", valeurs: r => r.orga ? [] : [r.unite] },
+    { cle: "organisation", libelle: "Organisation", tous: "Toutes les organisations", vide: "Sans organisation", valeurs: r => r.orga ? [] : [r.organisation] }],
+  largeurs: ["26%", "15%", "21%", "18%", "20%"],
+  colonnes: [
+    // Nom (2026-12-09) : pictogramme de personne ou d'organisation devant le nom, comme les lignes du Journal; l'étiquette
+    // « Organisation » faisait passer le nom à la ligne.
+    { titre: "Nom", tri: "nom", actif: t => t === "nom" || t === "prenom", classe: "portulan-tableau-nom", cellule: (td, r) => {
+      const l = td.createDiv({ cls: "portulan-tableau-ligne" });
+      OBS.setIcon(l.createSpan({ cls: "portulan-tableau-type", attr: { "aria-label": r.orga ? "Organisation" : "Personne" } }), r.orga ? IC.organisation : IC.personne);
+      lienTableau(l, r.f, r.affiche);
+    } },
+    { titre: "Poste", tri: "poste", cellule: (td, r) => td.setText(r.poste) },
+    { titre: "Unité", tri: "unite", cellule: (td, r) => td.setText(r.unite) },
+    { titre: "Organisation", tri: "organisation", cellule: (td, r) => td.setText(r.organisation) },
+    // Projets actifs (2026-12-09) : le premier projet, par ordre alphabétique, puis « +N », une étiquette cliquable (Label de
+    // Primer) dont le menu donne les autres; tous les noms dans l'infobulle. Tri par nombre.
+    { titre: "Projets actifs", tri: "projets", sens: -1, classe: "portulan-tableau-projets", cellule: (td, r) => {
+      if (!r.listeProjets.length) return;
+      td.dataset.complet = r.listeProjets.map(p => p.basename).join(", ");
+      if (r.listeProjets.length > 1) td.dataset.toujours = "1";
+      const l = td.createDiv({ cls: "portulan-tableau-ligne" });
+      lienTableau(l, r.listeProjets[0], r.listeProjets[0].basename);
+      const reste = r.listeProjets.slice(1);
+      if (!reste.length) return;
+      const b = l.createEl("button", { cls: "portulan-etiquette-type portulan-tableau-plus", text: "+" + reste.length,
+        attr: { type: "button", "aria-haspopup": "true", "aria-label": reste.length + (reste.length > 1 ? " autres projets" : " autre projet") } });
+      b.addEventListener("click", e => {
+        e.preventDefault();
+        e.stopPropagation();
+        const m = nouveauMenu(), rc = b.getBoundingClientRect();
+        for (const q of reste) m.addItem(i => i.setTitle(q.basename).setIcon(IC.projet)
+          .onClick(evt => app.workspace.getLeaf(OBS.Keymap?.isModEvent?.(evt) || false).openFile(q)));
+        m.showAtPosition({ x: rc.left, y: rc.bottom + 4 }, b.ownerDocument);
+      });
+    } }],
+  menu: r => {
+    const m = menuNote(r.f), courriel = r.courriels[0];
+    if (courriel) {
+      m.addItem(i => i.setSection("contact").setTitle("Écrire").setIcon(IC.courriel).onClick(() => window.open("mailto:" + courriel)));
+      if (r.teams) m.addItem(i => i.setSection("contact").setTitle("Teams").setIcon(IC.teams).onClick(() => ouvrirLien(r.teams)));
+      m.addItem(i => i.setSection("contact").setTitle("Copier le courriel").setIcon(IC.copier).onClick(() =>
+        navigator.clipboard.writeText(courriel).then(() => avis("courriel copié.", 3000), () => avis("copie impossible.", 6000))));
+    }
+    return m;
+  },
+  rangees: async () => {
+    const projetsPar = new Map();
+    for (const p of app.vault.getMarkdownFiles().filter(estProjetActif))
+      for (const cible of Object.keys(app.metadataCache.resolvedLinks?.[p.path] || {})) {
+        if (!projetsPar.has(cible)) projetsPar.set(cible, []);
+        projetsPar.get(cible).push(p);
+      }
+    const fiches = app.vault.getMarkdownFiles().filter(f => !horsNotes(f.path)
+      && ["contact", "organisation"].includes(nfc(texte(app.metadataCache.getFileCache(f)?.frontmatter?.type))));
+    return Promise.all(fiches.map(async f => {
+      // Organisation (2026-12-09) : type organisation, ou fiche rangée dans « 5. Contacts/Organisations » (fiches anciennes de type contact).
+      const fm = app.metadataCache.getFileCache(f)?.frontmatter || {}, orga = nfc(texte(fm.type)) === "organisation" || nfc(f.path).startsWith(nfc(DOSSIER_ORGANISATIONS) + "/");
+      const pn = orga ? { prenom: "", nom: nfc(f.basename) } : prenomNomDe(f);
+      const affiche = orga ? nfc(f.basename) : pn.prenom ? pn.nom + ", " + pn.prenom : pn.nom;
+      const courriels = liste(fm.courriel).map(x => texte(x).replace(/^mailto:/i, "")).filter(Boolean);
+      let retenir = "";
+      try {
+        const l = (await app.vault.cachedRead(f)).split("\n"), k = l.findIndex(x => /^##\s+À retenir\s*$/.test(nfc(x)));
+        if (k >= 0) { const fin = l.findIndex((x, n) => n > k && /^#{1,2}\s/.test(x)); retenir = l.slice(k + 1, fin < 0 ? undefined : fin).join(" "); }
+      } catch (e) { /* fiche illisible : sans « À retenir » */ }
+      const r = { f, orga, affiche, cleNom: orga ? affiche : pn.nom, clePrenom: orga ? affiche : pn.prenom || pn.nom,
+        poste: orga ? "" : sansLienTableau(fm.poste), unite: orga ? "" : sansLienTableau(fm.unite), organisation: orga ? "" : liste(fm.organisation).map(sansLienTableau).filter(Boolean).join(", "),
+        courriels, teams: texte(fm.teams), listeProjets: (projetsPar.get(f.path) || []).slice().sort((a, b) => comparerFr(a.basename, b.basename)) };
+      r.projets = r.listeProjets.length;
+      r.cherche = platTableau([r.affiche, pn.prenom, r.poste, r.unite, r.organisation, courriels.join(" "), texte(fm.adresse), retenir].join(" "));
+      return r;
+    }));
+  }
+});
+// Archives : les projets de « 4. Archives ». Clôture : la date du jalon « projet terminé et archivé » (ou « annulé et
+// archivé ») inscrit par l'archivage, sinon la propriété maj. Triées de la plus récente à la plus ancienne.
+const blocArchives = (el, ctx) => tableauFiltre(el, ctx, {
+  cle: "archives", etiquette: "Rechercher dans les archives",
+  nombre: n => n + " projet" + (n > 1 ? "s" : "") + " archivé" + (n > 1 ? "s" : ""), aucun: "Aucun projet archivé.", aucunResultat: "Aucun projet archivé ne correspond.",
+  tri: "cloture", sens: -1,
+  tris: [
+    { cle: "cloture", titre: "Clôture", cmp: (a, b) => comparerFr(a.cloture, b.cloture) || comparerFr(a.nom, b.nom) },
+    { cle: "nom", titre: "Projet", cmp: (a, b) => comparerFr(a.nom, b.nom) },
+    { cle: "etat", titre: "État", cmp: (a, b) => comparerFr(a.etat, b.etat) || comparerFr(a.nom, b.nom) },
+    { cle: "dossier", titre: "Dossier", cmp: (a, b) => (a.dossier ? 0 : 1) - (b.dossier ? 0 : 1) || comparerFr(a.dossier, b.dossier) || comparerFr(a.nom, b.nom) }],
+  filtres: [
+    { cle: "etat", libelle: "État", tous: "Tous les états", vide: "Sans état", valeurs: r => [r.etat] },
+    { cle: "annee", libelle: "Année", tous: "Toutes les années", vide: "Sans date", valeurs: r => [r.cloture.slice(0, 4)], ordre: (a, b) => texte(b).localeCompare(texte(a)) },
+    { cle: "dossier", libelle: "Dossier", tous: "Tous les dossiers", vide: "Sans dossier", valeurs: r => [r.dossier] }],
+  largeurs: ["40%", "18%", "16%", "26%"],
+  colonnes: [
+    // « Projet » (2026-12-09; « Nom » avant) : dans une page intitulée Archives, « Nom » ne disait pas de quoi.
+    { titre: "Projet", tri: "nom", classe: "portulan-tableau-nom", cellule: (td, r) => lienTableau(td, r.f, r.nom) },
+    { titre: "État", tri: "etat", cellule: (td, r) => td.createSpan({ cls: "portulan-statut portulan-statut-" + (r.etat === "Terminé" ? "done" : r.etat === "Annulé" ? "notplanned" : "autre"), text: r.etat }) },
+    { titre: "Clôture", tri: "cloture", sens: -1, classe: "portulan-tableau-date", cellule: (td, r) => td.setText(r.cloture) },
+    { titre: "Dossier", tri: "dossier", cellule: (td, r) => td.setText(r.dossier) }],
+  menu: r => menuNote(r.f),
+  rangees: async () => {
+    const fiches = app.vault.getMarkdownFiles().filter(f => nfc(f.path).startsWith(nfc(DOSSIER_ARCHIVES) + "/")
+      && nfc(texte(app.metadataCache.getFileCache(f)?.frontmatter?.type)) === "projet");
+    return Promise.all(fiches.map(async f => {
+      const fm = app.metadataCache.getFileCache(f)?.frontmatter || {};
+      let cloture = "";
+      try {
+        const dates = [...(await app.vault.cachedRead(f)).matchAll(/(\d{4}-\d{2}-\d{2})[^\n]*?(?:terminé|annulé) et archivé/gi)].map(m => m[1]);
+        cloture = dates.sort().pop() || "";
+      } catch (e) { /* note illisible : la propriété maj */ }
+      cloture = cloture || dateISO(fm.maj) || window.moment(f.stat.mtime).format("YYYY-MM-DD");
+      const r = { f, nom: nfc(f.basename), etat: nfc(texte(fm.etat)), cloture, dossier: liste(fm.dossier).map(sansLienTableau).filter(Boolean).join(", ") };
+      r.cherche = platTableau([r.nom, texte(fm.objectif), r.dossier, liste(fm.demandeur).map(sansLienTableau).join(" "), liste(fm.client).map(sansLienTableau).join(" "),
+        liste(fm.responsable).map(sansLienTableau).join(" "), r.etat].join(" "));
+      return r;
+    }));
+  }
+});
 // Tableau des raccourcis personnalisés (2026-11-21) : bloc ```portulan raccourcis```, dans l'aide-mémoire. Généré à
 // partir de hotkeys.json à chaque affichage de la note : un raccourci changé dans les paramètres d'Obsidian y apparaît.
 // Seules les commandes offertes dans le coffre sont listées. Noms des commandes tels que la palette les affiche
@@ -5223,7 +5641,10 @@ if (MODULE && !S.interfaceInscrite) {
     // Icônes du menu Consulter (2026-12-03; Octicons depuis le 2026-12-08) : Projets, project; Échéances, un chronomètre
     // (stopwatch); les autres tableaux, un tableau (table) ou une page (file).
     // Depuis le 2026-12-02 : Idées et Journal ont leur icône dans le ruban et sortent de ce menu.
-    x.splice(0, x.length, ...x.filter(e => !["Journal", "Idées"].includes(nfc(e.titre))));
+    x.splice(0, x.length, ...x.filter(e => !["Journal", "Idées", "Contacts", "Archives"].includes(nfc(e.titre))));
+    // Contacts et Archives (2026-12-09) : pages créées au besoin (assurerPage); Contacts avec le gestionnaire de contacts.
+    x.push({ titre: "Archives", icone: IC.archives, ouvrir: async () => ouvrirNote((await assurerPage(CHEMIN_PAGE_ARCHIVES, "archives")).path) });
+    if (S.contactsActif()) x.push({ titre: "Contacts", icone: IC.contact, ouvrir: async () => ouvrirNote((await assurerPage(CHEMIN_PAGE_CONTACTS, "contacts")).path) });
     x.sort((a, b) => a.titre.localeCompare(b.titre, "fr"));
     titreMenu(m, "Consulter");
     // Icône des Projets communs (2026-11-29) : des personnes, pour l'équipe. Les autres tableaux gardent
@@ -5445,19 +5866,22 @@ if (MODULE && !S.interfaceInscrite) {
   // valeur inchangée reste telle quelle (un lien reste un lien); une valeur vidée retire la propriété; une liste reste une
   // liste (valeurs séparées par des virgules). Le lien Teams suit le premier courriel. Le nom ne change pas ici : on
   // renomme la note, ce qui met ses liens à jour. Propriétés remises dans l'ordre des modèles.
-  const ORDRE_FICHE_CONTACT = ["type", "poste", "unite", "organisation", "courriel", "teams", "telephone", "*", "creation", "maj", "nouveau"];
+  const ORDRE_FICHE_CONTACT = ["type", "prenom", "nom", "poste", "unite", "organisation", "courriel", "teams", "telephone", "*", "creation", "maj", "nouveau"];
   const ORDRE_FICHE_ORGANISATION = ["type", "adresse", "responsables", "membres", "*", "creation", "maj"];
   S.modifierFiche = async f => {
     if (!(f instanceof OBS.TFile)) return;
-    const fm = app.metadataCache.getFileCache(f)?.frontmatter || {}, orga = nfc(texte(fm.type)) === "organisation";
+    const fm = app.metadataCache.getFileCache(f)?.frontmatter || {}, orga = nfc(texte(fm.type)) === "organisation" || nfc(f.path).startsWith(nfc(DOSSIER_ORGANISATIONS) + "/");
     const affiche = cle => liste(fm[cle]).map(sansLien).filter(Boolean).join(", ");
     const champ = (cle, libelle, indice, plus = {}) => ({ cle, type: "texte", libelle, indice, valeur: affiche(cle), ...plus });
-    const v = await dialogue({ titre: "Modifier la fiche", intro: f.basename, icone: orga ? IC.organisation : IC.contact, bouton: "Mettre à jour",
+    // Prénom et nom (2026-12-09) : ceux de la fiche, sinon tirés du nom de la note; les changer renomme la note.
+    const pn = orga ? null : prenomNomDe(f);
+    const v = await dialogue({ titre: "Modifier la fiche", intro: f.basename, icone: orga ? IC.organisation : IC.contact, bouton: "Enregistrer",
       champs: orga ? [champ("adresse", "Adresse", "Ex. 3101, chemin de la Tour, Montréal (Québec)", { multiligne: true })]
-        : [[champ("poste", "Poste", "Ex. Bibliothécaire"), champ("unite", "Unité", "Ex. Faculté de droit")],
+        : [[champ("prenom", "Prénom", "Ex. Camille", { valeur: affiche("prenom") || pn.prenom }), champ("nom", "Nom", "Ex. Roy", { valeur: affiche("nom") || pn.nom })],
+           [champ("poste", "Poste", "Ex. Bibliothécaire"), champ("unite", "Unité", "Ex. Faculté de droit")],
            [champ("organisation", "Organisation", "Ex. " + ORGANISATION_DEFAUT), champ("courriel", "Courriel", "Ex. prenom.nom@umontreal.ca")],
            champ("telephone", "Téléphone", "Ex. 514 343-6111")],
-      verifier: x => texte(x.courriel).split(",").map(a => a.trim()).filter(Boolean).every(a => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a))
+      verifier: x => !orga && !texte(x.nom).trim() ? { cle: "nom", message: "Inscrire le nom." } : texte(x.courriel).split(",").map(a => a.trim()).filter(Boolean).every(a => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a))
         ? null : { cle: "courriel", message: "Vérifier l'adresse courriel." } });
     if (!v) return;
     // Adresse sur plusieurs lignes (Maj + Entrée) : une ligne, comme à la création de l'organisation.
@@ -5476,6 +5900,14 @@ if (MODULE && !S.interfaceInscrite) {
       }
       ordonner(p, orga ? ORDRE_FICHE_ORGANISATION : ORDRE_FICHE_CONTACT);
     });
+    // Prénom ou nom changé (2026-12-09) : la note devient « Prénom Nom », ce qui met ses liens à jour.
+    if (!orga && changees.some(c => c === "prenom" || c === "nom")) {
+      const voulu = nomPropre((nouvelle("prenom") + " " + nouvelle("nom")).trim());
+      if (voulu && !pareilCasse(voulu, f.basename)) {
+        if (nomPris(voulu)) avis("une note porte déjà le nom « " + voulu + " » : la fiche garde son nom.", 8000);
+        else await app.fileManager.renameFile(f, (f.parent && !f.parent.isRoot() ? f.parent.path + "/" : "") + voulu + ".md");
+      }
+    }
   };
   const tdbDe = f => {
     if (!(f instanceof OBS.TFile) || f.extension !== "md" || horsNotes(f.path)) return null;
@@ -5787,19 +6219,23 @@ if (MODULE && !S.interfaceInscrite) {
   }
   // Nouveau, dans la barre d'outils des tableaux Projets et Projets communs (2026-12-06) : ouvre la fenêtre Créer un projet de Portulan, au lieu
   // d'une note « Sans titre » créée par Bases. Le bouton : un élément .bases-toolbar-item avec le pictogramme plus; le
-  // tableau : le fichier de l'onglet. Les autres tableaux gardent le Nouveau de Bases.
-  const estNouveauProjets = cible => {
+  // tableau : le fichier de l'onglet. Les autres tableaux gardent le Nouveau de Bases, sauf le tableau Idées (2026-12-09).
+  // Tableau Idées (2026-12-09) : Nouveau ouvre Créer une idée. NOUVEAU_TABLEAUX : chemin du tableau → commande de Portulan.
+  const NOUVEAU_TABLEAUX = { [nfc(DOSSIER_PORTULAN + "/Tableaux/Projets.base")]: "portulan-projet", [nfc(DOSSIER_PORTULAN + "/Tableaux/Projets communs.base")]: "portulan-projet",
+    [nfc(BASE_IDEES)]: "portulan-idee" };
+  const commandeNouveau = cible => {
     const item = estElement(cible) ? cible.closest(".bases-toolbar-item") : null;
-    if (!item || !item.querySelector("svg.lucide-plus")) return false;
+    if (!item || !item.querySelector("svg.lucide-plus")) return "";
     let chemin = null;
     app.workspace.iterateAllLeaves(l => { if (chemin === null && l.view?.containerEl?.contains(item)) chemin = l.view?.file?.path || ""; });
-    return [DOSSIER_PORTULAN + "/Tableaux/Projets.base", DOSSIER_PORTULAN + "/Tableaux/Projets communs.base"].map(nfc).includes(nfc(chemin || ""));
+    return NOUVEAU_TABLEAUX[nfc(chemin || "")] || "";
   };
   for (const t of ["pointerdown", "mousedown", "click"]) document.removeEventListener(t, window.__portulanNouveauProjet, true);
   window.__portulanNouveauProjet = e => {
-    if (e.button > 0 || !estNouveauProjets(e.target)) return;
+    const id = e.button > 0 ? "" : commandeNouveau(e.target);
+    if (!id) return;
     e.preventDefault(); e.stopPropagation();
-    if (e.type === "click") app.commands.executeCommandById(idCommande("portulan-projet"));
+    if (e.type === "click") app.commands.executeCommandById(idCommande(id));
   };
   surChaquePage("nouveau-projet", page => ecouterPage(page, ["pointerdown", "mousedown", "click"], window.__portulanNouveauProjet));
   // Projets communs (2026-12-06) : les fiches des collègues se lisent seulement; ses propres projets se modifient, mais dans
@@ -5850,6 +6286,13 @@ if (MODULE && !S.interfaceInscrite) {
   const FORMULES_PROJETS = {"statut": "if(!etat, \"\", if(etat == \"En cours\", \"open\", if(etat == \"Terminé\", \"done\", if(etat == \"En attente\", \"queued\", if(etat == \"Annulé\", \"notplanned\", if(etat == \"À commencer\", \"draft\", \"autre\"))))))", "retard": "if(!echeance, \"\", if(etat != \"Terminé\" && etat != \"Annulé\" && echeance < today(), \"oui\", \"\"))", "etat_label": "if(!etat, \"\", html(\"<span class='portulan-statut portulan-statut-\" + if(formula.retard, \"retard\", formula.statut) + if(!echeance, \"\", if(etat != \"Terminé\" && etat != \"Annulé\" && echeance.format(\"YYYY-MM-DD\") == today().format(\"YYYY-MM-DD\"), \" portulan-echeance-jour\", \"\")) + \"'>\" + escapeHTML(if(formula.retard, \"En retard\", etat)) + \"</span>\"))", "echeance_etat": "if(!echeance, \"\", html(\"<span class='gh-echeance\" + if(formula.retard, \" gh-echeance-retard\", if(etat != \"Terminé\" && etat != \"Annulé\" && echeance.format(\"YYYY-MM-DD\") == today().format(\"YYYY-MM-DD\"), \" gh-echeance-aujourdhui\", \"\")) + \"'>\" + echeance.format(\"YYYY-MM-DD\") + \"</span>\"))", "portulan_disposition": "2026120701"};
   const LARGEURS_PROJETS = {"file.name": 260, "formula.etat_label": 160, "note.echeance": 130, "note.priorite": 100, "note.demandeur": 180, "note.responsable": 180, "note.objectif": 300, "note.volet": 200, "note.secteur": 200};
   const VUES_PROJETS = {"Actifs seulement": ["file.name", "formula.etat_label", "echeance", "priorite", "demandeur"], "Par priorité": ["file.name", "formula.etat_label", "echeance", "priorite", "demandeur", "responsable"], "Par rôle": ["file.name", "formula.etat_label", "echeance", "priorite"], "Par état": ["file.name", "formula.etat_label", "echeance", "priorite"], "Échéances à venir": ["file.name", "formula.etat_label", "echeance", "priorite"], "À compléter": ["file.name", "formula.etat_label", "echeance", "priorite", "objectif", "volet", "secteur", "demandeur"], "Terminés à archiver": ["file.name", "formula.etat_label", "echeance", "demandeur"]};
+  // Tableau Idées (2026-12-09) : sa disposition, une fois (disposerIdees), après celle du tableau Projets.
+  app.workspace.onLayoutReady(() => setTimeout(async () => {
+    try {
+      const f = trouver(BASE_IDEES);
+      if (f instanceof OBS.TFile && await disposerIdees(f)) avis("Tableau Idées : colonne Nom, et l'état avec son pictogramme.", 8000);
+    } catch (e) { console.warn("Portulan, Idées.base", e); }
+  }, 7500));
   app.workspace.onLayoutReady(() => setTimeout(async () => {
     try {
       const f = trouver(DOSSIER_PORTULAN + "/Tableaux/Projets.base");
@@ -6526,6 +6969,15 @@ if (MODULE && !S.interfaceInscrite) {
   // tête dans l'ordre même d'Obsidian : getSortedFolderItems de la vue de l'explorateur (méthode interne, lue dans
   // 1.15.1), enveloppée pour la racine du coffre, puis requestSort. Si elle change, le dossier reste à sa place
   // alphabétique, à la fin.
+  // Dossiers hors de l'explorateur (2026-12-09) : « 5. Contacts » et « 4. Archives », consultés par les pages Contacts et
+  // Archives, et le dossier des pièces jointes (réglage d'Obsidian), où l'on n'a pas à aller. Retirés de l'ordre même
+  // d'Obsidian, avec « À classer » en tête, jamais en CSS (liste virtuelle). Les fichiers restent dans le coffre.
+  const dossiersHorsExplorateur = () => {
+    const s = new Set([nfc("5. Contacts"), nfc(DOSSIER_ARCHIVES)]);
+    const pj = nfc(texte(app.vault.getConfig?.("attachmentFolderPath"))).replace(/^\/+|\/+$/g, "");
+    if (pj && !pj.startsWith(".") && !pj.includes("/")) s.add(pj);
+    return s;
+  };
   const aClasserEnTete = () => {
     for (const l of app.workspace.getLeavesOfType("file-explorer")) {
       const v = l.view, trier = v?.getSortedFolderItems;
@@ -6536,6 +6988,8 @@ if (MODULE && !S.interfaceInscrite) {
           if (!dossier?.isRoot?.() || !Array.isArray(r)) return r;
           const k = r.findIndex(x => nfc(x?.file?.path || "") === nfc(DOSSIER_A_CLASSER));
           if (k > 0) r.unshift(r.splice(k, 1)[0]);
+          const caches = dossiersHorsExplorateur();
+          return r.filter(x => !caches.has(nfc(x?.file?.path || "")));
         } catch (e) { /* ordre d'Obsidian gardé */ }
         return r;
       };
@@ -6738,6 +7192,8 @@ if (MODULE && !S.interfaceInscrite) {
       else if (["portulan-contact", "portulan-organisation"].includes(id) && !S.contactsActif()) avis("cocher d'abord Gestionnaire de contacts dans la note Réglages.", 8000);
       else avis("« " + nom + " » n'est pas offert dans ce coffre (modèle introuvable).", 8000);
     } });
+  // Commande de Portulan par son id court (2026-12-09) : pour les pages hors de ce bloc (bouton Nouveau de la page Contacts).
+  S.lancerCommande = id => app.commands.executeCommandById(idCommande(id));
   // Collection Zotero d'une note de projet existante (2026-11-26) : pour un projet créé sans la case « Zotero », ou
   // créé pendant que Zotero était fermé. Une collection du même nom est reprise, non créée en double.
   // Collection Zotero de la note de projet (2026-11-29) : fonction de la commande de la palette.
@@ -6894,7 +7350,7 @@ if (MODULE && !S.interfaceInscrite) {
   // note de projet (actionsDe), commande de la palette (⌥ ⌘ A) et clic sur une colonne du tableau de bord (champ). Une
   // seule fenêtre : État, Échéance et Priorité sur une ligne, puis l'encadré « Jalons » : le prochain jalon (premier sans ✓
   // du tableau Avancement), avec « Terminer » (« Jalon atteint » jusqu'au 2026-12-05) et ses attentes (cases; cochée = reçue, gardée barrée jusqu'au jalon
-  // atteint); les jalons suivants; l'encadré du bas pour ajouter ou modifier un jalon (date obligatoire) ou une attente (2026-12-08). Mettre à jour écrit l'état,
+  // atteint); les jalons suivants; l'encadré du bas pour ajouter ou modifier un jalon (date obligatoire) ou une attente (2026-12-08). Enregistrer (« Mettre à jour » avant le 2026-12-09) écrit l'état,
   // l'échéance, la priorité, maj, attentes et attentes_recues, et ajoute les nouveaux jalons au tableau. Jalon atteint fait
   // de même, puis marque le prochain jalon ✓, avec ses attentes entre parenthèses, et vide les attentes. Un passage à
   // Terminé ou Annulé ouvre ensuite la fenêtre d'archivage, comme une modification des propriétés.
@@ -6928,7 +7384,7 @@ if (MODULE && !S.interfaceInscrite) {
                  ...liste(fm.attentes_recues).map(texte).filter(Boolean).map(x => ({ texte: x, recue: true }))] };
     const court = s => texte(s).replace(/\s+/g, " ").trim();
     // Modifier, rouvrir, retirer (2026-12-06) : chaque jalon a un menu « ··· » au bout de sa ligne (Primer, ActionList :
-    // action en fin de ligne). Les jalons terminés sont sous « Complétés », repliés. Tout s'applique à Mettre à jour (ou
+    // action en fin de ligne). Les jalons terminés sont sous « Complétés », repliés. Tout s'applique à Enregistrer (ou
     // Terminer); Annuler n'écrit rien. Un jalon est reconnu par son état, sa date et son texte d'avant (cleJalon). Things
     // n'est pas mis à jour pour un jalon modifié ou retiré. Les liens [[…]] s'affichent sans crochets.
     // Formulaire de la fenêtre Documents (2026-12-08, lot avC107) : un seul formulaire, un seul enregistrement (Primer,
@@ -7020,7 +7476,7 @@ if (MODULE && !S.interfaceInscrite) {
       if (aModifier && k === aModifier) setTimeout(() => passer({ jalon: k }), 50);   // après le premier champ de dialogue
       return r;
     };
-    const v = await dialogue({ titre: "Avancement", icone: IC.projet, bouton: "Mettre à jour",
+    const v = await dialogue({ titre: "Avancement", icone: IC.projet, bouton: "Enregistrer",
       focus: ({ etat: "etat", echeance: "echeance", priorite: "priorite" })[champ] || "",
       champs: [
         { cote: [
@@ -7111,7 +7567,7 @@ if (MODULE && !S.interfaceInscrite) {
           : ed?.attente ? (court(x.attente) ? null : { cle: "attente", message: "Inscrire l'attente." })
           : n && !d ? { cle: "date", message: ed ? "Choisir la date du jalon." : "Choisir la date du jalon, ou effacer son texte." }
           : !n && (d || ed) ? { cle: "jalon", message: ed ? "Inscrire le jalon." : "Inscrire le jalon, ou effacer sa date." } : null;
-        if (err) J.atteint = false;   // Terminer arrêté par une erreur : Mettre à jour, ensuite, ne termine pas le jalon
+        if (err) J.atteint = false;   // Terminer arrêté par une erreur : Enregistrer, ensuite, ne termine pas le jalon
         return err;
       } });
     if (!v) return;
@@ -7158,7 +7614,7 @@ if (MODULE && !S.interfaceInscrite) {
   // Terminer : le jalon courant reçoit ✓, avec ses attentes entre parenthèses; les attentes quittent les propriétés et la
   // tâche Things du jalon est marquée faite. Rouvrir et Retirer : comme le menu « ··· » de la fenêtre, sans Things.
   // Retirer laisse Annuler dans l'avis, qui remet le jalon. La date de mise à jour (maj) devient celle du jour, comme
-  // Mettre à jour. Un jalon est reconnu par son état, sa date et son texte (cleDeJalon, comme cleJalon de la fenêtre).
+  // Enregistrer. Un jalon est reconnu par son état, sa date et son texte (cleDeJalon, comme cleJalon de la fenêtre).
   const cleDeJalon = j => (j.fait ? "1" : "0") + "|" + j.date + "|" + j.jalon;
   const texteJalon = t => texte(t).replace(/\[\[(?:[^\]|]*\/)?([^\]|#]*)(?:#[^\]|]*)?(?:\|([^\]]*))?\]\]/g, (m, a, b) => b || a)
     .replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1");
@@ -7689,6 +8145,22 @@ if (MODULE && !S.interfaceInscrite) {
     // sur un lien dans une note ou dans un tableau. Ajouté au moment d'afficher le menu (showAtPosition, plus bas), une
     // fois connues les entrées d'Obsidian.
     if (f instanceof OBS.TFile) menu.__portulanSupprimer = f;
+    // Actions de la note au clic droit (2026-12-09, passage de cohérence) : celles du tableau de bord (actionsDe), aux mêmes
+    // conditions, dans l'explorateur, sur un lien, une ligne de liste ou une rangée de tableau (menuNote déclenche file-menu);
+    // groupe de Dupliquer. Apple, Human Interface Guidelines, « Context menus » : les commandes les plus probables pour
+    // l'élément, offertes aussi ailleurs dans l'interface. Du lot avC128 au lot avC133 : Archiver et Réactiver seulement.
+    if (f instanceof OBS.TFile) {
+      const ICONES_ACTIONS = { "Avancement": IC.jalon, "Documents": IC.page, "Espaces": IC.nuage, "Modifier": IC.modifier,
+        "Transformer en projet": IC.projet, "Créer une rencontre": IC.rencontre, "Créer un évènement": IC.evenement,
+        "Archiver le projet": IC.archives, "Réactiver le projet": IC.rouvrir };
+      let actions = [];
+      try { actions = actionsDe(f); } catch (e) { console.warn("Portulan, actions de la note", e); }
+      for (const x of actions) menu.addItem(i => {
+        i.setSection("action").setTitle(x.titre).onClick(() => Promise.resolve().then(x.action)
+          .catch(err => { console.error("Portulan, " + x.titre, err); avis(x.titre.toLowerCase() + " : échec. Le détail est dans la console.", 8000); }));
+        if (ICONES_ACTIONS[x.titre]) i.setIcon(ICONES_ACTIONS[x.titre]);
+      });
+    }
   }));
   MODULE.registerEvent(app.workspace.on("files-menu", (menu, fichiers) => {
     if (Array.isArray(fichiers) && fichiers.length > 1) titreContexte(menu, fichiers.length + " éléments");
@@ -8175,10 +8647,63 @@ if (MODULE && !S.interfaceInscrite) {
     }
     return m;
   };
-  const blocDocuments = (el, lignes, source = "") => {
+  // Ressources rattachées au projet (2026-12-09, choix a) : sous les documents du projet, les notes de « 3. Ressources » dont
+  // la propriété projet mène à lui. En lecture seule : c'est la ressource qui décide de son rattachement; rien n'est écrit
+  // dans le projet. Clic : la note; clic droit : son menu. Type en étiquette, sous-dossier à droite.
+  const DOSSIER_RESSOURCES = "3. Ressources";
+  const projetsDe = r => liste(app.metadataCache.getFileCache(r)?.frontmatter?.projet).map(v => {
+    const s = nfc(texte(v)), m = s.match(/^\[\[([^\]|#]*)/), cible = (m ? m[1] : s).trim();
+    return cible ? app.metadataCache.getFirstLinkpathDest(cible, r.path) : null;
+  }).filter(p => p instanceof OBS.TFile);
+  const estRessource = r => r instanceof OBS.TFile && r.extension === "md" && nfc(r.path).startsWith(nfc(DOSSIER_RESSOURCES) + "/");
+  const TYPES_RESSOURCE = { "référence": "Référence", "ressource de travail": "Ressource de travail", "évènement": "Évènement" };
+  const dessinerRessources = (groupe, note) => {
+    groupe.empty();
+    const l = note instanceof OBS.TFile ? app.vault.getMarkdownFiles().filter(r => estRessource(r) && projetsDe(r).some(p => p.path === note.path))
+      .sort((a, b) => a.basename.localeCompare(b.basename, "fr")) : [];
+    groupe.toggle(l.length > 0);
+    if (!l.length) return 0;
+    groupe.createDiv({ cls: "portulan-bloc-groupe", text: "Ressources rattachées au projet" });
+    for (const r of l) {
+      const fm = app.metadataCache.getFileCache(r)?.frontmatter || {}, sous = nfc(r.parent?.path || "").slice(nfc(DOSSIER_RESSOURCES).length + 1);
+      ligneBloc(groupe, IC.ressource, nfc(r.basename), sous, e => app.workspace.getLeaf(OBS.Keymap?.isModEvent?.(e) || false).openFile(r), r.path, null,
+        TYPES_RESSOURCE[nfc(texte(fm.type))] || "Note").__portulanMenu = () => menuNote(r);
+    }
+    return l.length;
+  };
+  // Section Documents ajoutée (2026-12-09) : un projet actif (« 1. Projets ») sans section Documents, auquel une ressource se
+  // rattache, reçoit une section vide, avant Avancement, où la ressource paraît. Note de projet non partagée seulement. À
+  // chaque changement d'une ressource, et une fois au démarrage pour les rattachements déjà faits.
+  const sectionPourRessource = async r => {
+    if (!estRessource(r)) return;
+    for (const p of projetsDe(r)) {
+      if (!estProjetActif(p) || notePartagee(p)) continue;
+      await app.vault.process(p, t => /^## Documents\s*$/m.test(t) ? t : avecDocuments(t, []));
+    }
+  };
+  MODULE.registerEvent(app.metadataCache.on("changed", r => { sectionPourRessource(r).catch(e => console.warn("Portulan, section Documents", e)); }));
+  app.workspace.onLayoutReady(() => setTimeout(() => {
+    for (const r of app.vault.getMarkdownFiles().filter(estRessource)) sectionPourRessource(r).catch(e => console.warn("Portulan, section Documents", e));
+  }, 4000));
+  const blocDocuments = (el, lignes, source = "", ctx = null) => {
     const racine = el.createDiv({ cls: "portulan-bloc-liste" });
     const docs = lignes.map(x => x.trim().match(RE_DOCUMENT)).filter(Boolean);
-    if (!docs.length) return racine.createDiv({ cls: "portulan-journal-vide", text: "Aucun document." });
+    // Ressources rattachées (2026-12-09) : dans leur propre liste, sous les documents (hors du glissement), mises à jour
+    // quand une note de « 3. Ressources » change. « Aucun document. » seulement s'il n'y a ni document ni ressource.
+    const groupe = el.createDiv({ cls: "portulan-bloc-liste portulan-ressources-rattachees" });
+    const videEl = docs.length ? null : racine.createDiv({ cls: "portulan-journal-vide", text: "Aucun document." });
+    const majRessources = () => { const n = dessinerRessources(groupe, trouver(source)); videEl?.toggle(!n); };
+    majRessources();
+    if (ctx) {
+      const enfant = new OBS.MarkdownRenderChild(el);
+      ctx.addChild(enfant);
+      let attente = null;
+      const plusTard = f => { if (f && !estRessource(f)) return; clearTimeout(attente); attente = setTimeout(majRessources, 300); };
+      enfant.registerEvent(app.metadataCache.on("changed", plusTard));
+      enfant.registerEvent(app.vault.on("delete", plusTard));
+      enfant.registerEvent(app.vault.on("rename", (f, ancien) => plusTard(nfc(ancien).startsWith(nfc(DOSSIER_RESSOURCES) + "/") ? null : f)));
+    }
+    if (!docs.length) return;
     // Glisser dans la note (2026-12-08, ajout à l'option A; glisserPourOrdonner depuis avC122) : la poignée paraît au survol
     // d'un document, à gauche; l'ordre s'écrit au relâchement (S.ordonnerDocuments). Seulement si l'action Documents est
     // offerte, comme Modifier et Retirer, et à partir de deux documents.
@@ -8211,12 +8736,14 @@ if (MODULE && !S.interfaceInscrite) {
     const lignesBloc = source.split("\n"), premiere = lignesBloc.findIndex(x => x.trim());
     const genreBloc = premiere < 0 ? "" : nfc(lignesBloc[premiere].trim());
     if (genreBloc === "avancement") return blocAvancement(el, f, lignesBloc.slice(premiere + 1));
-    if (genreBloc === "documents") return blocDocuments(el, lignesBloc.slice(premiere + 1), ctx.sourcePath || "");
+    if (genreBloc === "documents") return blocDocuments(el, lignesBloc.slice(premiere + 1), ctx.sourcePath || "", ctx);
     for (const ligne of source.split("\n").map(x => nfc(x.trim())).filter(Boolean)) {
       if (ligne === "créer") blocCreer(el, ctx);
       else if (ligne === "raccourcis") blocRaccourcis(el);
       else if (ligne === "journal") blocJournal(el, ctx);
       else if (ligne === "idées") blocIdees(el, ctx);
+      else if (ligne === "contacts") blocContacts(el, ctx);   // page Contacts (2026-12-09)
+      else if (ligne === "archives") blocArchives(el, ctx);   // page Archives (2026-12-09)
       else if (ligne === "mise à jour") blocMiseAJour(el);   // journal des modifications (2026-12-06)
       else if (/^importée \d{4}-\d{2}-\d{2} .+/.test(ligne)) {
         // Bannière de provenance (2026-11-27) : verte (Banner de Primer, variante Success), avec un ×.
