@@ -6,7 +6,8 @@ Exemple :
     python3 -B produire_configuration.py "../production/portulan_configuration-standard"
 Toute la production, schémas et page Hélios compris : ./produire_tout.sh
 
-Depuis le 2026-11-26, la source est source/, et aucun coffre n'est lu ni modifié. source/ contient seulement
+Depuis le 2026-11-26, la source est source/, et aucun coffre n'est modifié. Seule la vérification des noms lit un
+coffre : les fiches de personnes du coffre réel (2026-12-10, voir verifier_noms). source/ contient seulement
 les réglages dont Portulan a besoin; le reste prend la valeur d'Obsidian.
 
 Le dossier de sortie doit être absent ou vide. Le script :
@@ -20,7 +21,8 @@ Le dossier de sortie doit être absent ou vide. Le script :
  4. le Lisez-moi (Portulan/Lisez-moi.md; Accueil.md du 2026-11-28 au 2026-12-02, LISEZ-MOI avant) vient de source/; seule la
     configuration minimale reçoit un Lisez-moi écrit ici (voir ecrire_accueil_minimal);
  5. vérifie la configuration (voir verifier) : fichiers JSON valides, chemins des réglages présents, aucune valeur
-    propre à un poste dans Réglages.md, aucun fichier propre à un poste, modules annoncés et présents.
+    propre à un poste dans Réglages.md, aucun fichier propre à un poste, modules annoncés et présents; aucun nom des
+    contacts du coffre réel et aucun courriel, sauf celui de la personne-ressource (verifier_noms, verifier_courriels).
     Un problème arrête la production : il se corrige dans source/;
  6. crée l'archive « <dossier de sortie>.zip »;
  7. produit la configuration minimale, pour un coffre existant : « <dossier de sortie> » dont le suffixe -standard
@@ -61,19 +63,60 @@ INTERDITS = [  # (chemin relatif, motif)
     (".obsidian/workspace-mobile.json", "onglets ouverts d'un poste"),
 ]
 
-# Aucun nom de personne (2026-11-30) : les noms de maintenance/noms-exclus.txt (hors de GitHub) ne doivent paraître ni
-# dans la configuration produite ni dans les scripts d'installation. Exception : une ligne qui contient un courriel
-# @umontreal.ca (contact de la personne-ressource). « Pascal Script » est le langage d'Inno Setup, pas une personne.
+# Aucun nom de personne (2026-11-30) : aucun nom ne doit paraître dans la configuration produite ni dans les scripts
+# d'installation. Depuis le 2026-12-10 (choix A), les noms viennent du coffre réel, lu à chaque production : le prénom
+# et le nom des fiches de « 5. Contacts/Personnes » (propriétés prenom et nom, chacune entière : « Thien Sa », et non
+# « Sa », qui trouverait « Sa collection ») et chaque mot du responsable du coffre (Portulan/Réglages.md), plus ceux de
+# maintenance/noms-exclus.txt s'il existe (hors de GitHub; obligatoire avant). Le coffre est seulement lu. Son chemin :
+# variable d'environnement PORTULAN_COFFRE, sinon ~/Obsidian/Université de Montréal; introuvable, la production
+# s'arrête. Exception : la ligne qui contient le courriel de la personne-ressource (toute adresse @umontreal.ca avant
+# le 2026-12-10). « Pascal Script » est le langage d'Inno Setup, pas une personne.
 NOMS_EXCLUS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "maintenance", "noms-exclus.txt")
-CONTACT = re.compile(r"[\w.-]+@umontreal\.ca")
+COFFRE_REEL = os.path.expanduser(os.environ.get("PORTULAN_COFFRE", "~/Obsidian/Université de Montréal"))
+COURRIEL_PERSONNE_RESSOURCE = "hugo.bernier@umontreal.ca"
+CONTACT = re.compile(re.escape(COURRIEL_PERSONNE_RESSOURCE), re.I)
+# Aucun courriel (2026-12-10) : au même endroit, seule l'adresse de la personne-ressource peut paraître, avec l'exemple
+# générique du champ Courriel et les avis de droit d'auteur des licences tierces (LICENCES-TIERS.txt, que les licences
+# obligent à garder). Une adresse se termine par un domaine de lettres : « octicons@19.43.0 » n'en est pas une.
+COURRIEL = re.compile(r"[\w.%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
+COURRIELS_PERMIS = {COURRIEL_PERSONNE_RESSOURCE, "prenom.nom@umontreal.ca"}
+FICHIERS_DE_LICENCES = ("LICENCES-TIERS.txt",)
 PAS_DES_NOMS = ["Pascal Script"]
 EXTENSIONS_TEXTE = (".md", ".css", ".json", ".base", ".ps1", ".sh", ".iss", ".py", ".txt", ".js", ".cmd")
 
+def proprietes(chemin):
+    m = re.match(r"---\r?\n(.*?)\r?\n---", open(chemin, encoding="utf-8", errors="ignore").read(), re.S)
+    return m.group(1) if m else ""
+
+def valeur(entete, cle):
+    m = re.search(r"^" + cle + r":[ \t]*(.*)$", entete, re.M)
+    return m.group(1).strip().strip('"').strip("'").strip() if m else ""
+
+def noms_a_exclure():
+    """Noms du coffre réel et de maintenance/noms-exclus.txt; None si le coffre est introuvable."""
+    personnes = os.path.join(COFFRE_REEL, "5. Contacts", "Personnes")
+    if not os.path.isdir(personnes):
+        return None
+    noms = set()
+    for f in os.listdir(personnes):
+        if f.endswith(".md"):
+            e = proprietes(os.path.join(personnes, f))
+            noms |= {v for v in (valeur(e, "prenom"), valeur(e, "nom")) if len(v) > 1}
+    reglages = os.path.join(COFFRE_REEL, "Portulan", "Réglages.md")
+    if os.path.isfile(reglages):
+        noms |= {m for m in valeur(proprietes(reglages), "responsable").split() if len(m) > 1}
+    if os.path.isfile(NOMS_EXCLUS):
+        noms |= {l.strip() for l in open(NOMS_EXCLUS, encoding="utf-8") if l.strip() and not l.startswith("#")}
+    return noms
+
 def verifier_noms(chemins):
-    if not os.path.isfile(NOMS_EXCLUS):
-        return ["liste des noms exclus absente : maintenance/noms-exclus.txt"]
-    noms = [l.strip() for l in open(NOMS_EXCLUS, encoding="utf-8") if l.strip() and not l.startswith("#")]
-    motif = re.compile(r"(?<![\w-])(" + "|".join(map(re.escape, noms)) + r")(?![\w-])")
+    noms = noms_a_exclure()
+    if noms is None:
+        return [f"vérification des noms impossible : coffre réel introuvable ({COFFRE_REEL}); variable PORTULAN_COFFRE"]
+    if not noms:
+        return [f"vérification des noms impossible : aucun nom dans {COFFRE_REEL}/5. Contacts/Personnes"]
+    print(f"Vérification des noms : {len(noms)} noms, d'après {COFFRE_REEL}.")
+    motif = re.compile(r"(?<![\w-])(" + "|".join(map(re.escape, sorted(noms, key=len, reverse=True))) + r")(?![\w-])")
     problemes = []
     for base in chemins:
         if os.path.isfile(base):
@@ -89,6 +132,22 @@ def verifier_noms(chemins):
                 m = motif.search(ligne)
                 if m and not CONTACT.search(ligne):
                     problemes.append(f"nom de personne « {m.group(1)} » : {f}, ligne {i}")
+    return problemes
+
+def verifier_courriels(chemins):
+    problemes = []
+    for base in chemins:
+        if os.path.isfile(base):
+            fichiers = [base]
+        else:
+            fichiers = [os.path.join(r, f) for r, ds, fs in os.walk(base) for f in fs if "plugins" not in r.split(os.sep)]
+        for f in fichiers:
+            if not f.endswith(EXTENSIONS_TEXTE) or os.path.basename(f) in FICHIERS_DE_LICENCES:
+                continue
+            for i, ligne in enumerate(open(f, encoding="utf-8", errors="ignore"), 1):
+                for m in COURRIEL.finditer(ligne):
+                    if m.group(0).lower() not in COURRIELS_PERMIS:
+                        problemes.append(f"courriel « {m.group(0)} » : {f}, ligne {i}")
     return problemes
 
 def verifier_valeurs_du_poste(sortie):
@@ -400,7 +459,9 @@ def main(sortie, version=None):
     ecrire_version(sortie, version)
     problemes = verifier(sortie)
     outils = os.path.dirname(os.path.abspath(__file__))
-    problemes += verifier_noms([sortie] + [os.path.join(outils, f) for f in ("installation.ps1", "installer_portulan.sh", "inno/portulan.iss")])
+    controles = [sortie] + [os.path.join(outils, f) for f in ("installation.ps1", "installer_portulan.sh", "inno/portulan.iss")]
+    problemes += verifier_noms(controles)
+    problemes += verifier_courriels(controles)   # 2026-12-10
     for p in problemes:
         print("PROBLÈME :", p)
     if problemes:

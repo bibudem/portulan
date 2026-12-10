@@ -2,7 +2,8 @@
 # Produit une version de Portulan en une seule commande.
 #
 # Usage, dans le dossier outils :   ./produire_tout.sh
-# La source est le dossier source/ du projet (2026-11-26). Aucun coffre n'est lu ni modifié.
+# La source est le dossier source/ du projet (2026-11-26). Aucun coffre n'est modifié; la vérification des noms lit
+# les fiches de personnes du coffre réel (2026-12-10, voir verifier_noms dans produire_configuration.py).
 #
 # Étapes :
 #   1. configurations standard et minimale et paquet d'installation, à partir de source/
