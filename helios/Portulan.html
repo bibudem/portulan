@@ -353,7 +353,7 @@
 </tr>
 <tr>
 <td style="hyphens: manual; -webkit-hyphens: manual;"><code>0. Journal</code></td>
-<td style="hyphens: manual; -webkit-hyphens: manual;">Notes du jour et rencontres. Masqué dans l'explorateur : la page Journal y mène</td>
+<td style="hyphens: manual; -webkit-hyphens: manual;">Notes du jour, rencontres et évènements. Masqué dans l'explorateur : la page Journal y mène</td>
 <td style="hyphens: manual; -webkit-hyphens: manual;"></td>
 </tr>
 <tr>
@@ -391,7 +391,7 @@
 <p>Un projet vise un résultat et a une fin prévue, par exemple « passage de Circé à OJS 3.5 » : il apparaît dans le tableau de suivi. Un dossier est une responsabilité sans fin prévue, par exemple « CoP droit d'auteur » : il n'apparaît pas dans le tableau. En cas de doute, créez la note dans <code>À classer</code> et classez-la plus tard.</p>
 <p>Une note créée par <kbd>Ctrl</kbd>+<kbd>N</kbd> ou par le <strong>+</strong> des onglets arrive dans <code>À classer</code>, avec sa date de création et le type « à classer ». Déposez-la ensuite dans <code>0. Journal</code>, <code>1. Projets</code>, <code>2. Dossiers</code>, <code>3. Ressources</code> ou <code>5. Contacts</code> : la fenêtre de création du type s'ouvre, préremplie avec son nom, et la note reçoit les propriétés et les sections du dossier. Son texte est conservé, sous les propriétés. Une note à classer n'offre ni le bouton <strong>Ajouter une propriété</strong> ni la commande du même nom : le modèle du dossier fixe ses propriétés au classement. Dans <code>0. Journal</code>, une fenêtre demande d'abord si la note devient une rencontre ou du contenu à ajouter au journal d'une date; dans le second cas, la note vidée est mise à la corbeille. <strong>Annuler</strong> la renvoie dans <code>À classer</code>.</p>
 <h4 id="bkmrk-fonctionnalites-journal">Journal</h4>
-<p>La page Journal réunit les notes du jour, les rencontres, les duos et les réunions internes. Elle s'ouvre par l'icône <strong>Journal</strong>, un parchemin, à droite du champ <strong>Rechercher</strong>, en haut de l'explorateur de fichiers.</p>
+<p>La page Journal réunit les notes du jour, les rencontres, les évènements, les duos et les réunions internes. Elle s'ouvre par l'icône <strong>Journal</strong>, un parchemin, à droite du champ <strong>Rechercher</strong>, en haut de l'explorateur de fichiers.</p>
 <ul>
 <li>Les années sont des onglets, avec leur nombre de notes. L'année en cours est sélectionnée à l'ouverture.</li>
 <li>Les mois sont des sections, du plus récent au plus ancien. Un mois de plus de huit notes en montre huit; <strong>Afficher les autres notes</strong> montre le reste.</li>
@@ -401,7 +401,7 @@
 <h4 id="bkmrk-fonctionnalites-nommage">Nommage</h4>
 <ul>
 <li>Donnez un nom court, avec une majuscule initiale, sans tiret ni deux-points. Placez le mot principal d'abord, par exemple <code>Atelier de transcription</code> ou <code>Intégration Kerko</code>.</li>
-<li>Commencez le nom d'une rencontre par sa date, au format <code>AAAA-MM-JJ</code>.</li>
+<li>Commencez le nom d'une rencontre ou d'un évènement par sa date, au format <code>AAAA-MM-JJ</code>.</li>
 <li>Ne donnez jamais le même nom à deux notes, même dans des dossiers différents.</li>
 <li>Renommez ou déplacez une note dans Obsidian seulement, par un clic droit → <strong>Renommer</strong>. Un renommage fait hors d'Obsidian brise les liens vers la note.</li>
 </ul>
@@ -428,7 +428,7 @@
 </ol>
 <p>Le document s'ajoute à la liste de la section « Documents » de la note, créée au besoin avant l'Avancement : son titre à gauche, sa description à droite. Un clic l'ouvre. Un document de votre OneDrive, synchronisé sur l'ordinateur, s'ouvre dans son application, par exemple Word ou draw.io, et ses modifications s'enregistrent dans OneDrive. Un lien Teams s'ouvre dans l'application Teams, selon le réglage <strong>Ouvrir Teams dans l'application</strong>. <kbd>Option</kbd>-clic (<kbd>Alt</kbd>-clic sous Windows) ouvre plutôt la version web. Les autres adresses s'ouvrent dans le navigateur. L'adresse peut aussi être celle d'un fichier de l'ordinateur, en <code>file://</code>. Le dossier OneDrive du projet est dans la propriété <strong>Infonuagique</strong> (<code>dossiers_en_ligne</code>).</p>
 <p>Chaque document montre son type, dans la liste et dans la fenêtre <strong>Documents</strong> : un pictogramme au début de la ligne et une étiquette après le titre (Word, Excel, PowerPoint, PDF, Markdown, draw.io, Image, Dossier, Teams, GitHub, Vidéo, Page web…). Portulan le déduit de l'adresse : l'extension du fichier d'abord, sinon le service.</p>
-<p>Sous les documents, le groupe « Ressources rattachées au projet » liste les notes de <code>3. Ressources</code> dont la propriété <strong>Projet</strong> (<code>projet</code>) mène à ce projet, avec leur type. Il se met à jour de lui-même; on n'y glisse rien et on n'y retire rien : c'est la ressource qui choisit son projet. Un projet actif sans section « Documents » la reçoit quand une ressource s'y rattache.</p>
+<p>Sous les documents, le groupe « Ressources rattachées au projet » liste les notes de <code>3. Ressources</code> et les évènements dont la propriété <strong>Projet</strong> (<code>projet</code>) mène à ce projet, avec leur type. Il se met à jour de lui-même; on n'y glisse rien et on n'y retire rien : c'est la ressource qui choisit son projet. Un projet actif sans section « Documents » la reçoit quand une ressource s'y rattache.</p>
 <p>Au clic droit sur un document de la liste, comme au menu <strong>···</strong> de la fenêtre <strong>Documents</strong> : <strong>Ouvrir</strong>, <strong>Ouvrir sur le Web</strong> (document de votre OneDrive ou lien Teams), <strong>Copier l'adresse</strong>, <strong>Monter</strong>, <strong>Descendre</strong> et <strong>Mettre en tête</strong>, qui s'appliquent tout de suite, <strong>Modifier</strong>, qui ouvre la fenêtre <strong>Documents</strong> sur ce document, et <strong>Retirer</strong>, en rouge, qui s'applique tout de suite; l'avis qui suit offre <strong>Annuler</strong>. Dans la liste aussi, une poignée paraît à gauche d'un document au survol : glissez-le à sa nouvelle place, et l'ordre s'enregistre tout de suite. <kbd>Échap</kbd> annule le déplacement.</p>
 <h4 id="bkmrk-fonctionnalites-espaces">Espaces</h4>
 <p>La fenêtre « Espaces » réunit les adresses des espaces d'un projet : son dossier OneDrive, son équipe Teams et son répertoire GitHub. Le tableau de bord les présente ensuite sous leur nom.</p>

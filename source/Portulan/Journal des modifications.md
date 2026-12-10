@@ -3,7 +3,10 @@ Les changements de Portulan, de la version la plus récente à la plus ancienne.
 ```portulan
 mise à jour
 ```
-> [!version]+ 2026.12.14 (2026-12-10)
+> [!version]+ 2026.12.15 (2026-12-10)
+> - **Évènements** : un évènement va maintenant dans le journal, avec les notes du jour de la date de sa séance, sous le nom « AAAA-MM-JJ Nom », comme une rencontre, et il paraît dans la page **Journal**. Au démarrage, Portulan y déplace les évènements de `3. Ressources`, et les liens qui y mènent suivent. Un évènement dont la propriété **Projet** mène à un projet paraît sous ses documents, dans « Ressources rattachées au projet ».
+
+> [!version]- 2026.12.14 (2026-12-10)
 > - **Contacts** : une page Contacts, dans **Consulter**, présente toutes les fiches en tableau, en « Nom, Prénom », triées par nom de famille ou par prénom, avec une recherche et des filtres (Type, Unité, Organisation). Les fiches de personnes ont un prénom et un nom, demandés séparément à la création. Dans **Organisateur** et **Demandeur**, un nouveau nom s'ajoute comme personne ou comme organisation; une organisation n'a ni courriel ni lien Teams. La colonne Projets actifs nomme le premier projet de chacun, puis « +N », et **Nouveau** crée une personne ou une organisation.
 > - **Archives** : une page Archives, dans **Consulter**, présente les projets archivés en tableau, de la clôture la plus récente à la plus ancienne, avec une recherche et des filtres (État, Année, Dossier).
 > - **Explorateur** : `5. Contacts`, `4. Archives` et `Pièces jointes` n'y paraissent plus; leurs notes restent dans le coffre.
