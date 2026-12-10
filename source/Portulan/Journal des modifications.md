@@ -3,7 +3,17 @@ Les changements de Portulan, de la version la plus récente à la plus ancienne.
 ```portulan
 mise à jour
 ```
-> [!version]+ 2026.12.13 (2026-12-08)
+> [!version]+ 2026.12.14 (2026-12-10)
+> - **Contacts** : une page Contacts, dans **Consulter**, présente toutes les fiches en tableau, en « Nom, Prénom », triées par nom de famille ou par prénom, avec une recherche et des filtres (Type, Unité, Organisation). Les fiches de personnes ont un prénom et un nom, demandés séparément à la création. Dans **Organisateur** et **Demandeur**, un nouveau nom s'ajoute comme personne ou comme organisation; une organisation n'a ni courriel ni lien Teams. La colonne Projets actifs nomme le premier projet de chacun, puis « +N », et **Nouveau** crée une personne ou une organisation.
+> - **Archives** : une page Archives, dans **Consulter**, présente les projets archivés en tableau, de la clôture la plus récente à la plus ancienne, avec une recherche et des filtres (État, Année, Dossier).
+> - **Explorateur** : `5. Contacts`, `4. Archives` et `Pièces jointes` n'y paraissent plus; leurs notes restent dans le coffre.
+> - **Documents** : les ressources rattachées à un projet (propriété **Projet** d'une note de `3. Ressources`) paraissent sous ses documents, dans le groupe « Ressources rattachées au projet ».
+> - **Clic droit** : les actions du tableau de bord d'une note (**Avancement**, **Documents**, **Espaces**, **Modifier**, **Transformer en projet**, **Créer une rencontre**, **Créer un évènement**, **Archiver le projet**, **Réactiver le projet**) paraissent aussi au clic droit sur la note, aux mêmes conditions : dans l'explorateur, sur un lien, sur une ligne de liste ou sur une rangée de tableau. Dans ce menu, **Renommer** rejoint **Supprimer**, comme dans l'explorateur.
+> - **Fenêtres** : le bouton principal des fenêtres de modification s'appelle partout **Enregistrer** (**Modifier la fiche** et **Avancement** disaient « Mettre à jour »).
+> - **Idées** : dans le tableau des idées (`3. Ressources/Idées`), **Nouveau** ouvre la fenêtre **Créer une idée**, la première colonne s'appelle « Nom » et l'état paraît avec son pictogramme, comme dans les tableaux Projets.
+> - **Tableaux** : les tableaux Projets, Projets communs, Échéances et Idées prennent l'allure des pages Contacts et Archives : en-tête sur fond gris, rangées plus hautes et cadre aux coins arrondis. Dans Projets communs, la colonne Commentaire de la vue Tableau 2026-27 est plus étroite : la dernière colonne n'est plus coupée.
+
+> [!version]- 2026.12.13 (2026-12-08)
 > - **Documents** : changez l'ordre des documents en glissant un document par sa poignée, à sa gauche (au survol, dans la note), ou par **Monter**, **Descendre** et **Mettre en tête**. Pendant le glissement, un trait bleu montre la nouvelle place. Dans la liste de la note, le nouvel ordre s'enregistre tout de suite; dans la fenêtre **Documents**, il s'applique à **Enregistrer**.
 > - **Things** : la commande « Ajouter le lien vers la note aux projets Things » ajoute le lien vers la note de projet aux projets Things créés avant la version 2026.12.12, à la fin de leurs notes, sans remplacer leur contenu. Un avis donne ensuite le nombre de projets mis à jour et les notes sans projet Things.
 

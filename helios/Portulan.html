@@ -196,8 +196,9 @@
 <h4 id="bkmrk-fonctionnalites-interface">Interface</h4>
 <ul>
 <li><strong>Explorateur de fichiers</strong>, en haut : le champ <strong>Rechercher</strong> (voir <a href="#bkmrk-fonctionnalites-recherche">Recherche</a>) et, à sa droite, trois icônes. La première, un calendrier, ouvre la note du jour, ou la crée. La deuxième, <strong>Journal</strong>, un parchemin, ouvre la page Journal : voir <a href="#bkmrk-fonctionnalites-journal">Journal</a>. La troisième, <strong>Tout réduire</strong>, replie tous les dossiers; elle devient <strong>Tout développer</strong>.</li>
-<li><strong>Ruban de gauche</strong> : en haut, le logo de Portulan, en couleur (ce n'est pas un bouton); dessous, <strong>Créer</strong> (un + dans un cercle) ouvre le menu Créer; <strong>Consulter</strong> (un livre ouvert) ouvre les tableaux Projets, Projets communs et Échéances; <strong>Idées</strong> (une ampoule), avec l'organisateur d'idées, ouvre un menu : <strong>Créer</strong> une idée ou la <strong>Liste</strong> des idées. L'icône <strong>Synchroniser</strong> est en bas du ruban : voir <a href="#bkmrk-suivi-et-partage-synchronisation">Synchronisation</a>.</li>
+<li><strong>Ruban de gauche</strong> : en haut, le logo de Portulan, en couleur (ce n'est pas un bouton); dessous, <strong>Créer</strong> (un + dans un cercle) ouvre le menu Créer; <strong>Consulter</strong> (un livre ouvert) ouvre les tableaux Projets, Projets communs et Échéances, et les pages Contacts et Archives (voir <a href="#bkmrk-fonctionnalites-contacts-et-archives">Contacts et Archives</a>); <strong>Idées</strong> (une ampoule), avec l'organisateur d'idées, ouvre un menu : <strong>Créer</strong> une idée ou la <strong>Liste</strong> des idées. L'icône <strong>Synchroniser</strong> est en bas du ruban : voir <a href="#bkmrk-suivi-et-partage-synchronisation">Synchronisation</a>.</li>
 <li><strong>Tableau Projets</strong> : les colonnes Nom, État, Échéance et Priorité, puis Demandeur ou Responsable selon la vue. L'état paraît comme dans le tableau de bord de la note, « En retard » compris; l'échéance se modifie dans le tableau; elle passe au jaune le jour même et au rouge une fois dépassée. La priorité paraît en chiffre, comme dans le tableau de bord, alignée à droite. Un clic sur le nom ouvre le projet; <kbd>Ctrl</kbd>-clic (<kbd>⌘</kbd>-clic sur Mac), dans un nouvel onglet. <strong>Nouveau</strong> ouvre la fenêtre Créer un projet. Pour déplacer une colonne, glissez son en-tête.</li>
+<li><strong>Explorateur</strong> : <code>5. Contacts</code>, <code>4. Archives</code> et <code>Pièces jointes</code> n'y paraissent pas; leurs notes restent dans le coffre, accessibles par les pages Contacts et Archives, la recherche et les liens. <code>3. Ressources</code> y reste.</li>
 <li><strong>Tableau Projets communs</strong> : la même présentation : Nom, État, Échéance et Priorité, puis les autres colonnes. Ses rangées sont les fiches des projets de chacun : celles des collègues se lisent seulement. Vos propres projets se modifient dans leur note, et leur fiche suit : un clic sur l'état, la priorité, le volet ou le secteur ouvre le menu, un clic sur l'échéance ouvre une fenêtre de date, et la case <strong>Statistiques internes</strong> se coche. Un clic sur le nom ouvre la note du projet, ou sa fiche pour le projet d'un collègue. <strong>Nouveau</strong> ouvre la fenêtre Créer un projet.</li>
 <li><strong>Dossiers verrouillés</strong> : les dossiers de la structure ne se glissent pas dans l'explorateur, et un dossier déplacé ou renommé quand même revient à sa place, avec un avis : <code>0. Journal</code>, <code>1. Projets</code>, <code>2. Dossiers</code>, <code>3. Ressources</code> et <code>Idées</code>, <code>4. Archives</code>, <code>5. Contacts</code>, <code>Personnes</code> et <code>Organisations</code>, <code>À classer</code>, <code>Pièces jointes</code>, <code>Portulan</code> et ses dossiers, <code>Système</code>. Les notes, et les sous-dossiers que vous créez, restent libres.</li>
 <li><strong>Barre d'état</strong>, en bas à droite : le pictogramme et le numéro de version ouvrent un menu : <strong>Lisez-moi</strong>, <strong>Mises à jour</strong> (le journal des modifications, avec en haut l'état de la mise à jour), <strong>Réglages</strong>, puis <strong>Afficher le dossier</strong> ou <strong>Masquer le dossier</strong>. Le dossier <code>Portulan</code> est masqué dans l'explorateur de fichiers, sauf si vous l'affichez; ce choix est gardé dans la case <strong>Dossier Portulan visible</strong> (<code>portulan_visible</code>) de <code>Portulan/Réglages</code>, masquée dans la note.</li>
@@ -220,8 +221,8 @@
 <tbody>
 <tr>
 <td style="hyphens: manual; -webkit-hyphens: manual;">Projet en cours</td>
-<td style="hyphens: manual; -webkit-hyphens: manual;"><strong>Avancement</strong> et <strong>Documents</strong></td>
-<td style="hyphens: manual; -webkit-hyphens: manual;"><a href="#bkmrk-fonctionnalites-avancement">Avancement</a>, <a href="#bkmrk-fonctionnalites-documents">Documents</a></td>
+<td style="hyphens: manual; -webkit-hyphens: manual;"><strong>Avancement</strong>, <strong>Documents</strong> et <strong>Espaces</strong></td>
+<td style="hyphens: manual; -webkit-hyphens: manual;"><a href="#bkmrk-fonctionnalites-avancement">Avancement</a>, <a href="#bkmrk-fonctionnalites-documents">Documents</a>, <a href="#bkmrk-fonctionnalites-espaces">Espaces</a></td>
 </tr>
 <tr>
 <td style="hyphens: manual; -webkit-hyphens: manual;">Projet terminé ou annulé, encore dans <code>1. Projets</code></td>
@@ -238,8 +239,19 @@
 <td style="hyphens: manual; -webkit-hyphens: manual;"><strong>Transformer en projet</strong></td>
 <td style="hyphens: manual; -webkit-hyphens: manual;"><a href="#bkmrk-fonctionnalites-organisateur-d-idees">Organisateur d'idées</a></td>
 </tr>
+<tr>
+<td style="hyphens: manual; -webkit-hyphens: manual;">Fiche de contact ou d'organisation</td>
+<td style="hyphens: manual; -webkit-hyphens: manual;"><strong>Modifier</strong></td>
+<td style="hyphens: manual; -webkit-hyphens: manual;"><a href="#bkmrk-fonctionnalites-contacts">Contacts</a></td>
+</tr>
+<tr>
+<td style="hyphens: manual; -webkit-hyphens: manual;">Note du jour</td>
+<td style="hyphens: manual; -webkit-hyphens: manual;"><strong>Créer une rencontre</strong> et <strong>Créer un évènement</strong></td>
+<td style="hyphens: manual; -webkit-hyphens: manual;"><a href="#bkmrk-fonctionnalites-journal">Journal</a></td>
+</tr>
 </tbody>
 </table>
+<p>Ces actions paraissent aussi au clic droit sur la note, aux mêmes conditions : dans l'explorateur, sur un lien, sur une ligne de liste ou sur une rangée de tableau, page Archives comprise.</p>
 <h4 id="bkmrk-fonctionnalites-reglages">Réglages</h4>
 <p>Vos réglages sont les propriétés de la note <code>Portulan/Réglages</code>, que l'installateur remplit. Ouvrez-la par le menu de la version, dans la barre d'état : voir <a href="#bkmrk-fonctionnalites-interface">Interface</a>. Sélectionnez ⓘ, au bout d'un réglage, pour lire sa description. Un réglage qui dépend d'une case paraît en retrait sous elle, seulement si elle est cochée. Une propriété que Portulan ne connaît pas est masquée.</p>
 <table>
@@ -366,7 +378,7 @@
 </tr>
 <tr>
 <td style="hyphens: manual; -webkit-hyphens: manual;"><code>5. Contacts</code></td>
-<td style="hyphens: manual; -webkit-hyphens: manual;">Une fiche par personne, dans <code>Personnes</code>, et par organisation, dans <code>Organisations</code></td>
+<td style="hyphens: manual; -webkit-hyphens: manual;">Une fiche par personne, dans <code>Personnes</code>, et par organisation, dans <code>Organisations</code>; consultées par la page Contacts</td>
 <td style="hyphens: manual; -webkit-hyphens: manual;"></td>
 </tr>
 <tr>
@@ -402,7 +414,7 @@
 <li>Modifiez au besoin l'état, l'échéance ou la priorité.</li>
 <li>Pour planifier un jalon, inscrivez dans l'encadré <strong>Ajouter</strong> sa date, obligatoire, et son texte, sous <strong>Jalon</strong>.</li>
 <li>Dans le même encadré, inscrivez au besoin sous <strong>Attente</strong> ce que vous attendez des autres pour le jalon <strong>Courant</strong>. Sous le jalon <strong>Courant</strong>, cochez chaque attente reçue.</li>
-<li>Sélectionnez <strong>Mettre à jour</strong>, ou appuyez sur <kbd>Entrée</kbd>. Pour ajouter un autre jalon, rouvrez la fenêtre. Quand le prochain jalon est franchi, sélectionnez plutôt <strong>Terminer</strong> : il reçoit une coche, avec ses attentes, et le jalon suivant devient le prochain.</li>
+<li>Sélectionnez <strong>Enregistrer</strong>, ou appuyez sur <kbd>Entrée</kbd>. Pour ajouter un autre jalon, rouvrez la fenêtre. Quand le prochain jalon est franchi, sélectionnez plutôt <strong>Terminer</strong> : il reçoit une coche, avec ses attentes, et le jalon suivant devient le prochain.</li>
 </ol>
 <p>La date de mise à jour devient celle du jour. Un projet passé à Terminé ou Annulé peut ensuite être archivé : voir <a href="#bkmrk-automatisations-cloture">Clôture</a>. L'archivage et la réactivation ajoutent un jalon atteint. Pour inscrire après coup un jalon atteint, appuyez sur <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>H</kbd>, ou lancez « Ajouter un jalon » dans la palette de commandes.</p>
 <p>Pour corriger, rouvrir ou retirer un jalon, ouvrez <strong>Avancement</strong>, sélectionnez <strong>···</strong> au bout de sa ligne, puis <strong>Modifier</strong>, <strong>Rouvrir</strong> ou <strong>Retirer</strong>. Les jalons terminés sont sous <strong>Complétés</strong>. Une attente a le même menu : <strong>Modifier</strong> ou <strong>Retirer</strong>. <strong>Modifier</strong> place le jalon ou l'attente dans l'encadré du bas, sous « Modifier « … » », comme dans la fenêtre <strong>Documents</strong> : corrigez-le, puis sélectionnez <strong>Mettre à jour</strong>; <strong>Annuler la modification</strong> revient à <strong>Ajouter</strong>. Les changements s'appliquent à <strong>Mettre à jour</strong>. Les jalons restent dans la note : ils ne deviennent pas des tâches dans Things. Dans la note, la liste est verrouillée : ni un clic ni le clavier n'y changent le texte. Un lien <code>[[…]]</code> dans un jalon s'ouvre d'un clic.</p>
@@ -416,6 +428,7 @@
 </ol>
 <p>Le document s'ajoute à la liste de la section « Documents » de la note, créée au besoin avant l'Avancement : son titre à gauche, sa description à droite. Un clic l'ouvre. Un document de votre OneDrive, synchronisé sur l'ordinateur, s'ouvre dans son application, par exemple Word ou draw.io, et ses modifications s'enregistrent dans OneDrive. Un lien Teams s'ouvre dans l'application Teams, selon le réglage <strong>Ouvrir Teams dans l'application</strong>. <kbd>Option</kbd>-clic (<kbd>Alt</kbd>-clic sous Windows) ouvre plutôt la version web. Les autres adresses s'ouvrent dans le navigateur. L'adresse peut aussi être celle d'un fichier de l'ordinateur, en <code>file://</code>. Le dossier OneDrive du projet est dans la propriété <strong>Infonuagique</strong> (<code>dossiers_en_ligne</code>).</p>
 <p>Chaque document montre son type, dans la liste et dans la fenêtre <strong>Documents</strong> : un pictogramme au début de la ligne et une étiquette après le titre (Word, Excel, PowerPoint, PDF, Markdown, draw.io, Image, Dossier, Teams, GitHub, Vidéo, Page web…). Portulan le déduit de l'adresse : l'extension du fichier d'abord, sinon le service.</p>
+<p>Sous les documents, le groupe « Ressources rattachées au projet » liste les notes de <code>3. Ressources</code> dont la propriété <strong>Projet</strong> (<code>projet</code>) mène à ce projet, avec leur type. Il se met à jour de lui-même; on n'y glisse rien et on n'y retire rien : c'est la ressource qui choisit son projet. Un projet actif sans section « Documents » la reçoit quand une ressource s'y rattache.</p>
 <p>Au clic droit sur un document de la liste, comme au menu <strong>···</strong> de la fenêtre <strong>Documents</strong> : <strong>Ouvrir</strong>, <strong>Ouvrir sur le Web</strong> (document de votre OneDrive ou lien Teams), <strong>Copier l'adresse</strong>, <strong>Monter</strong>, <strong>Descendre</strong> et <strong>Mettre en tête</strong>, qui s'appliquent tout de suite, <strong>Modifier</strong>, qui ouvre la fenêtre <strong>Documents</strong> sur ce document, et <strong>Retirer</strong>, en rouge, qui s'applique tout de suite; l'avis qui suit offre <strong>Annuler</strong>. Dans la liste aussi, une poignée paraît à gauche d'un document au survol : glissez-le à sa nouvelle place, et l'ordre s'enregistre tout de suite. <kbd>Échap</kbd> annule le déplacement.</p>
 <h4 id="bkmrk-fonctionnalites-espaces">Espaces</h4>
 <p>La fenêtre « Espaces » réunit les adresses des espaces d'un projet : son dossier OneDrive, son équipe Teams et son répertoire GitHub. Le tableau de bord les présente ensuite sous leur nom.</p>
@@ -426,16 +439,24 @@
 </ol>
 <p>Décocher un espace retire son lien de la note; rien n'est supprimé. Ce que l'archivage fait de chaque espace : voir <a href="#bkmrk-automatisations-espaces-ajoutes-apres-la-creation">Espaces ajoutés après la création</a>.</p>
 <h4 id="bkmrk-fonctionnalites-contacts">Contacts</h4>
-<p>Avec le gestionnaire de contacts, case <strong>Gestionnaire de contacts</strong> (<code>contacts_actif</code>) de <code>Portulan/Réglages</code>, les champs de personnes des fenêtres proposent les fiches de <code>5. Contacts</code> pendant la saisie. Chaque nom choisi devient une pastille, et un nom absent s'ajoute par « Ajouter « … » ».</p>
+<p>Avec le gestionnaire de contacts, case <strong>Gestionnaire de contacts</strong> (<code>contacts_actif</code>) de <code>Portulan/Réglages</code>, les champs de personnes des fenêtres proposent les fiches de <code>5. Contacts</code> pendant la saisie. Chaque nom choisi devient une pastille, et un nom absent s'ajoute par « Ajouter « … » ». Dans <strong>Organisateur</strong> (évènement) et <strong>Demandeur</strong> (projet), les organisations sont aussi proposées, et un nom absent s'ajoute par « Ajouter « … » comme personne » ou « … comme organisation ».</p>
 <ul>
-<li>Un nom sans fiche reçoit une fiche dans <code>5. Contacts</code>, marquée « À vérifier » jusqu'à ce que vous en cochiez la case.</li>
+<li>Un nom sans fiche reçoit une fiche dans <code>5. Contacts</code>, marquée « À vérifier » jusqu'à ce que vous en cochiez la case. Une organisation va dans <code>Organisations</code>, sans courriel ni lien Teams.</li>
+<li>Une fiche de personne a un prénom et un nom (propriétés <code>prenom</code> et <code>nom</code>); la fenêtre <strong>Créer une personne</strong> les demande séparément, et la note se nomme « Prénom Nom ».</li>
 <li>Pour créer des fiches à partir d'une liste collée de Teams ou d'Outlook, sélectionnez la liste, puis appuyez sur <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd>. Une fiche existante reçoit seulement le courriel qui lui manque.</li>
 <li>Pour importer des contacts, lancez « Importer des contacts (vCard) » dans la palette de commandes. Une fiche existante est seulement complétée.</li>
-<li>Pour remplir ou corriger une fiche, sélectionnez <strong>Modifier</strong>, dans son tableau de bord. La fenêtre présente le poste, l'unité, l'organisation, le courriel et le téléphone d'une personne, ou l'adresse d'une organisation. Le lien Teams suit le courriel. Pour changer le nom, renommez la note.</li>
+<li>Pour remplir ou corriger une fiche, sélectionnez <strong>Modifier</strong>, dans son tableau de bord. La fenêtre présente le prénom, le nom, le poste, l'unité, l'organisation, le courriel et le téléphone d'une personne, ou l'adresse d'une organisation. Le lien Teams suit le courriel. Changer le prénom ou le nom renomme la note, et ses liens suivent.</li>
 <li>La section « Historique » d'une fiche commence par sa création; sa vérification ou son import s'y ajoutent.</li>
 <li>Placez le pointeur de la souris sur le nom d'une personne qui a une fiche, dans le texte d'une note, ses propriétés ou un tableau : après une demi-seconde, une bulle montre son poste et son unité. Au clavier, elle paraît quand le lien reçoit le focus.</li>
 </ul>
 <p>Sans le gestionnaire de contacts, le nom d'une personne s'inscrit dans un champ libre.</p>
+<h4 id="bkmrk-fonctionnalites-contacts-et-archives">Contacts et Archives</h4>
+<p>Les pages Contacts et Archives s'ouvrent par <strong>Consulter</strong>, dans le ruban. Chacune présente un tableau, avec au-dessus une barre comme celle des tableaux Projets : à gauche, le nombre de résultats; à droite, le champ <strong>Rechercher</strong> et les boutons <strong>Trier</strong> et <strong>Filtrer</strong>, que suit le nombre de filtres actifs. La recherche ignore les accents et les majuscules.</p>
+<ul>
+<li><strong>Contacts</strong> (avec le gestionnaire de contacts) : les personnes, en « Nom, Prénom », et les organisations; colonnes Nom (avec le pictogramme d'une personne ou d'une organisation), Poste, Unité, Organisation et Projets actifs : le premier projet, par ordre alphabétique, et « +N », qui ouvre un menu avec les autres. Le tableau est trié par nom de famille; <strong>Trier</strong> offre aussi <strong>Prénom</strong> (une organisation se classe sur son nom). <strong>Filtrer</strong> : <strong>Type</strong>, <strong>Unité</strong> et <strong>Organisation</strong>. La recherche porte aussi sur le courriel et la section « À retenir ». Au clic droit : <strong>Écrire</strong>, <strong>Teams</strong> et <strong>Copier le courriel</strong>. <strong>Nouveau</strong>, au bout de la barre, comme dans les tableaux Projets, ouvre la fenêtre <strong>Créer une personne</strong> ou <strong>Créer une organisation</strong>.</li>
+<li><strong>Archives</strong> : les projets de <code>4. Archives</code>; colonnes Projet, État, Clôture (date de l'archivage) et Dossier (le dossier de <code>2. Dossiers</code> auquel le projet était rattaché), de la clôture la plus récente à la plus ancienne. <strong>Filtrer</strong> : <strong>État</strong>, <strong>Année</strong> et <strong>Dossier</strong>.</li>
+<li>Un clic sur un en-tête trie par cette colonne; un second clic inverse l'ordre. Un clic sur un nom ouvre la note; <kbd>Ctrl</kbd>-clic (<kbd>⌘</kbd>-clic sur Mac), dans un nouvel onglet. Chaque rangée tient sur une ligne, comme dans les tableaux Projets : un texte trop long finit par « … », et le pointeur posé dessus le montre en entier. <strong>Trier</strong> offre aussi chaque colonne, en ordre croissant ou décroissant. Quand une recherche ou un filtre est actif, <strong>Effacer les filtres</strong> les retire tous.</li>
+</ul>
 <h4 id="bkmrk-fonctionnalites-organisateur-d-idees">Organisateur d'idées</h4>
 <p>L'organisateur d'idées garde vos idées dans <code>3. Ressources/Idées</code>, une note par idée. Il s'active par la case <strong>Organisateur d'idées</strong> (<code>idees_actif</code>) de <code>Portulan/Réglages</code>.</p>
 <ol>
@@ -611,7 +632,7 @@
 <h5 id="bkmrk-suivi-et-partage-mois-actifs">Mois actifs</h5>
 <p>Le tableau compte une colonne par mois de l'année de suivi. Le script coche le mois courant à chaque modification d'une note à l'état En cours. Une case cochée le demeure, même si l'état change. Pour cocher un autre mois, ajoutez-le à la propriété <code>mois</code>, au format <code>AAAA-MM</code>.</p>
 <h4 id="bkmrk-suivi-et-partage-cloture">Clôture</h4>
-<p>Pour clore un projet, passez son état à Terminé ou Annulé. L'archivage, s'il est activé, est décrit dans <a href="#bkmrk-automatisations-cloture">Automatisations</a> : si vous le remettez à plus tard, le bouton <strong>Archiver le projet</strong> reste sous les propriétés de la note. Pour reprendre un projet archivé, voir <a href="#bkmrk-automatisations-reprise">Reprise</a>.</p>
+<p>Pour clore un projet, passez son état à Terminé ou Annulé. L'archivage, s'il est activé, est décrit dans <a href="#bkmrk-automatisations-cloture">Automatisations</a> : si vous le remettez à plus tard, le bouton <strong>Archiver le projet</strong> reste sous les propriétés de la note, et dans son menu, au clic droit. Pour reprendre un projet archivé, voir <a href="#bkmrk-automatisations-reprise">Reprise</a>.</p>
 <p>Le projet reste dans le tableau. La vue principale, nommée d'après l'année de suivi, le montre seulement si sa note a été modifiée pendant cette année; les vues « Par responsable », « Par volet », « Par secteur » et « Kanban par état » montrent tous les projets clos.</p>
 <h4 id="bkmrk-suivi-et-partage-suppression">Suppression</h4>
 <p>Supprimer une note de projet met son fichier de métadonnées à la corbeille : le projet disparaît du tableau. La suppression de ses espaces est décrite dans <a href="#bkmrk-automatisations-suppression">Automatisations</a>.</p>
