@@ -74,7 +74,7 @@ Si le classement PARA est choisi à l'installation, le coffre suit cette méthod
 | Dossier | Contenu | Exemple |
 | --- | --- | --- |
 | `À classer` | Notes pas encore classées | |
-| `0. Journal` | Notes du jour et rencontres. Masqué dans l'explorateur : la page Journal y mène | |
+| `0. Journal` | Notes du jour, rencontres et évènements. Masqué dans l'explorateur : la page Journal y mène | |
 | `1. Projets` | Travail avec une fin prévue | `Rapport d'impact psychiatrie` |
 | `2. Dossiers` | Responsabilité continue, sans fin prévue | `CoP droit d'auteur` |
 | `3. Ressources` | Documentation et sujets d'intérêt. Le sous-dossier `Idées` est masqué dans l'explorateur : la liste des idées y mène | `Guide outils visualisation` |
@@ -85,7 +85,7 @@ Si le classement PARA est choisi à l'installation, le coffre suit cette méthod
 Un projet vise un résultat et a une fin prévue, par exemple « passage de Circé à OJS 3.5 » : il apparaît dans le tableau de suivi. Un dossier est une responsabilité sans fin prévue, par exemple « CoP droit d'auteur » : il n'apparaît pas dans le tableau. En cas de doute, créez la note dans `À classer` et classez-la plus tard.
 Une note créée par <kbd>Ctrl</kbd>+<kbd>N</kbd> ou par le **+** des onglets arrive dans `À classer`, avec sa date de création et le type « à classer ». Déposez-la ensuite dans `0. Journal`, `1. Projets`, `2. Dossiers`, `3. Ressources` ou `5. Contacts` : la fenêtre de création du type s'ouvre, préremplie avec son nom, et la note reçoit les propriétés et les sections du dossier. Son texte est conservé, sous les propriétés. Une note à classer n'offre ni le bouton **Ajouter une propriété** ni la commande du même nom : le modèle du dossier fixe ses propriétés au classement. Dans `0. Journal`, une fenêtre demande d'abord si la note devient une rencontre ou du contenu à ajouter au journal d'une date; dans le second cas, la note vidée est mise à la corbeille. **Annuler** la renvoie dans `À classer`.
 ## Journal
-La page Journal réunit les notes du jour, les rencontres, les duos et les réunions internes. Elle s'ouvre par l'icône **Journal**, un parchemin, à droite du champ **Rechercher**, en haut de l'explorateur de fichiers.
+La page Journal réunit les notes du jour, les rencontres, les évènements, les duos et les réunions internes. Elle s'ouvre par l'icône **Journal**, un parchemin, à droite du champ **Rechercher**, en haut de l'explorateur de fichiers.
 - Les années sont des onglets, avec leur nombre de notes. L'année en cours est sélectionnée à l'ouverture.
 - Les mois sont des sections, du plus récent au plus ancien. Un mois de plus de huit notes en montre huit; **Afficher les autres notes** montre le reste.
 - Chaque ligne montre le nom complet de la note, avec sa date `AAAA-MM-JJ`, et son type. Sélectionnez-la pour ouvrir la note; <kbd>Ctrl</kbd>+clic l'ouvre dans un nouvel onglet. Le clic droit offre les mêmes choix que sur un lien : nouvel onglet, vers la droite, nouvelle fenêtre, **Renommer** et **Supprimer**.
@@ -93,7 +93,7 @@ La page Journal réunit les notes du jour, les rencontres, les duos et les réun
 La page se met à jour dès qu'une note du journal est créée, renommée ou supprimée.
 ## Nommage
 - Donnez un nom court, avec une majuscule initiale, sans tiret ni deux-points. Placez le mot principal d'abord, par exemple `Atelier de transcription` ou `Intégration Kerko`.
-- Commencez le nom d'une rencontre par sa date, au format `AAAA-MM-JJ`.
+- Commencez le nom d'une rencontre ou d'un évènement par sa date, au format `AAAA-MM-JJ`.
 - Ne donnez jamais le même nom à deux notes, même dans des dossiers différents.
 - Renommez ou déplacez une note dans Obsidian seulement, par un clic droit → **Renommer**. Un renommage fait hors d'Obsidian brise les liens vers la note.
 ## Menus des propriétés
@@ -122,7 +122,7 @@ Le document s'ajoute à la liste de la section « Documents » de la note, cr�
 
 Chaque document montre son type, dans la liste et dans la fenêtre **Documents** : un pictogramme au début de la ligne et une étiquette après le titre (Word, Excel, PowerPoint, PDF, Markdown, draw.io, Image, Dossier, Teams, GitHub, Vidéo, Page web…). Portulan le déduit de l'adresse : l'extension du fichier d'abord, sinon le service.
 
-Sous les documents, le groupe « Ressources rattachées au projet » liste les notes de `3. Ressources` dont la propriété **Projet** (`projet`) mène à ce projet, avec leur type. Il se met à jour de lui-même; on n'y glisse rien et on n'y retire rien : c'est la ressource qui choisit son projet. Un projet actif sans section « Documents » la reçoit quand une ressource s'y rattache.
+Sous les documents, le groupe « Ressources rattachées au projet » liste les notes de `3. Ressources` et les évènements dont la propriété **Projet** (`projet`) mène à ce projet, avec leur type. Il se met à jour de lui-même; on n'y glisse rien et on n'y retire rien : c'est la ressource qui choisit son projet. Un projet actif sans section « Documents » la reçoit quand une ressource s'y rattache.
 
 Au clic droit sur un document de la liste, comme au menu **···** de la fenêtre **Documents** : **Ouvrir**, **Ouvrir sur le Web** (document de votre OneDrive ou lien Teams), **Copier l'adresse**, **Monter**, **Descendre** et **Mettre en tête**, qui s'appliquent tout de suite, **Modifier**, qui ouvre la fenêtre **Documents** sur ce document, et **Retirer**, en rouge, qui s'applique tout de suite; l'avis qui suit offre **Annuler**. Dans la liste aussi, une poignée paraît à gauche d'un document au survol : glissez-le à sa nouvelle place, et l'ordre s'enregistre tout de suite. <kbd>Échap</kbd> annule le déplacement.
 ## Espaces

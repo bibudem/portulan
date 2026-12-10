@@ -1843,7 +1843,9 @@ S.toutSynchroniser = async () => {
   return bilan;
 };
 // --- Comparaison de versions (AAAA.M.CORRECTIF) ------------------------
-const versionNombres = v => String(v).split(".").map(Number);
+// Suffixe ignoré (2026-12-10) : « 2026.12.14-essai » (coffre d'essai, installer_essai.sh) vaut 2026.12.14. Number donnait
+// NaN, compté 0 : la version publiée du même numéro paraissait plus récente et était proposée au coffre d'essai.
+const versionNombres = v => String(v).split(".").map(s => parseInt(s, 10) || 0);
 const plusRecente = (a, b) => {
   const x = versionNombres(a), y = versionNombres(b);
   for (let i = 0; i < Math.max(x.length, y.length); i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0);
@@ -3337,7 +3339,7 @@ const dossierRencontres = () => {
   const d = app.vault.getAllLoadedFiles().find(f => f instanceof OBS.TFolder && /^0\. journal\/rencontres$/i.test(nfc(f.path)));
   return d ? d.path : (trouver("Rencontres en duo") instanceof OBS.TFolder ? "Rencontres en duo" : "Rencontres");   // « Rencontres » : duos et réunions RCS (2026-11-07)
 };
-// Rencontres avec les notes du jour (2026-11-11) : une rencontre, un duo ou une réunion RCS va dans le dossier du
+// Rencontres avec les notes du jour (2026-11-11) : une rencontre, un duo, une réunion RCS ou un évènement (2026-12-10) va dans le dossier du
 // note du jour de sa date, selon le module Notes quotidiennes, par exemple 0. Journal/2026/2026-11. Les noms commencent
 // par la date : notes du jour et rencontres se suivent. Sans dossier de notes du jour : « Rencontres », par année
 // et par mois, comme avant. Le modèle Rencontre s'en sert aussi (S.dossierDuJour).
@@ -3349,6 +3351,10 @@ const dossierDuJour = jour => {
   return chemin.slice(0, chemin.lastIndexOf("/"));
 };
 S.dossierDuJour = dossierDuJour;
+// Nom d'une note datée (2026-12-10) : « AAAA-MM-JJ titre », sans les caractères interdits dans un nom de note, comme dans
+// le modèle Rencontre. Rencontres et évènements du menu Créer, évènements rangés au démarrage, modèle Évènement.
+const nomDuJour = (jour, titre) => (jour + " " + titre).replace(/[\\/:*?"<>|#^\[\]]/g, " ").replace(/\s+/g, " ").trim();
+S.nomDuJour = nomDuJour;
 // Notes de l'autre personne, côte à côte avec les vôtres (choix du 2026-11-05) : dans chaque section,
 // sous votre texte, un bloc cité qui commence par « > **Prénom Nom** ». Portulan remplace ces blocs à
 // chaque réception; vous écrivez au-dessus d'eux. Une section que vous n'avez pas est ajoutée à la fin.
@@ -4612,8 +4618,9 @@ const MODELE_RENCONTRE = "Portulan/Modèles/Rencontre.md", MODELE_EVENEMENT = "P
 // Crée une note à partir d'un modèle Templater, directement dans son dossier final et sous son nom (2026-12-01).
 // Templater attend 300 ms après la création d'une note, puis applique le modèle du dossier à une note vide qu'il ne
 // reconnaît pas comme « en traitement ». Il la reconnaît par son chemin de création : une note déplacée par son
-// modèle pendant ces 300 ms (rencontre vers 0. Journal, évènement vers 3. Ressources) recevait donc aussi le modèle
-// de son nouveau dossier (Note du jour, Ressource de travail). Créée en place, la note n'est plus déplacée.
+// modèle pendant ces 300 ms (rencontre vers 0. Journal; évènement vers 3. Ressources, vers 0. Journal depuis le 2026-12-10)
+// recevait donc aussi le modèle de son nouveau dossier (Note du jour, Ressource de travail). Créée en place, la note
+// n'est plus déplacée.
 // Sans dossier : à la racine, et le modèle la range, comme avant.
 const creerDepuisModele = async (chemin, { dossier = "", nom = "Sans titre" } = {}) => {
   const T = MODULE?.templater, modele = trouver(chemin);
@@ -5494,9 +5501,10 @@ if (MODULE && !S.interfaceInscrite) {
       () => S.formulaireDossier(p ? { projet: p.titre, actuel: liste(p.fm.dossier).map(sansCrochets)[0] || "" } : {}));
     if (v && p && v.ranger && await attendreNote(v.nom)) await app.fileManager.processFrontMatter(p.note, f => { f.dossier = ["[[" + v.nom + "]]"]; });
   };
-  // Évènement : menu Créer et bouton de la note du jour (2026-12-01), créé dans 3. Ressources sous son nom.
+  // Évènement : menu Créer et bouton de la note du jour (2026-12-01). Créé dans le journal (2026-12-10; 3. Ressources
+  // avant), dans le dossier de la note du jour de sa séance, sous le nom « AAAA-MM-JJ Nom », comme une rencontre.
   const creerEvenement = (date = "") => avecValeurs("valeursEvenement", () => S.formulaireEvenement({ date }), MODELE_EVENEMENT,
-    v => ({ dossier: "3. Ressources", nom: v.nom }));
+    v => ({ dossier: dossierDuJour(v.seance || aujourdhui()), nom: nomDuJour(v.seance || aujourdhui(), v.nom) }));
   // Rencontre, Réunion RCS ou Duo : une seule entrée du menu, la sorte se choisit dans la fenêtre (2026-11-21).
   // date : celle de la note du jour, pour son bouton « Créer une rencontre » (2026-12-01); sinon, aujourd'hui.
   const creerRencontre = async (jour = "") => {
@@ -5507,7 +5515,7 @@ if (MODULE && !S.interfaceInscrite) {
     S.valeursRencontre = v;
     // Dossier de la note du jour de sa date, nom « AAAA-MM-JJ titre », comme dans le modèle Rencontre (2026-12-01).
     const date = v.date || aujourdhui();
-    const nom = (date + " " + v.titre).replace(/[\\/:*?"<>|#^\[\]]/g, " ").replace(/\s+/g, " ").trim();
+    const nom = nomDuJour(date, v.titre);
     curseurPourEcrire(await creerDepuisModele(MODELE_RENCONTRE, { dossier: dossierDuJour(date), nom }));
   };
   // Raccourcis du menu + (2026-11-21) : chaque entrée a sa commande, nommée comme le titre de sa fenêtre, pour recevoir
@@ -6293,6 +6301,27 @@ if (MODULE && !S.interfaceInscrite) {
       if (f instanceof OBS.TFile && await disposerIdees(f)) avis("Tableau Idées : colonne Nom, et l'état avec son pictogramme.", 8000);
     } catch (e) { console.warn("Portulan, Idées.base", e); }
   }, 7500));
+  // Évènements dans le journal (2026-12-10, choix A) : un évènement va avec les notes du jour de la date de sa séance, sous
+  // le nom « AAAA-MM-JJ Nom », comme une rencontre (modèle Évènement, menu Créer). Au démarrage, ceux qui sont encore dans
+  // « 3. Ressources » (rangement d'avant la 2026.12.15) y sont déplacés par renameFile d'Obsidian, qui met à jour les liens
+  // vers eux. Sans date de séance (seance), la note reste où elle est. Nom déjà pris : « (2) »; pris aussi, la note reste.
+  // Un nom qui commence déjà par la date la garde une fois. Après la disposition du tableau Idées.
+  app.workspace.onLayoutReady(() => setTimeout(async () => {
+    let n = 0;
+    for (const f of app.vault.getMarkdownFiles()) {
+      try {
+        const fm = app.metadataCache.getFileCache(f)?.frontmatter || {}, jour = dateISO(fm.seance);
+        if (!nfc(f.path).startsWith("3. Ressources/") || nfc(texte(fm.type)).toLowerCase() !== "évènement" || !jour) continue;
+        const dossier = await creerDossiers(dossierDuJour(jour));
+        const base = nfc(f.basename).startsWith(jour + " ") ? nfc(f.basename) : nomDuJour(jour, nfc(f.basename));
+        const libre = [base, base + " (2)"].find(x => !app.vault.getAbstractFileByPath(dossier + "/" + x + ".md"));
+        if (!libre) { console.warn("Portulan, évènement non déplacé (nom déjà pris)", f.path); continue; }
+        await app.fileManager.renameFile(f, dossier + "/" + libre + ".md");
+        n++;
+      } catch (e) { console.warn("Portulan, évènement", f.path, e); }
+    }
+    if (n) avis("Évènements : " + (n > 1 ? n + " notes déplacées" : "1 note déplacée") + " de 3. Ressources vers le journal.", 8000);
+  }, 9000));
   app.workspace.onLayoutReady(() => setTimeout(async () => {
     try {
       const f = trouver(DOSSIER_PORTULAN + "/Tableaux/Projets.base");
@@ -8650,12 +8679,15 @@ if (MODULE && !S.interfaceInscrite) {
   // Ressources rattachées au projet (2026-12-09, choix a) : sous les documents du projet, les notes de « 3. Ressources » dont
   // la propriété projet mène à lui. En lecture seule : c'est la ressource qui décide de son rattachement; rien n'est écrit
   // dans le projet. Clic : la note; clic droit : son menu. Type en étiquette, sous-dossier à droite.
+  // Évènements aussi (2026-12-10), où qu'ils soient (dans le journal depuis), avec leur pictogramme, sans sous-dossier.
   const DOSSIER_RESSOURCES = "3. Ressources";
   const projetsDe = r => liste(app.metadataCache.getFileCache(r)?.frontmatter?.projet).map(v => {
     const s = nfc(texte(v)), m = s.match(/^\[\[([^\]|#]*)/), cible = (m ? m[1] : s).trim();
     return cible ? app.metadataCache.getFirstLinkpathDest(cible, r.path) : null;
   }).filter(p => p instanceof OBS.TFile);
-  const estRessource = r => r instanceof OBS.TFile && r.extension === "md" && nfc(r.path).startsWith(nfc(DOSSIER_RESSOURCES) + "/");
+  const dansRessources = r => nfc(r.path).startsWith(nfc(DOSSIER_RESSOURCES) + "/");
+  const estEvenement = r => nfc(texte(app.metadataCache.getFileCache(r)?.frontmatter?.type)).toLowerCase() === "évènement";
+  const estRessource = r => r instanceof OBS.TFile && r.extension === "md" && (dansRessources(r) || estEvenement(r));
   const TYPES_RESSOURCE = { "référence": "Référence", "ressource de travail": "Ressource de travail", "évènement": "Évènement" };
   const dessinerRessources = (groupe, note) => {
     groupe.empty();
@@ -8665,8 +8697,9 @@ if (MODULE && !S.interfaceInscrite) {
     if (!l.length) return 0;
     groupe.createDiv({ cls: "portulan-bloc-groupe", text: "Ressources rattachées au projet" });
     for (const r of l) {
-      const fm = app.metadataCache.getFileCache(r)?.frontmatter || {}, sous = nfc(r.parent?.path || "").slice(nfc(DOSSIER_RESSOURCES).length + 1);
-      ligneBloc(groupe, IC.ressource, nfc(r.basename), sous, e => app.workspace.getLeaf(OBS.Keymap?.isModEvent?.(e) || false).openFile(r), r.path, null,
+      const fm = app.metadataCache.getFileCache(r)?.frontmatter || {};
+      const sous = dansRessources(r) ? nfc(r.parent?.path || "").slice(nfc(DOSSIER_RESSOURCES).length + 1) : "";
+      ligneBloc(groupe, estEvenement(r) ? IC.evenement : IC.ressource, nfc(r.basename), sous, e => app.workspace.getLeaf(OBS.Keymap?.isModEvent?.(e) || false).openFile(r), r.path, null,
         TYPES_RESSOURCE[nfc(texte(fm.type))] || "Note").__portulanMenu = () => menuNote(r);
     }
     return l.length;
@@ -8689,7 +8722,7 @@ if (MODULE && !S.interfaceInscrite) {
     const racine = el.createDiv({ cls: "portulan-bloc-liste" });
     const docs = lignes.map(x => x.trim().match(RE_DOCUMENT)).filter(Boolean);
     // Ressources rattachées (2026-12-09) : dans leur propre liste, sous les documents (hors du glissement), mises à jour
-    // quand une note de « 3. Ressources » change. « Aucun document. » seulement s'il n'y a ni document ni ressource.
+    // quand une ressource ou un évènement change. « Aucun document. » seulement s'il n'y a ni document ni ressource.
     const groupe = el.createDiv({ cls: "portulan-bloc-liste portulan-ressources-rattachees" });
     const videEl = docs.length ? null : racine.createDiv({ cls: "portulan-journal-vide", text: "Aucun document." });
     const majRessources = () => { const n = dessinerRessources(groupe, trouver(source)); videEl?.toggle(!n); };
@@ -8700,7 +8733,8 @@ if (MODULE && !S.interfaceInscrite) {
       let attente = null;
       const plusTard = f => { if (f && !estRessource(f)) return; clearTimeout(attente); attente = setTimeout(majRessources, 300); };
       enfant.registerEvent(app.metadataCache.on("changed", plusTard));
-      enfant.registerEvent(app.vault.on("delete", plusTard));
+      // Suppression : toujours redessiner (2026-12-10), le type d'un évènement supprimé n'étant plus lisible.
+      enfant.registerEvent(app.vault.on("delete", () => plusTard(null)));
       enfant.registerEvent(app.vault.on("rename", (f, ancien) => plusTard(nfc(ancien).startsWith(nfc(DOSSIER_RESSOURCES) + "/") ? null : f)));
     }
     if (!docs.length) return;

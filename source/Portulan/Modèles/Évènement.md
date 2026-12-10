@@ -2,10 +2,12 @@
 /* ------------------------------------------------------------------ *
  * Gabarit : Évènement (2026-11-05, remplace Formation)
  * Une formation, un atelier, une conférence, une journée d'études ou une
- * présentation à laquelle j'ai assisté. Créé par le menu « créer » du
- * note du jour.
- * La note vit dans `3. Ressources` : son contenu me sert après la séance.
- * La note du jour garde seulement un lien vers elle.
+ * présentation à laquelle j'ai assisté. Créé par le menu « créer » ou par
+ * le bouton de la note du jour.
+ * La note vit dans le journal, avec les notes du jour de la date de sa
+ * séance (0. Journal/AAAA/AAAA-MM), sous le nom « AAAA-MM-JJ Nom », comme
+ * une rencontre (2026-12-10; dans 3. Ressources auparavant). Propriété
+ * projet : la note paraît sous les documents du projet.
  * ------------------------------------------------------------------ */
 
 // --- Valeurs (2026-11-11) -------------------------------------------
@@ -18,21 +20,29 @@ P.valeursEvenement = null;
 if (!v) { const cible = tp.config.target_file; setTimeout(() => app.fileManager.trashFile(cible).catch(() => {}), 1500); }
 const e = v || {};
 const nom = e.nom || "";
-// Renomme et range dans 3. Ressources, peu importe où la note a été créée
-// (⌘ I la crée dans À classer). Le menu Créer la crée déjà dans 3. Ressources, sous son nom (2026-12-01) : aucun
-// déplacement. Templater applique le modèle de dossier de 3. Ressources à une note déplacée dans les 300 ms qui
-// suivent sa création.
+const aujourdhui = tp.date.now("YYYY-MM-DD");
+const seance = e.seance || aujourdhui;
+// Renomme et range dans le journal (2026-12-10; 3. Ressources avant), peu importe où la note a été créée (⌘ I la crée
+// dans À classer) : dossier de la note du jour de la séance (P.dossierDuJour, comme le modèle Rencontre), nom
+// « AAAA-MM-JJ Nom ». Le menu Créer la crée déjà à sa place, sous ce nom : aucun déplacement. Templater applique le
+// modèle du dossier d'arrivée à une note déplacée dans les 300 ms qui suivent sa création.
+const dossier = P.dossierDuJour ? P.dossierDuJour(seance) : "0. Journal/" + seance.slice(0, 4) + "/" + seance.slice(0, 7);
+const nomNote = P.nomDuJour ? P.nomDuJour(seance, nom) : (seance + " " + nom).replace(/[\\/:*?"<>|#^\[\]]/g, " ").replace(/\s+/g, " ").trim();
 const cible = tp.config.target_file;
-const enPlace = cible?.parent?.path === "3. Ressources" && [nom, nom + " (2)"].includes(cible.basename);
+const enPlace = cible?.parent?.path === dossier && [nomNote, nomNote + " (2)"].includes(cible.basename);
 if (v && !enPlace) {
-  try { await tp.file.move("3. Ressources/" + nom); }
-  catch (err) { new Notice("Déplacement impossible : " + err.message); }
+  try {
+    for (let i = 1, m = dossier.split("/"); i <= m.length; i++) {
+      const d = m.slice(0, i).join("/");
+      if (!app.vault.getAbstractFileByPath(d)) await app.vault.createFolder(d);
+    }
+    await tp.file.move(dossier + "/" + (app.vault.getAbstractFileByPath(dossier + "/" + nomNote + ".md") ? nomNote + " (2)" : nomNote));
+  }
+  catch (err) { new Notice("Déplacement impossible : " + err.message); }
 }
 const q = s => '"' + String(s).replace(/\\/g, "\\\\").replace(/"/g, '\\"') + '"';
 const categorie = e.categorie || "";
 const ligneDossier = e.dossier ? 'dossier:\n  - "[[' + e.dossier + ']]"' : "dossier:";
-const aujourdhui = tp.date.now("YYYY-MM-DD");
-const seance = e.seance || aujourdhui;
 // Module Contacts (2026-11-27) : e.formateur.contacts, plusieurs noms, chacun inscrit en lien.
 const formateurs = !e.formateur ? [] : e.formateur.contacts ? e.formateur.contacts.map(n => '"[[' + n + ']]"')
   : e.formateur.contact ? ['"[[' + e.formateur.contact + ']]"'] : e.formateur.texte ? [q(e.formateur.texte)] : [];
@@ -42,7 +52,7 @@ const ligneOrganisateur = Array.isArray(e.organisateur)
   ? (e.organisateur.length ? "organisateur:\n" + e.organisateur.map(n => '  - "[[' + n + ']]"').join("\n") : "organisateur:")
   : "organisateur: " + (e.organisateur || "");
 // Une ligne vide sous les propriétés, à la fin de ce modèle (2026-12-01) : Templater applique le modèle du dossier
-// (Ressource de travail) à une note sans texte sous ses propriétés, 300 ms après sa création.
+// (Note du jour; Ressource de travail avant le 2026-12-10) à une note sans texte sous ses propriétés, 300 ms après sa création.
 // Propriétés vides retirées (2026-11-27).
 const entete = (P.sansVides || (x => x))(["type: évènement", "categorie: " + categorie, ligneDossier, 'seance: "' + seance + '"',
   ligneFormateur, ligneOrganisateur, "lien:", 'creation: "' + aujourdhui + '"'].join("\n"));
