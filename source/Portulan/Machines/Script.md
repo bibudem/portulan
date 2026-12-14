@@ -2353,17 +2353,23 @@ const dialogue = ({ titre, intro = "", champs, bouton, verifier, danger = false,
           // Personne ou organisation (2026-12-09, option types : Organisateur, Demandeur) : un nouveau nom s'ajoute par l'une
           // de deux lignes, « comme personne » ou « comme organisation ». orgs : les nouveaux noms choisis comme organisation,
           // publiés dans v[cle + "Organisations"] pour que la fenêtre crée leur fiche dans Organisations.
-          const orgs = new Set();
+          // Sans fiche (2026-12-11, option texte : Client) : troisième ligne, « sans fiche », pour un public ou un nom à garder
+          // hors des contacts (« Communauté UdeM »). textes : ces noms, et ceux déjà inscrits en texte (ch.textes), publiés dans
+          // v[cle + "Textes"]; la fenêtre les écrit tels quels, sans lien. Leur pastille est pareille à celle d'un contact.
+          const orgs = new Set(), textes = new Set((ch.textes || []).map(plat));
           const publier = () => {
             v[ch.cle] = choisis.slice();
             if (ch.types) v[ch.cle + "Organisations"] = choisis.filter(n => !connu(n) && orgs.has(plat(n)));
+            if (ch.texte) v[ch.cle + "Textes"] = choisis.filter(n => !connu(n) && textes.has(plat(n)));
             if (choisis.length) bloc.removeClass("portulan-erreur");
           };
           const dessinerJetons = () => {
             boite.querySelectorAll(".portulan-jeton").forEach(e => e.remove());
             for (const n of choisis) {
-              const j = boite.createSpan({ cls: "portulan-jeton" + (connu(n) ? "" : " portulan-jeton-nouveau") });
-              if (!connu(n)) j.setAttr("title", orgs.has(plat(n)) ? "Organisation absente des contacts : une fiche sera créée dans Organisations"
+              const sansFiche = !connu(n) && textes.has(plat(n));
+              const j = boite.createSpan({ cls: "portulan-jeton" + (connu(n) || sansFiche ? "" : " portulan-jeton-nouveau") });
+              if (sansFiche) j.setAttr("title", "Sans fiche de contact : inscrit tel quel");
+              else if (!connu(n)) j.setAttr("title", orgs.has(plat(n)) ? "Organisation absente des contacts : une fiche sera créée dans Organisations"
                 : ch.titreNouveau || "Nom absent des contacts : une fiche sera créée");
               j.createSpan({ text: n });
               const x = j.createEl("button", { cls: "portulan-jeton-retirer", attr: { type: "button", "aria-label": "Retirer " + n } });
@@ -2388,6 +2394,7 @@ const dialogue = ({ titre, intro = "", champs, bouton, verifier, danger = false,
               if (ch.types) items.push({ ajout: true, texte: "Ajouter « " + n + " » comme personne", valeur: n, sorte: "personne" },
                 { ajout: true, texte: "Ajouter « " + n + " » comme organisation", valeur: n, sorte: "organisation" });
               else items.push({ ajout: true, texte: "Ajouter « " + n + " »", valeur: n });
+              if (ch.texte) items.push({ ajout: true, texte: "Ajouter « " + n + " » sans fiche", valeur: n, sorte: "texte" });
             }
             if (!items.length) liste.createDiv({ cls: "portulan-suggestion-vide", text: pris.has(x) ? "Déjà choisi" : "Aucun résultat" });
             actif = Math.min(actif, Math.max(items.length - 1, 0));
@@ -2402,6 +2409,7 @@ const dialogue = ({ titre, intro = "", champs, bouton, verifier, danger = false,
           const ajouter = (n, sorte = "") => {
             if (!n) return;
             if (sorte === "organisation") orgs.add(plat(n)); else orgs.delete(plat(n));
+            if (sorte === "texte") textes.add(plat(n)); else textes.delete(plat(n));
             if (!choisis.some(c => plat(c) === plat(n))) { if (ch.unique) choisis.length = 0; choisis.push(n); }
             q.value = ""; actif = 0; publier(); dessinerJetons(); suggerer(); q.focus();
           };
@@ -2786,6 +2794,7 @@ const optionsContacts = () => notesDuType("contact").map(f => {
 // Organisations (2026-12-09) : proposées avec les personnes dans Organisateur et Demandeur, avec « Organisation » en détail.
 const optionsOrganisations = () => notesDuType("organisation").map(f => ({ valeur: nfc(f.basename), libelle: nfc(f.basename), meta: "Organisation" }));
 const optionsPersonnesEtOrganisations = () => [...optionsContacts(), ...optionsOrganisations()];
+S.optionsPersonnesEtOrganisations = optionsPersonnesEtOrganisations;   // champ Client du panneau des propriétés (2026-12-11)
 // Sorte de rencontre (2026-11-21) : depuis le menu +, la fenêtre commence par un choix entre Rencontre, Réunion RCS
 // et Duo, si le suivi est actif. Réunion RCS et Duo ouvrent ensuite leur propre fenêtre de date : le bouton devient
 // « Continuer ». Le modèle Rencontre appelle la fenêtre sans ce choix. Retourne { sorte, … } ou null.
