@@ -187,6 +187,14 @@ const modifierParticipants = async (note, ancre) => {
   const c = await choisir(options.map(n => ({ valeur: n, libelle: n + (actuels.includes(n) ? " — inscrit" : "") })), "Participants : choisir un nom");
   if (c) await ecrire(basculer(c.valeur));
 };
+// Saisie d'Obsidian dans le panneau des propriétés (2026-12-14) : le curseur quitte la valeur en cours de saisie, et
+// Obsidian a le temps d'écrire ce qu'il doit avant l'écriture de Portulan.
+const attendre = ms => new Promise(r => setTimeout(r, ms));
+const quitterSaisie = async () => {
+  const a = (window.activeDocument || document).activeElement;
+  if (a && a !== a.ownerDocument?.body && a.closest?.(".metadata-container, .metadata-properties, .metadata-property")) a.blur?.();
+  await attendre(250);
+};
 // Client d'un projet (2026-12-11, choix A) : propriété libre, sans fenêtre de Portulan jusque-là; un nom tapé dans le
 // panneau restait du texte, sans fiche. Le clic ouvre une fenêtre avec le champ de noms de Demandeur : personnes et
 // organisations des contacts; un nouveau nom s'ajoute comme personne, comme organisation ou sans fiche (un public, comme
@@ -200,9 +208,12 @@ const modifierClient = async note => {
   const options = S.optionsPersonnesEtOrganisations();
   const fiche = n => options.find(o => pareil(o.valeur, n));
   const actuels = versListe(app.metadataCache.getFileCache(note)?.frontmatter?.client);
+  await quitterSaisie();
   const v = await S.dialogue({ titre: "Client", bouton: "Enregistrer",
     champs: [{ cle: "client", type: "filtre", libelle: "Client", libre: true, types: true, texte: true, indice: "Rechercher ou ajouter",
-      options, valeur: actuels, textes: actuels.filter(n => !fiche(n)) }] });
+      options, valeur: actuels, textes: actuels.filter(n => !fiche(n)) }],
+    // Nom tapé sans choisir de ligne (2026-12-14) : il était perdu en silence à l'enregistrement.
+    verifier: x => x.clientSaisie ? { cle: "client", message: "Choisissez une ligne sous le champ pour ajouter « " + x.clientSaisie + " »." } : null });
   if (!v) return;
   const choisis = (v.client || []).map(n => nfc(n).trim()).filter(Boolean);
   const dans = (l, n) => (l || []).some(x => pareil(x, n));
@@ -211,7 +222,15 @@ const modifierClient = async note => {
   await S.creerFichesContacts(nouveaux.filter(n => !dans((v.clientOrganisations || []).map(propre), n)));
   await S.creerFichesOrganisations(nouveaux.filter(n => dans((v.clientOrganisations || []).map(propre), n)));
   const valeurs = choisis.map(n => sansFiche(n) ? n : "[[" + (fiche(n)?.valeur || propre(n)) + "]]");
-  await app.fileManager.processFrontMatter(note, f => { f.client = valeurs.length ? valeurs : null; });
+  // Écriture après la saisie d'Obsidian (2026-12-14) : à l'essai, seule l'écriture précédée de la création d'une fiche
+  // (un délai) a tenu; les autres finissaient en « Aucune valeur ». On quitte la saisie du panneau, on attend, on écrit,
+  // puis on vérifie : une valeur qui n'a pas tenu est réécrite une fois.
+  const ecrire = () => app.fileManager.processFrontMatter(note, f => { f.client = valeurs.length ? valeurs : null; });
+  const tenue = () => JSON.stringify(versListe(app.metadataCache.getFileCache(note)?.frontmatter?.client)) === JSON.stringify(valeurs.map(lienEnNom));
+  await quitterSaisie();
+  await ecrire();
+  await attendre(800);
+  if (!tenue()) { console.warn("Portulan, Client : valeur réécrite", note.path); await quitterSaisie(); await ecrire(); }
 };
 // Une seule propriété. Menu sous la valeur; repli : liste au centre de l'écran.
 const modifierUne = async (note, cle, ancre) => {

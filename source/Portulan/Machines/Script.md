@@ -2361,6 +2361,9 @@ const dialogue = ({ titre, intro = "", champs, bouton, verifier, danger = false,
             v[ch.cle] = choisis.slice();
             if (ch.types) v[ch.cle + "Organisations"] = choisis.filter(n => !connu(n) && orgs.has(plat(n)));
             if (ch.texte) v[ch.cle + "Textes"] = choisis.filter(n => !connu(n) && textes.has(plat(n)));
+            // Saisie en cours (2026-12-14) : un nom tapé sans choisir de ligne n'est pas ajouté; la fenêtre peut le
+            // refuser (verifier) au lieu de le perdre en silence.
+            v[ch.cle + "Saisie"] = q.value.trim();
             if (choisis.length) bloc.removeClass("portulan-erreur");
           };
           const dessinerJetons = () => {
@@ -2413,7 +2416,7 @@ const dialogue = ({ titre, intro = "", champs, bouton, verifier, danger = false,
             if (!choisis.some(c => plat(c) === plat(n))) { if (ch.unique) choisis.length = 0; choisis.push(n); }
             q.value = ""; actif = 0; publier(); dessinerJetons(); suggerer(); q.focus();
           };
-          q.addEventListener("input", () => { actif = 0; suggerer(); });
+          q.addEventListener("input", () => { actif = 0; publier(); suggerer(); });
           q.addEventListener("focus", () => { if (!ch.libre) suggerer(); });
           q.addEventListener("keydown", e => {
             if ((e.key === "ArrowDown" || e.key === "ArrowUp") && items.length) {
