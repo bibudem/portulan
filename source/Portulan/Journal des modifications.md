@@ -3,7 +3,10 @@ Les changements de Portulan, de la version la plus récente à la plus ancienne.
 ```portulan
 mise à jour
 ```
-> [!version]+ 2026.12.15 (2026-12-10)
+> [!version]+ 2026.12.16 (2026-12-14)
+> - **Client** : dans une note de projet, un clic sur la valeur de **Client** ouvre une fenêtre avec le champ de noms de **Demandeur** : les personnes et les organisations de vos contacts, et un nouveau nom s'ajoute comme personne, comme organisation ou sans fiche. Une personne ou une organisation devient un lien vers sa fiche; un clic sur un lien ouvre toujours la fiche.
+
+> [!version]- 2026.12.15 (2026-12-10)
 > - **Évènements** : un évènement va maintenant dans le journal, avec les notes du jour de la date de sa séance, sous le nom « AAAA-MM-JJ Nom », comme une rencontre, et il paraît dans la page **Journal**. Au démarrage, Portulan y déplace les évènements de `3. Ressources`, et les liens qui y mènent suivent. Un évènement dont la propriété **Projet** mène à un projet paraît sous ses documents, dans « Ressources rattachées au projet ».
 
 > [!version]- 2026.12.14 (2026-12-10)
