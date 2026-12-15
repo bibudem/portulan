@@ -31,7 +31,7 @@ gh release verify-asset v‹version› Portulan-‹version›.exe --repo bibudem
 | `production/` | Produits de chaque version : configurations standard et minimale, paquet d'installation lu par la mise à jour sur Mac, installateur Windows compilé. Hors de GitHub : publiés dans les versions |
 | `helios/`, `logo/` | Page Hélios produite, schémas, logo, police Mona Sans (`logo/police/`) |
 | `documents/` | Documents internes du projet, hors de GitHub |
-| `maintenance/` | Travail en cours et archives (anciens scripts, copies de sécurité), hors de GitHub |
+| `maintenance/` | Travail en cours et archives (anciens scripts, copies de sauvegarde), hors de GitHub |
 ## Structure du dossier Portulan (2026-11-28)
 Dans `source/` et dans chaque coffre :
 | Élément | Contenu |

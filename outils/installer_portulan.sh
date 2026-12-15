@@ -213,9 +213,9 @@ printf "Obsidian est-il fermé sur tout autre appareil qui synchronise ce coffre
 read -r reponse
 case "$reponse" in o|O|oui|Oui|OUI) ;; *) echo "Mise à jour annulée. Rien n'a été modifié."; exit 1 ;; esac
 
-# --- Copie de sécurité, avant toute écriture ------------------------------------------
+# --- Copie de sauvegarde, avant toute écriture ----------------------------------------
 sauvegardes="$HOME/Documents/Sauvegardes Obsidian"
-if [ ! -d "$sauvegardes" ]; then echo "Dossier des copies de sécurité introuvable : $sauvegardes. Rien n'a été modifié."; exit 1; fi
+if [ ! -d "$sauvegardes" ]; then echo "Dossier des copies de sauvegarde introuvable : $sauvegardes. Rien n'a été modifié."; exit 1; fi
 copie="$sauvegardes/Portulan_avant-mise-a-jour_${nom}_$(date +%Y-%m-%d_%Hh%M%S).zip"
 # Nom libre exigé : deux mises à jour dans la même seconde écraseraient sinon la première copie.
 debut="${copie%.zip}"; n=2; while [ -e "$copie" ]; do copie="${debut}_$n.zip"; n=$((n+1)); done
@@ -233,7 +233,7 @@ with zipfile.ZipFile(copie, "x", zipfile.ZIP_DEFLATED) as z:   # « x » : jamai
     for rel in fichiers:
         if os.path.isfile(os.path.join(coffre, rel)):
             z.write(os.path.join(coffre, rel), rel); n += 1
-print(f"Copie de sécurité : {os.path.basename(copie)} ({n} fichiers)")
+print(f"Copie de sauvegarde : {os.path.basename(copie)} ({n} fichiers)")
 PY
 
 

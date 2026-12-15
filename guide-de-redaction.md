@@ -35,6 +35,7 @@ Noms officiels, ceux de la page « Notre équipe » du site des Bibliothèques
    - guillemets français « », avec une espace insécable à l'intérieur;
    - points de suspension en un seul caractère (…), collés au mot qui précède;
    - trait d'union, tiret (–) et flèche (→) selon leur usage.
+11. **Vocabulaire** (2026-12-15) : « copie de sauvegarde » ou « sauvegarde », jamais « copie de sécurité » (choix de l'équipe; « copie de sauvegarde » est le premier terme de la fiche du [Grand dictionnaire terminologique](https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/8382867/copie-de-sauvegarde)).
 
 ## Interfaces (installateurs, fenêtres et messages de Portulan)
 

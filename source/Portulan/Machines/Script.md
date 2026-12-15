@@ -1995,10 +1995,10 @@ app.workspace.onLayoutReady(() => setTimeout(() => {
 // du responsable du projet, dans la Secure Enclave de ses Mac : outils/signature/signer.swift; décision du 2026-11-30),
 // puis télécharge le paquet de configuration (standard ou minimale, selon le coffre) et vérifie son empreinte SHA-256
 // contre le manifeste et contre celle de GitHub (champ « digest »). Un compte GitHub volé ne suffit donc pas à publier
-// une version que Portulan installe. Ensuite : copie de sécurité, puis les règles des
+// une version que Portulan installe. Ensuite : copie de sauvegarde, puis les règles des
 // installateurs : dossier Portulan remplacé, sauf Réglages.md (texte seulement), Projets.base et Échéances.md; style
 // remplacé; raccourcis et types de propriétés absents ajoutés; Version.md en dernier. Les modules complémentaires, Git
-// et l'identité GitHub restent l'affaire de l'installateur. Ordinateur seulement (copie de sécurité par Node).
+// et l'identité GitHub restent l'affaire de l'installateur. Ordinateur seulement (copie de sauvegarde par Node).
 const DEPOT_PORTULAN = "bibudem/portulan";
 // Clés publiques de signature (DER SubjectPublicKeyInfo, base64), affichées par « swift signature/signer.swift
 // cle-publique » sur chaque Mac. Une clé perdue se retire, et une nouvelle s'ajoute, dans une version installée par
@@ -2110,7 +2110,7 @@ const installerMiseAJour = async m => {
     const actuel = await lireCoffre(rel);
     if (!actuel || !actuel.equals(contenu)) ecrits.push([rel, contenu, actuel]);
   }
-  // 4. Copie de sécurité, avant toute écriture : les fichiers remplacés, les réglages et la version.
+  // 4. Copie de sauvegarde, avant toute écriture : les fichiers remplacés, les réglages et la version.
   const horodatage = window.moment().format("YYYY-MM-DD_HH[h]mmss");
   const copie = path.join(os.homedir(), "Documents", "Sauvegardes Obsidian", "Portulan_avant-mise-a-jour_" + app.vault.getName() + "_" + horodatage);
   const aCopier = [...ecrits.filter(x => x[2]).map(x => x[0]), "Portulan/Réglages.md", "Portulan/Machines/Version.md", ".obsidian/hotkeys.json", ".obsidian/types.json"];
@@ -2170,7 +2170,7 @@ const proposerMiseAJour = async m => {
   // Jamais une version non signée (2026-12-06) : elle n'est pas offerte; ce garde-fou ne sert qu'en cas d'appel imprévu.
   if (!m.signee) { avis("Portulan " + m.version + " n'est pas signée\u00a0: elle ne s'installe pas."); return; }
   const v = await dialogue({ titre: "Mettre à jour Portulan", icone: IC.installer, bouton: "Installer",
-    intro: "La version " + m.version + " remplace la version " + actuelle + ". Vos notes et vos réglages sont conservés; une copie de sécurité est faite d'abord, dans Documents/Sauvegardes Obsidian.",
+    intro: "La version " + m.version + " remplace la version " + actuelle + ". Vos notes et vos réglages sont conservés; une sauvegarde est faite d'abord, dans Documents/Sauvegardes Obsidian.",
     champs: [
       { cle: "notes", type: "rendu", rendu: bloc => {
         const n = bloc.createDiv({ cls: "portulan-maj-notes markdown-rendered" });
@@ -2186,16 +2186,19 @@ const proposerMiseAJour = async m => {
         const i = l.createEl("input", { type: "checkbox" });
         val.autres = false;
         i.onchange = () => { val.autres = i.checked; };
-        l.createSpan({ text: "Obsidian est fermé sur mes autres appareils, ou je n'en ai pas" });
+        // Libellé (2026-12-15) : il porte sur le coffre, la chose synchronisée, et reste clair avec un seul appareil.
+        l.createSpan({ text: "Ce coffre n'est ouvert sur aucun autre appareil" });
       } }],
-    verifier: x => x.autres ? null : { cle: "autres", message: "Fermer Obsidian sur les autres appareils, puis cocher la case." } });
+    verifier: x => x.autres ? null : { cle: "autres", message: "Fermer ce coffre sur les autres appareils, puis cocher la case." } });
   if (!v) return;
   const attente = avis("installation de Portulan " + m.version + "…", 0);
   try {
     const res = await installerMiseAJour(m);
     attente.hide();
-    const ok = await dialogue({ titre: "Portulan " + m.version + " installé", bouton: "Redémarrer",
-      intro: "Signature vérifiée : clé " + res.cle + ". " + res.fichiers + " fichiers mis à jour. Copie de sécurité : " + res.copie + ". Redémarrez Obsidian pour charger la nouvelle version.", champs: [] });
+    // Texte de l'utilisateur (2026-12-15) : ni clé, ni nombre de fichiers, ni chemin; ces détails vont dans la console.
+    console.info("Portulan, mise à jour " + m.version + " installée", { cle: res.cle, fichiers: res.fichiers, sauvegarde: res.copie });
+    const ok = await dialogue({ titre: "Portulan " + m.version + " installé", bouton: "Redémarrer", secondaire: "Plus tard",
+      intro: "Redémarrez Obsidian pour terminer l'installation de la dernière version. Une sauvegarde a été effectuée dans Documents/Sauvegardes Obsidian.", champs: [] });
     if (ok) app.commands.executeCommandById("app:reload");
   } catch (e) {
     attente.hide();
@@ -2260,7 +2263,9 @@ if (OBS.Platform.isDesktopApp) app.workspace.onLayoutReady(() => setTimeout(asyn
 // seulement quand si(valeurs) est vrai. Un tableau de deux champs les place côte à côte. Retourne les valeurs, ou
 // null si la fenêtre est annulée.
 // Icône du titre (2026-11-27) : la même que l'entrée du menu + qui ouvre la fenêtre.
-const dialogue = ({ titre, intro = "", champs, bouton, verifier, danger = false, icone = "", focus = "" }) => new Promise(resolve => {
+// secondaire (2026-12-15) : libellé du bouton qui ferme la fenêtre sans rien faire (« Annuler », ou « Plus tard » quand
+// il n'y a plus rien à annuler).
+const dialogue = ({ titre, intro = "", champs, bouton, verifier, danger = false, icone = "", focus = "", secondaire = "Annuler" }) => new Promise(resolve => {
   class Dialogue extends OBS.Modal {
     onOpen() {
       this.modalEl.addClass("portulan-dialogue");
@@ -2553,7 +2558,7 @@ const dialogue = ({ titre, intro = "", champs, bouton, verifier, danger = false,
       };
       for (const ch of champs) dessiner(corps, ch);
       const pied = this.contentEl.createDiv({ cls: "portulan-pied" });
-      pied.createEl("button", { text: "Annuler" }).onclick = () => this.close();
+      pied.createEl("button", { text: secondaire }).onclick = () => this.close();
       // Action destructive (2026-11-26) : bouton Danger de Primer depuis le 2026-11-29 (choix A), la classe
       // mod-destructive d'Obsidian, comme le bouton Supprimer de sa fenêtre de suppression (style dans github-primer.css).
       const principal = pied.createEl("button", { cls: danger ? "mod-destructive" : "mod-cta" });
@@ -6412,7 +6417,7 @@ if (MODULE && !S.interfaceInscrite) {
   // n'est pas DISPOSITION_PROJETS, le script y remet la disposition de Portulan : « Priorité », formules de l'état
   // (pictogramme, « En retard ») et de l'échéance, ordre et largeur des colonnes des vues de Portulan (Nom, État,
   // Échéance, Priorité, puis les autres). Filtres, tris et vues ajoutées restent. Une nouvelle disposition change
-  // DISPOSITION_PROJETS. L'ancien fichier est dans la copie de sécurité de la mise à jour.
+  // DISPOSITION_PROJETS. L'ancien fichier est dans la copie de sauvegarde de la mise à jour.
   const DISPOSITION_PROJETS = "2026120701";
   const FORMULES_PROJETS = {"statut": "if(!etat, \"\", if(etat == \"En cours\", \"open\", if(etat == \"Terminé\", \"done\", if(etat == \"En attente\", \"queued\", if(etat == \"Annulé\", \"notplanned\", if(etat == \"À commencer\", \"draft\", \"autre\"))))))", "retard": "if(!echeance, \"\", if(etat != \"Terminé\" && etat != \"Annulé\" && echeance < today(), \"oui\", \"\"))", "etat_label": "if(!etat, \"\", html(\"<span class='portulan-statut portulan-statut-\" + if(formula.retard, \"retard\", formula.statut) + if(!echeance, \"\", if(etat != \"Terminé\" && etat != \"Annulé\" && echeance.format(\"YYYY-MM-DD\") == today().format(\"YYYY-MM-DD\"), \" portulan-echeance-jour\", \"\")) + \"'>\" + escapeHTML(if(formula.retard, \"En retard\", etat)) + \"</span>\"))", "echeance_etat": "if(!echeance, \"\", html(\"<span class='gh-echeance\" + if(formula.retard, \" gh-echeance-retard\", if(etat != \"Terminé\" && etat != \"Annulé\" && echeance.format(\"YYYY-MM-DD\") == today().format(\"YYYY-MM-DD\"), \" gh-echeance-aujourdhui\", \"\")) + \"'>\" + echeance.format(\"YYYY-MM-DD\") + \"</span>\"))", "portulan_disposition": "2026120701"};
   const LARGEURS_PROJETS = {"file.name": 260, "formula.etat_label": 160, "note.echeance": 130, "note.priorite": 100, "note.demandeur": 180, "note.responsable": 180, "note.objectif": 300, "note.volet": 200, "note.secteur": 200};
