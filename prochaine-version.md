@@ -2,3 +2,4 @@
 Les changements de la prochaine version de Portulan, inscrits au fur et à mesure, regroupés par thème : une puce par thème, une phrase ou deux, pour les utilisateurs. Le numéro est celui que la production donnera ce mois-ci. À la production, `outils/produire_configuration.py` verse ces changements dans le journal des modifications de Portulan, sous le numéro et la date de la version, puis remet ce fichier à zéro.
 
 ## Changements
+- **Documents** : deux documents identiques se modifient, se retirent et se déplacent maintenant chacun de son côté; avant, l'action s'appliquait aux deux. Une adresse déjà dans la liste est refusée, à l'ajout comme à la modification, et le message nomme le document qui l'a.

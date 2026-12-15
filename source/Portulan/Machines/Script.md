@@ -438,6 +438,13 @@ const lireDocuments = t => {
   return s.lignes.map(x => x.trim().match(RE_DOCUMENT)).filter(Boolean).map(m => ({ titre: m[1], adresse: m[2], description: m[3].trim() }));
 };
 const ligneDocument = d => "[" + d.titre + "](" + d.adresse + ")" + (d.description ? " — " + d.description : "");
+// Clés des documents (2026-12-14, avC148) : titre et adresse, plus le rang parmi les documents identiques (0, 1…), calculé
+// sur la liste entière, dans la note comme dans la fenêtre Documents. Avant : titre et adresse seulement; deux documents
+// identiques partageaient leur clé, et Modifier, Retirer ou l'ordre s'appliquaient aux deux.
+const clesDocuments = docs => {
+  const vus = new Map();
+  return docs.map(d => { const b = d.titre + "|" + d.adresse, n = vus.get(b) || 0; vus.set(b, n + 1); return b + "|" + n; });
+};
 const avecDocuments = (t, docs) => avecBloc(t, "Documents", "documents", docs.map(ligneDocument), ligneListeDocument, /^## (Avancement|Historique)\s*$/);
 // Liste « - [Titre](adresse) » de la section Documents : devient le bloc, si chaque ligne de la section est un tel lien.
 const convertirDocuments = t => {
@@ -7887,7 +7894,7 @@ if (MODULE && !S.interfaceInscrite) {
   // Modifier et retirer (2026-12-06) : la fenêtre liste aussi les documents de la note (encadré « Joint » ou « Joints »), chacun
   // avec son menu « ··· » (Modifier, Retirer). Le bouton devient Enregistrer. Tout s'applique à l'enregistrement; Annuler
   // n'écrit rien. Seulement pour un bloc « documents », ou une liste de liens convertible (note non partagée). Un document
-  // est reconnu par son titre et son adresse d'avant.
+  // est reconnu par son titre et son adresse d'avant, et son rang parmi les documents identiques (clesDocuments, 2026-12-14).
   // Modifier (2026-12-07, option A) : un seul formulaire, un seul enregistrement (Primer, Saving : « start with an explicit
   // saving pattern », sans en mélanger deux; Dialog : « Prefer single-column layouts »). Modifier charge le document dans
   // l'encadré du bas, titré « Modifier « … » » : titre, adresse et description en pleine largeur, la description en zone de
@@ -7902,11 +7909,20 @@ if (MODULE && !S.interfaceInscrite) {
     // Ordre manuel (2026-12-08, option A) : D.ordre suit les lignes de la fenêtre (glisser par la poignée, ou
     // Monter, Descendre, Mettre en tête au menu « ··· »); D.deplace, s'il diffère de l'ordre de la note.
     const D = { modifs: new Map(), retraits: new Set(), edition: null, brouillon: null, lignes: [], ordre: [], deplace: false };
-    const cleDoc = d => d.titre + "|" + d.adresse;
+    const cles0 = clesDocuments(docs0);   // cles0[i] : clé de docs0[i] (2026-12-14)
     const titreBrut = t => texte(t).replace(/\\([\[\]])/g, "$1");
     const pourTitre = t => texte(t).replace(/\s+/g, " ").trim().replace(/([\[\]])/g, "\\$1");
     const pourAdresse = a => texte(a).trim().replace(/ /g, "%20").replace(/\(/g, "%28").replace(/\)/g, "%29");
-    const docDe = k => D.modifs.get(k) || docs0.find(d => cleDoc(d) === k);
+    const docDe = k => D.modifs.get(k) || docs0[cles0.indexOf(k)];
+    // Doublon (2026-12-14, avC148, choix B) : une adresse déjà dans la liste est refusée, à l'ajout comme à la modification,
+    // par un message sous le champ Adresse (Primer, Forms, Validation). Seulement si l'adresse est nouvelle pour ce
+    // document : le titre ou la description d'un doublon d'avant se corrige encore. Documents retirés exclus; adresses
+    // comparées décodées. Rend le document qui a déjà l'adresse, ou null.
+    const doublon = ad => {
+      const cible = decoder(pourAdresse(ad));
+      if (D.edition && cible === decoder(docDe(D.edition).adresse)) return null;
+      return cles0.filter(k => k !== D.edition && !D.retraits.has(k)).map(docDe).find(d => decoder(d.adresse) === cible) || null;
+    };
     const existants = docs0.length ? [{ cle: "existants", type: "rendu", rendu: bloc => {
       const boite = bloc.createDiv({ cls: "portulan-jalons" });
       boite.createDiv({ cls: "portulan-jalons-titre", text: docs0.length > 1 ? "Joints" : "Joint" });
@@ -7943,7 +7959,7 @@ if (MODULE && !S.interfaceInscrite) {
         (k ? F.ti : null)?.focus();
       };
       // Ordre des lignes (2026-12-08) : relu dans la fenêtre après chaque déplacement; une ligne retirée en sort.
-      const ordre0 = docs0.map(cleDoc).join("\n");
+      const ordre0 = cles0.join("\n");
       const majOrdre = () => { D.ordre = [...l.children].map(x => x.__portulanCle).filter(Boolean); D.deplace = D.ordre.join("\n") !== ordre0; };
       // Repère du document déplacé (Primer, Drag and Drop : « provide visual cues for the moved item »).
       const marquer = r => { r.addClass("portulan-documents-deplace"); setTimeout(() => r.removeClass("portulan-documents-deplace"), 1200); };
@@ -7955,8 +7971,8 @@ if (MODULE && !S.interfaceInscrite) {
         majOrdre();
         marquer(r);
       };
-      for (const d of docs0) {
-        const k = cleDoc(d), r = l.createDiv({ cls: "portulan-jalons-rangee" });
+      for (const [j, d] of docs0.entries()) {
+        const k = cles0[j], r = l.createDiv({ cls: "portulan-jalons-rangee" });
         r.__portulanCle = k;
         const dessiner = () => {
           if (D.retraits.has(k)) return;
@@ -8006,7 +8022,7 @@ if (MODULE && !S.interfaceInscrite) {
         dessiner();
       }
       // Modifier depuis le clic droit d'un document (2026-12-07) : la fenêtre s'ouvre, ce document en modification.
-      if (aModifier && docs0.some(d => cleDoc(d) === aModifier)) setTimeout(() => passer(aModifier), 50);
+      if (aModifier && cles0.includes(aModifier)) setTimeout(() => passer(aModifier), 50);
     } }] : [];
     const v = await dialogue({ titre: "Documents", icone: IC.page, bouton: docs0.length ? "Enregistrer" : "Ajouter",
       // Encadrés « Joint » (« Joints » à partir de deux) et « Ajouter » (2026-12-06), ou « Modifier « … » » (2026-12-07).
@@ -8017,8 +8033,10 @@ if (MODULE && !S.interfaceInscrite) {
       verifier: x => {
         const ti = texte(x.titre).trim(), ad = texte(x.adresse).trim();
         if (!D.edition && !ti && !ad && !texte(x.description).trim() && (D.modifs.size || D.retraits.size || D.deplace)) return null;
-        return !ti ? { cle: "titre", message: "Inscrire le titre." }
-          : !/^(https?|file):\/\/\S/i.test(ad) ? { cle: "adresse", message: "Inscrire une adresse URL qui commence par http ou file." } : null;
+        if (!ti) return { cle: "titre", message: "Inscrire le titre." };
+        if (!/^(https?|file):\/\/\S/i.test(ad)) return { cle: "adresse", message: "Inscrire une adresse URL qui commence par http ou file." };
+        const deja = doublon(ad);
+        return deja ? { cle: "adresse", message: "Ce document est déjà dans la liste : « " + titreBrut(deja.titre) + " »." } : null;
       } });
     if (!v) return;
     // Adresse inchangée : gardée telle qu'écrite dans la note (le champ la montre décodée).
@@ -8032,26 +8050,30 @@ if (MODULE && !S.interfaceInscrite) {
     const ordre = D.deplace ? D.ordre : null;
     if (D.modifs.size || D.retraits.size || ordre) await app.vault.process(f, t => {
       t = convertirDocuments(t) ?? t;
-      let lus = lireDocuments(t) || [];
+      // Clés relues dans la note (2026-12-14) : chaque document garde la sienne, rang compris, pendant le tri.
+      const lus0 = lireDocuments(t) || [], cl = clesDocuments(lus0);
+      let lus = lus0.map((d, i) => ({ d, k: cl[i], i }));
       if (ordre) {
-        const rang = d => { const i = ordre.indexOf(cleDoc(d)); return i < 0 ? ordre.length : i; };
-        lus = lus.map((d, i) => [d, i]).sort((a, b) => rang(a[0]) - rang(b[0]) || a[1] - b[1]).map(x => x[0]);
+        const rang = x => { const i = ordre.indexOf(x.k); return i < 0 ? ordre.length : i; };
+        lus = lus.sort((a, b) => rang(a) - rang(b) || a.i - b.i);
       }
-      const docs = lus.flatMap(d => D.retraits.has(cleDoc(d)) ? [] : [D.modifs.get(cleDoc(d)) || d]);
+      const docs = lus.flatMap(x => D.retraits.has(x.k) ? [] : [D.modifs.get(x.k) || x.d]);
       return avecDocuments(t, doc ? [...docs, doc] : docs);
     });
     else if (doc) await app.vault.process(f, t => avecDocument(t, doc, !notePartagee(f)));
     avis(doc && !D.modifs.size && !D.retraits.size && !ordre ? "document ajouté." : "documents mis à jour.", 4000);
   };
   // Retirer un document depuis le clic droit (2026-12-07, option A) : tout de suite; l'avis offre Annuler, qui le remet à sa
-  // place. Un document est reconnu par son titre et son adresse (cleDocument, comme cleDoc de la fenêtre).
-  const cleDocument = (titre, adresse) => titre + "|" + adresse;
+  // place. Un document est reconnu par sa clé (clesDocuments : titre, adresse et rang parmi les identiques, 2026-12-14).
+  // Annuler ne remet rien si la note a déjà autant de documents identiques qu'avant le retrait.
+  const memeDocument = (a, b) => a.titre === b.titre && a.adresse === b.adresse;
   S.retirerDocument = async (f, cle) => {
-    let rang = -1, retire = null;
+    let rang = -1, retire = null, pareils = 0;
     await app.vault.process(f, t0 => {
       const t = convertirDocuments(t0) ?? t0, docs = lireDocuments(t) || [];
-      rang = docs.findIndex(d => cleDocument(d.titre, d.adresse) === cle);
+      rang = clesDocuments(docs).indexOf(cle);
       if (rang < 0) return t0;
+      pareils = docs.filter(d => memeDocument(d, docs[rang])).length;
       retire = docs.splice(rang, 1)[0];
       return avecDocuments(t, docs);
     });
@@ -8059,30 +8081,30 @@ if (MODULE && !S.interfaceInscrite) {
     const nom = retire.titre.replace(/\\([\[\]])/g, "$1");
     avis("document retiré : « " + nom + " ».", 0, null, { libelle: "Annuler", faire: () => app.vault.process(f, t => {
       const docs = lireDocuments(t) || [];
-      if (docs.some(d => cleDocument(d.titre, d.adresse) === cle)) return t;
+      if (docs.filter(d => memeDocument(d, retire)).length >= pareils) return t;
       docs.splice(Math.min(rang, docs.length), 0, retire);
       return avecDocuments(t, docs);
     }).then(() => avis("document remis : « " + nom + " ».", 4000)).catch(e => console.error("Portulan, remettre un document", e)) });
   };
   // Ordre dans la note (2026-12-08, ajout à l'option A) : Monter, Descendre, Mettre en tête au clic droit d'un document, et
-  // glisser-déposer dans la liste de la note. L'ordre s'écrit tout de suite, comme Retirer. Un document est reconnu par son
-  // titre et son adresse (cleDocument); un document absent de l'ordre demandé (ajouté ailleurs entre-temps) garde sa place
-  // relative, à la fin. Rien n'est écrit si l'ordre ne change pas.
+  // glisser-déposer dans la liste de la note. L'ordre s'écrit tout de suite, comme Retirer. Un document est reconnu par sa
+  // clé (clesDocuments, rang parmi les identiques compris, 2026-12-14); un document absent de l'ordre demandé (ajouté
+  // ailleurs entre-temps) garde sa place relative, à la fin. Rien n'est écrit si les lignes ne changent pas.
   const ordonnerDans = (f, calcul) => app.vault.process(f, t0 => {
-    const t = convertirDocuments(t0) ?? t0, docs = lireDocuments(t) || [], cles = l => l.map(d => cleDocument(d.titre, d.adresse)).join("\n");
-    const apres = calcul(docs);
-    return !apres || cles(apres) === cles(docs) ? t0 : avecDocuments(t, apres);
+    const t = convertirDocuments(t0) ?? t0, docs = lireDocuments(t) || [], lignes = l => l.map(ligneDocument).join("\n");
+    const apres = calcul(docs, clesDocuments(docs));
+    return !apres || lignes(apres) === lignes(docs) ? t0 : avecDocuments(t, apres);
   });
-  S.deplacerDocument = (f, cle, vers) => ordonnerDans(f, docs => {
-    const i = docs.findIndex(d => cleDocument(d.titre, d.adresse) === cle);
+  S.deplacerDocument = (f, cle, vers) => ordonnerDans(f, (docs, cles) => {
+    const i = cles.indexOf(cle);
     if (i < 0) return null;
     const j = vers === "tete" ? 0 : Math.max(0, Math.min(docs.length - 1, i + vers)), l = [...docs];
     l.splice(j, 0, l.splice(i, 1)[0]);
     return l;
   });
-  S.ordonnerDocuments = (f, cles) => ordonnerDans(f, docs => {
-    const rang = d => { const i = cles.indexOf(cleDocument(d.titre, d.adresse)); return i < 0 ? cles.length : i; };
-    return docs.map((d, i) => [d, i]).sort((a, b) => rang(a[0]) - rang(b[0]) || a[1] - b[1]).map(x => x[0]);
+  S.ordonnerDocuments = (f, ordre) => ordonnerDans(f, (docs, cles) => {
+    const rang = i => { const j = ordre.indexOf(cles[i]); return j < 0 ? ordre.length : j; };
+    return docs.map((d, i) => [d, i]).sort((a, b) => rang(a[1]) - rang(b[1]) || a[1] - b[1]).map(x => x[0]);
   });
   MODULE.addCommand({ id: "portulan-document", name: "Documents", checkCallback: verif => {
     const f = noteJalon();
@@ -8762,8 +8784,9 @@ if (MODULE && !S.interfaceInscrite) {
   // Menu d'un document (2026-12-07, option A) : au clic droit d'une ligne du bloc Documents. Ouvrir (comme le clic), Ouvrir
   // sur le Web (seulement si le clic ouvre une application : document OneDrive synchronisé, lien Teams), Copier l'adresse;
   // puis, si l'action Documents est offerte, Monter, Descendre et Mettre en tête (2026-12-08, selon le rang du document dans
-  // la liste), Modifier (la fenêtre Documents, ce document en modification) et Retirer, en rouge, à la fin.
-  const menuDocument = (f, titre, adresse, rang = -1, total = 0) => {
+  // la liste), Modifier (la fenêtre Documents, ce document en modification) et Retirer, en rouge, à la fin. cle : celle de
+  // clesDocuments (2026-12-14), rang parmi les documents identiques compris.
+  const menuDocument = (f, titre, adresse, rang = -1, total = 0, cle = titre + "|" + adresse + "|0") => {
     const m = nouveauMenu();
     titreContexte(m, titre.replace(/\\([\[\]])/g, "$1"));
     m.addItem(i => i.setSection("open").setTitle("Ouvrir").setIcon(IC.ouvrir).onClick(() => ouvrirDocument(adresse, null)));
@@ -8771,7 +8794,7 @@ if (MODULE && !S.interfaceInscrite) {
       m.addItem(i => i.setSection("open").setTitle("Ouvrir sur le Web").setIcon(IC.web).onClick(() => window.open(adresse)));
     m.addItem(i => i.setSection("open").setTitle("Copier l'adresse").setIcon(IC.copier).onClick(() => copierTexte(adresse, "adresse copiée.")));
     if (f instanceof OBS.TFile && actionsDe(f).some(a => a.titre === "Documents")) {
-      const cle = cleDocument(titre, adresse), erreur = e => console.error("Portulan, documents", e);
+      const erreur = e => console.error("Portulan, documents", e);
       if (rang > 0) m.addItem(i => i.setSection("ordre").setTitle("Monter").setIcon(IC.monter).onClick(() => S.deplacerDocument(f, cle, -1).catch(erreur)));
       if (rang >= 0 && rang < total - 1) m.addItem(i => i.setSection("ordre").setTitle("Descendre").setIcon(IC.descendre).onClick(() => S.deplacerDocument(f, cle, 1).catch(erreur)));
       if (rang > 1) m.addItem(i => i.setSection("ordre").setTitle("Mettre en tête").setIcon(IC.enTete).onClick(() => S.deplacerDocument(f, cle, "tete").catch(erreur)));
@@ -8851,12 +8874,13 @@ if (MODULE && !S.interfaceInscrite) {
     const note = trouver(source);
     const ordonnable = docs.length > 1 && note instanceof OBS.TFile && actionsDe(note).some(a => a.titre === "Documents");
     if (ordonnable) racine.addClass("portulan-documents-ordonnables");
+    const cles = clesDocuments(docs.map(m => ({ titre: m[1], adresse: m[2] })));   // 2026-12-14
     docs.forEach((m, rang) => {
       const type = typeDocument(m[2]);   // pictogramme et étiquette du type (2026-12-08, option C)
       const r = ligneBloc(racine, type.icone, m[1].replace(/\\([\[\]])/g, "$1"), m[3].trim(), e => ouvrirDocument(m[2], e), decoder(m[2]), source, type.libelle);
-      r.__portulanMenu = () => menuDocument(trouver(source), m[1], m[2], rang, docs.length);
+      r.__portulanMenu = () => menuDocument(trouver(source), m[1], m[2], rang, docs.length, cles[rang]);
       if (!ordonnable) return;
-      r.__portulanCle = cleDocument(m[1], m[2]);
+      r.__portulanCle = cles[rang];
       const poignee = r.createSpan({ cls: "portulan-documents-poignee", attr: { "aria-hidden": "true" } });
       OBS.setIcon(poignee, IC.poignee);
       poignee.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); });   // la poignée n'ouvre pas le document
