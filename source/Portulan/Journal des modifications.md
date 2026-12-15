@@ -3,7 +3,13 @@ Les changements de Portulan, de la version la plus récente à la plus ancienne.
 ```portulan
 mise à jour
 ```
-> [!version]+ 2026.12.17 (2026-12-14)
+> [!version]+ 2026.12.18 (2026-12-15)
+> - **Documents** : deux documents identiques se modifient, se retirent et se déplacent maintenant chacun de son côté; avant, l'action s'appliquait aux deux. Une adresse déjà dans la liste est refusée, à l'ajout comme à la modification, et le message nomme le document qui l'a.
+> - **Avancement** : deux jalons identiques se modifient, se terminent, se rouvrent et se retirent maintenant chacun de son côté. Un jalon déjà dans la liste, à la même date, est refusé, à l'ajout comme à la modification.
+> - **Projets** : l'avis qui suit le renommage d'un projet met la minuscule après le deux-points.
+> - **Accueil** : quand un lien `obsidian://`, dans Things par exemple, lance Obsidian, la note du lien reste devant : l'Accueil, la note du jour et le journal des modifications ne passent plus par-dessus.
+
+> [!version]- 2026.12.17 (2026-12-14)
 > - **Propriétés** : **Ajouter une propriété** propose seulement les propriétés du type de la note qui manquent, sous leur nom français, et **Autre propriété…** ouvre la saisie d'Obsidian. Une propriété qui a un menu ou une fenêtre l'ouvre aussitôt. Un clic droit sur le nom d'une propriété offre **Retirer la propriété**. Prénom, Nom, Adresse et Zotero s'affichent maintenant en français, comme les autres propriétés.
 > - **Projets** : une note de projet renommée emporte son dossier OneDrive et son projet Things, et ses liens **Infonuagique** et **Tâches** suivent. Les espaces doubles du nom sont réduites à une seule.
 
