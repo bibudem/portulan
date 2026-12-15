@@ -119,6 +119,63 @@ const noteDuPanneau = el => {
   return el.closest('.workspace-leaf-content[data-type="file-properties"]') ? app.workspace.getActiveFile() : null;
 };
 const versListe = v => (Array.isArray(v) ? v : v ? [v] : []).map(lienEnNom).filter(Boolean);
+// « Ajouter une propriété » (2026-12-14, choix A; listes approuvées le 2026-12-14) : Obsidian propose toutes les propriétés
+// du coffre (79 dans le coffre de référence), sous leur nom technique. Le bouton ouvre plutôt un menu des propriétés du
+// type de la note qui manquent, dans cet ordre, sous leur nom français (celui de github-primer.css), puis « Autre
+// propriété… », qui rend le clic à Obsidian. Une propriété choisie est ajoutée vide (case : décochée); son menu ou sa
+// fenêtre s'ouvre aussitôt, sinon le curseur va dans sa valeur. Type sans liste (note du jour, À classer) ou rien qui
+// manque : la saisie d'Obsidian, comme avant. Jamais offertes : type, creation, maj, mois et les marques internes.
+const AJOUTS = {
+  "projet": ["dossier", "objectif", "etat", "attentes", "priorite", "echeance", "commentaire", "client", "role", "volet", "secteur",
+    "dossiers_en_ligne", "teams", "code", "taches", "zotero", "lien", "stats_rcs", "metadonnees_partagees", "responsable",
+    "collaborateurs_rcs", "bibliothecaire_disciplinaire", "demandeur", "participants"],
+  "dossier": ["dossiers_en_ligne", "taches", "lien", "responsable", "participants"],
+  "ressource de travail": ["projet", "provenance", "evaluation", "consulte", "lien"],
+  "référence": ["projet", "lien"],
+  "contact": ["prenom", "nom", "poste", "unite", "organisation", "courriel", "telephone", "teams", "lien"],
+  "organisation": ["organisation", "adresse", "lien"],
+  "rencontre": ["date", "projet", "dossier", "participants", "lien"],
+  "évènement": ["categorie", "seance", "formateur", "organisateur", "projet", "dossier", "lien"],
+  "idée": ["etat", "categorie", "lien"],
+  "rencontre en duo": ["date", "gestionnaire", "participants"],
+  "réunion interne": ["date", "participants"],
+};
+const LIBELLES_AJOUT = { dossier: "Dossier", objectif: "Objectif", etat: "État", attentes: "Attendu", priorite: "Priorité",
+  echeance: "Échéance", commentaire: "Commentaire", client: "Client", role: "Rôle", volet: "Volet", secteur: "Secteur",
+  dossiers_en_ligne: "Infonuagique", teams: "Teams", code: "Code", taches: "Tâches", zotero: "Zotero", lien: "Liens",
+  stats_rcs: "Stats internes", metadonnees_partagees: "Méta. partagées", responsable: "Responsable",
+  collaborateurs_rcs: "Collab. internes", bibliothecaire_disciplinaire: "Bibl. disciplinaire", demandeur: "Demandeur",
+  participants: "Participants", projet: "Projet", provenance: "Provenance", evaluation: "Évaluation", consulte: "Consulté",
+  prenom: "Prénom", nom: "Nom", poste: "Poste", unite: "Unité", organisation: "Organisation", courriel: "Courriel",
+  telephone: "Téléphone", adresse: "Adresse", date: "Date", categorie: "Catégorie", seance: "Séance", formateur: "Formateur",
+  organisateur: "Organisateur", gestionnaire: "Gestionnaire" };
+const LIBELLES_IDEE = { categorie: "Type", lien: "Projet/Dossier" };   // comme les menus des idées (2026-12-02)
+const CASES_AJOUT = ["stats_rcs", "metadonnees_partagees"];
+const clesAAjouter = note => {
+  const fm = app.metadataCache.getFileCache(note)?.frontmatter || {};
+  return (AJOUTS[typeDe(note)] || []).filter(k => !Object.prototype.hasOwnProperty.call(fm, k));
+};
+const libelleAjout = (note, cle) => (typeDe(note) === "idée" && LIBELLES_IDEE[cle]) || LIBELLES_AJOUT[cle] || cle;
+let passerAjout = false;   // « Autre propriété… » : le clic suivant sur le bouton va à Obsidian
+const valeurDansPanneau = (note, cle) => {
+  for (const leaf of app.workspace.getLeavesOfType("markdown")) {
+    if (leaf.view?.file !== note) continue;
+    const el = leaf.view.containerEl.querySelector('.metadata-property[data-property-key="' + cle + '"] .metadata-property-value');
+    if (el) return el;
+  }
+  return null;
+};
+const ajouterPropriete = async (note, cle) => {
+  await app.fileManager.processFrontMatter(note, f => { if (!Object.prototype.hasOwnProperty.call(f, cle)) f[cle] = CASES_AJOUT.includes(cle) ? false : null; });
+  let el = null;
+  for (let i = 0; i < 20 && !el; i++) { await attendre(100); el = valeurDansPanneau(note, cle); }   // panneau redessiné, au plus 2 s
+  if (!el) return;
+  if (clesMenu(typeDe(note)).includes(cle)) return modifierUne(note, cle, el);
+  (el.querySelector('input, textarea, [contenteditable="true"]') || el).focus?.();
+};
+const menuAjout = (note, bouton) => menuDeroulant(bouton, "Ajouter une propriété", [
+  ...clesAAjouter(note).map(k => ({ libelle: libelleAjout(note, k), action: () => ajouterPropriete(note, k).catch(erreurMenu) })),
+  { libelle: "Autre propriété…", icone: iconeOcticon("plus", "lucide-plus"), espace: true, action: () => { passerAjout = true; bouton.click(); } }]);
 // Menu déroulant d'Obsidian (classe Menu de l'API publique), ouvert sous la valeur cliquée. La coche marque la valeur actuelle.
 // Comme tous les menus (2026-12-08, passage de cohérence) : menu d'Obsidian plutôt que natif, le nom de la propriété en
 // titre gris avec × (S.nouveauMenu et S.titreMenu de Script.md, s'ils sont là), groupes séparés par un espace
@@ -279,6 +336,13 @@ const LIENS_CLIENT = ".multi-select-pill-remove-button, .internal-link, a";
 const cibleMenu = ev => {
   try {
     if (!menusActifs()) return null;
+    // Bouton « Ajouter une propriété » (2026-12-14) : menu des propriétés du type qui manquent (menuAjout).
+    const ajout = ev.target?.closest?.(".metadata-add-button");
+    if (ajout) {
+      if (passerAjout) { passerAjout = false; return null; }
+      const noteA = noteDuPanneau(ajout);
+      return noteA && clesAAjouter(noteA).length ? { note: noteA, ajout: true, ancre: ajout } : null;
+    }
     // Cellule d'un tableau Bases (2026-12-06) : colonne « note.‹clé› » (attribut data-property de .bases-td); la note de
     // la rangée est le lien de sa cellule Nom (file.name, data-href : chemin du fichier; dans Projets communs, la formule
     // projet, qui mène à la note du projet pour ses propres projets, sinon à la fiche, sans menu). Sans cellule Nom dans la vue,
@@ -314,7 +378,36 @@ const surClic = ev => {
   const c = cibleMenu(ev);
   if (!c) return;
   ev.preventDefault(); ev.stopPropagation();
-  setTimeout(() => { try { modifierUne(c.note, c.cle, c.ancre).catch(erreurMenu); } catch (e) { erreurMenu(e); } }, 0);
+  setTimeout(() => { try { if (c.ajout) menuAjout(c.note, c.ancre); else modifierUne(c.note, c.cle, c.ancre).catch(erreurMenu); } catch (e) { erreurMenu(e); } }, 0);
+};
+// Clic droit sur le nom d'une propriété (2026-12-14, choix A) : Portulan cache l'icône de type d'Obsidian depuis le
+// 2026-11-06 (github-primer.css), et avec elle son menu, seul moyen de retirer une propriété à la souris (l'aide
+// d'Obsidian ne donne sinon que ⌘⌫, la propriété sélectionnée). Le menu offre « Retirer la propriété », en action
+// destructive, sous le nom français de la propriété. Jamais pour les propriétés que Portulan gère (type, creation, maj,
+// marques internes), ni dans les notes de Portulan (Réglages, dossier commun). Le clic droit sur la valeur reste à Obsidian.
+const CLES_PROTEGEES = ["type", "creation", "maj", "mois", "nouveau", "partage", "partage_id"];
+const surMenuContextuel = ev => {
+  try {
+    if (!menusActifs()) return;
+    const prop = ev.target?.closest?.(".metadata-property-key")?.closest?.(".metadata-property[data-property-key]");
+    if (!prop) return;
+    const cle = prop.getAttribute("data-property-key"), note = noteDuPanneau(prop);
+    if (!note || !cle || CLES_PROTEGEES.includes(cle) || nfc(note.path).startsWith("Portulan/")) return;
+    ev.preventDefault(); ev.stopPropagation();
+    if (menuCourant) menuCourant.hide();
+    const S = window.__suiviRCS;
+    const m = typeof S?.nouveauMenu === "function" ? S.nouveauMenu() : new OBS.Menu();
+    if (typeof m.setUseNativeMenu === "function") m.setUseNativeMenu(false);
+    if (typeof S?.titreMenu === "function") S.titreMenu(m, libelleAjout(note, cle));
+    m.addItem(i => {
+      i.setTitle("Retirer la propriété").setIcon(iconeOcticon("trash", "lucide-trash-2"))
+        .onClick(() => app.fileManager.processFrontMatter(note, f => { delete f[cle]; }).catch(erreurMenu));
+      i.setSection?.("danger"); i.setWarning?.(true);
+    });
+    m.onHide(() => { if (menuCourant === m) menuCourant = null; });
+    m.showAtMouseEvent(ev);
+    menuCourant = m;
+  } catch (e) { console.error("Portulan, menus des propriétés", e); }
 };
 let averti = false;
 const verifierStructure = f => {
@@ -368,6 +461,7 @@ if (MODULE && !window.__portulanMenus) {
     observateur.observe(page === document ? app.workspace.containerEl : page.body, { childList: true, subtree: true });
     MODULE.registerDomEvent(page, "pointerdown", surPointeur, { capture: true });
     MODULE.registerDomEvent(page, "click", surClic, { capture: true });
+    MODULE.registerDomEvent(page, "contextmenu", surMenuContextuel, { capture: true });   // 2026-12-14
   };
   pagesOuvertes().forEach(surPage);
   MODULE.registerEvent(app.workspace.on("window-open", (ww, win) => { const d = ww?.doc || win?.document; if (d && d !== document && d.body) { surPage(d); planifierBoutons(); } }));

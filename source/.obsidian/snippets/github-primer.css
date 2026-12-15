@@ -2035,6 +2035,10 @@ body:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-line.HyperM
 .metadata-property[data-property-key="provenance"] .metadata-property-key,
 .metadata-property[data-property-key="evaluation"] .metadata-property-key,
 .metadata-property[data-property-key="consulte"] .metadata-property-key,
+.metadata-property[data-property-key="prenom"] .metadata-property-key,
+.metadata-property[data-property-key="nom"] .metadata-property-key,
+.metadata-property[data-property-key="adresse"] .metadata-property-key,
+.metadata-property[data-property-key="zotero"] .metadata-property-key,
 .metadata-property[data-property-key="poste"] .metadata-property-key,
 .metadata-property[data-property-key="unite"] .metadata-property-key,
 .metadata-property[data-property-key="telephone"] .metadata-property-key,
@@ -2084,6 +2088,10 @@ body:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-line.HyperM
 .metadata-property[data-property-key="provenance"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
 .metadata-property[data-property-key="evaluation"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
 .metadata-property[data-property-key="consulte"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="prenom"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="nom"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="adresse"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
+.metadata-property[data-property-key="zotero"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
 .metadata-property[data-property-key="poste"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
 .metadata-property[data-property-key="unite"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
 .metadata-property[data-property-key="telephone"] .metadata-property-key:not(:focus-within) .metadata-property-key-input,
@@ -2135,6 +2143,10 @@ body:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-line.HyperM
 .metadata-property[data-property-key="provenance"] .metadata-property-key:not(:focus-within)::after,
 .metadata-property[data-property-key="evaluation"] .metadata-property-key:not(:focus-within)::after,
 .metadata-property[data-property-key="consulte"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="prenom"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="nom"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="adresse"] .metadata-property-key:not(:focus-within)::after,
+.metadata-property[data-property-key="zotero"] .metadata-property-key:not(:focus-within)::after,
 .metadata-property[data-property-key="poste"] .metadata-property-key:not(:focus-within)::after,
 .metadata-property[data-property-key="unite"] .metadata-property-key:not(:focus-within)::after,
 .metadata-property[data-property-key="telephone"] .metadata-property-key:not(:focus-within)::after,
@@ -2197,6 +2209,11 @@ body:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-line.HyperM
 .metadata-property[data-property-key="provenance"] .metadata-property-key::after { content: "Provenance"; }
 .metadata-property[data-property-key="evaluation"] .metadata-property-key::after { content: "Évaluation"; }
 .metadata-property[data-property-key="consulte"] .metadata-property-key::after { content: "Consulté"; }
+/* Prénom et Nom (fiches de personnes, 2026-12-09), Adresse (organisations) et Zotero (projets) : ajoutés le 2026-12-14. */
+.metadata-property[data-property-key="prenom"] .metadata-property-key::after { content: "Prénom"; }
+.metadata-property[data-property-key="nom"] .metadata-property-key::after { content: "Nom"; }
+.metadata-property[data-property-key="adresse"] .metadata-property-key::after { content: "Adresse"; }
+.metadata-property[data-property-key="zotero"] .metadata-property-key::after { content: "Zotero"; }
 .metadata-property[data-property-key="poste"] .metadata-property-key::after { content: "Poste"; }
 .metadata-property[data-property-key="unite"] .metadata-property-key::after { content: "Unité"; }
 .metadata-property[data-property-key="telephone"] .metadata-property-key::after { content: "Téléphone"; }

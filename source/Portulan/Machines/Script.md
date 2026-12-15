@@ -1268,6 +1268,101 @@ S.refs.push([app.vault, app.vault.on("rename", async (f, ancienChemin) => {
   planifier(f);
 })]);
 
+// --- Projet renommé (2026-12-14, choix A) ------------------------------------------------------------------------
+// Question du 2026-12-14 : « Présenter ENR à HAR2786 », renommé deux fois, gardait son dossier OneDrive, son projet Things
+// et ses liens sous d'anciens noms; l'archivage les cherche pourtant sous le nom de la note. Quand une note de projet reste
+// dans « 1. Projets » et change de nom dans Obsidian :
+// - les espaces doubles du nom sont réduites à une seule (la note est renommée une seconde fois, sans autre suite);
+// - le dossier OneDrive « 1. Projets/‹ancien nom› » prend le nouveau nom, et Infonuagique (dossiers_en_ligne) le suit;
+// - le projet Things aussi, par AppleScript comme l'archivage; le lien obsidian:// de ses notes mène à la note renommée,
+//   et Tâches (taches, recherche things:///show?query=) au nouveau nom.
+// Un espace absent ou un nom déjà pris reste tel quel, et l'avis le dit. Un espace déjà au nouveau nom (renommé à la main,
+// ou sur l'autre Mac : Obsidian Sync y refait le renommage) est seulement relié. Rien d'autre ne suit : dossier de code,
+// répertoire GitHub et collection Zotero gardent leur nom.
+const projetsRenommes = new Set();   // chemins renommés par Portulan (espaces doubles) : leur événement est ignoré
+const nomPropreProjet = n => nfc(n).replace(/\s+/g, " ").trim();
+const SCRIPT_RENOMMER_THINGS = ["on run argv", "set {ancienNom, nouveauNom, ancienLien, nouveauLien} to argv", 'tell application "Things3"',
+  // « is » ignore la casse : un nom qui ne change que de casse est renommé directement.
+  "if ancienNom is nouveauNom then", "if not (exists project ancienNom) then return \"absent\"",
+  "set name of project ancienNom to nouveauNom", "set etat to \"renomme\"",
+  "else if (exists project nouveauNom) and (exists project ancienNom) then", "return \"pris\"",
+  "else if exists project nouveauNom then", "set etat to \"deja\"", "else if exists project ancienNom then",
+  "set name of project ancienNom to nouveauNom", "set etat to \"renomme\"", "else", "return \"absent\"", "end if",
+  "set n to notes of project nouveauNom", "end tell",
+  "if ancienLien is not \"\" and n contains ancienLien then", "set AppleScript's text item delimiters to ancienLien",
+  "set morceaux to text items of n", "set AppleScript's text item delimiters to nouveauLien", "set n2 to morceaux as text",
+  "set AppleScript's text item delimiters to \"\"", 'tell application "Things3" to set notes of project nouveauNom to n2', "end if",
+  "return etat", "end run"];
+const suivreRenommage = async (f, ancienNom) => {
+  if (app.metadataCache.getFileCache(f)?.frontmatter?.type !== "projet") return;
+  let nom = nfc(f.basename);
+  const propre = nomPropreProjet(nom), cheminPropre = DOSSIER_PROJETS + "/" + propre + ".md";
+  if (propre && propre !== nom && !app.vault.getAbstractFileByPath(cheminPropre)) {
+    projetsRenommes.add(cheminPropre);
+    await app.fileManager.renameFile(f, cheminPropre);
+    nom = propre;
+  }
+  if (nomPropreProjet(ancienNom) === nom) return;   // seul l'espacement a changé
+  const notes = [], maj = {};
+  const fm = app.metadataCache.getFileCache(f)?.frontmatter || {};
+  // 1. Dossier OneDrive.
+  const racine = S.dossierOneDrive();
+  if (racine) {
+    const path = nodeRequire("path"), fs = nodeRequire("fs");
+    const estDossier = d => { try { return fs.statSync(d).isDirectory(); } catch (e) { return false; } };
+    const a = [...new Set([ancienNom, nomPropreProjet(ancienNom)])].map(n => path.join(racine, DOSSIER_PROJETS, n)).find(estDossier);
+    const b = path.join(racine, DOSSIER_PROJETS, nom);
+    let relie = false;
+    const memeDossier = a && path.resolve(a).toLowerCase() === path.resolve(b).toLowerCase();   // seule la casse change
+    if (a && estDossier(b) && !memeDossier) notes.push("Un dossier OneDrive « " + nom + " » existe déjà : « " + ancienNom + " » n'est pas renommé.");
+    else if (a) {
+      try { fs.renameSync(a, b); relie = true; notes.push("Dossier OneDrive renommé."); }
+      catch (e) { notes.push("Dossier OneDrive non renommé : " + e.message); }
+    } else if (estDossier(b)) relie = true;
+    else notes.push("Dossier OneDrive « " + ancienNom + " » introuvable.");
+    const liens = liste(fm.dossiers_en_ligne).map(texte);
+    if (relie && liens.length) {
+      const fin = "/" + DOSSIER_PROJETS + "/";
+      const nouveaux = liens.map(l => {
+        let d = l; try { d = decodeURIComponent(l); } catch (e) { /* adresse laissée telle quelle */ }
+        const i = nfc(d).lastIndexOf(fin);
+        return i >= 0 && [ancienNom, nomPropreProjet(ancienNom)].includes(nomPropreProjet(nfc(d).slice(i + fin.length)))
+          ? l.slice(0, l.lastIndexOf("/") + 1) + encodeURIComponent(nom) : l;
+      });
+      if (nouveaux.join("\n") !== liens.join("\n")) maj.dossiers_en_ligne = nouveaux;
+    }
+  }
+  // 2. Projet Things.
+  if (S.thingsActif()) {
+    const r = await lancer1("osascript", [...SCRIPT_RENOMMER_THINGS.flatMap(x => ["-e", x]), ancienNom, nom,
+      lienObsidian(DOSSIER_PROJETS + "/" + ancienNom + ".md"), lienObsidian(DOSSIER_PROJETS + "/" + nom + ".md")], 30000);
+    if (r.e) notes.push("Projet Things non renommé : " + (r.e.killed ? "Things n'a pas répondu à temps." : r.e.message));
+    else if (r.sortie === "pris") notes.push("Un projet Things « " + nom + " » existe déjà : « " + ancienNom + " » n'est pas renommé.");
+    else if (r.sortie === "absent") notes.push("Projet Things « " + ancienNom + " » introuvable (terminé ou d'un autre nom).");
+    else {
+      if (r.sortie === "renomme") notes.push("Projet Things renommé.");
+      const t = texte(fm.taches);
+      if (t.startsWith("things:///show?query=") && t !== "things:///show?query=" + encodeURIComponent(nom)) maj.taches = "things:///show?query=" + encodeURIComponent(nom);
+    }
+  }
+  // 3. Liens de la note, puis l'avis.
+  if (Object.keys(maj).length) await app.fileManager.processFrontMatter(f, x => { Object.assign(x, maj); });
+  if (notes.length) avis("« " + nom + " » : " + notes.join(" "), 12000);
+};
+S.refs.push([app.vault, app.vault.on("rename", (f, ancien) => {
+  if (!(f instanceof OBS.TFile) || f.extension !== "md" || !nodeRequire) return;
+  if (projetsRenommes.delete(f.path)) return;
+  const dossierAncien = ancien.includes("/") ? ancien.slice(0, ancien.lastIndexOf("/")) : "";
+  if (nfc(dossierAncien) !== nfc(DOSSIER_PROJETS) || nfc(f.parent?.path || "") !== nfc(DOSSIER_PROJETS)) return;
+  const ancienNom = nfc(ancien.split("/").pop().replace(/\.md$/i, ""));
+  if (ancienNom === nfc(f.basename)) return;
+  // Délai : l'index d'Obsidian (type de la note) et la fiche commune suivent le renommage d'abord.
+  setTimeout(() => suivreRenommage(f, ancienNom).catch(e => {
+    console.error("Portulan, projet renommé", e);
+    avis("projet renommé : dossier OneDrive et projet Things non suivis. " + e.message, 10000);
+  }), 800);
+})]);
+
 // --- Suppression des espaces d'un projet (2026-11-26) --------------------------------------------------
 // Case suppression_active de Réglages, sur ordinateur. Quand une note de projet de « 1. Projets » ou de « 4. Archives »
 // est supprimée, une fenêtre propose de supprimer aussi ses espaces : dossier OneDrive, projet Things, dossier de code,
