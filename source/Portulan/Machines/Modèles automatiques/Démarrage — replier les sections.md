@@ -103,6 +103,8 @@ const ouvrirJournal = async () => {
     // n'est ouvert ni créé au démarrage.
     const reg = app.vault.getAbstractFileByPath("Portulan/Réglages.md");
     if (reg && app.metadataCache.getFileCache(reg)?.frontmatter?.journal_quotidien_au_demarrage === false) return;
+    // Lancement par un lien obsidian:// (2026-12-15) : la note du lien reste devant (Script.md, S.lancementParLien).
+    if (window.__suiviRCS?.lancementParLien?.()) return;
     const module = app.internalPlugins?.getPluginById?.("daily-notes");
     if (!module?.enabled) return;
     const o = module.instance?.options || {};

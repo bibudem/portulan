@@ -2,7 +2,7 @@
 description: Accueil, journal, recherche, création guidée des notes, interface (ruban, barre d'état, menus, onglets, boutons), réglages, classement PARA, nommage, menus des propriétés, avancement, documents, contacts, organisateur d'idées et tâches.
 ---
 ## Accueil
-L'Accueil est la première page de Portulan (« Passerelle » avant la version 2026.12.1). Il s'ouvre au démarrage d'Obsidian, devant la note du jour, et dans tout nouvel onglet (<kbd>Ctrl</kbd>+<kbd>T</kbd>). Pour y revenir, appuyez sur <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>0</kbd>, ou ouvrez un nouvel onglet. Il offre :
+L'Accueil est la première page de Portulan (« Passerelle » avant la version 2026.12.1). Il s'ouvre au démarrage d'Obsidian, devant la note du jour, et dans tout nouvel onglet (<kbd>Ctrl</kbd>+<kbd>T</kbd>). Quand un lien `obsidian://`, dans Things ou un courriel par exemple, lance Obsidian, la note du lien reste devant : ni l'Accueil ni la note du jour ne passent par-dessus. Pour y revenir, appuyez sur <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>0</kbd>, ou ouvrez un nouvel onglet. Il offre :
 - la recherche dans le coffre : voir [[#Recherche]];
 - les cinq dernières notes ouvertes, avec leur type et leur date de modification.
 ## Recherche

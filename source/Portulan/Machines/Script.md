@@ -1973,6 +1973,7 @@ app.workspace.onLayoutReady(() => setTimeout(() => {
     const v = trouver("Portulan/Machines/Version.md");
     const actuelle = String((v && app.metadataCache.getFileCache(v)?.frontmatter?.version) || "");
     if (!actuelle) return;
+    if (S.lancementParLien?.()) return;   // lancement par un lien (2026-12-15) : au lancement suivant
     const vue = lireMemoire(CLE_JOURNAL);
     ecrireMemoire(CLE_JOURNAL, actuelle);
     if (!vue || !plusRecente(actuelle, vue)) return;
@@ -7283,10 +7284,38 @@ if (MODULE && !S.interfaceInscrite) {
       if (t && OPTIONS_OUVERTURE.has(nfc(t).trim())) S.ouvertureChoisie = Date.now();
     }));
   }
+  // Lancement par un lien (2026-12-15, choix A) : un lien obsidian:// (Things, courriel) qui lance Obsidian ouvre sa note
+  // tôt dans le démarrage, avant ce script. Obsidian saute alors son propre comportement d'ouverture (app.js 1.15.1 :
+  // « (window.OBS_ACT||window.OBS_OPEN_FILE)&&(h="") »), mais ce signal est consommé avant que ce script ne démarre.
+  // Portulan retient donc, sur cet appareil (stockage local du coffre), la note devant dans la zone principale, à chaque
+  // changement. Au démarrage, une note devant qui n'est ni celle de la séance précédente ni la note du jour vient d'un
+  // lien : elle reste devant; ni l'Accueil, ni la note du jour (Démarrage — replier les sections), ni le journal des
+  // modifications (il attend le lancement suivant) ne passent par-dessus. Décidé une fois, au premier appel. Limite : un
+  // lien vers la note devant à la fermeture laisse l'Accueil passer devant, comme avant. Onglet vide : « (aucune) »
+  // (saveLocalStorage efface une chaîne vide).
+  const CLE_NOTE_DEVANT = "portulan.noteDevant";
+  const noteDevant = () => {
+    try { return app.workspace.getMostRecentLeaf(app.workspace.rootSplit)?.view?.file?.path || "(aucune)"; }
+    catch (e) { return "(aucune)"; }
+  };
+  const noteDevantAvant = lireMemoire(CLE_NOTE_DEVANT);   // séance précédente; null au premier lancement
+  let parLien = null;
+  const lancementParLien = () => {
+    if (parLien === null) {
+      const devant = noteDevant(), jour = journalDuJour()?.path || "";
+      parLien = typeof noteDevantAvant === "string" && devant !== "(aucune)" && nfc(devant) !== nfc(noteDevantAvant) && nfc(devant) !== nfc(jour);
+    }
+    return parLien;
+  };
+  S.lancementParLien = lancementParLien;
+  const retenirNoteDevant = () => ecrireMemoire(CLE_NOTE_DEVANT, noteDevant());
+  MODULE.registerEvent(app.workspace.on("active-leaf-change", retenirNoteDevant));
+  MODULE.registerEvent(app.workspace.on("file-open", retenirNoteDevant));
   // Au démarrage (2026-12-01) : la Passerelle passe devant la note du jour. Si la case journal_quotidien_au_demarrage
   // n'est pas décochée, le modèle « Démarrage — replier les sections » ouvre le journal; la Passerelle attend qu'il soit
-  // ouvert (3 s au plus), puis s'ouvre dans un onglet à côté, devant lui.
+  // ouvert (3 s au plus), puis s'ouvre dans un onglet à côté, devant lui. Pas après un lancement par un lien (2026-12-15).
   app.workspace.onLayoutReady(() => setTimeout(async () => {
+    if (lancementParLien()) return;
     try {
       const reg = trouver(CHEMIN_REGLAGES);
       const avecJournal = app.internalPlugins?.getPluginById?.("daily-notes")?.enabled
