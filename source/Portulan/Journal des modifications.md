@@ -3,7 +3,11 @@ Les changements de Portulan, de la version la plus récente à la plus ancienne.
 ```portulan
 mise à jour
 ```
-> [!version]+ 2026.12.16 (2026-12-14)
+> [!version]+ 2026.12.17 (2026-12-14)
+> - **Propriétés** : **Ajouter une propriété** propose seulement les propriétés du type de la note qui manquent, sous leur nom français, et **Autre propriété…** ouvre la saisie d'Obsidian. Une propriété qui a un menu ou une fenêtre l'ouvre aussitôt. Un clic droit sur le nom d'une propriété offre **Retirer la propriété**. Prénom, Nom, Adresse et Zotero s'affichent maintenant en français, comme les autres propriétés.
+> - **Projets** : une note de projet renommée emporte son dossier OneDrive et son projet Things, et ses liens **Infonuagique** et **Tâches** suivent. Les espaces doubles du nom sont réduites à une seule.
+
+> [!version]- 2026.12.16 (2026-12-14)
 > - **Client** : dans une note de projet, un clic sur la valeur de **Client** ouvre une fenêtre avec le champ de noms de **Demandeur** : les personnes et les organisations de vos contacts, et un nouveau nom s'ajoute comme personne, comme organisation ou sans fiche. Une personne ou une organisation devient un lien vers sa fiche; un clic sur un lien ouvre toujours la fiche.
 
 > [!version]- 2026.12.15 (2026-12-10)
