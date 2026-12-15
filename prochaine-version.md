@@ -3,3 +3,5 @@ Les changements de la prochaine version de Portulan, inscrits au fur et à mesur
 
 ## Changements
 - **Documents** : deux documents identiques se modifient, se retirent et se déplacent maintenant chacun de son côté; avant, l'action s'appliquait aux deux. Une adresse déjà dans la liste est refusée, à l'ajout comme à la modification, et le message nomme le document qui l'a.
+- **Avancement** : deux jalons identiques se modifient, se terminent, se rouvrent et se retirent maintenant chacun de son côté. Un jalon déjà dans la liste, à la même date, est refusé, à l'ajout comme à la modification.
+- **Projets** : l'avis qui suit le renommage d'un projet met la minuscule après le deux-points.

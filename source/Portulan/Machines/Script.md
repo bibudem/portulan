@@ -438,13 +438,18 @@ const lireDocuments = t => {
   return s.lignes.map(x => x.trim().match(RE_DOCUMENT)).filter(Boolean).map(m => ({ titre: m[1], adresse: m[2], description: m[3].trim() }));
 };
 const ligneDocument = d => "[" + d.titre + "](" + d.adresse + ")" + (d.description ? " — " + d.description : "");
-// Clés des documents (2026-12-14, avC148) : titre et adresse, plus le rang parmi les documents identiques (0, 1…), calculé
-// sur la liste entière, dans la note comme dans la fenêtre Documents. Avant : titre et adresse seulement; deux documents
-// identiques partageaient leur clé, et Modifier, Retirer ou l'ordre s'appliquaient aux deux.
-const clesDocuments = docs => {
+// Clés avec rang (documents 2026-12-14, avC148; jalons 2026-12-15, avC149) : la base de l'élément (titre et adresse d'un
+// document; état, date et texte d'un jalon), plus son rang parmi les éléments identiques (0, 1…), calculé sur la liste
+// entière, dans la note comme dans les fenêtres Documents et Avancement. Le tri des jalons par date garde l'ordre des
+// jalons identiques (même date) : leur rang est le même dans la note et dans la fenêtre. Avant : la base seulement; deux
+// éléments identiques partageaient leur clé, et Modifier, Retirer, Terminer, Rouvrir ou l'ordre s'appliquaient aux deux.
+const clesAvecRang = (l, base) => {
   const vus = new Map();
-  return docs.map(d => { const b = d.titre + "|" + d.adresse, n = vus.get(b) || 0; vus.set(b, n + 1); return b + "|" + n; });
+  return l.map(x => { const b = base(x), n = vus.get(b) || 0; vus.set(b, n + 1); return b + "|" + n; });
 };
+const baseJalon = j => (j.fait ? "1" : "0") + "|" + j.date + "|" + j.jalon;
+const clesDocuments = docs => clesAvecRang(docs, d => d.titre + "|" + d.adresse);
+const clesJalons = l => clesAvecRang(l, baseJalon);
 const avecDocuments = (t, docs) => avecBloc(t, "Documents", "documents", docs.map(ligneDocument), ligneListeDocument, /^## (Avancement|Historique)\s*$/);
 // Liste « - [Titre](adresse) » de la section Documents : devient le bloc, si chaque ligne de la section est un tel lien.
 const convertirDocuments = t => {
@@ -1354,7 +1359,10 @@ const suivreRenommage = async (f, ancienNom) => {
   }
   // 3. Liens de la note, puis l'avis.
   if (Object.keys(maj).length) await app.fileManager.processFrontMatter(f, x => { Object.assign(x, maj); });
-  if (notes.length) avis("« " + nom + " » : " + notes.join(" "), 12000);
+  // Minuscule après le deux-points (2026-12-15) : « le mot qui suit le deux-points ne prend normalement pas de majuscule »
+  // (OQLF, Banque de dépannage linguistique, Deux-points pour introduire une explication). Les phrases suivantes gardent
+  // leur majuscule.
+  if (notes.length) avis("« " + nom + " » : " + notes.join(" ").replace(/^\p{Lu}/u, c => c.toLowerCase()), 12000);
 };
 S.refs.push([app.vault, app.vault.on("rename", (f, ancien) => {
   if (!(f instanceof OBS.TFile) || f.extension !== "md" || !nodeRequire) return;
@@ -7528,7 +7536,8 @@ if (MODULE && !S.interfaceInscrite) {
     const court = s => texte(s).replace(/\s+/g, " ").trim();
     // Modifier, rouvrir, retirer (2026-12-06) : chaque jalon a un menu « ··· » au bout de sa ligne (Primer, ActionList :
     // action en fin de ligne). Les jalons terminés sont sous « Complétés », repliés. Tout s'applique à Enregistrer (ou
-    // Terminer); Annuler n'écrit rien. Un jalon est reconnu par son état, sa date et son texte d'avant (cleJalon). Things
+    // Terminer); Annuler n'écrit rien. Un jalon est reconnu par son état, sa date et son texte d'avant, et son rang parmi
+    // les jalons identiques (cleJalon, clesJalons, 2026-12-15). Things
     // n'est pas mis à jour pour un jalon modifié ou retiré. Les liens [[…]] s'affichent sans crochets.
     // Formulaire de la fenêtre Documents (2026-12-08, lot avC107) : un seul formulaire, un seul enregistrement (Primer,
     // Saving : « start with an explicit saving pattern »). L'encadré du bas, titré « Ajouter », reçoit un jalon (date et
@@ -7538,10 +7547,18 @@ if (MODULE && !S.interfaceInscrite) {
     // la modification sur la ligne, gardée par ✓, et l'ajout par + sur une ligne de saisie.
     // Menus « ··· » (2026-12-08) : ceux du clic droit dans la note (menuJalon) : titre gris, pictogrammes, Retirer en
     // rouge, à la fin. Un jalon complété rouvert porte l'étiquette « Rouvert »; son menu offre alors Terminer.
-    const cleJalon = j => (j.fait ? "1" : "0") + "|" + j.date + "|" + j.jalon;
+    const cles0 = clesJalons(jalons0), cleJalon = j => cles0[jalons0.indexOf(j)];   // jalons de jalons0 (2026-12-15)
     const affiche = t => texte(t).replace(/\[\[(?:[^\]|]*\/)?([^\]|#]*)(?:#[^\]|]*)?(?:\|([^\]]*))?\]\]/g, (m, a, b) => b || a)
       .replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1");
-    const jalonDe = k => J.modifs.get(k) || jalons0.find(j => cleJalon(j) === k);
+    const jalonDe = k => J.modifs.get(k) || jalons0[cles0.indexOf(k)];
+    // Jalon identique (2026-12-15, avC149, comme une adresse de document) : même date et même texte qu'un autre jalon de
+    // la liste, terminé ou non, refusé à l'ajout comme à la modification. Seulement si la date ou le texte change : un
+    // doublon d'avant se termine, se rouvre ou se retire encore. Jalons retirés exclus.
+    const jalonPareil = (d, n) => {
+      const k0 = J.edition?.jalon;
+      if (k0) { const m = jalonDe(k0); if (dateISO(m.date) === d && court(m.jalon) === n) return false; }
+      return cles0.some(k => k !== k0 && !J.retraits.has(k) && dateISO(jalonDe(k).date) === d && court(jalonDe(k).jalon) === n);
+    };
     let valider0 = () => {}, blocJalons = null;
     const terminer = () => { J.atteint = true; valider0(); };
     // Encadré du bas : celui des champs Date, Jalon et Attente, dessiné par dialogue après la liste des jalons.
@@ -7709,7 +7726,8 @@ if (MODULE && !S.interfaceInscrite) {
         const err = !/^[1-6]$/.test(texte(x.priorite)) ? { cle: "priorite", message: "Choisir la priorité." }
           : ed?.attente ? (court(x.attente) ? null : { cle: "attente", message: "Inscrire l'attente." })
           : n && !d ? { cle: "date", message: ed ? "Choisir la date du jalon." : "Choisir la date du jalon, ou effacer son texte." }
-          : !n && (d || ed) ? { cle: "jalon", message: ed ? "Inscrire le jalon." : "Inscrire le jalon, ou effacer sa date." } : null;
+          : !n && (d || ed) ? { cle: "jalon", message: ed ? "Inscrire le jalon." : "Inscrire le jalon, ou effacer sa date." }
+          : n && d && jalonPareil(d, n) ? { cle: "jalon", message: "Ce jalon est déjà dans la liste, à la même date." } : null;
         if (err) J.atteint = false;   // Terminer arrêté par une erreur : Enregistrer, ensuite, ne termine pas le jalon
         return err;
       } });
@@ -7738,8 +7756,10 @@ if (MODULE && !S.interfaceInscrite) {
     if (J.nouveaux.length || atteint || J.modifs.size || J.retraits.size) await app.vault.process(f, t => {
       if (!notePartagee(f)) t = convertirHistorique(t) ?? convertirAvancement(t) ?? t;
       const ka = atteint ? cleJalon(atteint) : "";
-      const l = (lireAvancement(t) || []).flatMap(j => {
-        const k = cleJalon(j);
+      // Clés relues dans la note (2026-12-15) : rang parmi les jalons identiques compris.
+      const lus = lireAvancement(t) || [], cl = clesJalons(lus);
+      const l = lus.flatMap((j, i) => {
+        const k = cl[i];
         if (J.retraits.has(k)) return [];
         const x = { ...j, ...(J.modifs.get(k) || {}) };
         if (k === ka) {
@@ -7757,8 +7777,9 @@ if (MODULE && !S.interfaceInscrite) {
   // Terminer : le jalon courant reçoit ✓, avec ses attentes entre parenthèses; les attentes quittent les propriétés et la
   // tâche Things du jalon est marquée faite. Rouvrir et Retirer : comme le menu « ··· » de la fenêtre, sans Things.
   // Retirer laisse Annuler dans l'avis, qui remet le jalon. La date de mise à jour (maj) devient celle du jour, comme
-  // Enregistrer. Un jalon est reconnu par son état, sa date et son texte (cleDeJalon, comme cleJalon de la fenêtre).
-  const cleDeJalon = j => (j.fait ? "1" : "0") + "|" + j.date + "|" + j.jalon;
+  // Enregistrer. Un jalon est reconnu par sa clé (clesJalons : état, date, texte et rang parmi les jalons identiques,
+  // 2026-12-15). Annuler ne remet rien si la note a déjà autant de jalons identiques qu'avant le retrait.
+  const cleDansListe = (l, j) => clesJalons(l)[l.indexOf(j)];
   const texteJalon = t => texte(t).replace(/\[\[(?:[^\]|]*\/)?([^\]|#]*)(?:#[^\]|]*)?(?:\|([^\]]*))?\]\]/g, (m, a, b) => b || a)
     .replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1");
   const changerJalons = async (f, changer) => {
@@ -7778,7 +7799,7 @@ if (MODULE && !S.interfaceInscrite) {
     let avant = "";
     const fait = await changerJalons(f, l => {
       const p = prochainJalon(l);
-      if (!p || cleDeJalon(p) !== cle) return null;
+      if (!p || cleDansListe(l, p) !== cle) return null;
       avant = p.jalon;
       p.fait = true;
       if (attentes.length) p.jalon += " (attente" + N_ESP + ": " + attentes.join(", ") + ")";
@@ -7793,18 +7814,23 @@ if (MODULE && !S.interfaceInscrite) {
     avis("jalon terminé : « " + texteJalon(avant) + " ».", 4000);
   };
   S.rouvrirJalon = async (f, cle) => {
-    const j = await changerJalons(f, l => { const x = l.find(y => cleDeJalon(y) === cle); if (x) x.fait = false; return x || null; });
+    const j = await changerJalons(f, l => { const x = l[clesJalons(l).indexOf(cle)]; if (x) x.fait = false; return x || null; });
     if (!j) return avis("jalon introuvable : la note a changé.", 6000);
     await majProjet(f);
     avis("jalon rouvert : « " + texteJalon(j.jalon) + " ».", 4000);
   };
   S.retirerJalon = async (f, cle) => {
-    let rang = -1;
-    const j = await changerJalons(f, l => { rang = l.findIndex(y => cleDeJalon(y) === cle); return rang < 0 ? null : l.splice(rang, 1)[0]; });
+    let rang = -1, pareils = 0;
+    const j = await changerJalons(f, l => {
+      rang = clesJalons(l).indexOf(cle);
+      if (rang < 0) return null;
+      pareils = l.filter(y => baseJalon(y) === baseJalon(l[rang])).length;
+      return l.splice(rang, 1)[0];
+    });
     if (!j) return avis("jalon introuvable : la note a changé.", 6000);
     await majProjet(f);
     avis("jalon retiré : « " + texteJalon(j.jalon) + " ».", 0, null, { libelle: "Annuler", faire: () => changerJalons(f, l => {
-      if (l.some(y => cleDeJalon(y) === cle)) return null;
+      if (l.filter(y => baseJalon(y) === baseJalon(j)).length >= pareils) return null;
       l.splice(Math.min(rang, l.length), 0, j);
       return j;
     }).then(x => { if (x) avis("jalon remis : « " + texteJalon(j.jalon) + " ».", 4000); }).catch(e => console.error("Portulan, remettre un jalon", e)) });
@@ -8698,10 +8724,11 @@ if (MODULE && !S.interfaceInscrite) {
   };
   // Menu d'un jalon (2026-12-07, option A) : au clic droit d'une ligne du bloc Avancement. Terminer (jalon courant),
   // Rouvrir (jalon complété), Modifier (la fenêtre Avancement, ce jalon en modification), puis Retirer, en rouge, à la fin.
-  // Seulement quand l'action Avancement est offerte (projet actif, ni terminé ni annulé); sinon, aucun menu.
-  const menuJalon = (f, j, courant) => {
+  // Seulement quand l'action Avancement est offerte (projet actif, ni terminé ni annulé); sinon, aucun menu. cle : celle de
+  // clesJalons (2026-12-15), rang parmi les jalons identiques compris; par défaut, le premier d'entre eux.
+  const menuJalon = (f, j, courant, cle = baseJalon(j) + "|0") => {
     if (!(f instanceof OBS.TFile) || !actionsDe(f).some(a => a.titre === "Avancement")) return null;
-    const m = nouveauMenu(), cle = cleDeJalon(j), erreur = e => console.error("Portulan, avancement", e);
+    const m = nouveauMenu(), erreur = e => console.error("Portulan, avancement", e);
     titreContexte(m, texteJalon(j.jalon));
     if (courant) m.addItem(i => i.setSection("action").setTitle("Terminer").setIcon(IC.ok).onClick(() => S.terminerJalon(f, cle).catch(erreur)));
     if (j.fait) m.addItem(i => i.setSection("action").setTitle("Rouvrir").setIcon(IC.rouvrir).onClick(() => S.rouvrirJalon(f, cle).catch(erreur)));
@@ -8719,11 +8746,12 @@ if (MODULE && !S.interfaceInscrite) {
     const racine = el.createDiv({ cls: "portulan-bloc-liste" });
     const jalons = trierJalons(lignes.filter(x => x.trim()).map(lireJalon).filter(j => j.jalon));
     if (!jalons.length) return racine.createDiv({ cls: "portulan-journal-vide", text: "Aucun jalon." });
+    const cles = new Map(clesJalons(jalons).map((k, i) => [jalons[i], k]));   // 2026-12-15
     const action = estProjetActif(f) ? () => S.avancement(f).catch(e => console.error("Portulan, avancement", e)) : null;
     const aVenir = jalons.filter(j => !j.fait), faits = jalons.filter(j => j.fait), chemin = f?.path || "";
     for (const j of aVenir) {
       const r = ligneBloc(racine, j === aVenir[0] ? IC.prochain : IC.aVenir, j.jalon, j.date, action, "", chemin);
-      r.__portulanMenu = () => menuJalon(f, j, j === aVenir[0]);
+      r.__portulanMenu = () => menuJalon(f, j, j === aVenir[0], cles.get(j));
       r.querySelector(".portulan-journal-icone")?.addClass(j === aVenir[0] ? "portulan-bloc-open" : "portulan-bloc-neutre");
     }
     if (!aVenir.length) racine.createDiv({ cls: "portulan-journal-vide", text: "Aucun jalon à venir." });
@@ -8735,7 +8763,7 @@ if (MODULE && !S.interfaceInscrite) {
     for (const j of faits) {
       const r = ligneBloc(lf, IC.fait, j.jalon, j.date, action, "", chemin);
       r.querySelector(".portulan-journal-icone")?.addClass("portulan-bloc-done");
-      r.__portulanMenu = () => menuJalon(f, j, false);
+      r.__portulanMenu = () => menuJalon(f, j, false, cles.get(j));
     }
     lf.toggle(deplie);
     bascule.addEventListener("click", () => {

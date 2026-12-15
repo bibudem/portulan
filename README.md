@@ -57,9 +57,10 @@ Un coffre de l'ancienne structure (`Système/Portulan`, avant le 2026-11-28) est
 
 1. Produisez la version : `outils/produire_tout.sh`. Le script produit les configurations, les schémas et la page Hélios, copie le code de la page dans le presse-papiers, puis signe le manifeste de la version avec la clé de ce Mac : voir [Signature des versions](#signature-des-versions).
 2. Compilez l'installateur sous Windows : copiez le dossier du projet dans `Documents`, puis double-cliquez sur `outils\inno\compiler.cmd`. L'installateur `Portulan-‹version›.exe` apparaît dans le dossier `production` de la copie.
-3. Publiez la version dans ce répertoire, avec ses cinq fichiers : l'installateur, les deux configurations et le manifeste signé, qui permettent la mise à jour depuis Obsidian. La version est immuable : tous les fichiers sont joints à la création. Vérifiez-les avant de publier, puis vérifiez la version publiée avec `gh release verify`.
+3. Publiez la version dans ce répertoire, avec ses cinq fichiers : l'installateur, les deux configurations et le manifeste signé, qui permettent la mise à jour depuis Obsidian. La version est immuable : tous les fichiers sont joints à la création. Vérifiez-les avant de publier, puis vérifiez la version publiée avec `outils/verifier_publication.sh ‹version›` : GitHub produit l'attestation peu après la création, et le script relance `gh release verify` jusqu'à ce qu'elle soit prête, 3 minutes au plus.
    ```
    gh release create v‹version› production/Portulan-‹version›.exe production/portulan_configuration-standard.zip production/portulan_configuration-minimale.zip production/manifeste.json production/manifeste.json.sig --repo bibudem/portulan --title "Portulan ‹version›" --notes-file production/notes-‹version›.md
+   outils/verifier_publication.sh ‹version›
    ```
 4. Si les schémas ont changé, copiez les images de `helios/github/` dans `.github/` du répertoire commun, puis envoyez-les.
 5. Publiez la page Hélios : voir [Page Hélios](#page-hélios).
@@ -72,7 +73,7 @@ Depuis la version 2026.12.4, Portulan se met à jour depuis Obsidian, sur ordina
 
 - **Clés** : une par Mac, créée dans sa Secure Enclave, dont elle ne sort jamais (CryptoKit, ECDSA P-256). Clé principale sur le Mac mini, clé de secours sur le deuxième Mac. Le fichier `~/Library/Application Support/Portulan/cle-signature.bin` n'en contient qu'une forme chiffrée, inutilisable sur un autre Mac.
 - **Créer la clé d'un Mac** : les outils de développement d'Apple sont requis (`xcode-select --install`). Dans `outils`, `swift signature/signer.swift creer-cle` affiche la clé publique. Ajoutez-la à `CLES_SIGNATURE`, dans `source/Portulan/Machines/Script.md`.
-- **Signer** : `produire_tout.sh` signe le manifeste, et s'arrête si la clé de ce Mac est absente ou n'est pas dans `CLES_SIGNATURE`.
+- **Signer** : `produire_tout.sh` signe le manifeste. Il vérifie d'abord, avant de produire quoi que ce soit, que la clé de ce Mac existe et figure dans `CLES_SIGNATURE` : sinon, il s'arrête sans rien produire, et le numéro de version reste libre.
 - **Clé perdue ou Mac remplacé** : retirez sa clé publique de `CLES_SIGNATURE`, ajoutez la nouvelle, puis publiez la version signée par l'autre clé. Elle s'installe depuis Obsidian, et les versions suivantes reconnaissent la nouvelle clé.
 - **Règles de la mise à jour** : celles des installateurs. Le dossier `Portulan` est remplacé, sauf les propriétés de `Réglages.md`, `Projets.base`, `Échéances.md` et `Commun`; le style est remplacé; les raccourcis et les types de propriétés absents sont ajoutés; `Version.md` est écrit en dernier. Une copie des fichiers remplacés va d'abord dans `~/Documents/Sauvegardes Obsidian`. Les modules complémentaires, Git et l'identité GitHub restent l'affaire de l'installateur.
 

@@ -16,6 +16,9 @@
 #   4. copie du code de la page dans le presse-papiers, pour le coller dans Hélios.
 #   5. manifeste signé (2026-12-06) : version et empreinte SHA-256 des deux configurations, signé par la clé de ce Mac
 #      (Secure Enclave, signature/signer.swift). Publié avec la version, il permet la mise à jour depuis Obsidian.
+#      La clé est vérifiée avant l'étape 1 (2026-12-15) : sans swift, ou avec une clé absente de CLES_SIGNATURE, rien
+#      n'est produit, et le numéro de version reste libre. Avant, la vérification venait à l'étape 5, une fois le numéro
+#      pris, prochaine-version.md vidé et le journal rempli.
 #
 # Le script n'envoie rien sur GitHub. À la fin, il rappelle les commandes Git à lancer.
 
@@ -24,7 +27,7 @@ set -e   # arrêter à la première erreur
 ici="$(cd "$(dirname "$0")" && pwd)"
 racine="$(dirname "$ici")"
 if [ ! -d "$racine/source/.obsidian" ]; then
-  echo "Source introuvable : $racine/source"
+  echo "Source introuvable : $racine/source"
   exit 1
 fi
 
@@ -33,9 +36,18 @@ fi
 # dans prochaine-version.md, sous « ## Changements », et non plus dans le journal.
 prochaine="$racine/prochaine-version.md"
 if ! sed -n '/^## Changements/,$p' "$prochaine" 2>/dev/null | grep -q "^- [^[:space:]]"; then
-  echo "Aucun changement dans prochaine-version.md, sous « ## Changements » : rien de nouveau à produire."
+  echo "Aucun changement dans prochaine-version.md, sous « ## Changements » : rien de nouveau à produire."
   echo "Les produits de la version $(cat "$ici/derniere_version.txt") sont conservés dans production/."
   exit 1
+fi
+
+# Clé de signature de ce Mac (2026-12-15), vérifiée avant de produire quoi que ce soit.
+if ! command -v swift >/dev/null; then
+  echo "swift est absent (xcode-select --install) : la version ne pourrait pas être signée. Rien n'est produit."; exit 1
+fi
+publique="$(cd "$ici" && swift signature/signer.swift cle-publique)" || publique=""
+if [ -z "$publique" ] || ! grep -qF "$publique" "$racine/source/Portulan/Machines/Script.md"; then
+  echo "La clé de signature de ce Mac est absente, ou n'est pas dans CLES_SIGNATURE (source/Portulan/Machines/Script.md) : rien n'est produit."; exit 1
 fi
 
 echo "1/5  Configurations et paquet d'installation"
@@ -49,7 +61,7 @@ echo "2/5  Schémas"
 if python3 -c "import playwright" 2>/dev/null; then
   (cd "$racine/helios/schemas" && python3 -B produire_schemas.py)
 else
-  echo "     Étape sautée : le module playwright est absent. Voir helios/schemas/produire_schemas.py."
+  echo "     Étape sautée : le module playwright est absent. Voir helios/schemas/produire_schemas.py."
 fi
 
 echo "3/5  Page Hélios"
@@ -58,9 +70,9 @@ echo "3/5  Page Hélios"
 echo "4/5  Presse-papiers"
 if command -v pbcopy >/dev/null; then
   pbcopy < "$racine/helios/portulan.html"
-  echo "     Le code de la page est dans le presse-papiers. Dans Hélios : Code source, tout remplacer, enregistrer."
+  echo "     Le code de la page est dans le presse-papiers. Dans Hélios : Code source, tout remplacer, enregistrer."
 else
-  echo "     pbcopy est absent : copier helios/portulan.html à la main."
+  echo "     pbcopy est absent : copier helios/portulan.html à la main."
 fi
 
 echo "5/5  Manifeste signé"
@@ -73,16 +85,10 @@ paquets = {n: hashlib.sha256(open(os.path.join(production, n), "rb").read()).hex
 with open(os.path.join(production, "manifeste.json"), "w", encoding="utf-8") as h:
     json.dump({"depot": "bibudem/portulan", "version": version, "paquets": paquets}, h, ensure_ascii=False, indent=2)
 PY
-if ! command -v swift >/dev/null; then
-  echo "     swift est absent (xcode-select --install) : manifeste non signé. La version ne s'installera pas depuis Obsidian."; exit 1
-fi
-publique="$(cd "$ici" && swift signature/signer.swift cle-publique)"
-if ! grep -qF "$publique" "$racine/source/Portulan/Machines/Script.md"; then
-  echo "     La clé publique de ce Mac n'est pas dans CLES_SIGNATURE (source/Portulan/Machines/Script.md) : manifeste non signé."; exit 1
-fi
 (cd "$ici" && swift signature/signer.swift signer "$production/manifeste.json") > "$production/manifeste.json.sig"
-echo "     production/manifeste.json et manifeste.json.sig : à joindre à la version."
+echo "     production/manifeste.json et manifeste.json.sig : à joindre à la version."
 
 echo
-echo "Version produite : $version"
-echo "Reste à faire, après vérification : git status, git add -A, git commit, git push."
+echo "Version produite : $version"
+echo "Reste à faire, après vérification : git status, git add -A, git commit, git push."
+echo "Après la publication : outils/verifier_publication.sh $version"
