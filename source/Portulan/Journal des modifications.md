@@ -3,7 +3,11 @@ Les changements de Portulan, de la version la plus récente à la plus ancienne.
 ```portulan
 mise à jour
 ```
-> [!version]+ 2026.12.18 (2026-12-15)
+> [!version]+ 2026.12.19 (2026-12-16)
+> - **Mises à jour** : les textes de la mise à jour sont plus simples, de l'annonce à l'installation. Après l'installation, Obsidian redémarre maintenant ou plus tard. Si une mise à jour s'arrête en cours de route, l'avis offre **Réessayer**.
+> - **Barre d'état** : les crochets d'Obsidian Sync et de Git n'y paraissent plus quand tout va bien. Ils reviennent en cas d'erreur, de déconnexion, de conflit, de pause ou de travail hors ligne.
+
+> [!version]- 2026.12.18 (2026-12-15)
 > - **Documents** : deux documents identiques se modifient, se retirent et se déplacent maintenant chacun de son côté; avant, l'action s'appliquait aux deux. Une adresse déjà dans la liste est refusée, à l'ajout comme à la modification, et le message nomme le document qui l'a.
 > - **Avancement** : deux jalons identiques se modifient, se terminent, se rouvrent et se retirent maintenant chacun de son côté. Un jalon déjà dans la liste, à la même date, est refusé, à l'ajout comme à la modification.
 > - **Projets** : l'avis qui suit le renommage d'un projet met la minuscule après le deux-points.
