@@ -1,5 +1,4 @@
-# Prochaine version (2026.12.21)
+# Prochaine version (2026.12.22)
 Les changements de la prochaine version de Portulan, inscrits au fur et à mesure, regroupés par thème : une puce par thème, une phrase ou deux, pour les utilisateurs. Le numéro est celui que la production donnera ce mois-ci. À la production, `outils/produire_configuration.py` verse ces changements dans le journal des modifications de Portulan, sous le numéro et la date de la version, puis remet ce fichier à zéro.
 
 ## Changements
-- **Tableau de bord** : le lien **GitHub** d'un projet présente aussi les répertoires GitHub de la liste Documents. S'il y a plusieurs répertoires, le lien ouvre un menu qui les énumère.

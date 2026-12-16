@@ -3,7 +3,10 @@ Les changements de Portulan, de la version la plus récente à la plus ancienne.
 ```portulan
 mise à jour
 ```
-> [!version]+ 2026.12.20 (2026-12-16)
+> [!version]+ 2026.12.21 (2026-12-16)
+> - **Tableau de bord** : le lien **GitHub** d'un projet présente aussi les répertoires GitHub de la liste Documents. S'il y a plusieurs répertoires, le lien ouvre un menu qui les énumère.
+
+> [!version]- 2026.12.20 (2026-12-16)
 > - **Rôles** : le menu du rôle d'un projet se termine par **Nouveau rôle…**, qui ajoute un rôle à la liste des réglages et le donne au projet. Les rôles y sont en ordre alphabétique, même ajoutés à la main dans les réglages. « Présenter » s'ajoute aux rôles proposés aux nouveaux coffres.
 > - **Propriétés** : le menu **Ajouter une propriété** présente les propriétés en ordre alphabétique, comme les menus **Volet** et **Secteur**, même quand une valeur est ajoutée à la fin de la liste commune.
 > - **Évènements** : la catégorie est inscrite avec la majuscule, comme dans le menu : « Atelier », « Journée d'études ». Au démarrage, Portulan corrige la catégorie des notes d'évènement existantes.
