@@ -514,6 +514,12 @@ const ouvrirLien = (x, e) => {
     });
     return;
   }
+  // Message de Mail (2026-12-16) : adresse message://, ouverte par le système (shell.openExternal d'Electron), donc dans
+  // Mail sur Mac. Repli : window.open.
+  if (nodeRequire && /^message:/i.test(x)) {
+    nodeRequire("electron").shell.openExternal(x).catch(err => { console.warn("Portulan, ouverture dans Mail", err); window.open(x); });
+    return;
+  }
   window.open(/^[a-z][\w+.-]*:/i.test(x) ? x : "file://" + encodeURI(x));
 };
 // Type d'un document (2026-12-08, option C), d'après son adresse : rien n'est inscrit dans la note. L'extension du fichier
@@ -549,7 +555,7 @@ const typeDocument = adresse => {
   const connu = TYPES_EXTENSIONS[ext], parExtension = () => connu ? type(connu[0], connu[1]) : type(ext.toUpperCase(), "file");
   const protocole = u ? u.protocol.toLowerCase() : "";
   if (u && protocole !== "file:" && !/^https?:$/.test(protocole))
-    return type(protocole === "mailto:" ? "Courriel" : majuscule(protocole.replace(/:$/, "")), "file");
+    return ["mailto:", "message:"].includes(protocole) ? type("Courriel", "mail") : type(majuscule(protocole.replace(/:$/, "")), "file");   // message: (Mail) : 2026-12-16
   if (!/^https?:$/.test(protocole)) return ext ? parExtension() : type("Dossier", "file-directory");
   const service = serviceEnLigne(a), hote = u.hostname.toLowerCase();
   if (service === "teams") return type("Teams", "chat");   // chat : comment-discussion est la rencontre (2026-12-08)
@@ -2301,6 +2307,38 @@ const dialogue = ({ titre, intro = "", champs, bouton, verifier, danger = false,
       // celui de l'icône Créer du ruban. « icone » reste le paramètre des appels, pour le menu Créer.
       OBS.setIcon(this.titleEl.createSpan({ cls: "portulan-titre-icone" }), /^(Créer|Ajouter|Importer)\b/.test(titre) ? "portulan-creer" : "portulan");
       this.titleEl.createSpan({ text: titre });
+      // Fenêtre déplaçable (2026-12-16, demande de l'utilisateur : voir ce qu'elle cache) : on la glisse par sa barre de
+      // titre (.modal-header, Obsidian 1.15.1), sauf sur ses boutons. Déplacement par la propriété CSS translate, qui
+      // s'ajoute au centrage d'Obsidian; au moins 80 px de la fenêtre restent dans la page, à gauche et à droite, et la
+      // barre reste entre le haut et le bas de la page. La fenêtre s'ouvre toujours au centre. Sur ordinateur seulement.
+      const barre = this.titleEl.closest(".modal-header") || this.titleEl;
+      if (!OBS.Platform?.isMobile) {
+        barre.addClass("portulan-deplacable");
+        let depart = null;
+        barre.addEventListener("pointerdown", e => {
+          if (e.button !== 0 || e.target.closest?.("button, a, input, .clickable-icon")) return;
+          const [tx, ty] = (this.modalEl.style.translate || "0px 0px").split(" ").map(parseFloat);
+          depart = { x: e.clientX, y: e.clientY, tx: tx || 0, ty: ty || 0, r: this.modalEl.getBoundingClientRect() };
+          barre.setPointerCapture?.(e.pointerId);
+          barre.addClass("portulan-deplacement");
+          e.preventDefault();
+        });
+        barre.addEventListener("pointermove", e => {
+          if (!depart) return;
+          const page = this.modalEl.ownerDocument.documentElement, r = depart.r;
+          const dx = Math.max(80 - r.right, Math.min(page.clientWidth - 80 - r.left, e.clientX - depart.x));
+          const dy = Math.max(-r.top, Math.min(page.clientHeight - 40 - r.top, e.clientY - depart.y));
+          this.modalEl.style.translate = (depart.tx + dx) + "px " + (depart.ty + dy) + "px";
+        });
+        const fin = e => {
+          if (!depart) return;
+          depart = null;
+          barre.removeClass("portulan-deplacement");
+          try { barre.releasePointerCapture?.(e.pointerId); } catch (x) { /* pointeur déjà relâché */ }
+        };
+        barre.addEventListener("pointerup", fin);
+        barre.addEventListener("pointercancel", fin);
+      }
       const v = {}, blocs = {}, saisies = [], conditions = [], calculs = [], dynamiques = [];
       if (intro) this.contentEl.createEl("p", { text: intro, cls: "portulan-intro" });
       const corps = this.contentEl.createDiv({ cls: "portulan-corps" });
@@ -8163,7 +8201,8 @@ if (MODULE && !S.interfaceInscrite) {
         const ti = texte(x.titre).trim(), ad = texte(x.adresse).trim();
         if (!D.edition && !ti && !ad && !texte(x.description).trim() && (D.modifs.size || D.retraits.size || D.deplace)) return null;
         if (!ti) return { cle: "titre", message: "Inscrire le titre." };
-        if (!/^(https?|file):\/\/\S/i.test(ad)) return { cle: "adresse", message: "Inscrire une adresse URL qui commence par http ou file." };
+        // message:// (2026-12-16) : un message de Mail, sur Mac.
+        if (!/^(https?|file|message):\/\/\S/i.test(ad)) return { cle: "adresse", message: "Inscrire une adresse URL qui commence par http, file ou message." };
         const deja = doublon(ad);
         return deja ? { cle: "adresse", message: "Ce document est déjà dans la liste : « " + titreBrut(deja.titre) + " »." } : null;
       } });

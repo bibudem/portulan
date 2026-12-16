@@ -167,7 +167,7 @@ const AJOUTS = {
 };
 const LIBELLES_AJOUT = { dossier: "Dossier", objectif: "Objectif", etat: "État", attentes: "Attendu", priorite: "Priorité",
   echeance: "Échéance", commentaire: "Commentaire", client: "Client", role: "Rôle", volet: "Volet", secteur: "Secteur",
-  dossiers_en_ligne: "Infonuagique", teams: "Teams", code: "Code", taches: "Tâches", zotero: "Zotero", lien: "Liens",
+  dossiers_en_ligne: "Infonuagique", teams: "Teams", code: "GitHub", taches: "Tâches", zotero: "Zotero", lien: "Liens",
   stats_rcs: "Stats internes", metadonnees_partagees: "Méta. partagées", responsable: "Responsable",
   collaborateurs_rcs: "Collab. internes", bibliothecaire_disciplinaire: "Bibl. disciplinaire", demandeur: "Demandeur",
   participants: "Participants", projet: "Projet", provenance: "Provenance", evaluation: "Évaluation", consulte: "Consulté",

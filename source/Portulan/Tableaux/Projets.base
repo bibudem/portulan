@@ -37,7 +37,7 @@ properties:
   note.dossiers_en_ligne:
     displayName: Infonuagique
   note.code:
-    displayName: Code
+    displayName: GitHub
   note.objectif:
     displayName: Objectif
   note.volet:

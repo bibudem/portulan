@@ -2191,7 +2191,7 @@ body:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-line.HyperM
 .metadata-property[data-property-key="volet"] .metadata-property-key::after { content: "Volet"; }
 .metadata-property[data-property-key="secteur"] .metadata-property-key::after { content: "Secteur"; }
 .metadata-property[data-property-key="dossiers_en_ligne"] .metadata-property-key::after { content: "Infonuagique"; }
-.metadata-property[data-property-key="code"] .metadata-property-key::after { content: "Code"; }
+.metadata-property[data-property-key="code"] .metadata-property-key::after { content: "GitHub"; }   /* « Code » avant le 2026-12-16 */
 .metadata-property[data-property-key="taches"] .metadata-property-key::after { content: "Tâches"; }
 .metadata-property[data-property-key="lien"] .metadata-property-key::after { content: "Liens"; }
 .metadata-property[data-property-key="stats_rcs"] .metadata-property-key::after { content: "Stats internes"; }   /* 2026-11-29 : abrégé, la colonne de 7 rem le coupait */
@@ -3440,4 +3440,15 @@ body .portulan-reglages button.portulan-reglage-aide:focus-visible { outline: 2p
    d'Obsidian, alors vide, est masquée. Si le bouton n'a pas pu être déplacé, la rangée reste affichée. */
 body:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="file-explorer"] .nav-header:not(:has(.nav-action-button svg.lucide-chevrons-down-up, .nav-action-button svg.lucide-chevrons-up-down)) {
   display: none;
+}
+
+/* --- Fenêtres de Portulan déplaçables (2026-12-16) : la barre de titre se saisit (classe posée par le script, dialogue);
+   curseur de la main, fermée pendant le déplacement; le texte du titre ne se sélectionne pas. */
+body:is(.theme-dark, .theme-light) .portulan-dialogue .modal-header.portulan-deplacable,
+body:is(.theme-dark, .theme-light) .portulan-dialogue .modal-title.portulan-deplacable {
+  cursor: grab;
+  user-select: none;
+}
+body:is(.theme-dark, .theme-light) .portulan-dialogue .portulan-deplacable.portulan-deplacement {
+  cursor: grabbing;
 }
