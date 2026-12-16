@@ -4682,6 +4682,19 @@ S.ajouterTypeIdee = async t => {
     if (!l.some(x => plat(x) === plat(t))) fm.types_idees = [...l, t].sort((a, b) => a.localeCompare(b, "fr"));
   });
 };
+// Rôles de projet (2026-12-16, choix A) : « Nouveau rôle… », au bout du menu Rôle, ajoute le rôle à la liste roles de
+// Réglages, comme « Nouveau type… » pour les idées, et la garde en ordre alphabétique (le menu trie aussi, pour les
+// rôles ajoutés à la main). Un rôle déjà là, à la casse près, n'est pas ajouté.
+S.ajouterRole = async t => {
+  const f = trouver(CHEMIN_REGLAGES);
+  if (!t || !(f instanceof OBS.TFile)) return;
+  const plat = x => nfc(x).toLowerCase();
+  await app.fileManager.processFrontMatter(f, fm => {
+    const l = liste(fm.roles).map(x => texte(x)).filter(Boolean);
+    if (l.some(x => plat(x) === plat(t))) return;
+    fm.roles = [...l, t].sort((a, b) => a.localeCompare(b, "fr"));
+  });
+};
 // Ajouter une idée : la note d'idée, créée sans quitter la note ouverte. Un texte sélectionné préremplit l'intitulé.
 S.ajouterIdee = async (initial = "") => {
   if (!S.ideesActif()) { avis("activer d'abord idees_actif dans la note Réglages.", 8000); return; }
@@ -6236,7 +6249,7 @@ if (MODULE && !S.interfaceInscrite) {
     dev: "Sur Mac : créer, archiver ou supprimer un projet traite aussi son dossier de code et son répertoire GitHub.",
     dossier_developer: "Dossier de vos projets de code sur ce Mac, par exemple ~/Developer.",
     github_proprietaire: "Compte ou organisation GitHub des nouveaux répertoires privés; vide, seul le dossier de code est créé.",
-    roles: "Rôles proposés par le menu du rôle des notes de projet, dans l'ordre de la liste.",
+    roles: "Rôles proposés par le menu du rôle des notes de projet, en ordre alphabétique. Nouveau rôle…, au bout du menu, en ajoute un.",
     types_idees: "Types proposés pour vos idées; un nouveau type inscrit dans une fenêtre s'y ajoute.",
     onedrive_actif: "La création d'un projet ou d'un dossier crée son dossier OneDrive, déplacé à l'archivage.",
     dossier_onedrive: "Dossier OneDrive sur cet ordinateur, où sont créés les dossiers des projets.",

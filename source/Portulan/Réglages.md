@@ -19,6 +19,7 @@ roles:
   - Développer
   - Explorer
   - Piloter
+  - Présenter
   - Rédiger
   - Soutenir
   - Veiller

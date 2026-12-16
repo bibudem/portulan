@@ -45,7 +45,7 @@ const proprietes = () => {
   const valeurs = l => l.map(x => ({ valeur: x, libelle: x }));
   const dossiers = app.vault.getMarkdownFiles().filter(f => !nfc(f.path).startsWith("Système/") && !nfc(f.path).startsWith("Portulan/")
     && app.metadataCache.getFileCache(f)?.frontmatter?.type === "dossier").map(f => nfc(f.basename)).sort((a, b) => a.localeCompare(b, "fr"));
-  const roles = liste(R.roles);
+  const roles = liste(R.roles).sort((a, b) => a.localeCompare(b, "fr"));   // ordre alphabétique (2026-12-16)
   // Projets et dossiers (2026-12-02), pour lier une idée : notes de type projet, puis de type dossier.
   const notesDuType = t => app.vault.getMarkdownFiles().filter(f => !nfc(f.path).startsWith("Système/") && !nfc(f.path).startsWith("Portulan/")
     && app.metadataCache.getFileCache(f)?.frontmatter?.type === t).map(f => nfc(f.basename)).sort((a, b) => a.localeCompare(b, "fr"));
@@ -59,12 +59,16 @@ const proprietes = () => {
       lire: v => lienEnNom(v) || null, ecrire: v => (v ? ["[[" + v + "]]"] : null) },
     { cle: "volet", libelle: "Volet", types: ["projet"], choix: [{ valeur: null, libelle: "Aucun" }, ...valeurs(liste(L.volets))], lire: v => nfc(v) || null },
     { cle: "secteur", libelle: "Secteur", types: ["projet"], choix: [{ valeur: null, libelle: "Aucun" }, ...valeurs(liste(L.secteurs))], lire: v => nfc(v) || null },
-    // Rôle tenu dans le projet (2026-11-21) : liste roles de Réglages; vide ou absente, aucun menu.
-    ...(roles.length ? [{ cle: "role", libelle: "Rôle", types: ["projet"], choix: [{ valeur: null, libelle: "Aucun" }, ...valeurs(roles)], lire: v => nfc(v) || null }] : []),
+    // Rôle tenu dans le projet (2026-11-21) : liste roles de Réglages; vide ou absente, aucun menu. « Nouveau rôle… »
+    // (2026-12-16, choix A) l'y ajoute, comme « Nouveau type… » pour les idées. Rôles en ordre alphabétique (2026-12-16,
+    // demande de l'utilisateur), même ajoutés à la main dans Réglages; avant, l'ordre de la liste.
+    ...(roles.length ? [{ cle: "role", libelle: "Rôle", types: ["projet"], nouveau: "rôle", ajouter: "ajouterRole", icone: "user",
+      choix: [{ valeur: null, libelle: "Aucun" }, ...valeurs(roles)], lire: v => nfc(v) || null }] : []),
     // État d'une note d'idée (2026-11-29) : ses propres états.
     { cle: "etat", libelle: "État", types: ["idée"], choix: valeurs(ETATS_IDEE), lire: v => nfc(v) || null },
     // Type d'une idée (2026-12-02) : liste types_idees de Réglages, et « Nouveau type… », qui l'y ajoute.
-    { cle: "categorie", libelle: "Type", types: ["idée"], nouveau: "type", choix: [{ valeur: null, libelle: "Aucun" }, ...valeurs(typesIdees)],
+    { cle: "categorie", libelle: "Type", types: ["idée"], nouveau: "type", ajouter: "ajouterTypeIdee", icone: "lightbulb",
+      choix: [{ valeur: null, libelle: "Aucun" }, ...valeurs(typesIdees)],
       lire: v => nfc(v) || null },
     // Projet ou dossier lié à une idée (2026-12-02), écrit en lien, comme « Transformer en projet ». Le menu offre aussi
     // d'ouvrir la note liée, puisque le clic sur la valeur ouvre le menu plutôt que le lien.
@@ -173,8 +177,10 @@ const ajouterPropriete = async (note, cle) => {
   if (clesMenu(typeDe(note)).includes(cle)) return modifierUne(note, cle, el);
   (el.querySelector('input, textarea, [contenteditable="true"]') || el).focus?.();
 };
+// Ordre alphabétique des libellés (2026-12-16, demande de l'utilisateur) : avant, l'ordre de AJOUTS, par type de note.
 const menuAjout = (note, bouton) => menuDeroulant(bouton, "Ajouter une propriété", [
-  ...clesAAjouter(note).map(k => ({ libelle: libelleAjout(note, k), action: () => ajouterPropriete(note, k).catch(erreurMenu) })),
+  ...clesAAjouter(note).map(k => ({ libelle: libelleAjout(note, k), action: () => ajouterPropriete(note, k).catch(erreurMenu) }))
+    .sort((a, b) => a.libelle.localeCompare(b.libelle, "fr")),
   { libelle: "Autre propriété…", icone: iconeOcticon("plus", "lucide-plus"), espace: true, action: () => { passerAjout = true; bouton.click(); } }]);
 // Menu déroulant d'Obsidian (classe Menu de l'API publique), ouvert sous la valeur cliquée. La coche marque la valeur actuelle.
 // Comme tous les menus (2026-12-08, passage de cohérence) : menu d'Obsidian plutôt que natif, le nom de la propriété en
@@ -299,22 +305,24 @@ const modifierUne = async (note, cle, ancre) => {
   const actuelle = p.lire((app.metadataCache.getFileCache(note)?.frontmatter || {})[cle]);
   const ecrire = valeur => valeur === actuelle ? Promise.resolve()
     : app.fileManager.processFrontMatter(note, f => { f[cle] = p.ecrire ? p.ecrire(valeur) : valeur; });
-  // Entrées de plus (2026-12-02) : « Ouvrir … » pour une propriété en lien, « Nouveau type… » pour une liste que
-  // l'utilisateur enrichit (fenêtre de Portulan, puis ajout à Réglages).
+  // Entrées de plus (2026-12-02) : « Ouvrir … » pour une propriété en lien, « Nouveau type… » ou « Nouveau rôle… »
+  // (2026-12-16) pour une liste que l'utilisateur enrichit (fenêtre de Portulan, puis ajout à Réglages par S[p.ajouter]).
   const extras = [];
   if (p.ouvrir && actuelle) extras.push({ valeur: "@ouvrir", libelle: "Ouvrir « " + actuelle + " »" });
   const S = window.__suiviRCS;
-  if (p.nouveau && S?.dialogue && S?.ajouterTypeIdee) extras.push({ valeur: "@nouveau", libelle: "Nouveau " + p.nouveau + "…" });
+  if (p.nouveau && S?.dialogue && S?.[p.ajouter]) extras.push({ valeur: "@nouveau", libelle: "Nouveau " + p.nouveau + "…" });
   const agir = async valeur => {
     if (valeur === "@ouvrir") return app.workspace.openLinkText(actuelle, note.path, false);
     if (valeur === "@nouveau") {
-      const v = await S.dialogue({ titre: "Nouveau " + p.nouveau, icone: "lightbulb", bouton: "Ajouter",
+      const v = await S.dialogue({ titre: "Nouveau " + p.nouveau, icone: p.icone || "lightbulb", bouton: "Ajouter",
         champs: [{ cle: "nom", type: "texte", libelle: p.libelle, requis: true }],
         verifier: x => String(x.nom || "").trim() ? null : { cle: "nom", message: "Inscrire le " + p.nouveau + "." } });
       const n = v ? nfc(String(v.nom).trim().replace(/\s+/g, " ")) : "";
       if (!n) return;
-      await S.ajouterTypeIdee(n);
-      return ecrire(n);
+      // Un nom déjà dans la liste, à la casse près (2026-12-16) : son écriture est gardée.
+      const deja = p.choix.find(x => x.valeur && nfc(String(x.valeur)).toLowerCase() === n.toLowerCase());
+      await S[p.ajouter](deja ? deja.valeur : n);
+      return ecrire(deja ? deja.valeur : n);
     }
     return ecrire(valeur);
   };
