@@ -2941,6 +2941,7 @@ const optionsContacts = () => notesDuType("contact").map(f => {
 const optionsOrganisations = () => notesDuType("organisation").map(f => ({ valeur: nfc(f.basename), libelle: nfc(f.basename), meta: "Organisation" }));
 const optionsPersonnesEtOrganisations = () => [...optionsContacts(), ...optionsOrganisations()];
 S.optionsPersonnesEtOrganisations = optionsPersonnesEtOrganisations;   // champ Client du panneau des propriétés (2026-12-11)
+S.optionsPersonnes = optionsContacts;   // champs de personnes du panneau des propriétés (2026-12-16)
 // Sorte de rencontre (2026-11-21) : depuis le menu +, la fenêtre commence par un choix entre Rencontre, Réunion RCS
 // et Duo, si le suivi est actif. Réunion RCS et Duo ouvrent ensuite leur propre fenêtre de date : le bouton devient
 // « Continuer ». Le modèle Rencontre appelle la fenêtre sans ce choix. Retourne { sorte, … } ou null.
@@ -2993,7 +2994,24 @@ S.formulaireRencontre = async ({ sortes = false, titre = "", date = "" } = {}) =
   await S.creerFichesContacts(v.participants);
   return { sorte: "rencontre", titre: nomPropre(v.nom), date: texte(v.date), projets: v.projet ? [v.projet] : [], dossiers: v.dossier ? [v.dossier] : [], participants: v.participants || [] };
 };
-const CATEGORIES = ["formation", "atelier", "conférence", "journée d'études", "présentation", "autre"];
+// Catégories d'un évènement. Avec la majuscule depuis le 2026-12-16 (choix de l'utilisateur) : la valeur inscrite est
+// celle du menu, comme pour les autres listes (État, Évaluation); « formation », « atelier »… en minuscules avant.
+// Copie dans le modèle « Démarrage — modifier une propriété » (CATEGORIES).
+const CATEGORIES = ["Formation", "Atelier", "Conférence", "Journée d'études", "Présentation", "Autre"];
+const categorieConnue = v => typeof v === "string" ? CATEGORIES.find(c => nfc(c).toLowerCase() === nfc(v).trim().toLowerCase()) || "" : "";
+// Notes d'évènement d'avant le 2026-12-16, une fois au démarrage : une catégorie de la liste écrite autrement (minuscules)
+// reçoit l'écriture du menu. Une catégorie hors de la liste reste telle quelle. Sur un autre appareil, Obsidian Sync
+// apporte les notes corrigées, ou ce même passage les corrige.
+app.workspace.onLayoutReady(() => setTimeout(async () => {
+  let corrigees = 0;
+  for (const f of notesDuType("évènement")) {
+    const avant = app.metadataCache.getFileCache(f)?.frontmatter?.categorie, c = categorieConnue(avant);
+    if (!c || avant === c) continue;
+    try { await app.fileManager.processFrontMatter(f, x => { if (categorieConnue(x.categorie) === c) x.categorie = c; }); corrigees++; }
+    catch (e) { console.warn("Portulan, catégorie de « " + f.path + " »", e); }
+  }
+  if (corrigees) console.info("Portulan, catégories d'évènement corrigées :", corrigees);
+}, 6000));
 // date : celle de la note du jour d'où vient le bouton « Créer un évènement » (2026-12-01).
 S.formulaireEvenement = async ({ date = "" } = {}) => {
   const contacts = notesDuType("contact").map(f => nfc(f.basename)), dossiers = notesDuType("dossier").map(f => nfc(f.basename));
@@ -3004,7 +3022,7 @@ S.formulaireEvenement = async ({ date = "" } = {}) => {
       { cle: "seance", type: "date", libelle: "Date", valeur: date || aujourdhui() },
       // Sections (2026-11-27) : Classement, Contacts (« Personnes » avant le 2026-12-02).
       { section: "Classement", champs: [
-       { cle: "categorie", type: "liste", libelle: "Catégorie", options: CATEGORIES.map(g => [g, g.charAt(0).toUpperCase() + g.slice(1)]), valeur: CATEGORIES[0] },
+       { cle: "categorie", type: "liste", libelle: "Catégorie", options: CATEGORIES.map(g => [g, g]), valeur: CATEGORIES[0] },
        dossiers.length ? { cle: "dossier", type: "liste", libelle: "Dossier", options: [ ["", "Aucun"], ...dossiers.map(d => [d, d])], valeur: "" } : null] },
       // Module Contacts (2026-11-27) : Formateur et Organisateur deviennent la liste « Rechercher ou ajouter », plusieurs noms.
       { section: "Contacts", champs: [

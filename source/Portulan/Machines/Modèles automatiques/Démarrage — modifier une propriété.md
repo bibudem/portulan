@@ -20,7 +20,8 @@ const EVALUATIONS = ["À évaluer", "Vérifié", "Retenu", "Écarté"];         
 // celle que lit le script. Les types internes (fiche, réunion, duo, note commune) n'ont pas de menu de type; duo et réunion ont celui des participants (2026-11-30).
 const TYPES = [["projet", "Projet"], ["dossier", "Dossier"], ["ressource de travail", "Ressource de travail"], ["référence", "Référence"],
   ["contact", "Contact"], ["rencontre", "Rencontre"], ["évènement", "Évènement"], ["idée", "Idée"]];
-const CATEGORIES = ["formation", "atelier", "conférence", "journée d'études", "présentation", "autre"];        // de Script.md, CATEGORIES
+const CATEGORIES = ["Formation", "Atelier", "Conférence", "Journée d'études", "Présentation", "Autre"];        // de Script.md, CATEGORIES (majuscule : 2026-12-16)
+const categorieConnue = v => CATEGORIES.find(c => nfc(c).toLowerCase() === nfc(v).trim().toLowerCase()) || "";   // minuscules d'avant reconnues
 const reglagesCommuns = () => fmDe("Portulan/Commun/Réglages communs.md");
 const fmDe = chemin => { const f = app.vault.getAbstractFileByPath(chemin); return (f && app.metadataCache.getFileCache(f)?.frontmatter) || {}; };
 // Fenêtres séparées (2026-12-08) : une note ouverte dans une nouvelle fenêtre est dans une autre page; les écouteurs et
@@ -77,7 +78,7 @@ const proprietes = () => {
         ...notesDuType("dossier").map(n => ({ valeur: n, libelle: n + " — dossier" }))],
       lire: v => lienEnNom(v) || null, ecrire: v => (v ? "[[" + v + "]]" : null) },
     { cle: "evaluation", libelle: "Évaluation", types: ["ressource de travail"], choix: valeurs(EVALUATIONS), lire: v => nfc(v) || null },
-    { cle: "categorie", libelle: "Catégorie", types: ["évènement"], choix: valeurs(CATEGORIES), lire: v => nfc(v) || null },
+    { cle: "categorie", libelle: "Catégorie", types: ["évènement"], choix: valeurs(CATEGORIES), lire: v => categorieConnue(v) || nfc(v) || null },
   ];
 };
 const modifier = async note => {
@@ -99,8 +100,8 @@ const modifier = async note => {
 // Case menus_proprietes de Réglages. Un clic sur la valeur d'une propriété à choix fermés, dans le panneau des propriétés ou
 // dans une cellule d'un tableau Bases (2026-12-06), ouvre la liste des choix permis
 // au lieu de la saisie libre d'Obsidian : Type (toute note d'un type choisi par l'utilisateur), État, Priorité, Volet, Secteur, Rôle et Collaborateurs RCS (projets), Participants (duos, réunions internes), Évaluation
-// Client (projets, 2026-12-11) : une fenêtre avec le champ de noms plutôt qu'un menu (modifierClient).
 // (ressources de travail), Catégorie (évènements), Type et Projet/Dossier (idées, 2026-12-02).
+// Propriétés de noms (Client le 2026-12-11, les autres le 2026-12-16) : une fenêtre avec le champ de noms plutôt qu'un menu (NOMS, modifierNoms).
 // Protections, pour durer d'une version d'Obsidian à l'autre :
 // - repère : l'attribut data-property-key du panneau, celui que vise aussi l'extrait github-primer.css;
 // - aucune modification du code d'Obsidian : deux écouteurs sur la page, en phase de capture, retirés avec Templater;
@@ -109,14 +110,34 @@ const modifier = async note => {
 // - signal : si le panneau affiche des propriétés sans data-property-key, un message le dit une fois par session;
 // - interrupteur : décocher menus_proprietes dans Réglages.
 const typeDe = f => (f && f.extension === "md" && nfc(app.metadataCache.getFileCache(f)?.frontmatter?.type || "")) || "";
-// Client : gestionnaire de contacts actif et fonctions du script présentes; sinon, la saisie d'Obsidian reste.
-const clientActif = () => {
-  const S = window.__suiviRCS;
-  return !!(S?.dialogue && S?.contactsActif?.() && S?.optionsPersonnesEtOrganisations && S?.creerFichesContacts && S?.creerFichesOrganisations);
+// Propriétés de noms (2026-12-16, choix B de l'utilisateur) : un nom tapé dans le panneau restait du texte, sans fiche;
+// seul Client avait sa fenêtre (2026-12-11). Chacune ouvre maintenant la fenêtre de Client, avec les noms de sa fenêtre
+// de création : personnes et organisations (organisations), ou personnes. unique : un seul nom, sauf s'il y en a déjà
+// plusieurs (rien n'est perdu). scalaire : un texte plutôt qu'une liste (responsable, « text » dans types.json). moi : le
+// nom de l'utilisateur (responsable de Réglages) en tête, inscrit en texte, comme dans Créer un projet.
+// Participants d'un duo ou d'une réunion interne : leur menu de l'équipe reste (modifierParticipants). Gestionnaire d'un
+// duo : aucune fenêtre, sa valeur relie la note à celle de l'autre personne (cleRencontre, dans Script.md).
+const NOMS = {
+  client: { types: ["projet"], organisations: true },
+  demandeur: { types: ["projet"], organisations: true, unique: true },
+  responsable: { types: ["projet", "dossier"], unique: true, scalaire: true, moi: true },
+  bibliothecaire_disciplinaire: { types: ["projet"] },
+  participants: { types: ["projet", "dossier", "rencontre"] },
+  formateur: { types: ["évènement"] },
+  organisateur: { types: ["évènement"], organisations: true }
 };
+const nomDe = cle => Object.prototype.hasOwnProperty.call(NOMS, cle) ? NOMS[cle] : null;
+// Gestionnaire de contacts actif et fonctions du script présentes; sinon, la saisie d'Obsidian reste.
+const nomsActif = cle => {
+  const S = window.__suiviRCS, d = nomDe(cle);
+  return !!(d && S?.dialogue && S?.contactsActif?.() && S?.creerFichesContacts
+    && (d.organisations ? S?.optionsPersonnesEtOrganisations && S?.creerFichesOrganisations : S?.optionsPersonnes));
+};
+const estNom = (note, cle) => !!nomDe(cle)?.types.includes(typeDe(note)) && nomsActif(cle);
 const clesMenu = type => !type ? [] : [...proprietes().filter(p => p.menu !== false && p.types.includes(type)).map(p => p.cle),
-  ...(type === "projet" ? ["collaborateurs_rcs", ...(clientActif() ? ["client"] : [])] : []),
-  ...(["rencontre en duo", "réunion interne"].includes(type) ? ["participants"] : [])];
+  ...(type === "projet" ? ["collaborateurs_rcs"] : []),
+  ...(["rencontre en duo", "réunion interne"].includes(type) ? ["participants"] : []),
+  ...Object.keys(NOMS).filter(k => NOMS[k].types.includes(type) && nomsActif(k))];
 const menusActifs = () => fmDe("Portulan/Réglages.md").menus_proprietes === true;
 const noteDuPanneau = el => {
   for (const leaf of app.workspace.getLeavesOfType("markdown")) if (leaf.view?.containerEl?.contains(el)) return leaf.view.file || null;
@@ -264,40 +285,54 @@ const quitterSaisie = async () => {
 // « Communauté UdeM »). Les valeurs déjà en texte restent sans fiche. Personnes et organisations deviennent des liens,
 // les autres valeurs restent du texte. Les fiches nouvelles : S.creerFichesContacts et S.creerFichesOrganisations,
 // comme dans Créer un projet. Un clic sur un lien ouvre sa fiche et le × d'une pastille la retire (voir cibleMenu).
-const modifierClient = async note => {
-  const S = window.__suiviRCS;
+// Toutes les propriétés de noms (2026-12-16, NOMS) : la même fenêtre, avec le titre et le libellé de LIBELLES_AJOUT.
+// Sans organisations, un nouveau nom s'ajoute comme personne ou sans fiche. Une valeur gardée sans fiche est réécrite
+// telle qu'elle était (lien vers une autre note, alias); une valeur en texte qui a une fiche devient un lien vers elle.
+const modifierNoms = async (note, cle) => {
+  const S = window.__suiviRCS, d = nomDe(cle), libelle = LIBELLES_AJOUT[cle] || cle;
   const pareil = (a, b) => nfc(a).toLowerCase() === nfc(b).toLowerCase();
   const propre = s => nfc(s).replace(/[\\/:*?"<>|#^\[\]]/g, " ").replace(/\s+/g, " ").trim();   // comme nettoyer, dans Script.md
-  const options = S.optionsPersonnesEtOrganisations();
-  const fiche = n => options.find(o => pareil(o.valeur, n));
-  const actuels = versListe(app.metadataCache.getFileCache(note)?.frontmatter?.client);
+  const moi = d.moi ? lienEnNom(fmDe("Portulan/Réglages.md").responsable) : "";
+  const estMoi = n => !!moi && pareil(n, moi);
+  const base = d.organisations ? S.optionsPersonnesEtOrganisations() : S.optionsPersonnes();
+  const options = moi ? [{ valeur: moi, libelle: moi, meta: "" }, ...base.filter(o => !pareil(o.valeur, moi))] : base;
+  const fiche = n => base.find(o => pareil(o.valeur, n));
+  const v0 = app.metadataCache.getFileCache(note)?.frontmatter?.[cle];
+  const actuels = (Array.isArray(v0) ? v0 : v0 ? [v0] : []).map(x => nfc(x).trim()).filter(Boolean)
+    .map(brut => ({ brut, nom: lienEnNom(brut) })).filter(x => x.nom);
+  const noms = actuels.map(x => x.nom);
+  const brutDe = n => actuels.find(x => pareil(x.nom, n))?.brut || "";
   await quitterSaisie();
-  const v = await S.dialogue({ titre: "Client", bouton: "Enregistrer",
-    champs: [{ cle: "client", type: "filtre", libelle: "Client", libre: true, types: true, texte: true, indice: "Rechercher ou ajouter",
-      options, valeur: actuels, textes: actuels.filter(n => !fiche(n)) }],
+  const v = await S.dialogue({ titre: libelle, bouton: "Enregistrer",
+    champs: [{ cle, type: "filtre", libelle, libre: true, types: !!d.organisations, texte: true, unique: !!d.unique && noms.length <= 1,
+      indice: "Rechercher ou ajouter", options, valeur: noms, textes: noms.filter(n => !fiche(n) && !estMoi(n)) }],
     // Nom tapé sans choisir de ligne (2026-12-14) : il était perdu en silence à l'enregistrement.
-    verifier: x => x.clientSaisie ? { cle: "client", message: "Choisissez une ligne sous le champ pour ajouter « " + x.clientSaisie + " »." } : null });
+    verifier: x => x[cle + "Saisie"] ? { cle, message: "Choisissez une ligne sous le champ pour ajouter « " + x[cle + "Saisie"] + " »." } : null });
   if (!v) return;
-  const choisis = (v.client || []).map(n => nfc(n).trim()).filter(Boolean);
+  const choisis = (v[cle] || []).map(n => nfc(n).trim()).filter(Boolean);
   const dans = (l, n) => (l || []).some(x => pareil(x, n));
-  const sansFiche = n => !fiche(n) && dans(v.clientTextes, n);
-  const nouveaux = choisis.filter(n => !fiche(n) && !sansFiche(n)).map(propre).filter(Boolean);
-  await S.creerFichesContacts(nouveaux.filter(n => !dans((v.clientOrganisations || []).map(propre), n)));
-  await S.creerFichesOrganisations(nouveaux.filter(n => dans((v.clientOrganisations || []).map(propre), n)));
-  const valeurs = choisis.map(n => sansFiche(n) ? n : "[[" + (fiche(n)?.valeur || propre(n)) + "]]");
+  const sansFiche = n => !fiche(n) && !estMoi(n) && dans(v[cle + "Textes"], n);
+  const orgas = (v[cle + "Organisations"] || []).map(propre);
+  const nouveaux = choisis.filter(n => !fiche(n) && !estMoi(n) && !sansFiche(n)).map(propre).filter(Boolean);
+  await S.creerFichesContacts(nouveaux.filter(n => !dans(orgas, n)));
+  if (d.organisations) await S.creerFichesOrganisations(nouveaux.filter(n => dans(orgas, n)));
+  const lienGarde = n => /^\[\[.*\]\]$/.test(brutDe(n)) ? brutDe(n) : "";
+  const valeurs = choisis.map(n => estMoi(n) ? moi : fiche(n) ? lienGarde(n) || "[[" + fiche(n).valeur + "]]"
+    : sansFiche(n) ? brutDe(n) || n : "[[" + propre(n) + "]]");
   // Écriture après la saisie d'Obsidian (2026-12-14) : à l'essai, seule l'écriture précédée de la création d'une fiche
   // (un délai) a tenu; les autres finissaient en « Aucune valeur ». On quitte la saisie du panneau, on attend, on écrit,
   // puis on vérifie : une valeur qui n'a pas tenu est réécrite une fois.
-  const ecrire = () => app.fileManager.processFrontMatter(note, f => { f.client = valeurs.length ? valeurs : null; });
-  const tenue = () => JSON.stringify(versListe(app.metadataCache.getFileCache(note)?.frontmatter?.client)) === JSON.stringify(valeurs.map(lienEnNom));
+  const ecrire = () => app.fileManager.processFrontMatter(note, f => {
+    f[cle] = !valeurs.length ? null : d.scalaire && valeurs.length === 1 ? valeurs[0] : valeurs; });
+  const tenue = () => JSON.stringify(versListe(app.metadataCache.getFileCache(note)?.frontmatter?.[cle])) === JSON.stringify(valeurs.map(lienEnNom));
   await quitterSaisie();
   await ecrire();
   await attendre(800);
-  if (!tenue()) { console.warn("Portulan, Client : valeur réécrite", note.path); await quitterSaisie(); await ecrire(); }
+  if (!tenue()) { console.warn("Portulan, " + libelle + " : valeur réécrite", note.path); await quitterSaisie(); await ecrire(); }
 };
 // Une seule propriété. Menu sous la valeur; repli : liste au centre de l'écran.
 const modifierUne = async (note, cle, ancre) => {
-  if (cle === "client") return modifierClient(note);
+  if (estNom(note, cle)) return modifierNoms(note, cle);   // propriétés de noms (2026-12-16; Client seul avant)
   if (cle === "collaborateurs_rcs") return modifierCollaborateurs(note, ancre);
   if (cle === "participants") return modifierParticipants(note, ancre);
   const t = typeDe(note), p = proprietes().find(x => x.cle === cle && x.types.includes(t)) || proprietes().find(x => x.cle === cle);   // État : projet ou idée (2026-11-29)
@@ -337,9 +372,10 @@ const modifierUne = async (note, cle, ancre) => {
     p.libelle + " : choisir une valeur");
   if (c) await agir(c.valeur);
 };
-// Client (2026-12-11) : le lien d'une pastille ouvre sa fiche et son × la retire, comme avant; seul le reste de la valeur
-// ouvre la fenêtre. Classes d'Obsidian 1.15.1 (multi-select-pill-remove-button, internal-link).
-const LIENS_CLIENT = ".multi-select-pill-remove-button, .internal-link, a";
+// Propriétés de noms (Client le 2026-12-11, les autres le 2026-12-16) : le lien d'une pastille ouvre sa fiche et son ×
+// la retire, comme avant; seul le reste de la valeur ouvre la fenêtre. Classes d'Obsidian 1.15.1
+// (multi-select-pill-remove-button, internal-link). Pas pour les participants d'un duo : leur menu garde le clic.
+const LIENS_NOMS = ".multi-select-pill-remove-button, .internal-link, a";
 // Cible du clic : la valeur d'une propriété du menu, dans une note de projet. null sinon, et en cas d'erreur.
 const cibleMenu = ev => {
   try {
@@ -363,15 +399,15 @@ const cibleMenu = ev => {
       const lien = td.closest(".bases-tr")?.querySelector('.bases-td:is([data-property="file.name"], [data-property="formula.projet"]) .internal-link[data-href]')?.getAttribute("data-href");
       const noteTd = lien ? (app.vault.getAbstractFileByPath(lien) || app.metadataCache.getFirstLinkpathDest(lien.replace(/\.md$/, ""), "")) : null;
       if (!(noteTd instanceof OBS.TFile) || !clesMenu(typeDe(noteTd)).includes(cleTd)) return null;
-      if (cleTd === "client" && ev.target.closest(LIENS_CLIENT)) return null;
+      if (estNom(noteTd, cleTd) && ev.target.closest(LIENS_NOMS)) return null;
       return { note: noteTd, cle: cleTd, ancre: td.querySelector(".bases-table-cell") || td };
     }
     const prop = ev.target?.closest?.(".metadata-property[data-property-key]");
     const ancre = ev.target?.closest?.(".metadata-property-value");
     if (!prop || !ancre) return null;
     const cle = prop.getAttribute("data-property-key");
-    if (cle === "client" && ev.target.closest(LIENS_CLIENT)) return null;
     const note = noteDuPanneau(prop);
+    if (estNom(note, cle) && ev.target.closest(LIENS_NOMS)) return null;
     return clesMenu(typeDe(note)).includes(cle) ? { note, cle, ancre } : null;
   } catch (e) { console.error("Portulan, menus des propriétés", e); return null; }
 };
