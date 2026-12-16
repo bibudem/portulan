@@ -130,7 +130,7 @@ Sous les documents, le groupe « Ressources rattachées au projet » liste les
 
 Au clic droit sur un document de la liste, comme au menu **···** de la fenêtre **Documents** : **Ouvrir**, **Ouvrir sur le Web** (document de votre OneDrive ou lien Teams), **Copier l'adresse**, **Monter**, **Descendre** et **Mettre en tête**, qui s'appliquent tout de suite, **Modifier**, qui ouvre la fenêtre **Documents** sur ce document, et **Retirer**, en rouge, qui s'applique tout de suite; l'avis qui suit offre **Annuler**. Dans la liste aussi, une poignée paraît à gauche d'un document au survol : glissez-le à sa nouvelle place, et l'ordre s'enregistre tout de suite. <kbd>Échap</kbd> annule le déplacement.
 ## Espaces
-La fenêtre « Espaces » réunit les adresses des espaces d'un projet : son dossier OneDrive, son équipe Teams et son répertoire GitHub. Le tableau de bord les présente ensuite sous leur nom.
+La fenêtre « Espaces » réunit les adresses des espaces d'un projet : son dossier OneDrive, son équipe Teams et son répertoire GitHub. Le tableau de bord les présente ensuite sous leur nom. Le lien **GitHub** présente aussi les répertoires GitHub de la liste Documents. S'il y a plusieurs répertoires, le lien ouvre un menu qui les énumère.
 1. Dans la note de projet, sélectionnez **Espaces**, dans le tableau de bord. Vous pouvez aussi lancer « Espaces » dans la palette de commandes.
 2. Cochez les espaces voulus : **OneDrive**, **Teams** ou **GitHub**. Sous chacun, collez son adresse URL. Pour un dossier OneDrive ou un répertoire GitHub qui n'existe pas encore, choisissez plutôt de le créer, quand ces automatisations sont activées.
 3. Sélectionnez **Enregistrer**.

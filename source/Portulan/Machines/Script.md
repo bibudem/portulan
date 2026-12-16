@@ -6014,6 +6014,12 @@ if (MODULE && !S.interfaceInscrite) {
   // autre note dans l'onglet. Les jalons, lus dans le texte, sont gardés par note (S.jalons) : le tableau se redessine
   // sans attendre la lecture.
   S.jalons = S.jalons || new Map();
+  // Répertoires GitHub de la liste Documents (2026-12-16, choix A de l'utilisateur) : un répertoire noté seulement parmi les
+  // documents n'avait pas de lien GitHub. Les adresses de répertoires (github.com/propriétaire/nom; ni GitHub Pages, ni
+  // une page d'un répertoire) sont lues dans le texte, comme les jalons, et gardées par note (S.depots).
+  S.depots = S.depots || new Map();
+  const RE_DEPOT = /^https?:\/\/(?:www\.)?github\.com\/[\w.-]+\/[\w.-]+\/?$/i;
+  const depotsDocuments = t => (lireDocuments(t) || []).map(x => texte(x.adresse)).filter(a => RE_DEPOT.test(a));
   // États (2026-12-05) : pictogramme et couleur de StateLabel de Primer; un état inconnu prend circle, en gris.
   const ETATS_TDB = { "À commencer": ["issue-draft", "neutre"], "En cours": ["issue-opened", "open"], "En attente": ["clock", "attention"],
     "Terminé": ["issue-closed", "done"], "Annulé": ["skip", "neutre"] };
@@ -6228,9 +6234,10 @@ if (MODULE && !S.interfaceInscrite) {
     if (attentes.length) { const ca = colonne(attentes.length > 1 ? "Attentes" : "Attente", true); for (const a of attentes) texteAvecLiens(ca.createDiv(), a, f.path);
       menuAvancement(ca, attentes.length > 1 ? "Attentes" : "Attente"); }
     app.vault.cachedRead(f).then(t => {
-      const d = resumeJalons(t);
-      if (JSON.stringify(d) === JSON.stringify(jalon ?? null)) return;
+      const d = resumeJalons(t), g = depotsDocuments(t);
+      if (JSON.stringify(d) === JSON.stringify(jalon ?? null) && JSON.stringify(g) === JSON.stringify(S.depots.get(f.path) || [])) return;
       if (d) S.jalons.set(f.path, d); else S.jalons.delete(f.path);
+      if (g.length) S.depots.set(f.path, g); else S.depots.delete(f.path);
       bannieresGerees();
     }).catch(() => {});
     }
@@ -6256,7 +6263,11 @@ if (MODULE && !S.interfaceInscrite) {
       lien("Infonuagique", enLigne.filter(x => !["onedrive", "teams"].includes(serviceEnLigne(x))));
       lien("Things", fm.taches);
       lien("Zotero", fm.zotero);
-      lien("GitHub", code.filter(x => serviceEnLigne(x) === "github"));
+      // GitHub : la propriété code, puis les répertoires de la liste Documents (2026-12-16), sans doublon (casse, « .git » et
+      // barre oblique finale ignorés). Un seul répertoire : le lien l'ouvre; plusieurs : le menu (menuLiens).
+      const memeDepot = a => texte(a).toLowerCase().replace(/\/+$/, "").replace(/\.git$/, "").replace(/^http:/, "https:").replace("//www.", "//");
+      lien("GitHub", [...code.filter(x => serviceEnLigne(x) === "github"), ...(S.depots.get(f.path) || [])]
+        .filter((x, i, l) => l.findIndex(y => memeDepot(y) === memeDepot(x)) === i));
       lien("Code", code.filter(x => serviceEnLigne(x) !== "github"));
     }
     const acts = bas.createDiv({ cls: "portulan-tdb-actions" });
