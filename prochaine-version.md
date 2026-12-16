@@ -3,3 +3,4 @@ Les changements de la prochaine version de Portulan, inscrits au fur et à mesur
 
 ## Changements
 - **Mises à jour** : les textes de la mise à jour sont plus simples, de l'annonce à l'installation. Après l'installation, Obsidian redémarre maintenant ou plus tard. Si une mise à jour s'arrête en cours de route, l'avis offre **Réessayer**.
+- **Barre d'état** : les crochets d'Obsidian Sync et de Git n'y paraissent plus quand tout va bien. Ils reviennent en cas d'erreur, de déconnexion, de conflit, de pause ou de travail hors ligne.

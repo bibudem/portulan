@@ -2723,11 +2723,24 @@ body:is(.theme-dark, .theme-light) .tree-item.nav-folder > .nav-folder-title[dat
 }
 
 /* Barre d'état allégée (2026-11-29, essai 7) : seuls restent l'état de Git et la version de
-   Portulan. Classes « plugin-<module> » qu'Obsidian donne aux éléments de la barre d'état : plugin-backlink et
+   Portulan (depuis le 2026-12-16, Sync et Git seulement s'il faut agir : voir plus bas). Classes « plugin-<module> » qu'Obsidian donne aux éléments de la barre d'état : plugin-backlink et
    plugin-word-count relevées sur le forum d'Obsidian (« Hiding the backlink counter & pencil »); plugin-properties
    suit la même règle, à vérifier dans les outils de développement. Le compteur de mots est aussi désactivé
    (core-plugins.json, « word-count »), et la branche Git par le réglage showBranchStatusBar du module Git. */
 .status-bar-item:is(.plugin-backlink, .plugin-word-count, .plugin-properties) {
+  display: none;
+}
+/* Obsidian Sync et module Git (2026-12-16, choix A) : leur élément paraît seulement s'il faut agir. Avant : deux
+   crochets toujours visibles près de la version de Portulan. Classe plugin-<id> de l'élément (addStatusBarItem,
+   Obsidian 1.15.1); pictogrammes nommés par leur classe (setIcon : « lucide-<nom> », ou le nom seul).
+   Sync (_updateStatusBar) : .sync-status-icon, mod-success une fois synchronisé, mod-working pendant la synchronisation
+   et en pause (pictogramme paused), mod-error en cas d'erreur ou de déconnexion. Paraît : erreur, déconnexion, pause.
+   Git (obsidian-git 2.44.0, displayState) : pictogramme check au repos, ceux des opérations ensuite, alert-triangle si
+   le module n'est pas prêt, globe hors ligne; indicateurs de conflit et de pause en enfants. Paraît : conflit, pause,
+   module non prêt, hors ligne. Ses messages (« Git: … ») restent masqués : il affiche aussi ses erreurs dans un avis. */
+.status-bar-item.plugin-sync:not(:has(.sync-status-icon.mod-error, .sync-status-icon svg.paused)),
+.status-bar-item.plugin-obsidian-git:not(:has(.obsidian-git-statusbar-conflict, .obsidian-git-statusbar-paused,
+  .obsidian-git-statusbar-icon svg:is(.lucide-alert-triangle, .lucide-triangle-alert, .alert-triangle, .lucide-globe, .globe))) {
   display: none;
 }
 
