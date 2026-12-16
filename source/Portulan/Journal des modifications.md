@@ -3,7 +3,10 @@ Les changements de Portulan, de la version la plus récente à la plus ancienne.
 ```portulan
 mise à jour
 ```
-> [!version]+ 2026.12.22 (2026-12-16)
+> [!version]+ 2026.12.23 (2026-12-16)
+> - **Jalons et documents** : dans les fenêtres **Avancement** et **Documents**, le bouton **Ajouter** de l'encadré met le jalon ou le document dans la liste, et la fenêtre reste ouverte pour le suivant. **Enregistrer** écrit le tout dans la note.
+
+> [!version]- 2026.12.22 (2026-12-16)
 > - **Documents** : sur Mac, un document peut être un message de Mail, par son adresse `message://`. Un clic l'ouvre dans Mail.
 > - **Fenêtres** : les fenêtres de Portulan se déplacent par leur barre de titre, pour voir ce qu'elles cachent.
 > - **Propriétés** : la propriété Code s'appelle maintenant **GitHub**, comme dans la fenêtre **Espaces** et au tableau de bord.
