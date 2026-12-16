@@ -2080,7 +2080,9 @@ const MAJ_CONSERVES = new Set(["Portulan/Réglages.md", "Portulan/Machines/Versi
 // Fichiers du style remplacés aussi (2026-12-08) : l'extrait github-primer.css et le texte des licences de ses sources,
 // à côté (LICENCES-TIERS.txt); avant, seul l'extrait : le texte des licences restait celui de l'installation.
 const MAJ_STYLE = new Set([".obsidian/snippets/github-primer.css", ".obsidian/snippets/LICENCES-TIERS.txt"]);
-const installerMiseAJour = async m => {
+// suivi.ecriture (2026-12-15) : vrai dès la première écriture dans le coffre, après la sauvegarde; le message d'échec
+// en dépend.
+const installerMiseAJour = async (m, suivi = {}) => {
   const ad = app.vault.adapter, fs = require("fs"), path = require("path"), os = require("os"), crypto = require("crypto");
   if (!m?.paquet?.adresse || !m?.manifeste) throw new Error("la version " + m?.version + " s'installe avec l'installateur");
   if (!CLES_SIGNATURE.length) throw new Error("aucune clé de signature dans cette version de Portulan");
@@ -2088,7 +2090,7 @@ const installerMiseAJour = async m => {
   const binaire = async adresse => Buffer.from((await OBS.requestUrl({ url: adresse })).arrayBuffer);
   const manifeste = await binaire(m.manifeste.adresse), signature = (await binaire(m.manifeste.signature)).toString("utf8");
   const cle = signatureValide(manifeste, signature);
-  if (!cle) throw new Error("signature de la version invalide : rien n'a été installé");
+  if (!cle) throw new Error("signature de la version invalide");
   let mf;
   try { mf = JSON.parse(manifeste.toString("utf8")); } catch (e) { throw new Error("manifeste illisible"); }
   if (mf.depot !== DEPOT_PORTULAN || texte(mf.version) !== m.version) throw new Error("le manifeste ne correspond pas à la version " + m.version);
@@ -2126,6 +2128,7 @@ const installerMiseAJour = async m => {
     if (dossier && !(await ad.exists(dossier))) await ad.mkdir(dossier);
     await ad.writeBinary(rel, contenu.buffer.slice(contenu.byteOffset, contenu.byteOffset + contenu.byteLength));
   };
+  suivi.ecriture = true;
   for (const [rel, contenu] of ecrits) await ecrire(rel, contenu);
   // Réglages.md : propriétés du coffre, texte de la version.
   const entete = /^---\n[\s\S]*?\n---\n/;
@@ -2170,7 +2173,7 @@ const proposerMiseAJour = async m => {
   // Jamais une version non signée (2026-12-06) : elle n'est pas offerte; ce garde-fou ne sert qu'en cas d'appel imprévu.
   if (!m.signee) { avis("Portulan " + m.version + " n'est pas signée\u00a0: elle ne s'installe pas."); return; }
   const v = await dialogue({ titre: "Mettre à jour Portulan", icone: IC.installer, bouton: "Installer",
-    intro: "La version " + m.version + " remplace la version " + actuelle + ". Vos notes et vos réglages sont conservés; une sauvegarde est faite d'abord, dans Documents/Sauvegardes Obsidian.",
+    intro: "La nouvelle version (" + m.version + ") remplacera la version actuelle (" + actuelle + "). Vos notes et vos réglages seront conservés.",
     champs: [
       { cle: "notes", type: "rendu", rendu: bloc => {
         const n = bloc.createDiv({ cls: "portulan-maj-notes markdown-rendered" });
@@ -2186,24 +2189,28 @@ const proposerMiseAJour = async m => {
         const i = l.createEl("input", { type: "checkbox" });
         val.autres = false;
         i.onchange = () => { val.autres = i.checked; };
-        // Libellé (2026-12-15) : il porte sur le coffre, la chose synchronisée, et reste clair avec un seul appareil.
-        l.createSpan({ text: "Ce coffre n'est ouvert sur aucun autre appareil" });
+        // Libellé (2026-12-15, révisé avec l'utilisateur) : vrai et clair aussi avec un seul appareil.
+        l.createSpan({ text: "Je confirme qu'Obsidian n'est ouvert sur aucun autre appareil" });
       } }],
-    verifier: x => x.autres ? null : { cle: "autres", message: "Fermer ce coffre sur les autres appareils, puis cocher la case." } });
+    verifier: x => x.autres ? null : { cle: "autres", message: "Fermer Obsidian sur vos autres appareils, puis cocher la case." } });
   if (!v) return;
-  const attente = avis("installation de Portulan " + m.version + "…", 0);
+  const attente = avis("installation de Portulan " + m.version + "…", 0), suivi = {};
   try {
-    const res = await installerMiseAJour(m);
+    const res = await installerMiseAJour(m, suivi);
     attente.hide();
     // Texte de l'utilisateur (2026-12-15) : ni clé, ni nombre de fichiers, ni chemin; ces détails vont dans la console.
     console.info("Portulan, mise à jour " + m.version + " installée", { cle: res.cle, fichiers: res.fichiers, sauvegarde: res.copie });
-    const ok = await dialogue({ titre: "Portulan " + m.version + " installé", bouton: "Redémarrer", secondaire: "Plus tard",
-      intro: "Redémarrez Obsidian pour terminer l'installation de la dernière version. Une sauvegarde a été effectuée dans Documents/Sauvegardes Obsidian.", champs: [] });
+    const ok = await dialogue({ titre: "La version " + m.version + " de Portulan est installée", bouton: "Redémarrer", secondaire: "Plus tard",
+      intro: "Redémarrez Obsidian pour terminer l'installation de la mise à jour. Une sauvegarde a été effectuée dans Documents/Sauvegardes Obsidian.", champs: [] });
     if (ok) app.commands.executeCommandById("app:reload");
   } catch (e) {
     attente.hide();
     console.error("Portulan, mise à jour", e);
-    avis("mise à jour impossible : " + e.message + ". Rien n'a été changé si l'erreur précède l'écriture; sinon, utilisez l'installateur.");
+    // Échec (2026-12-15, choix A) : avant l'écriture dans le coffre, rien n'a changé. Après, le coffre garde l'ancien numéro
+    // (Version.md en dernier) : Réessayer rouvre la fenêtre et termine la mise à jour.
+    if (!suivi.ecriture) avis("mise à jour impossible : " + e.message + ". Aucune modification n'a été apportée.");
+    else avis("la mise à jour n'a pas pu se terminer : " + e.message + ".", 0, null,
+      { libelle: "Réessayer", faire: () => proposerMiseAJour(m).catch(x => console.error("Portulan, mise à jour", x)) });
   }
 };
 // Menu de la version : « Installer la version ‹v› » ou « Rechercher une mise à jour ».
@@ -2221,17 +2228,17 @@ const blocMiseAJour = el => {
     if (bouton) { const x = actions.createEl("button", { cls: "mod-cta", text: bouton[0] }); x.onclick = bouton[1]; }
   };
   const actuelle = versionInstallee();
-  if (!OBS.Platform.isDesktopApp) { montrer("info", "portulan", "Portulan " + actuelle + ". Les mises à jour s'installent sur ordinateur."); return; }
-  montrer("info", IC.chercher, "Portulan " + actuelle + "\u00a0: recherche d'une mise à jour…");
+  if (!OBS.Platform.isDesktopApp) { montrer("info", "portulan", "Les mises à jour s'installent sur l'ordinateur."); return; }
+  montrer("info", IC.chercher, "Recherche d'une mise à jour…");
   const recente = majPortulan.derniere && Date.now() - Number(lireMemoire(CLE_MAJ_VERIFIEE) || 0) < 6e5;
   (recente ? Promise.resolve(majPortulan.derniere) : chercherMiseAJour()).then(m => {
     majPortulan.signaler();
     if (!majDisponible()) return montrer("succes", IC.ok, "Portulan " + actuelle + " est à jour.");
-    montrer("info", IC.installer, "Portulan " + m.version + " est disponible (version installée\u00a0: " + actuelle + ").",
-      ["Installer", () => proposerMiseAJour(m).catch(e => console.error("Portulan, mise à jour", e))]);
+    montrer("info", IC.installer, "Une mise à jour pour Portulan est disponible.",
+      ["Installer la version " + m.version, () => proposerMiseAJour(m).catch(e => console.error("Portulan, mise à jour", e))]);
   }).catch(e => {
     console.warn("Portulan, recherche d'une mise à jour", e);
-    montrer("", IC.attention, "Portulan " + actuelle + ". Le serveur ne répond pas\u00a0: réessayez plus tard.");
+    montrer("", IC.attention, "Le serveur ne répond pas. Réessayez plus tard.");
   });
 };
 // Au démarrage : à chaque démarrage (2026-12-07, choix A); la notification, une fois par version. Avant, au plus une fois par
@@ -2245,9 +2252,9 @@ if (OBS.Platform.isDesktopApp) app.workspace.onLayoutReady(() => setTimeout(asyn
     if (v && lireMemoire(CLE_MAJ_ANNONCEE) !== v) {
       ecrireMemoire(CLE_MAJ_ANNONCEE, v);
       // Lien « Installer » dans la notification (2026-12-06, choix A) : il ouvre la fenêtre d'installation.
-      avis("Portulan " + v + " est disponible.", 0, null, { libelle: "Installer", faire: () =>
+      avis("Une mise à jour pour Portulan est disponible.", 0, null, { libelle: "Installer la version " + v, faire: () =>
         (majPortulan.derniere?.version === v ? Promise.resolve(majPortulan.derniere) : chercherMiseAJour())
-          .then(proposerMiseAJour).catch(e => { console.error("Portulan, mise à jour", e); avis("le serveur ne répond pas\u00a0: réessayez plus tard."); }) });
+          .then(proposerMiseAJour).catch(e => { console.error("Portulan, mise à jour", e); avis("le serveur ne répond pas. Réessayez plus tard."); }) });
     }
   } catch (e) { console.warn("Portulan, recherche d'une mise à jour au démarrage", e); }
 }, 30000));
@@ -6688,7 +6695,7 @@ if (MODULE && !S.interfaceInscrite) {
   majPortulan.signaler = () => {
     const v = majDisponible();
     etatPortulan.toggleClass("portulan-etat-maj", !!v);
-    if (v) etatPortulan.setAttr("aria-label", "Portulan " + versionInstallee() + " : la version " + v + " est disponible");
+    if (v) etatPortulan.setAttr("aria-label", "Une mise à jour pour Portulan est disponible (" + v + ")");
   };
   app.workspace.onLayoutReady(() => setTimeout(() => majPortulan.signaler(), 1600));
   // Dossier Portulan masqué dans l'explorateur (2026-11-29, choix A) : classe portulan-masque sur le
@@ -6804,7 +6811,7 @@ if (MODULE && !S.interfaceInscrite) {
     const v = OBS.Platform.isDesktopApp ? majDisponible() : "";
     if (v) m.addItem(i => i.setTitle("Installer la version " + v).setIcon(IC.installer).onClick(() =>
       (majPortulan.derniere?.version === v ? Promise.resolve(majPortulan.derniere) : chercherMiseAJour())
-        .then(proposerMiseAJour).catch(e => { console.error("Portulan, mise à jour", e); avis("le serveur ne répond pas\u00a0: réessayez plus tard."); })));
+        .then(proposerMiseAJour).catch(e => { console.error("Portulan, mise à jour", e); avis("le serveur ne répond pas. Réessayez plus tard."); })));
     // Séparateur, puis Afficher ou Masquer le dossier Portulan (2026-11-29). Libellés sans « Portulan », déjà le titre du
     // menu (2026-12-07, lot avC92), comme « Installer la version ‹v› ».
     m.addSeparator();
