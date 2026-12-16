@@ -2167,6 +2167,24 @@ const installerMiseAJour = async (m, suivi = {}) => {
   await ecrire("Portulan/Machines/Version.md", z.get("Portulan/Machines/Version.md"));
   return { fichiers: ecrits.length, copie, cle: cle.nom };
 };
+// Raison d'un échec (2026-12-16) : les erreurs du système portent un code (Node.js, « Common system errors ») et un
+// message en anglais; les codes courants sont dits en français, sans majuscule ni point final, pour s'insérer dans un
+// message. Une erreur de Portulan, sans code, garde son message.
+const ERREURS_SYSTEME = {
+  EBUSY: "un fichier est occupé, peut-être par OneDrive ou iCloud",
+  EACCES: "l'accès à un fichier est refusé",
+  EPERM: "l'accès à un fichier est refusé",
+  ENOSPC: "le disque est plein",
+  EROFS: "le disque est en lecture seule",
+  ENOENT: "un fichier ou un dossier est introuvable",
+  EMFILE: "trop de fichiers sont ouverts",
+  ETIMEDOUT: "le serveur n'a pas répondu à temps",
+  ECONNRESET: "la connexion au serveur a été coupée",
+  ECONNREFUSED: "le serveur refuse la connexion",
+  ENOTFOUND: "le serveur est introuvable, vérifiez la connexion Internet",
+  EAI_AGAIN: "le serveur est introuvable, vérifiez la connexion Internet"
+};
+const raisonErreur = e => ERREURS_SYSTEME[e?.code] || texte(e?.message) || "erreur inconnue";
 // Fenêtre « Mettre à jour Portulan », puis redémarrage d'Obsidian (le script de suivi est relu au lancement).
 const proposerMiseAJour = async m => {
   const actuelle = versionInstallee();
@@ -2208,8 +2226,9 @@ const proposerMiseAJour = async m => {
     console.error("Portulan, mise à jour", e);
     // Échec (2026-12-15, choix A) : avant l'écriture dans le coffre, rien n'a changé. Après, le coffre garde l'ancien numéro
     // (Version.md en dernier) : Réessayer rouvre la fenêtre et termine la mise à jour.
-    if (!suivi.ecriture) avis("mise à jour impossible : " + e.message + ". Aucune modification n'a été apportée.");
-    else avis("la mise à jour n'a pas pu se terminer : " + e.message + ".", 0, null,
+    // Raison en français (2026-12-16, raisonErreur); le message d'origine est dans la console, ci-dessus.
+    if (!suivi.ecriture) avis("mise à jour impossible : " + raisonErreur(e) + ". Aucune modification n'a été apportée.");
+    else avis("la mise à jour n'a pas pu se terminer : " + raisonErreur(e) + ".", 0, null,
       { libelle: "Réessayer", faire: () => proposerMiseAJour(m).catch(x => console.error("Portulan, mise à jour", x)) });
   }
 };
@@ -2748,7 +2767,8 @@ S.formulaireProjet = async ({ note = null, fm = {}, nom = "", intro = "" } = {})
   const lst = (...c) => (c.find(l => Array.isArray(l) && l.length) || []).map(x => nfc(String(x)));
   const tri = (a, b) => a.localeCompare(b, "fr");
   const etats = lst(L.etats, ["À commencer", "En cours", "En attente", "Terminé", "Annulé"]);
-  const volets = lst(L.volets, R.volets), secteurs = lst(L.secteurs, R.secteurs);
+  // Volets et secteurs en ordre alphabétique (2026-12-16), même ajoutés à la fin de la liste commune.
+  const volets = lst(L.volets, R.volets).sort(tri), secteurs = lst(L.secteurs, R.secteurs).sort(tri);
   const notesDe = (d, type) => app.vault.getMarkdownFiles().filter(x => nfc(x.path).startsWith(nfc(d) + "/")
     && app.metadataCache.getFileCache(x)?.frontmatter?.type === type).map(x => nfc(x.basename)).sort(tri);
   const dossiers = notesDe("2. Dossiers", "dossier"), contacts = notesDe("5. Contacts", "contact").filter(n => n !== moi);

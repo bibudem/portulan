@@ -57,8 +57,8 @@ const proprietes = () => {
       lire: v => (Number(v) >= 1 && Number(v) <= 6 ? Number(v) : null) },
     { cle: "dossier", libelle: "Dossier", types: ["projet"], menu: false, choix: [{ valeur: null, libelle: "Aucun" }, ...valeurs(dossiers)],
       lire: v => lienEnNom(v) || null, ecrire: v => (v ? ["[[" + v + "]]"] : null) },
-    { cle: "volet", libelle: "Volet", types: ["projet"], choix: [{ valeur: null, libelle: "Aucun" }, ...valeurs(liste(L.volets))], lire: v => nfc(v) || null },
-    { cle: "secteur", libelle: "Secteur", types: ["projet"], choix: [{ valeur: null, libelle: "Aucun" }, ...valeurs(liste(L.secteurs))], lire: v => nfc(v) || null },
+    { cle: "volet", libelle: "Volet", types: ["projet"], choix: [{ valeur: null, libelle: "Aucun" }, ...valeurs(liste(L.volets).sort((a, b) => a.localeCompare(b, "fr")))], lire: v => nfc(v) || null },   // alphabétique (2026-12-16)
+    { cle: "secteur", libelle: "Secteur", types: ["projet"], choix: [{ valeur: null, libelle: "Aucun" }, ...valeurs(liste(L.secteurs).sort((a, b) => a.localeCompare(b, "fr")))], lire: v => nfc(v) || null },   // alphabétique (2026-12-16)
     // Rôle tenu dans le projet (2026-11-21) : liste roles de Réglages; vide ou absente, aucun menu. « Nouveau rôle… »
     // (2026-12-16, choix A) l'y ajoute, comme « Nouveau type… » pour les idées. Rôles en ordre alphabétique (2026-12-16,
     // demande de l'utilisateur), même ajoutés à la main dans Réglages; avant, l'ordre de la liste.
