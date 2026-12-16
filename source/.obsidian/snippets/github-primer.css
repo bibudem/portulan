@@ -3452,3 +3452,10 @@ body:is(.theme-dark, .theme-light) .portulan-dialogue .modal-title.portulan-depl
 body:is(.theme-dark, .theme-light) .portulan-dialogue .portulan-deplacable.portulan-deplacement {
   cursor: grabbing;
 }
+
+/* --- Avancement et Documents (2026-12-16, choix C) : bouton Ajouter de l'encadré, à droite, sous les champs; jalons à
+   venir redessinés dans une zone sans boîte (display: contents) : l'espacement de la liste ne change pas; documents
+   ajoutés sous les autres, à 8 px, l'espacement des lignes de la liste. */
+body .portulan-dialogue .portulan-section-encadree > button.portulan-encadre-ajouter { align-self: flex-end; }
+body .portulan-dialogue .portulan-jalons-avenir { display: contents; }
+body .portulan-dialogue .portulan-documents-nouveaux { margin-top: -4px; }

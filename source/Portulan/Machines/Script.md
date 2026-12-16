@@ -7695,12 +7695,15 @@ if (MODULE && !S.interfaceInscrite) {
     // Jalon identique (2026-12-15, avC149, comme une adresse de document) : même date et même texte qu'un autre jalon de
     // la liste, terminé ou non, refusé à l'ajout comme à la modification. Seulement si la date ou le texte change : un
     // doublon d'avant se termine, se rouvre ou se retire encore. Jalons retirés exclus.
+    // Jalons ajoutés dans la fenêtre (2026-12-16, choix C) : comparés aussi, sauf celui en modification.
     const jalonPareil = (d, n) => {
-      const k0 = J.edition?.jalon;
+      const k0 = J.edition?.jalon, n0 = J.edition?.nouveau;
       if (k0) { const m = jalonDe(k0); if (dateISO(m.date) === d && court(m.jalon) === n) return false; }
-      return cles0.some(k => k !== k0 && !J.retraits.has(k) && dateISO(jalonDe(k).date) === d && court(jalonDe(k).jalon) === n);
+      if (n0 && dateISO(n0.date) === d && court(n0.jalon) === n) return false;
+      return cles0.some(k => k !== k0 && !J.retraits.has(k) && dateISO(jalonDe(k).date) === d && court(jalonDe(k).jalon) === n)
+        || J.nouveaux.some(x => x !== n0 && dateISO(x.date) === d && court(x.jalon) === n);
     };
-    let valider0 = () => {}, blocJalons = null;
+    let valider0 = () => {}, blocJalons = null, dessinerAVenir = () => {};
     const terminer = () => { J.atteint = true; valider0(); };
     // Encadré du bas : celui des champs Date, Jalon et Attente, dessiné par dialogue après la liste des jalons.
     const formulaire = () => {
@@ -7711,22 +7714,60 @@ if (MODULE && !S.interfaceInscrite) {
       if (!annuler) {
         annuler = (sec.querySelector(".portulan-pile") || sec).createEl("button", { cls: "portulan-documents-annuler", text: "Annuler la modification", attr: { type: "button" } });
         annuler.addEventListener("click", () => passer(null));
+        annuler.toggle(!!J.edition);
       }
-      return { titre: sec.querySelector(".portulan-section-titre"), d, n, a, ligne: d?.closest(".portulan-ligne"), blocA: a?.closest(".portulan-champ"), annuler };
+      // Bouton Ajouter de l'encadré (2026-12-16, choix C) : le jalon (ou l'attente) va dans la liste de la fenêtre, qui reste
+      // ouverte; Enregistrer écrit le tout. Entrée dans l'encadré rempli fait de même (écouteur en capture : il passe avant
+      // celui de dialogue); l'encadré vide, Entrée enregistre, comme avant. Pas pendant une modification : Enregistrer l'applique.
+      let ajout = sec.querySelector(".portulan-encadre-ajouter");
+      if (!ajout) {
+        ajout = sec.createEl("button", { cls: "portulan-encadre-ajouter", text: "Ajouter", attr: { type: "button" } });
+        ajout.addEventListener("click", () => ajouterJalon());
+        sec.addEventListener("keydown", e => {
+          if (e.key !== "Enter" || e.isComposing || J.edition || e.target?.tagName === "BUTTON") return;
+          if (![d, n, a].some(i => i && texte(i.value).trim())) return;
+          e.preventDefault();
+          e.stopPropagation();
+          ajouterJalon();
+        }, true);
+      }
+      ajout.toggle(!J.edition);
+      return { titre: sec.querySelector(".portulan-section-titre"), d, n, a, ligne: d?.closest(".portulan-ligne"), blocA: a?.closest(".portulan-champ"), annuler, ajout };
     };
     const remplir = (F, valeurs) => [F.d, F.n, F.a].forEach((i, x) => { if (i) { i.value = valeurs[x]; i.dispatchEvent(new Event("input", { bubbles: true })); } });
+    // Erreur sous un champ de l'encadré, comme celles de dialogue (portulan-erreur, portulan-message).
+    const erreurChamp = (i, message) => { const b = i?.closest(".portulan-champ"); if (b) { b.addClass("portulan-erreur"); b.querySelector(".portulan-message")?.setText(message); } i?.focus(); };
+    // Ajouter (2026-12-16, choix C) : les vérifications d'Enregistrer, puis le jalon et l'attente dans la liste; l'encadré se vide.
+    const ajouterJalon = () => {
+      const F = formulaire();
+      if (!F || !F.d || !F.n || J.edition) return;
+      [F.d, F.n, F.a].forEach(i => i?.closest(".portulan-champ")?.removeClass("portulan-erreur"));
+      const dt = dateISO(F.d.value), nm = court(F.n.value), at = court(F.a?.value || "");
+      if (!nm && !dt && !at) return erreurChamp(F.n, "Inscrire le jalon et sa date.");
+      if (nm && !dt) return erreurChamp(F.d, "Choisir la date du jalon, ou effacer son texte.");
+      if (!nm && dt) return erreurChamp(F.n, "Inscrire le jalon, ou effacer sa date.");
+      if (nm && jalonPareil(dt, nm)) return erreurChamp(F.n, "Ce jalon est déjà dans la liste, à la même date.");
+      if (nm) J.nouveaux.push({ jalon: nm, date: dt, fait: false });
+      if (at) J.attentes.push({ texte: at, recue: false });
+      remplir(F, ["", "", ""]);
+      dessinerAVenir();
+      F.d.focus();
+    };
     // sel : null (Ajouter), { jalon: sa clé } ou { attente: l'attente, dans J.attentes }.
     const passer = sel => {
       const F = formulaire();
       if (!F || !F.d || !F.n) return;
       if (sel && !J.edition) J.brouillon = [F.d.value, F.n.value, F.a?.value || ""];
       J.edition = sel;
-      F.ligne?.toggle(!sel || !!sel.jalon);
+      F.ligne?.toggle(!sel || !!sel.jalon || !!sel.nouveau);
       F.blocA?.toggle(!sel || !!sel.attente);
       if (sel?.jalon) {
         const m = jalonDe(sel.jalon);
         F.titre.setText("Modifier « " + affiche(m.jalon) + " »");
         remplir(F, [m.date || "", m.jalon, ""]);
+      } else if (sel?.nouveau) {
+        F.titre.setText("Modifier « " + affiche(sel.nouveau.jalon) + " »");
+        remplir(F, [sel.nouveau.date || "", sel.nouveau.jalon, ""]);
       } else if (sel?.attente) {
         F.titre.setText("Modifier « " + sel.attente.texte + " »");
         remplir(F, ["", "", sel.attente.texte]);
@@ -7736,8 +7777,9 @@ if (MODULE && !S.interfaceInscrite) {
         J.brouillon = null;
       }
       F.annuler.toggle(!!sel);
+      F.ajout?.toggle(!sel);
       for (const x of J.lignes) x();
-      if (sel) (sel.jalon ? F.n : F.a)?.focus();
+      if (sel) (sel.jalon || sel.nouveau ? F.n : F.a)?.focus();
     };
     const rangee = (parent, j, fort = false) => {
       const r = parent.createDiv({ cls: "portulan-jalons-rangee" }), k = cleJalon(j);
@@ -7750,7 +7792,7 @@ if (MODULE && !S.interfaceInscrite) {
         r.createSpan({ cls: "portulan-jalons-nom" + (fort ? " portulan-jalons-fort" : ""), text: affiche(m.jalon) });
         if (enCours) { r.createSpan({ cls: "portulan-etiquette", text: "En modification" }); return; }
         if (j.fait && !m.fait) r.createSpan({ cls: "portulan-etiquette", text: "Rouvert" });
-        if (fort) {
+        if (fort && j === prochain) {   // Terminer : seulement le jalon courant de la note (2026-12-16)
           const t = r.createEl("button", { cls: "portulan-jalons-action", text: "Terminer", attr: { type: "button" } });
           t.disabled = !!J.edition;
           t.addEventListener("click", terminer);
@@ -7761,20 +7803,52 @@ if (MODULE && !S.interfaceInscrite) {
         menu.addEventListener("click", e => {
           const mn = nouveauMenu();
           titreContexte(mn, affiche(m.jalon));
-          if (fort) mn.addItem(i => i.setSection("action").setTitle("Terminer").setIcon(IC.ok).onClick(terminer));
+          if (fort && j === prochain) mn.addItem(i => i.setSection("action").setTitle("Terminer").setIcon(IC.ok).onClick(terminer));
           if (j.fait) mn.addItem(i => i.setSection("action").setTitle(m.fait ? "Rouvrir" : "Terminer").setIcon(m.fait ? IC.rouvrir : IC.ok)
             .onClick(() => { J.modifs.set(k, { ...m, fait: !m.fait }); dessiner(); }));
           mn.addItem(i => i.setSection("action").setTitle("Modifier").setIcon(IC.modifier).onClick(() => passer({ jalon: k })));
           mn.addItem(i => {
-            i.setSection("danger").setTitle("Retirer").setIcon(IC.supprimer).onClick(() => { J.retraits.add(k); r.remove(); });
+            i.setSection("danger").setTitle("Retirer").setIcon(IC.supprimer).onClick(() => { J.retraits.add(k); if (j.fait) r.remove(); else dessinerAVenir(); });
             if (typeof i.setWarning === "function") i.setWarning(true);
           });
           mn.showAtMouseEvent(e);
         });
       };
+      dessiner.aVenir = !j.fait;   // ligne redessinée avec les jalons à venir (dessinerAVenir, 2026-12-16)
       J.lignes.push(dessiner);
       dessiner();
-      if (aModifier && k === aModifier) setTimeout(() => passer({ jalon: k }), 50);   // après le premier champ de dialogue
+      if (aModifier && k === aModifier && !J.dessine) setTimeout(() => passer({ jalon: k }), 50);   // après le premier champ de dialogue
+      return r;
+    };
+    // Jalon ajouté dans la fenêtre (2026-12-16, choix C) : étiquette « Nouveau »; menu « ··· » : Modifier (dans l'encadré,
+    // appliqué à Enregistrer, comme pour les autres jalons) et Retirer.
+    const rangeeNouvelle = (parent, n, fort = false) => {
+      const r = parent.createDiv({ cls: "portulan-jalons-rangee" });
+      const dessiner = () => {
+        r.empty();
+        const enCours = J.edition?.nouveau === n;
+        r.toggleClass("portulan-documents-en-cours", enCours);
+        r.createSpan({ cls: "portulan-jalons-date", text: n.date || "" });
+        r.createSpan({ cls: "portulan-jalons-nom" + (fort ? " portulan-jalons-fort" : ""), text: affiche(n.jalon) });
+        r.createSpan({ cls: "portulan-etiquette", text: enCours ? "En modification" : "Nouveau" });
+        if (enCours) return;
+        const menu = r.createEl("button", { cls: "portulan-jalons-menu", attr: { type: "button", "aria-label": "Actions du jalon" } });
+        OBS.setIcon(menu, "octicon-kebab-horizontal");
+        menu.disabled = !!J.edition;
+        menu.addEventListener("click", e => {
+          const mn = nouveauMenu();
+          titreContexte(mn, affiche(n.jalon));
+          mn.addItem(i => i.setSection("action").setTitle("Modifier").setIcon(IC.modifier).onClick(() => passer({ nouveau: n })));
+          mn.addItem(i => {
+            i.setSection("danger").setTitle("Retirer").setIcon(IC.supprimer).onClick(() => { J.nouveaux.splice(J.nouveaux.indexOf(n), 1); dessinerAVenir(); });
+            if (typeof i.setWarning === "function") i.setWarning(true);
+          });
+          mn.showAtMouseEvent(e);
+        });
+      };
+      dessiner.aVenir = true;
+      J.lignes.push(dessiner);
+      dessiner();
       return r;
     };
     const v = await dialogue({ titre: "Avancement", icone: IC.projet, bouton: "Enregistrer",
@@ -7792,55 +7866,72 @@ if (MODULE && !S.interfaceInscrite) {
           blocJalons = bloc;
           const boite = bloc.createDiv({ cls: "portulan-jalons" });
           // Titres (2026-12-06) : « Courant » (le prochain jalon), « Suivant(s) », « Complété(s) ».
-          boite.createDiv({ cls: "portulan-jalons-titre", text: "Courant" });
-          if (prochain) {
-            const p = boite.createDiv({ cls: "portulan-jalons-prochain" });
-            rangee(p, prochain, true);
-            const att = p.createDiv({ cls: "portulan-jalons-attentes" });
-            att.createDiv({ cls: "portulan-jalons-libelle", text: "Attente" });
-            const lst = att.createDiv({ cls: "portulan-jalons-liste" });
-            // Attentes (2026-12-05) : une case à cocher (reçue) et un menu « ··· » (Modifier, Retirer), comme un jalon. Sans
-            // attente, la rubrique est masquée : on en ajoute dans l'encadré du bas.
-            const dessinerAttentes = () => {
-              lst.empty();
-              att.toggle(J.attentes.length > 0);
-              for (const a of J.attentes) {
-                const r = lst.createDiv({ cls: "portulan-jalons-attente-rangee" });
-                if (J.edition?.attente === a) {
-                  r.addClass("portulan-documents-en-cours");
-                  r.createSpan({ cls: "portulan-jalons-nom", text: a.texte });
-                  r.createSpan({ cls: "portulan-etiquette", text: "En modification" });
-                  continue;
-                }
-                const l = r.createEl("label", { cls: "portulan-jalons-attente" + (a.recue ? " portulan-jalons-recue" : "") });
-                const c = l.createEl("input", { type: "checkbox" });
-                c.checked = a.recue;
-                c.onchange = () => { a.recue = c.checked; l.toggleClass("portulan-jalons-recue", a.recue); };
-                l.createSpan({ text: a.texte });
-                const menu = r.createEl("button", { cls: "portulan-jalons-menu", attr: { type: "button", "aria-label": "Actions de l'attente" } });
-                OBS.setIcon(menu, "octicon-kebab-horizontal");
-                menu.disabled = !!J.edition;
-                menu.addEventListener("click", e => {
-                  const mn = nouveauMenu();
-                  titreContexte(mn, a.texte);
-                  mn.addItem(i => i.setSection("action").setTitle("Modifier").setIcon(IC.modifier).onClick(() => passer({ attente: a })));
-                  mn.addItem(i => {
-                    i.setSection("danger").setTitle("Retirer").setIcon(IC.supprimer).onClick(() => { J.attentes.splice(J.attentes.indexOf(a), 1); dessinerAttentes(); });
-                    if (typeof i.setWarning === "function") i.setWarning(true);
-                  });
-                  mn.showAtMouseEvent(e);
-                });
+          // Jalons à venir (2026-12-16, choix C) : redessinés à chaque ajout ou retrait, triés par date, ceux ajoutés dans la
+          // fenêtre compris (étiquette « Nouveau »); le premier est sous « Courant ». Terminer reste au jalon courant de la note
+          // (prochain). Zone en display: contents (github-primer.css) : ses lignes gardent l'espacement de la boîte.
+          const zone = boite.createDiv({ cls: "portulan-jalons-avenir" });
+          dessinerAVenir = () => {
+            zone.empty();
+            J.lignes = J.lignes.filter(x => !x.aVenir);
+            const liste = trierJalons([
+              ...trierJalons(jalons0).filter(x => !x.fait && !J.retraits.has(cleJalon(x))).map(x => ({ j: x, date: dateISO(jalonDe(cleJalon(x)).date) })),
+              ...J.nouveaux.map(x => ({ n: x, date: dateISO(x.date) }))]);
+            const ligne = (parent, x, fort) => x.n ? rangeeNouvelle(parent, x.n, fort) : rangee(parent, x.j, fort);
+            zone.createDiv({ cls: "portulan-jalons-titre", text: "Courant" });
+            if (liste.length) {
+              const p = zone.createDiv({ cls: "portulan-jalons-prochain" });
+              ligne(p, liste[0], true);
+              if (prochain) {
+                const att = p.createDiv({ cls: "portulan-jalons-attentes" });
+                att.createDiv({ cls: "portulan-jalons-libelle", text: "Attente" });
+                const lst = att.createDiv({ cls: "portulan-jalons-liste" });
+                // Attentes (2026-12-05) : une case à cocher (reçue) et un menu « ··· » (Modifier, Retirer), comme un jalon. Sans
+                // attente, la rubrique est masquée : on en ajoute dans l'encadré du bas.
+                const dessinerAttentes = () => {
+                  lst.empty();
+                  att.toggle(J.attentes.length > 0);
+                  for (const a of J.attentes) {
+                    const r = lst.createDiv({ cls: "portulan-jalons-attente-rangee" });
+                    if (J.edition?.attente === a) {
+                      r.addClass("portulan-documents-en-cours");
+                      r.createSpan({ cls: "portulan-jalons-nom", text: a.texte });
+                      r.createSpan({ cls: "portulan-etiquette", text: "En modification" });
+                      continue;
+                    }
+                    const l = r.createEl("label", { cls: "portulan-jalons-attente" + (a.recue ? " portulan-jalons-recue" : "") });
+                    const c = l.createEl("input", { type: "checkbox" });
+                    c.checked = a.recue;
+                    c.onchange = () => { a.recue = c.checked; l.toggleClass("portulan-jalons-recue", a.recue); };
+                    l.createSpan({ text: a.texte });
+                    const menu = r.createEl("button", { cls: "portulan-jalons-menu", attr: { type: "button", "aria-label": "Actions de l'attente" } });
+                    OBS.setIcon(menu, "octicon-kebab-horizontal");
+                    menu.disabled = !!J.edition;
+                    menu.addEventListener("click", e => {
+                      const mn = nouveauMenu();
+                      titreContexte(mn, a.texte);
+                      mn.addItem(i => i.setSection("action").setTitle("Modifier").setIcon(IC.modifier).onClick(() => passer({ attente: a })));
+                      mn.addItem(i => {
+                        i.setSection("danger").setTitle("Retirer").setIcon(IC.supprimer).onClick(() => { J.attentes.splice(J.attentes.indexOf(a), 1); dessinerAttentes(); });
+                        if (typeof i.setWarning === "function") i.setWarning(true);
+                      });
+                      mn.showAtMouseEvent(e);
+                    });
+                  }
+                };
+                dessinerAttentes.aVenir = true;
+                J.lignes.push(dessinerAttentes);
+                dessinerAttentes();
               }
-            };
-            J.lignes.push(dessinerAttentes);
-            dessinerAttentes();
-          } else boite.createDiv({ cls: "portulan-jalons-vide", text: "Aucun jalon à venir." });
-          if (suivants.length) {
-            boite.createDiv({ cls: "portulan-jalons-filet" });
-            boite.createDiv({ cls: "portulan-jalons-titre", text: suivants.length > 1 ? "Suivants" : "Suivant" });
-            const s = boite.createDiv({ cls: "portulan-jalons-suivants" });
-            for (const j of suivants) rangee(s, j);
-          }
+            } else zone.createDiv({ cls: "portulan-jalons-vide", text: "Aucun jalon à venir." });
+            const suite = liste.slice(1);
+            if (suite.length) {
+              zone.createDiv({ cls: "portulan-jalons-filet" });
+              zone.createDiv({ cls: "portulan-jalons-titre", text: suite.length > 1 ? "Suivants" : "Suivant" });
+              const s = zone.createDiv({ cls: "portulan-jalons-suivants" });
+              for (const x of suite) ligne(s, x, false);
+            }
+          };
+          dessinerAVenir();
           const faits = trierJalons(jalons0).filter(j => j.fait);
           if (faits.length) {
             // Titre sous un filet (2026-12-06), comme « Suivant »; un clic sur le titre déplie ou replie la liste.
@@ -7853,6 +7944,8 @@ if (MODULE && !S.interfaceInscrite) {
             for (const j of faits) rangee(lf, j);
             bascule.addEventListener("click", () => { const o = !lf.isShown(); lf.toggle(o); bascule.setAttr("aria-expanded", String(o)); });
           }
+          J.dessine = true;
+          setTimeout(() => formulaire(), 0);   // bouton Ajouter de l'encadré, dessiné par dialogue après cette liste
         } },
         // Encadré « Ajouter » (2026-12-08), ou « Modifier « … » » : la date est obligatoire (Things exige une date complète,
         // date limite AAAA-MM-JJ, 2026-12-05). L'attente va au jalon courant.
@@ -7876,6 +7969,7 @@ if (MODULE && !S.interfaceInscrite) {
     // Le formulaire : la modification en cours, sinon un jalon et une attente à ajouter.
     const ed = J.edition, dateF = dateISO(v.date), jalonF = court(v.jalon), attenteF = court(v.attente);
     if (ed?.jalon) J.modifs.set(ed.jalon, { ...jalonDe(ed.jalon), jalon: jalonF, date: dateF });
+    else if (ed?.nouveau) Object.assign(ed.nouveau, { jalon: jalonF, date: dateF });   // jalon ajouté dans la fenêtre (2026-12-16)
     else if (ed?.attente) ed.attente.texte = attenteF;
     else {
       if (jalonF) J.nouveaux.push({ jalon: jalonF, date: dateF, fait: false });
@@ -8075,12 +8169,12 @@ if (MODULE && !S.interfaceInscrite) {
     const docs0 = gerable ? (lireDocuments(t0) || []) : [];
     // Ordre manuel (2026-12-08, option A) : D.ordre suit les lignes de la fenêtre (glisser par la poignée, ou
     // Monter, Descendre, Mettre en tête au menu « ··· »); D.deplace, s'il diffère de l'ordre de la note.
-    const D = { modifs: new Map(), retraits: new Set(), edition: null, brouillon: null, lignes: [], ordre: [], deplace: false };
+    const D = { modifs: new Map(), retraits: new Set(), edition: null, brouillon: null, lignes: [], ordre: [], deplace: false, nouveaux: [] };
     const cles0 = clesDocuments(docs0);   // cles0[i] : clé de docs0[i] (2026-12-14)
     const titreBrut = t => texte(t).replace(/\\([\[\]])/g, "$1");
     const pourTitre = t => texte(t).replace(/\s+/g, " ").trim().replace(/([\[\]])/g, "\\$1");
     const pourAdresse = a => texte(a).trim().replace(/ /g, "%20").replace(/\(/g, "%28").replace(/\)/g, "%29");
-    const docDe = k => D.modifs.get(k) || docs0[cles0.indexOf(k)];
+    const docDe = k => k && typeof k === "object" ? k : D.modifs.get(k) || docs0[cles0.indexOf(k)];   // objet : document ajouté dans la fenêtre (2026-12-16)
     // Doublon (2026-12-14, avC148, choix B) : une adresse déjà dans la liste est refusée, à l'ajout comme à la modification,
     // par un message sous le champ Adresse (Primer, Forms, Validation). Seulement si l'adresse est nouvelle pour ce
     // document : le titre ou la description d'un doublon d'avant se corrige encore. Documents retirés exclus; adresses
@@ -8088,12 +8182,31 @@ if (MODULE && !S.interfaceInscrite) {
     const doublon = ad => {
       const cible = decoder(pourAdresse(ad));
       if (D.edition && cible === decoder(docDe(D.edition).adresse)) return null;
-      return cles0.filter(k => k !== D.edition && !D.retraits.has(k)).map(docDe).find(d => decoder(d.adresse) === cible) || null;
+      return [...cles0.filter(k => k !== D.edition && !D.retraits.has(k)).map(docDe), ...D.nouveaux.filter(x => x !== D.edition)]
+        .find(d => decoder(d.adresse) === cible) || null;
     };
-    const existants = docs0.length ? [{ cle: "existants", type: "rendu", rendu: bloc => {
+    // Titre et adresse d'un document (2026-12-16, commun à Ajouter et à Enregistrer) : une erreur { cle, message }, ou null.
+    const erreurDoc = (ti, ad) => {
+      if (!ti) return { cle: "titre", message: "Inscrire le titre." };
+      // message:// (2026-12-16) : un message de Mail, sur Mac.
+      if (!/^(https?|file|message):\/\/\S/i.test(ad)) return { cle: "adresse", message: "Inscrire une adresse URL qui commence par http, file ou message." };
+      const deja = doublon(ad);
+      return deja ? { cle: "adresse", message: "Ce document est déjà dans la liste : « " + titreBrut(deja.titre) + " »." } : null;
+    };
+    // Liste toujours dessinée (2026-12-16) : un document ajouté par le bouton Ajouter y paraît, même dans une note sans document.
+    const existants = [{ cle: "existants", type: "rendu", rendu: bloc => {
       const boite = bloc.createDiv({ cls: "portulan-jalons" });
-      boite.createDiv({ cls: "portulan-jalons-titre", text: docs0.length > 1 ? "Joints" : "Joint" });
+      const titreJoints = boite.createDiv({ cls: "portulan-jalons-titre" });
       const l = boite.createDiv({ cls: "portulan-jalons-suivants" });
+      // Documents ajoutés dans la fenêtre (2026-12-16, choix C) : sous les autres, dans leur propre liste (le glissement
+      // ordonne seulement les documents de la note); écrits à la fin de la liste, à Enregistrer.
+      const ln = boite.createDiv({ cls: "portulan-jalons-suivants portulan-documents-nouveaux" });
+      // « Joint » ou « Joints » selon le nombre de documents de la fenêtre; la liste est masquée sans document.
+      const compter = () => {
+        const n = cles0.filter(k => !D.retraits.has(k)).length + D.nouveaux.length;
+        titreJoints.setText(n > 1 ? "Joints" : "Joint");
+        bloc.toggle(n > 0);
+      };
       // Encadré du bas : celui des champs Titre, Adresse et Description, dessiné par dialogue après cette liste.
       const formulaire = () => {
         const sec = bloc.closest(".portulan-corps")?.querySelector(".portulan-section-encadree");
@@ -8103,10 +8216,83 @@ if (MODULE && !S.interfaceInscrite) {
         if (!annuler) {
           annuler = (sec.querySelector(".portulan-pile") || sec).createEl("button", { cls: "portulan-documents-annuler", text: "Annuler la modification", attr: { type: "button" } });
           annuler.addEventListener("click", () => passer(null));
+          annuler.toggle(!!D.edition);
         }
-        return { sec, titre: sec.querySelector(".portulan-section-titre"), ti, ad, de, annuler };
+        // Bouton Ajouter de l'encadré (2026-12-16, choix C), comme dans Avancement; Maj+Entrée garde le saut de ligne de la description.
+        let ajout = sec.querySelector(".portulan-encadre-ajouter");
+        if (!ajout) {
+          ajout = sec.createEl("button", { cls: "portulan-encadre-ajouter", text: "Ajouter", attr: { type: "button" } });
+          ajout.addEventListener("click", () => ajouterDoc());
+          sec.addEventListener("keydown", e => {
+            if (e.key !== "Enter" || e.isComposing || D.edition || e.target?.tagName === "BUTTON" || (e.shiftKey && e.target?.tagName === "TEXTAREA")) return;
+            if (![ti, ad, de].some(i => i && texte(i.value).trim())) return;
+            e.preventDefault();
+            e.stopPropagation();
+            ajouterDoc();
+          }, true);
+        }
+        ajout.toggle(!D.edition);
+        return { sec, titre: sec.querySelector(".portulan-section-titre"), ti, ad, de, annuler, ajout };
       };
       const remplir = (F, valeurs) => [F.ti, F.ad, F.de].forEach((i, n) => { i.value = valeurs[n]; i.dispatchEvent(new Event("input", { bubbles: true })); });
+      // Ajouter (2026-12-16, choix C) : les vérifications d'Enregistrer (erreurDoc), puis le document dans la liste; l'encadré se vide.
+      const ajouterDoc = () => {
+        const F = formulaire();
+        if (!F || !F.de || D.edition) return;
+        [F.ti, F.ad, F.de].forEach(i => i?.closest(".portulan-champ")?.removeClass("portulan-erreur"));
+        const ti = texte(F.ti.value).trim(), ad = texte(F.ad.value).trim(), err = erreurDoc(ti, ad);
+        if (err) {
+          const i = err.cle === "titre" ? F.ti : F.ad, b = i.closest(".portulan-champ");
+          if (b) { b.addClass("portulan-erreur"); b.querySelector(".portulan-message")?.setText(err.message); }
+          return i.focus();
+        }
+        const n = { titre: pourTitre(ti), adresse: pourAdresse(ad), description: texte(F.de.value).replace(/\s+/g, " ").trim() };
+        D.nouveaux.push(n);
+        rangeeNouveau(n);
+        compter();
+        remplir(F, ["", "", ""]);
+        F.ti.focus();
+      };
+      // Document ajouté dans la fenêtre (2026-12-16) : étiquette « Nouveau »; menu « ··· » : Ouvrir, Copier l'adresse, Modifier
+      // (dans l'encadré, appliqué à Enregistrer) et Retirer. Une poignée invisible garde l'alignement des autres lignes.
+      const rangeeNouveau = n => {
+        const r = ln.createDiv({ cls: "portulan-jalons-rangee portulan-documents-ligne" });
+        const dessiner = () => {
+          r.empty();
+          const enCours = D.edition === n, type = typeDocument(n.adresse);
+          r.toggleClass("portulan-documents-en-cours", enCours);
+          r.createSpan({ cls: "portulan-documents-poignee", attr: { "aria-hidden": "true" } }).style.visibility = "hidden";
+          OBS.setIcon(r.createSpan({ cls: "portulan-documents-icone" }), type.icone);
+          r.createSpan({ cls: "portulan-jalons-nom", text: titreBrut(n.titre) });
+          r.createSpan({ cls: "portulan-etiquette", text: type.libelle });
+          r.createSpan({ cls: "portulan-etiquette", text: enCours ? "En modification" : "Nouveau" });
+          if (enCours) return;
+          r.createSpan({ cls: "portulan-documents-espace" });
+          if (n.description) r.createSpan({ cls: "portulan-jalons-date portulan-documents-description", text: n.description });
+          const menu = r.createEl("button", { cls: "portulan-jalons-menu", attr: { type: "button", "aria-label": "Actions du document" } });
+          OBS.setIcon(menu, "octicon-kebab-horizontal");
+          menu.disabled = !!D.edition;
+          menu.addEventListener("click", e => {
+            const mn = nouveauMenu();
+            titreContexte(mn, titreBrut(n.titre));
+            mn.addItem(i => i.setSection("open").setTitle("Ouvrir").setIcon(IC.ouvrir).onClick(() => ouvrirDocument(n.adresse, null)));
+            mn.addItem(i => i.setSection("open").setTitle("Copier l'adresse").setIcon(IC.copier).onClick(() => copierTexte(n.adresse, "adresse copiée.")));
+            mn.addItem(i => i.setSection("action").setTitle("Modifier").setIcon(IC.modifier).onClick(() => passer(n)));
+            mn.addItem(i => {
+              i.setSection("danger").setTitle("Retirer").setIcon(IC.supprimer).onClick(() => {
+                D.nouveaux.splice(D.nouveaux.indexOf(n), 1);
+                D.lignes.splice(D.lignes.indexOf(dessiner), 1);
+                r.remove();
+                compter();
+              });
+              if (typeof i.setWarning === "function") i.setWarning(true);
+            });
+            mn.showAtMouseEvent(e);
+          });
+        };
+        D.lignes.push(dessiner);
+        dessiner();
+      };
       const passer = k => {
         const F = formulaire();
         if (!F || !F.de) return;
@@ -8122,6 +8308,7 @@ if (MODULE && !S.interfaceInscrite) {
           D.brouillon = null;
         }
         F.annuler.toggle(!!k);
+        F.ajout?.toggle(!k);
         for (const x of D.lignes) x();
         (k ? F.ti : null)?.focus();
       };
@@ -8179,7 +8366,7 @@ if (MODULE && !S.interfaceInscrite) {
             if (rang > 1) mn.addItem(i => i.setSection("ordre").setTitle("Mettre en tête").setIcon(IC.enTete).onClick(() => deplacer(r, "tete")));
             mn.addItem(i => i.setSection("action").setTitle("Modifier").setIcon(IC.modifier).onClick(() => passer(k)));
             mn.addItem(i => {
-              i.setSection("danger").setTitle("Retirer").setIcon(IC.supprimer).onClick(() => { D.retraits.add(k); r.remove(); majOrdre(); });
+              i.setSection("danger").setTitle("Retirer").setIcon(IC.supprimer).onClick(() => { D.retraits.add(k); r.remove(); majOrdre(); compter(); });
               if (typeof i.setWarning === "function") i.setWarning(true);
             });
             mn.showAtMouseEvent(e);
@@ -8188,31 +8375,32 @@ if (MODULE && !S.interfaceInscrite) {
         D.lignes.push(dessiner);
         dessiner();
       }
+      compter();
+      setTimeout(() => formulaire(), 0);   // bouton Ajouter de l'encadré, dessiné par dialogue après cette liste (2026-12-16)
       // Modifier depuis le clic droit d'un document (2026-12-07) : la fenêtre s'ouvre, ce document en modification.
       if (aModifier && cles0.includes(aModifier)) setTimeout(() => passer(aModifier), 50);
-    } }] : [];
-    const v = await dialogue({ titre: "Documents", icone: IC.page, bouton: docs0.length ? "Enregistrer" : "Ajouter",
+    } }];
+    // Bouton du bas toujours « Enregistrer » (2026-12-16) : « Ajouter » est celui de l'encadré.
+    const v = await dialogue({ titre: "Documents", icone: IC.page, bouton: "Enregistrer",
       // Encadrés « Joint » (« Joints » à partir de deux) et « Ajouter » (2026-12-06), ou « Modifier « … » » (2026-12-07).
       champs: [...existants, { section: "Ajouter", encadre: true, champs: [
-               { cle: "titre", type: "texte", libelle: "Titre", requis: !docs0.length, indice: "Ex. Plan de projet" },
-               { cle: "adresse", type: "texte", libelle: "Adresse", requis: !docs0.length, indice: "Adresse URL" },
+               { cle: "titre", type: "texte", libelle: "Titre", requis: () => !docs0.length && !D.nouveaux.length, indice: "Ex. Plan de projet" },
+               { cle: "adresse", type: "texte", libelle: "Adresse", requis: () => !docs0.length && !D.nouveaux.length, indice: "Adresse URL" },
                { cle: "description", type: "texte", multiligne: true, libelle: "Description", indice: "Ex. Version soumise au comité" }] }],
       verifier: x => {
         const ti = texte(x.titre).trim(), ad = texte(x.adresse).trim();
-        if (!D.edition && !ti && !ad && !texte(x.description).trim() && (D.modifs.size || D.retraits.size || D.deplace)) return null;
-        if (!ti) return { cle: "titre", message: "Inscrire le titre." };
-        // message:// (2026-12-16) : un message de Mail, sur Mac.
-        if (!/^(https?|file|message):\/\/\S/i.test(ad)) return { cle: "adresse", message: "Inscrire une adresse URL qui commence par http, file ou message." };
-        const deja = doublon(ad);
-        return deja ? { cle: "adresse", message: "Ce document est déjà dans la liste : « " + titreBrut(deja.titre) + " »." } : null;
+        if (!D.edition && !ti && !ad && !texte(x.description).trim() && (D.modifs.size || D.retraits.size || D.deplace || D.nouveaux.length)) return null;
+        return erreurDoc(ti, ad);
       } });
     if (!v) return;
     // Adresse inchangée : gardée telle qu'écrite dans la note (le champ la montre décodée).
     const avant = D.edition ? docDe(D.edition) : null;
     const saisi = { titre: pourTitre(v.titre), adresse: avant && texte(v.adresse).trim() === decoder(avant.adresse) ? avant.adresse : pourAdresse(v.adresse),
       description: texte(v.description).replace(/\s+/g, " ").trim() };
-    if (D.edition) D.modifs.set(D.edition, saisi);
+    if (D.edition && typeof D.edition === "object") Object.assign(D.edition, saisi);   // document ajouté dans la fenêtre (2026-12-16)
+    else if (D.edition) D.modifs.set(D.edition, saisi);
     const doc = !D.edition && texte(v.titre).trim() ? saisi : null;
+    const ajouts = [...D.nouveaux, ...(doc ? [doc] : [])];   // ceux du bouton Ajouter, puis celui de l'encadré (2026-12-16)
     // Ordre de la fenêtre (2026-12-08) : appliqué aux documents de la note, relus à l'enregistrement; un document absent de
     // la fenêtre (ajouté ailleurs entre-temps) garde sa place relative, à la fin.
     const ordre = D.deplace ? D.ordre : null;
@@ -8226,10 +8414,10 @@ if (MODULE && !S.interfaceInscrite) {
         lus = lus.sort((a, b) => rang(a) - rang(b) || a.i - b.i);
       }
       const docs = lus.flatMap(x => D.retraits.has(x.k) ? [] : [D.modifs.get(x.k) || x.d]);
-      return avecDocuments(t, doc ? [...docs, doc] : docs);
+      return avecDocuments(t, [...docs, ...ajouts]);
     });
-    else if (doc) await app.vault.process(f, t => avecDocument(t, doc, !notePartagee(f)));
-    avis(doc && !D.modifs.size && !D.retraits.size && !ordre ? "document ajouté." : "documents mis à jour.", 4000);
+    else if (ajouts.length) await app.vault.process(f, t => ajouts.reduce((x, a) => avecDocument(x, a, !notePartagee(f)), t));
+    avis(ajouts.length && !D.modifs.size && !D.retraits.size && !ordre ? (ajouts.length > 1 ? "documents ajoutés." : "document ajouté.") : "documents mis à jour.", 4000);
   };
   // Retirer un document depuis le clic droit (2026-12-07, option A) : tout de suite; l'avis offre Annuler, qui le remet à sa
   // place. Un document est reconnu par sa clé (clesDocuments : titre, adresse et rang parmi les identiques, 2026-12-14).
