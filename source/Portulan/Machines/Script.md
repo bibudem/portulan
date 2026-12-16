@@ -6460,6 +6460,29 @@ if (MODULE && !S.interfaceInscrite) {
     });
     S.refs.push([app.workspace, app.workspace.on("hover-link", d => prevoir(d?.targetEl || d?.event?.target, texte(d?.linktext), texte(d?.sourcePath), true))]);
   }
+  // Valeur coupée d'un tableau Bases (2026-12-16, choix B) : au survol d'une cellule (.bases-td, Obsidian 1.15.1) dont le
+  // contenu dépasse, l'infobulle d'Obsidian (aria-label) montre la valeur entière, les valeurs d'une liste séparées par des
+  // virgules, comme les tableaux Contacts et Archives (2026-12-10). Au-dessus de la cellule (data-tooltip-position) : la
+  // bulle « Poste, Unité » d'un nom de contact paraît dessous. Mesurée à chaque survol, avant l'infobulle d'Obsidian
+  // (écouteur en capture) : la coupure suit la largeur de la colonne. Seule l'infobulle posée par Portulan
+  // (data-portulan-infobulle) est retirée quand la valeur tient; une infobulle de Bases reste.
+  const infobulleBases = e => {
+    const td = estElement(e.target) ? e.target.closest(".bases-view .bases-td") : null;
+    if (!td || (td.hasAttribute("aria-label") && !td.dataset.portulanInfobulle)) return;
+    const coupe = [td, ...td.querySelectorAll("*")].some(x => x.clientWidth > 0 && x.scrollWidth > x.clientWidth + 1);
+    const feuilles = [...td.querySelectorAll("*")].filter(x => !x.children.length).map(x => nfc(x.textContent).replace(/\s+/g, " ").trim()).filter(Boolean);
+    const complet = [...new Set(feuilles.length ? feuilles : [nfc(td.textContent).replace(/\s+/g, " ").trim()])].filter(Boolean).join(", ");
+    if (coupe && complet) {
+      td.setAttribute("aria-label", complet);
+      td.setAttribute("data-tooltip-position", "top");
+      td.dataset.portulanInfobulle = "1";
+    } else if (td.dataset.portulanInfobulle) {
+      td.removeAttribute("aria-label");
+      td.removeAttribute("data-tooltip-position");
+      delete td.dataset.portulanInfobulle;
+    }
+  };
+  surChaquePage("infobulle-bases", page => ecouterPage(page, ["mouseover"], infobulleBases));
   // Nouveau, dans la barre d'outils des tableaux Projets et Projets communs (2026-12-06) : ouvre la fenêtre Créer un projet de Portulan, au lieu
   // d'une note « Sans titre » créée par Bases. Le bouton : un élément .bases-toolbar-item avec le pictogramme plus; le
   // tableau : le fichier de l'onglet. Les autres tableaux gardent le Nouveau de Bases, sauf le tableau Idées (2026-12-09).
@@ -6525,9 +6548,9 @@ if (MODULE && !S.interfaceInscrite) {
   // (pictogramme, « En retard ») et de l'échéance, ordre et largeur des colonnes des vues de Portulan (Nom, État,
   // Échéance, Priorité, puis les autres). Filtres, tris et vues ajoutées restent. Une nouvelle disposition change
   // DISPOSITION_PROJETS. L'ancien fichier est dans la copie de sauvegarde de la mise à jour.
-  const DISPOSITION_PROJETS = "2026120701";
+  const DISPOSITION_PROJETS = "2026121601";   // Demandeur et Responsable à 260 px (2026-12-16; 180 avant)
   const FORMULES_PROJETS = {"statut": "if(!etat, \"\", if(etat == \"En cours\", \"open\", if(etat == \"Terminé\", \"done\", if(etat == \"En attente\", \"queued\", if(etat == \"Annulé\", \"notplanned\", if(etat == \"À commencer\", \"draft\", \"autre\"))))))", "retard": "if(!echeance, \"\", if(etat != \"Terminé\" && etat != \"Annulé\" && echeance < today(), \"oui\", \"\"))", "etat_label": "if(!etat, \"\", html(\"<span class='portulan-statut portulan-statut-\" + if(formula.retard, \"retard\", formula.statut) + if(!echeance, \"\", if(etat != \"Terminé\" && etat != \"Annulé\" && echeance.format(\"YYYY-MM-DD\") == today().format(\"YYYY-MM-DD\"), \" portulan-echeance-jour\", \"\")) + \"'>\" + escapeHTML(if(formula.retard, \"En retard\", etat)) + \"</span>\"))", "echeance_etat": "if(!echeance, \"\", html(\"<span class='gh-echeance\" + if(formula.retard, \" gh-echeance-retard\", if(etat != \"Terminé\" && etat != \"Annulé\" && echeance.format(\"YYYY-MM-DD\") == today().format(\"YYYY-MM-DD\"), \" gh-echeance-aujourdhui\", \"\")) + \"'>\" + echeance.format(\"YYYY-MM-DD\") + \"</span>\"))", "portulan_disposition": "2026120701"};
-  const LARGEURS_PROJETS = {"file.name": 260, "formula.etat_label": 160, "note.echeance": 130, "note.priorite": 100, "note.demandeur": 180, "note.responsable": 180, "note.objectif": 300, "note.volet": 200, "note.secteur": 200};
+  const LARGEURS_PROJETS = {"file.name": 260, "formula.etat_label": 160, "note.echeance": 130, "note.priorite": 100, "note.demandeur": 260, "note.responsable": 260, "note.objectif": 300, "note.volet": 200, "note.secteur": 200};
   const VUES_PROJETS = {"Actifs seulement": ["file.name", "formula.etat_label", "echeance", "priorite", "demandeur"], "Par priorité": ["file.name", "formula.etat_label", "echeance", "priorite", "demandeur", "responsable"], "Par rôle": ["file.name", "formula.etat_label", "echeance", "priorite"], "Par état": ["file.name", "formula.etat_label", "echeance", "priorite"], "Échéances à venir": ["file.name", "formula.etat_label", "echeance", "priorite"], "À compléter": ["file.name", "formula.etat_label", "echeance", "priorite", "objectif", "volet", "secteur", "demandeur"], "Terminés à archiver": ["file.name", "formula.etat_label", "echeance", "demandeur"]};
   // Tableau Idées (2026-12-09) : sa disposition, une fois (disposerIdees), après celle du tableau Projets.
   app.workspace.onLayoutReady(() => setTimeout(async () => {
@@ -6578,7 +6601,7 @@ if (MODULE && !S.interfaceInscrite) {
         fait = true;
         return OBS.stringifyYaml(b);
       });
-      if (fait) avis("Tableau Projets : colonnes Nom, État, Échéance et Priorité.", 8000);
+      if (fait) avis("Tableau Projets : disposition des colonnes de Portulan, Demandeur et Responsable plus larges.", 8000);
     } catch (e) { console.warn("Portulan, Projets.base", e); }
   }, 7000));
   let aidesPrevues = false;
