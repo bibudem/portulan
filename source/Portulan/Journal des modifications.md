@@ -3,7 +3,10 @@ Les changements de Portulan, de la version la plus récente à la plus ancienne.
 ```portulan
 mise à jour
 ```
-> [!version]+ 2026.12.23 (2026-12-16)
+> [!version]+ 2026.12.24 (2026-12-16)
+> - **Tableaux** : dans le tableau Projets, les colonnes Demandeur et Responsable sont plus larges. Dans tous les tableaux, une valeur coupée paraît en entier dans une infobulle, au survol.
+
+> [!version]- 2026.12.23 (2026-12-16)
 > - **Jalons et documents** : dans les fenêtres **Avancement** et **Documents**, le bouton **Ajouter** de l'encadré met le jalon ou le document dans la liste, et la fenêtre reste ouverte pour le suivant. **Enregistrer** écrit le tout dans la note.
 
 > [!version]- 2026.12.22 (2026-12-16)
