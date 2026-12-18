@@ -12,6 +12,7 @@ dev: false
 dossier_developer:
 github_proprietaire:
 roles:
+  - Accompagner
   - Améliorer
   - Analyser
   - Collaborer

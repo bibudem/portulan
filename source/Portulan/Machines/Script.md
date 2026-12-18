@@ -160,6 +160,9 @@ const IC = { creer: "octicon-plus-circle", jour: "octicon-log", rencontre: "octi
 // (Notice d'Obsidian, lu dans 1.15.1). Libellé des créations : « [Type] ajouté(e) : « [nom] ». Ouvrir ».
 // Toujours affichée jusqu'à fermeture (2026-11-29);
 // duree reste dans les appels, sans effet. S.avis sert aux modèles de Templater (même style, même X).
+// Aucun avis pour une action dont le résultat se voit (2026-12-18, demande de l'utilisateur) : Primer, accessibility/toasts,
+// pour une action simple et réussie, n'ajoute aucune notification. Restent : erreurs, effets hors de la note (OneDrive,
+// GitHub, Zotero, Things, presse-papiers), notes créées sans être ouvertes (Ouvrir), Annuler après Retirer, mises à jour.
 // action (2026-12-06) : { libelle, faire }, un lien qui lance une action de Portulan (« Installer », mise à jour), après « Ouvrir ».
 const avis = (message, duree, cible, action) => {
   const fragment = document.createDocumentFragment();
@@ -399,6 +402,13 @@ const lireJalon = x => {
   const m = x.trim().match(/^(✓\s*)?(\d{4}-\d{2}-\d{2}(?!\d))?\s*(.*)$/);
   return { jalon: m[3].trim(), date: m[2] || "", fait: !!m[1] };
 };
+// Attentes d'un jalon à venir (2026-12-18, option A) : entre parenthèses à la fin de sa ligne, « (attente : A, B) », comme
+// celles d'un jalon terminé. Le jalon courant garde les siennes dans les propriétés attentes et attentes_recues. Une virgule
+// suivie d'une espace sépare deux attentes.
+const RE_ATTENTES_JALON = /\s*\(attente\s*:\s*([^()]*)\)\s*$/;
+const attentesJalon = j => { const m = texte(j?.jalon).match(RE_ATTENTES_JALON); return m ? m[1].split(/,\s+/).map(x => x.trim()).filter(Boolean) : []; };
+const sansAttentes = t => texte(t).replace(RE_ATTENTES_JALON, "");
+const avecAttentes = (t, l) => sansAttentes(t) + (l.length ? " (attente" + N_ESP + ": " + l.join(", ") + ")" : "");
 const lireAvancement = t => {
   const s = lignesSection(t, RE_AVANCEMENT, "avancement", ligneTableau);
   if (!s) return null;
@@ -533,6 +543,7 @@ const TYPES_EXTENSIONS = {
   xlsx: ["Excel", "table"], xls: ["Excel", "table"], xlsm: ["Excel", "table"], csv: ["CSV", "table"],
   pptx: ["PowerPoint", "file"], ppt: ["PowerPoint", "file"], pptm: ["PowerPoint", "file"], pdf: ["PDF", "file"],
   md: ["Markdown", "markdown"], drawio: ["draw.io", "file"], txt: ["Texte", "file"],
+  eml: ["Archive courriel", "mail"], msg: ["Archive courriel", "mail"],   // 2026-12-18, demande de l'utilisateur
   png: ["Image", "file-media"], jpg: ["Image", "file-media"], jpeg: ["Image", "file-media"], gif: ["Image", "file-media"],
   svg: ["Image", "file-media"], webp: ["Image", "file-media"], heic: ["Image", "file-media"], tif: ["Image", "file-media"], tiff: ["Image", "file-media"],
   zip: ["Archive", "file-zip"], "7z": ["Archive", "file-zip"], rar: ["Archive", "file-zip"], gz: ["Archive", "file-zip"],
@@ -1535,7 +1546,8 @@ const proprietaireDe = (cfg, chemin) => {
 // tableau de suivi et au partage, pas à l'utilisateur.
 // Aussi « proprietaire » (le nom est dans l'encadré de la copie) et « avec » (rencontre en duo : l'autre
 // personne est déjà dans gestionnaire ou participants) : pas de double emploi (2026-11-06).
-const PROPRIETES_MASQUEES = ["mois", "partage", "partage_id", PROP_PROPRIETAIRE, "avec", "nouveau", PROP_SUIVI];   // nouveau, PROP_SUIVI : 2026-11-27
+const PROPRIETES_MASQUEES = ["mois", "partage", "partage_id", PROP_PROPRIETAIRE, "avec", "nouveau", PROP_SUIVI,   // nouveau, PROP_SUIVI : 2026-11-27
+  "onedrive_vus", "documents_nouveaux"];   // documents ajoutés depuis le dossier OneDrive (2026-12-18)
 // Ordre des propriétés (2026-11-06) : deux groupes, un par colonne (style du coffre, colonnes verticales).
 // Gauche, le projet : creation (création de la note; « date » avant le 2026-11-06), maj, type, état, échéance.
 // Droite, à partir de « volet » : classement, ressources, partage, puis les personnes. Une rencontre en duo
@@ -2841,7 +2853,10 @@ S.formulaireProjet = async ({ note = null, fm = {}, nom = "", intro = "" } = {})
   };
   // Nom de l'utilisateur en tête d'une liste de noms, une seule fois (2026-12-17).
   const avecMoi = o => moi ? [{ valeur: moi, libelle: moi, meta: "" }, ...o.filter(x => !pareilCasse(x.valeur, moi))] : o;
+  // OneDrive (2026-12-18, demande de l'utilisateur) : une case, comme Zotero et GitHub, au lieu du champ Répertoire (Aucun,
+  // OneDrive, Teams). Teams n'y créait rien : l'adresse de l'équipe s'ajoute par Espaces.
   const creerAussi = [
+    !note && S.dossierOneDrive() ? { valeur: "onedrive", libelle: "OneDrive", aide: "« 1. Projets »" } : null,
     S.zoteroActif() ? { valeur: "zotero", libelle: "Zotero", aide: "« 1. Projets »" } : null,
     S.dossierDeveloper() ? { valeur: "code", libelle: "GitHub", aide: "~/Developer" } : null
   ].filter(Boolean);
@@ -2851,9 +2866,7 @@ S.formulaireProjet = async ({ note = null, fm = {}, nom = "", intro = "" } = {})
     stats: { cle: "stats", type: "cases", libelle: "Statistiques", colonne: true, options: [{ valeur: "inclure", libelle: "Inclure" }],
       valeur: fm.stats_rcs === true ? ["inclure"] : [] },
     dossier: dossiers.length ? { cle: "dossier", type: "liste", libelle: "Dossier", options: [ ["", "Aucun"], ...dossiers.map(d => [d, d])],
-      valeur: dossiers.includes(un(fm.dossier)) ? un(fm.dossier) : "" } : null,
-    dossiers_en_ligne: !note && S.dossierOneDrive() ? { cle: "dossiers_en_ligne", type: "liste", libelle: "Répertoire", valeur: "",
-      options: [ ["", "Aucun"], ["onedrive", "OneDrive"], ["teams", "Teams"]] } : null
+      valeur: dossiers.includes(un(fm.dossier)) ? un(fm.dossier) : "" } : null
   };
   const v = await dialogue({
     titre: note ? "Ajouter au suivi" : "Créer un projet", icone: IC.projet,
@@ -2910,7 +2923,6 @@ S.formulaireProjet = async ({ note = null, fm = {}, nom = "", intro = "" } = {})
       // « Intégrations » (2026-12-01; « Espaces » auparavant).
       note ? null : { section: "Intégrations", colonnes: 2,
         champs: [
-        gauche.dossiers_en_ligne,
         creerAussi.length ? { cle: "creer", type: "cases", libelle: "Correspondances", colonne: true, options: creerAussi, valeur: [] } : null] },
     ].filter(Boolean),
     verifier: x => {
@@ -2953,7 +2965,7 @@ S.formulaireProjet = async ({ note = null, fm = {}, nom = "", intro = "" } = {})
     volet: v.volet || "",
     secteur: v.secteur || "",
     stats_rcs: (v.stats || []).includes("inclure"),
-    dossiers_en_ligne: v.dossiers_en_ligne || "",
+    dossiers_en_ligne: (v.creer || []).includes("onedrive") ? "onedrive" : "",
     code: (v.creer || []).includes("code"),
     zotero: (v.creer || []).includes("zotero")
   };
@@ -3458,7 +3470,6 @@ S.ajouterAuSuivi = async note => {
     fm.stats_rcs = v.stats_rcs;
     if (!("mois" in fm)) fm.mois = null;
   });
-  avis("« " + note.basename + " » ajoutée au suivi.", 6000);
 };
 
 // --- Synchroniser (2026-11-05; icône du ruban et commande depuis le 2026-11-29) -----------------------
@@ -4593,7 +4604,6 @@ S.classerNote = async (f, cle) => {
     // Deux lignes vides avant le texte (2026-11-29).
     return fm + "\n\n" + corps + "\n\n" + x.slice(fm.length).replace(/^\n+/, "");
   });
-  avis(c.type + " : « " + f.basename + " ».");   // sans lien : la note est déjà ouverte (2026-11-29)
 };
 // Journal (2026-11-29, choix C) : le modèle de la note du jour met la note à la corbeille si on annule ou si le
 // journal de la date existe; il ne convient donc pas à une note déjà écrite. Une fenêtre demande ce que devient la note :
@@ -4641,7 +4651,6 @@ S.classerJournal = async f => {
       const fm = (x.match(ENTETE) || [""])[0];
       return fm + "\n\n" + corps + "\n\n" + x.slice(fm.length).replace(/^\n+/, "");
     });
-    avis("rencontre ajoutée : « " + f.basename + " ».");
     return;
   }
   const jour = await S.formulaireJour({ bouton: "Ajouter" });
@@ -5494,7 +5503,9 @@ const estNoteDeProjet = fichier => {
     + ".portulan-choix .portulan-date{display:block;width:180px;margin-top:6px}"
     + ".portulan-choix-ligne{display:flex;flex-wrap:wrap;column-gap:20px}.portulan-choix-ligne>:not(.portulan-choix){flex-basis:100%}"
     // Page Journal (2026-12-02) : onglets des années (UnderlineNav de Primer : texte gris, onglet actif souligné de la
-    // couleur des onglets d'Obsidian), titres de mois suivis d'un filet, lignes de 36 px; 14 px partout.
+    // couleur des onglets d'Obsidian), titres de mois suivis d'un filet, lignes de 33 px; 14 px partout. Lignes de 33 px et
+    // 8 px entre l'icône et le texte (2026-12-18; 36 px et 10 px auparavant) : un élément d'ActionList de Primer (6 px,
+    // texte de 14 px à 1,5, 6 px; @primer/view-components 0.54.0, @primer/primitives 11.10.0).
     + ".portulan-page-journal{max-width:720px;font-size:14px;font-family:var(--font-interface)}"
     + ".portulan-journal-onglets{display:flex;gap:8px;border-bottom:1px solid var(--background-modifier-border);margin-bottom:8px}"
     + ".portulan-journal-onglet{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 8px;margin:0;border:0!important;border-radius:0;"
@@ -5503,7 +5514,7 @@ const estNoteDeProjet = fichier => {
     + ".portulan-journal-compte{min-width:20px;padding:0 6px;border-radius:999px;background:var(--background-modifier-hover);font-size:12px;line-height:18px;text-align:center}"
     + ".portulan-journal-mois{display:flex;align-items:center;gap:8px;margin:20px 0 4px;font-weight:600}"   // tels qu'écrits : 2026-12-07
     + ".portulan-journal-filet{flex:1;border-top:1px solid var(--background-modifier-border)}"
-    + ".portulan-journal-ligne{display:flex;align-items:center;gap:10px;height:36px;padding:0 8px;border-radius:6px;cursor:pointer}"
+    + ".portulan-journal-ligne{display:flex;align-items:center;gap:8px;height:33px;padding:0 8px;border-radius:6px;cursor:pointer}"
     + ".portulan-journal-ligne:hover{background:var(--background-modifier-hover)}"
     + ".portulan-journal-icone,.portulan-journal-icone svg{width:16px;height:16px;display:flex;color:var(--text-muted)}"
     + ".portulan-journal-nom{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"
@@ -6207,7 +6218,7 @@ if (MODULE && !S.interfaceInscrite) {
       return c.createSpan({ cls: "portulan-tdb-valeur" });
     };
     // Valeur vide (2026-12-07) : « Aucun » pour un libellé masculin (Poste, Participants…), « Aucune » sinon.
-    const MASCULINS_TDB = ["Poste", "Participants", "Avec", "Organisateur", "Partage", "Type", "État", "Projet"];
+    const MASCULINS_TDB = ["Poste", "Participants", "Avec", "Organisateur", "Partage", "Type", "État", "Projet", "Demandeur"];
     const videDe = libelle => MASCULINS_TDB.includes(libelle) ? "Aucun" : "Aucune";
     const valeur = (val, x, vide = "Aucune") => { const s = val.createSpan({ text: x || vide }); if (!x) s.addClass("portulan-tdb-vide"); return s; };
     const plus = (val, n) => { if (n > 0) val.createSpan({ cls: "portulan-tdb-vide", text: " +" + n }); };
@@ -6242,22 +6253,24 @@ if (MODULE && !S.interfaceInscrite) {
         m.addItem(i => i.setSection("action").setTitle("Espaces").setIcon(IC.modifier).onClick(() => espaces.action()));
       return m;
     };
+    // Personnes (2026-12-07, colGens; toutes depuis le 2026-12-08) : chacune est un lien vers sa fiche (Link de Primer),
+    // qui porte la bulle « Poste, Unité » des liens, au survol et au focus du clavier; sans fiche, son nom seul. Primer,
+    // Tooltip : « A Tooltip may only be used on an element that is interactive ». bruts et l ont le même ordre (gens, noms).
+    // Fonction commune aux autres notes et au Demandeur d'un projet (2026-12-18).
+    const personnes = (val, l, bruts) => l.forEach((nom, i) => {
+      if (i) val.appendText(", ");
+      const fiche = bruts ? ficheContact(bruts[i], f.path) : null;
+      if (!fiche) return valeur(val, nom);
+      const a = val.createEl("a", { cls: "internal-link", text: nom, href: fiche.path, attr: { "data-href": fiche.path } });
+      a.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); app.workspace.openLinkText(fiche.path, f.path, OBS.Keymap.isModEvent(e)); });
+    });
     if (cfg) for (const [libelle, x, large = false, picto = null, cle = null, bruts = null] of cfg.colonnes) {
       // Autres notes (2026-12-08) : une liste montre toutes ses valeurs, séparées par des virgules (la première et « +N »
       // avant, la liste dans une bulle au survol).
       const val = colonne(libelle, large, cle), l = Array.isArray(x) ? x : [x].filter(Boolean);
       if (picto && l.length) pictogramme(val, picto);
       if (!l.length) { valeur(val, "", videDe(libelle)); continue; }
-      // Personnes (2026-12-07, colGens; toutes depuis le 2026-12-08) : chacune est un lien vers sa fiche (Link de Primer),
-      // qui porte la bulle « Poste, Unité » des liens, au survol et au focus du clavier; sans fiche, son nom seul. Primer,
-      // Tooltip : « A Tooltip may only be used on an element that is interactive ». bruts et l ont le même ordre (gens, noms).
-      l.forEach((nom, i) => {
-        if (i) val.appendText(", ");
-        const fiche = bruts ? ficheContact(bruts[i], f.path) : null;
-        if (!fiche) return valeur(val, nom);
-        const a = val.createEl("a", { cls: "internal-link", text: nom, href: fiche.path, attr: { "data-href": fiche.path } });
-        a.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); app.workspace.openLinkText(fiche.path, f.path, OBS.Keymap.isModEvent(e)); });
-      });
+      personnes(val, l, bruts);
     }
     if (!cfg) {
     // En retard (2026-12-06) : état affiché seulement, jamais écrit ni proposé dans les listes. Il remplace l'état inscrit
@@ -6280,6 +6293,10 @@ if (MODULE && !S.interfaceInscrite) {
     menuAvancement(valEch, "Échéance", "echeance");
     if (couleurEch) valEch.addClass("portulan-tdb-" + couleurEch);
     menuAvancement(valeur(colonne("Priorité"), texte(fm.priorite)), "Priorité", "priorite");
+    // Demandeur (2026-12-18, demande de l'utilisateur) : avant Jalons, comme les personnes des autres notes; l'utilisateur,
+    // inscrit en texte, en nom seul.
+    const dem = colonne("Demandeur"), nomsDem = noms(fm.demandeur);
+    if (nomsDem.length) personnes(dem, nomsDem, gens(fm.demandeur)); else valeur(dem, "", videDe("Demandeur"));
     const jalon = S.jalons.get(f.path);
     // Singulier pour un ou aucun jalon à venir, pluriel à partir de deux (2026-12-06), comme « Complété(s) » dans Avancement.
     const cj = colonne(jalon && jalon.reste > 0 ? "Jalons" : "Jalon", true);
@@ -7678,7 +7695,6 @@ if (MODULE && !S.interfaceInscrite) {
           : !window.moment(texte(x.date), "YYYY-MM-DD", true).isValid() ? { cle: "date", message: "Choisir une date." } : null });
       if (!v) return;
       await app.vault.process(f, t => jalonProjet(t, texte(v.jalon).trim().replace(/\s+/g, " "), texte(v.date), !notePartagee(f)));
-      avis("jalon ajouté à l'avancement.", 4000);
   };
   MODULE.addCommand({ id: "portulan-jalon", name: "Ajouter un jalon", checkCallback: verif => {
     const f = noteJalon();
@@ -7707,7 +7723,7 @@ if (MODULE && !S.interfaceInscrite) {
     if (ancienne !== nouvelle) as(["if exists " + p + " then", ...(nouvelle ? [...dateAppleScript(nouvelle), "set due date of " + p + " to d"] : ["set due date of " + p + " to missing value"]), "end if"],
       "échéance Things non mise à jour.");
   };
-  S.avancement = async (f, champ = "", aModifier = "") => {
+  S.avancement = async (f, champ = "", aModifier = "", mode = "") => {   // mode « attente » : Ajouter une attente (2026-12-18)
     const fm = app.metadataCache.getFileCache(f)?.frontmatter || {}, L = listesCommunes();
     const etats = (Array.isArray(L.etats) && L.etats.length ? L.etats : ["À commencer", "En cours", "En attente", "Terminé", "Annulé"])
       .map(x => nfc(texte(x))).filter(Boolean);
@@ -7737,18 +7753,30 @@ if (MODULE && !S.interfaceInscrite) {
     // Menus « ··· » (2026-12-08) : ceux du clic droit dans la note (menuJalon) : titre gris, pictogrammes, Retirer en
     // rouge, à la fin. Un jalon complété rouvert porte l'étiquette « Rouvert »; son menu offre alors Terminer.
     const cles0 = clesJalons(jalons0), cleJalon = j => cles0[jalons0.indexOf(j)];   // jalons de jalons0 (2026-12-15)
+    // Attentes de chaque jalon (2026-12-18, option A) : lues dans sa ligne. Celles de la ligne du jalon courant de la note
+    // (prochain), s'il en a, rejoignent celles des propriétés et quittent la ligne à Enregistrer.
+    J.att = new Map(jalons0.map((j, i) => [cles0[i], attentesJalon(j).map(x => ({ texte: x, recue: false }))]));
+    J.attChange = false;
+    if (prochain && J.att.get(cleJalon(prochain)).length) {
+      J.attentes.push(...J.att.get(cleJalon(prochain)));
+      J.att.set(cleJalon(prochain), []);
+      J.attChange = true;
+    }
+    // Attentes d'une cible : { j } (jalon de la note) ou { n } (jalon ajouté dans la fenêtre).
+    const listePour = p => p.n ? (p.n.attentes || (p.n.attentes = [])) : p.j === prochain ? J.attentes : J.att.get(cleJalon(p.j));
     const affiche = t => texte(t).replace(/\[\[(?:[^\]|]*\/)?([^\]|#]*)(?:#[^\]|]*)?(?:\|([^\]]*))?\]\]/g, (m, a, b) => b || a)
       .replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1");
     const jalonDe = k => J.modifs.get(k) || jalons0[cles0.indexOf(k)];
+    const nomJalon = m => affiche(m.fait ? m.jalon : sansAttentes(m.jalon));   // sans ses attentes (2026-12-18)
     // Jalon identique (2026-12-15, avC149, comme une adresse de document) : même date et même texte qu'un autre jalon de
     // la liste, terminé ou non, refusé à l'ajout comme à la modification. Seulement si la date ou le texte change : un
     // doublon d'avant se termine, se rouvre ou se retire encore. Jalons retirés exclus.
     // Jalons ajoutés dans la fenêtre (2026-12-16, choix C) : comparés aussi, sauf celui en modification.
     const jalonPareil = (d, n) => {
       const k0 = J.edition?.jalon, n0 = J.edition?.nouveau;
-      if (k0) { const m = jalonDe(k0); if (dateISO(m.date) === d && court(m.jalon) === n) return false; }
+      if (k0) { const m = jalonDe(k0); if (dateISO(m.date) === d && court(sansAttentes(m.jalon)) === n) return false; }
       if (n0 && dateISO(n0.date) === d && court(n0.jalon) === n) return false;
-      return cles0.some(k => k !== k0 && !J.retraits.has(k) && dateISO(jalonDe(k).date) === d && court(jalonDe(k).jalon) === n)
+      return cles0.some(k => k !== k0 && !J.retraits.has(k) && dateISO(jalonDe(k).date) === d && court(sansAttentes(jalonDe(k).jalon)) === n)
         || J.nouveaux.some(x => x !== n0 && dateISO(x.date) === d && court(x.jalon) === n);
     };
     let valider0 = () => {}, blocJalons = null, dessinerAVenir = () => {};
@@ -7772,14 +7800,14 @@ if (MODULE && !S.interfaceInscrite) {
         ajout = sec.createEl("button", { cls: "portulan-encadre-ajouter", text: "Ajouter", attr: { type: "button" } });
         ajout.addEventListener("click", () => ajouterJalon());
         sec.addEventListener("keydown", e => {
-          if (e.key !== "Enter" || e.isComposing || J.edition || e.target?.tagName === "BUTTON") return;
+          if (e.key !== "Enter" || e.isComposing || (J.edition && !J.edition.pour) || e.target?.tagName === "BUTTON") return;
           if (![d, n, a].some(i => i && texte(i.value).trim())) return;
           e.preventDefault();
           e.stopPropagation();
           ajouterJalon();
         }, true);
       }
-      ajout.toggle(!J.edition);
+      ajout.toggle(!J.edition || !!J.edition.pour);
       return { titre: sec.querySelector(".portulan-section-titre"), d, n, a, ligne: d?.closest(".portulan-ligne"), blocA: a?.closest(".portulan-champ"), annuler, ajout };
     };
     const remplir = (F, valeurs) => [F.d, F.n, F.a].forEach((i, x) => { if (i) { i.value = valeurs[x]; i.dispatchEvent(new Event("input", { bubbles: true })); } });
@@ -7788,7 +7816,17 @@ if (MODULE && !S.interfaceInscrite) {
     // Ajouter (2026-12-16, choix C) : les vérifications d'Enregistrer, puis le jalon et l'attente dans la liste; l'encadré se vide.
     const ajouterJalon = () => {
       const F = formulaire();
-      if (!F || !F.d || !F.n || J.edition) return;
+      if (!F || !F.d || !F.n) return;
+      // Ajouter une attente (2026-12-18, option A) : sous son jalon, dans la fenêtre; l'encadré revient à Ajouter.
+      if (J.edition?.pour) {
+        F.a?.closest(".portulan-champ")?.removeClass("portulan-erreur");
+        const at = court(F.a?.value || "");
+        if (!at) return erreurChamp(F.a, "Inscrire l'attente.");
+        listePour(J.edition.pour).push({ texte: at, recue: false });
+        J.attChange = true;
+        return passer(null);
+      }
+      if (J.edition) return;
       [F.d, F.n, F.a].forEach(i => i?.closest(".portulan-champ")?.removeClass("portulan-erreur"));
       const dt = dateISO(F.d.value), nm = court(F.n.value), at = court(F.a?.value || "");
       if (!nm && !dt && !at) return erreurChamp(F.n, "Inscrire le jalon et sa date.");
@@ -7801,21 +7839,24 @@ if (MODULE && !S.interfaceInscrite) {
       dessinerAVenir();
       F.d.focus();
     };
-    // sel : null (Ajouter), { jalon: sa clé } ou { attente: l'attente, dans J.attentes }.
+    // sel : null (Ajouter), { jalon: sa clé }, { attente: l'attente } ou { pour: { j } ou { n } } (Ajouter une attente, 2026-12-18).
     const passer = sel => {
       const F = formulaire();
       if (!F || !F.d || !F.n) return;
       if (sel && !J.edition) J.brouillon = [F.d.value, F.n.value, F.a?.value || ""];
       J.edition = sel;
       F.ligne?.toggle(!sel || !!sel.jalon || !!sel.nouveau);
-      F.blocA?.toggle(!sel || !!sel.attente);
+      F.blocA?.toggle(!sel || !!sel.attente || !!sel.pour);
       if (sel?.jalon) {
         const m = jalonDe(sel.jalon);
-        F.titre.setText("Modifier « " + affiche(m.jalon) + " »");
-        remplir(F, [m.date || "", m.jalon, ""]);
+        F.titre.setText("Modifier « " + nomJalon(m) + " »");
+        remplir(F, [m.date || "", m.fait ? m.jalon : sansAttentes(m.jalon), ""]);
       } else if (sel?.nouveau) {
         F.titre.setText("Modifier « " + affiche(sel.nouveau.jalon) + " »");
         remplir(F, [sel.nouveau.date || "", sel.nouveau.jalon, ""]);
+      } else if (sel?.pour) {
+        F.titre.setText("Ajouter une attente à « " + (sel.pour.n ? affiche(sel.pour.n.jalon) : nomJalon(jalonDe(cleJalon(sel.pour.j)))) + " »");
+        remplir(F, ["", "", ""]);
       } else if (sel?.attente) {
         F.titre.setText("Modifier « " + sel.attente.texte + " »");
         remplir(F, ["", "", sel.attente.texte]);
@@ -7825,7 +7866,7 @@ if (MODULE && !S.interfaceInscrite) {
         J.brouillon = null;
       }
       F.annuler.toggle(!!sel);
-      F.ajout?.toggle(!sel);
+      F.ajout?.toggle(!sel || !!sel.pour);
       for (const x of J.lignes) x();
       if (sel) (sel.jalon || sel.nouveau ? F.n : F.a)?.focus();
     };
@@ -7837,7 +7878,7 @@ if (MODULE && !S.interfaceInscrite) {
         const m = jalonDe(k), enCours = J.edition?.jalon === k;
         r.toggleClass("portulan-documents-en-cours", enCours);
         r.createSpan({ cls: "portulan-jalons-date", text: m.date || "" });
-        r.createSpan({ cls: "portulan-jalons-nom" + (fort ? " portulan-jalons-fort" : ""), text: affiche(m.jalon) });
+        r.createSpan({ cls: "portulan-jalons-nom" + (fort ? " portulan-jalons-fort" : ""), text: nomJalon(m) });
         if (enCours) { r.createSpan({ cls: "portulan-etiquette", text: "En modification" }); return; }
         if (j.fait && !m.fait) r.createSpan({ cls: "portulan-etiquette", text: "Rouvert" });
         if (fort && j === prochain) {   // Terminer : seulement le jalon courant de la note (2026-12-16)
@@ -7850,11 +7891,12 @@ if (MODULE && !S.interfaceInscrite) {
         menu.disabled = !!J.edition;
         menu.addEventListener("click", e => {
           const mn = nouveauMenu();
-          titreContexte(mn, affiche(m.jalon));
+          titreContexte(mn, nomJalon(m));
           if (fort && j === prochain) mn.addItem(i => i.setSection("action").setTitle("Terminer").setIcon(IC.ok).onClick(terminer));
           if (j.fait) mn.addItem(i => i.setSection("action").setTitle(m.fait ? "Rouvrir" : "Terminer").setIcon(m.fait ? IC.rouvrir : IC.ok)
             .onClick(() => { J.modifs.set(k, { ...m, fait: !m.fait }); dessiner(); }));
           mn.addItem(i => i.setSection("action").setTitle("Modifier").setIcon(IC.modifier).onClick(() => passer({ jalon: k })));
+          if (!m.fait && prochain) mn.addItem(i => i.setSection("action").setTitle("Ajouter une attente").setIcon(IC.nouveau).onClick(() => passer({ pour: { j } })));
           mn.addItem(i => {
             i.setSection("danger").setTitle("Retirer").setIcon(IC.supprimer).onClick(() => { J.retraits.add(k); if (j.fait) r.remove(); else dessinerAVenir(); });
             if (typeof i.setWarning === "function") i.setWarning(true);
@@ -7865,7 +7907,7 @@ if (MODULE && !S.interfaceInscrite) {
       dessiner.aVenir = !j.fait;   // ligne redessinée avec les jalons à venir (dessinerAVenir, 2026-12-16)
       J.lignes.push(dessiner);
       dessiner();
-      if (aModifier && k === aModifier && !J.dessine) setTimeout(() => passer({ jalon: k }), 50);   // après le premier champ de dialogue
+      if (aModifier && k === aModifier && !J.dessine) setTimeout(() => passer(mode === "attente" ? { pour: { j } } : { jalon: k }), 50);   // après le premier champ de dialogue
       return r;
     };
     // Jalon ajouté dans la fenêtre (2026-12-16, choix C) : étiquette « Nouveau »; menu « ··· » : Modifier (dans l'encadré,
@@ -7887,6 +7929,7 @@ if (MODULE && !S.interfaceInscrite) {
           const mn = nouveauMenu();
           titreContexte(mn, affiche(n.jalon));
           mn.addItem(i => i.setSection("action").setTitle("Modifier").setIcon(IC.modifier).onClick(() => passer({ nouveau: n })));
+          if (prochain) mn.addItem(i => i.setSection("action").setTitle("Ajouter une attente").setIcon(IC.nouveau).onClick(() => passer({ pour: { n } })));
           mn.addItem(i => {
             i.setSection("danger").setTitle("Retirer").setIcon(IC.supprimer).onClick(() => { J.nouveaux.splice(J.nouveaux.indexOf(n), 1); dessinerAVenir(); });
             if (typeof i.setWarning === "function") i.setWarning(true);
@@ -7926,57 +7969,64 @@ if (MODULE && !S.interfaceInscrite) {
               ...J.nouveaux.map(x => ({ n: x, date: dateISO(x.date) }))]);
             const ligne = (parent, x, fort) => x.n ? rangeeNouvelle(parent, x.n, fort) : rangee(parent, x.j, fort);
             zone.createDiv({ cls: "portulan-jalons-titre", text: "Courant" });
+            // Attentes sous chaque jalon à venir (2026-12-05; tous les jalons depuis le 2026-12-18, option A) : celles du jalon
+            // courant de la note (propriétés), avec une case à cocher (reçue); celles d'un autre jalon (sa ligne), sans case. Menu
+            // « ··· » : Modifier, Retirer, comme un jalon. Sans attente, la rubrique est masquée : on en ajoute dans l'encadré du
+            // bas (jalon courant) ou par Ajouter une attente, au menu du jalon.
+            const attentesSous = (parent, x) => {
+              const att = parent.createDiv({ cls: "portulan-jalons-attentes" });
+              att.createDiv({ cls: "portulan-jalons-libelle", text: "Attente" });
+              const lst = att.createDiv({ cls: "portulan-jalons-liste" });
+              const cible = x.n ? { n: x.n } : { j: x.j }, cases = !x.n && x.j === prochain;
+              const dessinerAttentes = () => {
+                const l = listePour(cible);
+                lst.empty();
+                att.toggle(l.length > 0);
+                for (const a of l) {
+                  const r = lst.createDiv({ cls: "portulan-jalons-attente-rangee" });
+                  if (J.edition?.attente === a) {
+                    r.addClass("portulan-documents-en-cours");
+                    r.createSpan({ cls: "portulan-jalons-nom", text: a.texte });
+                    r.createSpan({ cls: "portulan-etiquette", text: "En modification" });
+                    continue;
+                  }
+                  if (cases) {
+                    const lb = r.createEl("label", { cls: "portulan-jalons-attente" + (a.recue ? " portulan-jalons-recue" : "") });
+                    const c = lb.createEl("input", { type: "checkbox" });
+                    c.checked = a.recue;
+                    c.onchange = () => { a.recue = c.checked; lb.toggleClass("portulan-jalons-recue", a.recue); };
+                    lb.createSpan({ text: a.texte });
+                  } else r.createSpan({ cls: "portulan-jalons-attente", text: a.texte });
+                  const menu = r.createEl("button", { cls: "portulan-jalons-menu", attr: { type: "button", "aria-label": "Actions de l'attente" } });
+                  OBS.setIcon(menu, "octicon-kebab-horizontal");
+                  menu.disabled = !!J.edition;
+                  menu.addEventListener("click", e => {
+                    const mn = nouveauMenu();
+                    titreContexte(mn, a.texte);
+                    mn.addItem(i => i.setSection("action").setTitle("Modifier").setIcon(IC.modifier).onClick(() => passer({ attente: a })));
+                    mn.addItem(i => {
+                      i.setSection("danger").setTitle("Retirer").setIcon(IC.supprimer).onClick(() => { l.splice(l.indexOf(a), 1); J.attChange = true; dessinerAttentes(); });
+                      if (typeof i.setWarning === "function") i.setWarning(true);
+                    });
+                    mn.showAtMouseEvent(e);
+                  });
+                }
+              };
+              dessinerAttentes.aVenir = true;
+              J.lignes.push(dessinerAttentes);
+              dessinerAttentes();
+            };
             if (liste.length) {
               const p = zone.createDiv({ cls: "portulan-jalons-prochain" });
               ligne(p, liste[0], true);
-              if (prochain) {
-                const att = p.createDiv({ cls: "portulan-jalons-attentes" });
-                att.createDiv({ cls: "portulan-jalons-libelle", text: "Attente" });
-                const lst = att.createDiv({ cls: "portulan-jalons-liste" });
-                // Attentes (2026-12-05) : une case à cocher (reçue) et un menu « ··· » (Modifier, Retirer), comme un jalon. Sans
-                // attente, la rubrique est masquée : on en ajoute dans l'encadré du bas.
-                const dessinerAttentes = () => {
-                  lst.empty();
-                  att.toggle(J.attentes.length > 0);
-                  for (const a of J.attentes) {
-                    const r = lst.createDiv({ cls: "portulan-jalons-attente-rangee" });
-                    if (J.edition?.attente === a) {
-                      r.addClass("portulan-documents-en-cours");
-                      r.createSpan({ cls: "portulan-jalons-nom", text: a.texte });
-                      r.createSpan({ cls: "portulan-etiquette", text: "En modification" });
-                      continue;
-                    }
-                    const l = r.createEl("label", { cls: "portulan-jalons-attente" + (a.recue ? " portulan-jalons-recue" : "") });
-                    const c = l.createEl("input", { type: "checkbox" });
-                    c.checked = a.recue;
-                    c.onchange = () => { a.recue = c.checked; l.toggleClass("portulan-jalons-recue", a.recue); };
-                    l.createSpan({ text: a.texte });
-                    const menu = r.createEl("button", { cls: "portulan-jalons-menu", attr: { type: "button", "aria-label": "Actions de l'attente" } });
-                    OBS.setIcon(menu, "octicon-kebab-horizontal");
-                    menu.disabled = !!J.edition;
-                    menu.addEventListener("click", e => {
-                      const mn = nouveauMenu();
-                      titreContexte(mn, a.texte);
-                      mn.addItem(i => i.setSection("action").setTitle("Modifier").setIcon(IC.modifier).onClick(() => passer({ attente: a })));
-                      mn.addItem(i => {
-                        i.setSection("danger").setTitle("Retirer").setIcon(IC.supprimer).onClick(() => { J.attentes.splice(J.attentes.indexOf(a), 1); dessinerAttentes(); });
-                        if (typeof i.setWarning === "function") i.setWarning(true);
-                      });
-                      mn.showAtMouseEvent(e);
-                    });
-                  }
-                };
-                dessinerAttentes.aVenir = true;
-                J.lignes.push(dessinerAttentes);
-                dessinerAttentes();
-              }
+              if (prochain) attentesSous(p, liste[0]);
             } else zone.createDiv({ cls: "portulan-jalons-vide", text: "Aucun jalon à venir." });
             const suite = liste.slice(1);
             if (suite.length) {
               zone.createDiv({ cls: "portulan-jalons-filet" });
               zone.createDiv({ cls: "portulan-jalons-titre", text: suite.length > 1 ? "Suivants" : "Suivant" });
               const s = zone.createDiv({ cls: "portulan-jalons-suivants" });
-              for (const x of suite) ligne(s, x, false);
+              for (const x of suite) { ligne(s, x, false); if (prochain) attentesSous(s, x); }
             }
           };
           dessinerAVenir();
@@ -8007,6 +8057,7 @@ if (MODULE && !S.interfaceInscrite) {
         const ed = J.edition, d = dateISO(x.date), n = court(x.jalon);
         const err = !/^[1-6]$/.test(texte(x.priorite)) ? { cle: "priorite", message: "Choisir la priorité." }
           : ed?.attente ? (court(x.attente) ? null : { cle: "attente", message: "Inscrire l'attente." })
+          : ed?.pour ? null
           : n && !d ? { cle: "date", message: ed ? "Choisir la date du jalon." : "Choisir la date du jalon, ou effacer son texte." }
           : !n && (d || ed) ? { cle: "jalon", message: ed ? "Inscrire le jalon." : "Inscrire le jalon, ou effacer sa date." }
           : n && d && jalonPareil(d, n) ? { cle: "jalon", message: "Ce jalon est déjà dans la liste, à la même date." } : null;
@@ -8018,25 +8069,34 @@ if (MODULE && !S.interfaceInscrite) {
     const ed = J.edition, dateF = dateISO(v.date), jalonF = court(v.jalon), attenteF = court(v.attente);
     if (ed?.jalon) J.modifs.set(ed.jalon, { ...jalonDe(ed.jalon), jalon: jalonF, date: dateF });
     else if (ed?.nouveau) Object.assign(ed.nouveau, { jalon: jalonF, date: dateF });   // jalon ajouté dans la fenêtre (2026-12-16)
-    else if (ed?.attente) ed.attente.texte = attenteF;
+    else if (ed?.attente) { ed.attente.texte = attenteF; J.attChange = true; }
+    else if (ed?.pour) { if (attenteF) { listePour(ed.pour).push({ texte: attenteF, recue: false }); J.attChange = true; } }
     else {
       if (jalonF) J.nouveaux.push({ jalon: jalonF, date: dateF, fait: false });
       if (attenteF) J.attentes.push({ texte: attenteF, recue: false });
     }
-    const atteint = J.atteint && prochain ? prochain : null;
-    const ouvertes = J.attentes.filter(a => !a.recue).map(a => a.texte), recues = J.attentes.filter(a => a.recue).map(a => a.texte);
+    const atteint = J.atteint && prochain ? prochain : null, kp = prochain ? cleJalon(prochain) : "";
+    // Jalon courant après Enregistrer (2026-12-18, option A) : le premier jalon à venir. S'il n'est plus celui de la note, ses
+    // attentes passent de sa ligne aux propriétés, et celles des propriétés vont dans la ligne de l'ancien, s'il reste à venir.
+    const aVenir = [...jalons0.map((j, i) => ({ k: cles0[i], j: { ...j, ...(J.modifs.get(cles0[i]) || {}) } }))
+      .filter(x => !J.retraits.has(x.k) && !x.j.fait && !(atteint && x.k === kp)), ...J.nouveaux.map(n => ({ n, j: n }))];
+    const pj = prochainJalon(aVenir.map(x => x.j)), c = aVenir.find(x => x.j === pj) || null;
+    const memeCourant = !!c && !c.n && c.k === kp;
+    const enProprietes = !c ? [] : memeCourant ? J.attentes
+      : listePour(c.n ? { n: c.n } : { j: jalons0[cles0.indexOf(c.k)] }).map(a => ({ texte: a.texte, recue: false }));
+    const ouvertes = enProprietes.filter(a => !a.recue).map(a => a.texte), recues = enProprietes.filter(a => a.recue).map(a => a.texte);
     await app.fileManager.processFrontMatter(f, x => {
       x.etat = v.etat;
       if (dateISO(v.echeance)) x.echeance = dateISO(v.echeance); else delete x.echeance;
       x.priorite = Number(v.priorite);
-      if (!atteint && ouvertes.length) x.attentes = ouvertes; else delete x.attentes;
-      if (!atteint && recues.length) x.attentes_recues = recues; else delete x.attentes_recues;
+      if (ouvertes.length) x.attentes = ouvertes; else delete x.attentes;
+      if (recues.length) x.attentes_recues = recues; else delete x.attentes_recues;
       delete x.attendu;
       delete x.prochaine_etape;
       x.maj = aujourdhui();
       ordonner(x, ORDRE_PROJET);
     });
-    if (J.nouveaux.length || atteint || J.modifs.size || J.retraits.size) await app.vault.process(f, t => {
+    if (J.nouveaux.length || atteint || J.modifs.size || J.retraits.size || J.attChange || (!!prochain && !memeCourant)) await app.vault.process(f, t => {
       if (!notePartagee(f)) t = convertirHistorique(t) ?? convertirAvancement(t) ?? t;
       const ka = atteint ? cleJalon(atteint) : "";
       // Clés relues dans la note (2026-12-15) : rang parmi les jalons identiques compris.
@@ -8047,14 +8107,19 @@ if (MODULE && !S.interfaceInscrite) {
         const x = { ...j, ...(J.modifs.get(k) || {}) };
         if (k === ka) {
           x.fait = true;
-          if (J.attentes.length) x.jalon += " (attente" + N_ESP + ": " + J.attentes.map(a => a.texte).join(", ") + ")";
+          x.jalon = avecAttentes(x.jalon, J.attentes.map(a => a.texte));
+          return [x];
         }
+        if (x.fait) return [x];
+        // Jalon à venir (2026-12-18, option A) : ses attentes dans sa ligne, sauf celles du jalon courant, dans les propriétés.
+        const att = c && !c.n && c.k === k ? [] : k === kp ? J.attentes : (J.att.get(k) || attentesJalon(x).map(y => ({ texte: y })));
+        x.jalon = avecAttentes(x.jalon, att.map(a => a.texte));
         return [x];
       });
-      return avecAvancement(t, [...l, ...J.nouveaux]);
+      const nouveaux = J.nouveaux.map(n => ({ jalon: avecAttentes(n.jalon, c && c.n === n ? [] : (n.attentes || []).map(a => a.texte)), date: n.date, fait: false }));
+      return avecAvancement(t, [...l, ...nouveaux]);
     });
     thingsAvancement(f.basename, dateISO(fm.echeance), dateISO(v.echeance));
-    avis(atteint ? "jalon terminé : « " + atteint.jalon + " »." : "avancement mis à jour.", 4000);
   };
   // Jalons depuis le clic droit d'une ligne du bloc Avancement (2026-12-07, option A) : les mêmes effets que la fenêtre.
   // Terminer : le jalon courant reçoit ✓, avec ses attentes entre parenthèses; les attentes quittent les propriétés et la
@@ -8065,13 +8130,32 @@ if (MODULE && !S.interfaceInscrite) {
   const cleDansListe = (l, j) => clesJalons(l)[l.indexOf(j)];
   const texteJalon = t => texte(t).replace(/\[\[(?:[^\]|]*\/)?([^\]|#]*)(?:#[^\]|]*)?(?:\|([^\]]*))?\]\]/g, (m, a, b) => b || a)
     .replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1");
+  // Attentes du jalon courant (2026-12-18, option A) : quand un changement fait d'un autre jalon le jalon courant (Terminer,
+  // Rouvrir, Retirer, Annuler), les attentes des propriétés vont dans la ligne de l'ancien jalon courant, s'il reste à venir,
+  // et celles de la ligne du nouveau vont dans les propriétés. Un jalon courant retiré garde ses attentes dans sa ligne.
+  // Terminer a déjà inscrit les attentes du jalon terminé dans sa ligne.
   const changerJalons = async (f, changer) => {
-    let r = null;
+    let r = null, attentes = null;
+    const fm = app.metadataCache.getFileCache(f)?.frontmatter || {};
+    const proprietes = [...liste(fm.attentes), ...liste(fm.attentes_recues)].map(texte).filter(Boolean);
     await app.vault.process(f, t0 => {
       const t = notePartagee(f) ? t0 : convertirHistorique(t0) ?? convertirAvancement(t0) ?? t0;
       const l = lireAvancement(t) || [];
+      const avant = prochainJalon(l);
       r = changer(l);
-      return r ? avecAvancement(t, l) : t0;
+      if (!r) return t0;
+      const apres = prochainJalon(l);
+      if (apres !== avant) {
+        // Les attentes suivent leur jalon, retiré compris : Annuler le remet avec elles.
+        if (avant && !avant.fait) avant.jalon = avecAttentes(avant.jalon, [...attentesJalon(avant), ...proprietes]);
+        attentes = apres ? attentesJalon(apres) : [];
+        if (apres) apres.jalon = sansAttentes(apres.jalon);
+      }
+      return avecAvancement(t, l);
+    });
+    if (attentes) await app.fileManager.processFrontMatter(f, x => {
+      if (attentes.length) x.attentes = attentes; else delete x.attentes;
+      delete x.attentes_recues;
     });
     return r;
   };
@@ -8083,24 +8167,22 @@ if (MODULE && !S.interfaceInscrite) {
     const fait = await changerJalons(f, l => {
       const p = prochainJalon(l);
       if (!p || cleDansListe(l, p) !== cle) return null;
-      avant = p.jalon;
+      avant = sansAttentes(p.jalon);
       p.fait = true;
-      if (attentes.length) p.jalon += " (attente" + N_ESP + ": " + attentes.join(", ") + ")";
+      p.jalon = avecAttentes(p.jalon, [...attentes, ...attentesJalon(p)]);
       return p;
     });
     if (!fait) return avis("jalon introuvable : la note a changé.", 6000);
     await app.fileManager.processFrontMatter(f, x => {
-      delete x.attentes; delete x.attentes_recues; delete x.attendu; delete x.prochaine_etape;
+      delete x.attendu; delete x.prochaine_etape;   // attentes : changerJalons (2026-12-18)
       x.maj = aujourdhui();
       ordonner(x, ORDRE_PROJET);
     });
-    avis("jalon terminé : « " + texteJalon(avant) + " ».", 4000);
   };
   S.rouvrirJalon = async (f, cle) => {
     const j = await changerJalons(f, l => { const x = l[clesJalons(l).indexOf(cle)]; if (x) x.fait = false; return x || null; });
     if (!j) return avis("jalon introuvable : la note a changé.", 6000);
     await majProjet(f);
-    avis("jalon rouvert : « " + texteJalon(j.jalon) + " ».", 4000);
   };
   S.retirerJalon = async (f, cle) => {
     let rang = -1, pareils = 0;
@@ -8112,11 +8194,11 @@ if (MODULE && !S.interfaceInscrite) {
     });
     if (!j) return avis("jalon introuvable : la note a changé.", 6000);
     await majProjet(f);
-    avis("jalon retiré : « " + texteJalon(j.jalon) + " ».", 0, null, { libelle: "Annuler", faire: () => changerJalons(f, l => {
+    avis("jalon retiré : « " + texteJalon(sansAttentes(j.jalon)) + " ».", 0, null, { libelle: "Annuler", faire: () => changerJalons(f, l => {
       if (l.filter(y => baseJalon(y) === baseJalon(j)).length >= pareils) return null;
       l.splice(Math.min(rang, l.length), 0, j);
       return j;
-    }).then(x => { if (x) avis("jalon remis : « " + texteJalon(j.jalon) + " ».", 4000); }).catch(e => console.error("Portulan, remettre un jalon", e)) });
+    }).catch(e => console.error("Portulan, remettre un jalon", e)) });
   };
   MODULE.addCommand({ id: "portulan-etat", name: "Avancement", checkCallback: verif => {
     const f = noteJalon();
@@ -8465,7 +8547,6 @@ if (MODULE && !S.interfaceInscrite) {
       return avecDocuments(t, [...docs, ...ajouts]);
     });
     else if (ajouts.length) await app.vault.process(f, t => ajouts.reduce((x, a) => avecDocument(x, a, !notePartagee(f)), t));
-    avis(ajouts.length && !D.modifs.size && !D.retraits.size && !ordre ? (ajouts.length > 1 ? "documents ajoutés." : "document ajouté.") : "documents mis à jour.", 4000);
   };
   // Retirer un document depuis le clic droit (2026-12-07, option A) : tout de suite; l'avis offre Annuler, qui le remet à sa
   // place. Un document est reconnu par sa clé (clesDocuments : titre, adresse et rang parmi les identiques, 2026-12-14).
@@ -8488,7 +8569,7 @@ if (MODULE && !S.interfaceInscrite) {
       if (docs.filter(d => memeDocument(d, retire)).length >= pareils) return t;
       docs.splice(Math.min(rang, docs.length), 0, retire);
       return avecDocuments(t, docs);
-    }).then(() => avis("document remis : « " + nom + " ».", 4000)).catch(e => console.error("Portulan, remettre un document", e)) });
+    }).catch(e => console.error("Portulan, remettre un document", e)) });
   };
   // Ordre dans la note (2026-12-08, ajout à l'option A) : Monter, Descendre, Mettre en tête au clic droit d'un document, et
   // glisser-déposer dans la liste de la note. L'ordre s'écrit tout de suite, comme Retirer. Un document est reconnu par sa
@@ -8590,7 +8671,7 @@ if (MODULE && !S.interfaceInscrite) {
       ordonner(p, ORDRE_PROJET);
     });
     else if (!faits.length) return;
-    avis(faits.length ? faits.join("; ") + "." : "espaces mis à jour.", 6000);
+    if (faits.length) avis(faits.join("; ") + ".", 6000);
   };
   MODULE.addCommand({ id: "portulan-espaces", name: "Espaces", checkCallback: verif => {
     const f = noteJalon();
@@ -9062,7 +9143,7 @@ if (MODULE && !S.interfaceInscrite) {
     ctx.addChild(enfant);
     OBS.MarkdownRenderer.render(app, reste.join("\n"), corps, ctx.sourcePath, enfant);
   });
-  // Blocs Avancement et Documents (2026-12-05) : une ligne par élément, comme la page Journal (36 px, icône grise, texte,
+  // Blocs Avancement et Documents (2026-12-05) : une ligne par élément, comme la page Journal (33 px, icône grise, texte,
   // détail gris aligné à droite), pictogrammes d'Octicons. Avancement, aux couleurs de StateLabel de Primer (2026-12-05) :
   // issue-closed violet pour un jalon atteint, issue-opened vert pour le prochain, circle gris pour les suivants; date à droite;
   // un clic ouvre la fenêtre Avancement d'un projet en cours. Documents : file, titre, description à
@@ -9107,10 +9188,12 @@ if (MODULE && !S.interfaceInscrite) {
   const menuJalon = (f, j, courant, cle = baseJalon(j) + "|0") => {
     if (!(f instanceof OBS.TFile) || !actionsDe(f).some(a => a.titre === "Avancement")) return null;
     const m = nouveauMenu(), erreur = e => console.error("Portulan, avancement", e);
-    titreContexte(m, texteJalon(j.jalon));
+    titreContexte(m, texteJalon(j.fait ? j.jalon : sansAttentes(j.jalon)));   // sans ses attentes (2026-12-18)
     if (courant) m.addItem(i => i.setSection("action").setTitle("Terminer").setIcon(IC.ok).onClick(() => S.terminerJalon(f, cle).catch(erreur)));
     if (j.fait) m.addItem(i => i.setSection("action").setTitle("Rouvrir").setIcon(IC.rouvrir).onClick(() => S.rouvrirJalon(f, cle).catch(erreur)));
     m.addItem(i => i.setSection("action").setTitle("Modifier").setIcon(IC.modifier).onClick(() => S.avancement(f, "", cle).catch(erreur)));
+    // Ajouter une attente (2026-12-18, option A) : la fenêtre Avancement, l'encadré prêt pour ce jalon à venir.
+    if (!j.fait) m.addItem(i => i.setSection("action").setTitle("Ajouter une attente").setIcon(IC.nouveau).onClick(() => S.avancement(f, "", cle, "attente").catch(erreur)));
     m.addItem(i => {
       i.setSection("danger").setTitle("Retirer").setIcon(IC.supprimer).onClick(() => S.retirerJalon(f, cle).catch(erreur));
       if (typeof i.setWarning === "function") i.setWarning(true);
@@ -9187,6 +9270,55 @@ if (MODULE && !S.interfaceInscrite) {
     if (/^file:\/\//i.test(adresse)) { avis("fichier introuvable sur cet ordinateur : « " + decoder(adresse).replace(/^.*\//, "") + " ».", 8000); return; }
     ouvrirAdresse(adresse, e);
   };
+  // Documents du dossier OneDrive (2026-12-18, demande de l'utilisateur). Choix : ajout, puis bannière « À vérifier »; premier
+  // niveau du dossier seulement; fichier écarté si son nom sans extension est déjà un titre de la liste; recherche au
+  // démarrage et à l'ouverture d'une note de projet. Le dossier : la première adresse OneDrive de dossiers_en_ligne présente
+  // sur l'ordinateur (fichierLocal). Titre : le nom du fichier sans son extension; adresse : celle du dossier, suivie du nom
+  // du fichier (fichierLocal l'ouvre sur l'ordinateur). Propriétés masquées : onedrive_vus, les fichiers déjà vus (un
+  // document retiré ne revient pas), et documents_nouveaux, les adresses à vérifier (étiquette « Nouveau », bannière). Au
+  // premier passage, tous les fichiers du dossier absents de la liste sont ajoutés. Une copie reçue d'un collègue est exclue.
+  const IGNORES_ONEDRIVE = /^(\.|~\$)|^(desktop\.ini|thumbs\.db|icon\r)$|\.(tmp|part|crdownload)$/i;
+  const enCoursOneDrive = new Set();
+  S.documentsOneDrive = async f => {
+    if (!nodeRequire || !(f instanceof OBS.TFile) || !estProjetActif(f) || enCoursOneDrive.has(f.path)) return 0;
+    const fm = app.metadataCache.getFileCache(f)?.frontmatter || {};
+    if (fm[PROP_PROPRIETAIRE]) return 0;
+    const fs = nodeRequire("fs"), path = nodeRequire("path");
+    const estDossier = p => { try { return !!p && fs.statSync(p).isDirectory(); } catch (e) { return false; } };
+    const dossierWeb = liste(fm.dossiers_en_ligne).map(texte).find(x => serviceEnLigne(x) === "onedrive" && estDossier(fichierLocal(x)));
+    if (!dossierWeb) return 0;
+    const local = fichierLocal(dossierWeb);
+    enCoursOneDrive.add(f.path);
+    try {
+      const noms = fs.readdirSync(local, { withFileTypes: true }).filter(e => e.isFile() && !IGNORES_ONEDRIVE.test(e.name)).map(e => nfc(e.name)).sort();
+      const vus = new Set(liste(fm.onedrive_vus).map(x => nfc(texte(x))));
+      if (noms.length === vus.size && noms.every(n => vus.has(n))) return 0;
+      const docs = lireDocuments(await app.vault.cachedRead(f)) || [];
+      const presents = new Set(docs.map(x => fichierLocal(x.adresse)).filter(Boolean).map(p => nfc(p).toLowerCase()));
+      const titres = docs.map(x => x.titre.replace(/\\([\[\]])/g, "$1"));
+      const base = dossierWeb.replace(/\/+$/, "");
+      const ajouts = noms.filter(n => !vus.has(n)).map(n => ({ n, titre: n.replace(/\.[^.]+$/, "").replace(/\s+/g, " ").trim() || n }))
+        .filter(x => !presents.has(nfc(path.join(local, x.n)).toLowerCase()) && !titres.some(t => pareilCasse(t, x.titre)))
+        .map(x => ({ titre: x.titre.replace(/([\[\]])/g, "\\$1"), adresse: base + "/" + encoderChemin(x.n), description: "" }));
+      await app.fileManager.processFrontMatter(f, x => {
+        x.onedrive_vus = noms;
+        if (ajouts.length) x.documents_nouveaux = [...liste(x.documents_nouveaux).map(texte).filter(Boolean), ...ajouts.map(a => a.adresse)];
+        ordonner(x, ORDRE_PROJET);
+      });
+      if (ajouts.length) {
+        await app.vault.process(f, t => avecDocuments(t, [...(lireDocuments(t) || []), ...ajouts]));
+        S.marquerNouveau(f);
+      }
+      return ajouts.length;
+    } catch (e) { console.warn("Portulan, documents OneDrive", e); return 0; }
+    finally { enCoursOneDrive.delete(f.path); }
+  };
+  S.refs.push([app.workspace, app.workspace.on("file-open", f => {
+    if (estProjetActif(f)) S.documentsOneDrive(f).catch(e => console.warn("Portulan, documents OneDrive", e));
+  })]);
+  app.workspace.onLayoutReady(() => setTimeout(async () => {
+    for (const f of app.vault.getMarkdownFiles().filter(estProjetActif)) await S.documentsOneDrive(f).catch(e => console.warn("Portulan, documents OneDrive", e));
+  }, 20000));
   // Menu d'un document (2026-12-07, option A) : au clic droit d'une ligne du bloc Documents. Ouvrir (comme le clic), Ouvrir
   // sur le Web (seulement si le clic ouvre une application : document OneDrive synchronisé, lien Teams), Copier l'adresse;
   // puis, si l'action Documents est offerte, Monter, Descendre et Mettre en tête (2026-12-08, selon le rang du document dans
@@ -9285,6 +9417,7 @@ if (MODULE && !S.interfaceInscrite) {
       const type = typeDocument(m[2]);   // pictogramme et étiquette du type (2026-12-08, option C)
       const r = ligneBloc(racine, type.icone, m[1].replace(/\\([\[\]])/g, "$1"), m[3].trim(), e => ouvrirDocument(m[2], e), decoder(m[2]), source, type.libelle);
       r.__portulanMenu = () => menuDocument(trouver(source), m[1], m[2], rang, docs.length, cles[rang]);
+      r.__portulanAdresse = m[2];   // documents ajoutés depuis le dossier OneDrive (2026-12-18)
       if (!ordonnable) return;
       r.__portulanCle = cles[rang];
       const poignee = r.createSpan({ cls: "portulan-documents-poignee", attr: { "aria-hidden": "true" } });
@@ -9293,6 +9426,41 @@ if (MODULE && !S.interfaceInscrite) {
       glisserPourOrdonner(racine, poignee, r, { deposer: ordre => S.ordonnerDocuments(note, ordre.map(x => x.__portulanCle))
         .catch(err => console.error("Portulan, ordre des documents", err)) });
     });
+    // Documents ajoutés depuis le dossier OneDrive (2026-12-18) : étiquette « Nouveau », après celle du type, comme dans la
+    // fenêtre Avancement, et bannière « À vérifier » au-dessus de la liste, d'après Banner de Primer (Warning), comme une fiche
+    // de contact. Le × retire la propriété documents_nouveaux : les marques disparaissent.
+    const banniere = el.createDiv();
+    el.prepend(banniere);
+    const marquerNouveaux = () => {
+      const g = trouver(source), fmN = g instanceof OBS.TFile ? app.metadataCache.getFileCache(g)?.frontmatter || {} : {};
+      const nouveaux = new Set(liste(fmN.documents_nouveaux).map(x => nfc(texte(x))));
+      let n = 0;
+      for (const r of racine.querySelectorAll(".portulan-journal-ligne")) {
+        r.querySelector(".portulan-etiquette-nouveau")?.remove();
+        if (!nouveaux.has(nfc(texte(r.__portulanAdresse)))) continue;
+        n++;
+        const e = r.createSpan({ cls: "portulan-etiquette-type portulan-etiquette-nouveau", text: "Nouveau" }), meta = r.querySelector(".portulan-journal-meta");
+        if (meta) r.insertBefore(e, meta);
+      }
+      banniere.empty();
+      if (!n) return;
+      const b = banniere.createDiv({ cls: "portulan-banniere" });
+      OBS.setIcon(b.createSpan({ cls: "portulan-banniere-icone" }), IC.attention);
+      const corps = b.createDiv({ cls: "portulan-banniere-corps" });
+      corps.createDiv({ cls: "portulan-banniere-titre", text: "À vérifier" });
+      corps.createDiv({ text: (n > 1 ? "Documents ajoutés depuis le dossier OneDrive, avec l'étiquette « Nouveau ». Vérifiez leur titre, "
+        : "Document ajouté depuis le dossier OneDrive, avec l'étiquette « Nouveau ». Vérifiez son titre, ") + "puis fermez cet avertissement." });
+      const x = b.createEl("button", { cls: "portulan-banniere-fermer", attr: { type: "button", "aria-label": "Fermer : documents vérifiés" } });
+      OBS.setIcon(x, IC.fermer);
+      x.onclick = () => app.fileManager.processFrontMatter(g, y => { delete y.documents_nouveaux; })
+        .catch(e => console.warn("Portulan, documents vérifiés", e));
+    };
+    if (ctx) {
+      const enfant = new OBS.MarkdownRenderChild(banniere);
+      ctx.addChild(enfant);
+      enfant.registerEvent(app.metadataCache.on("changed", g => { if (g?.path === source) marquerNouveaux(); }));
+    }
+    marquerNouveaux();
   };
   // Bloc ```portulan``` : « créer » (note du jour), « partager » (rencontre en duo), « synchroniser » (Réglages
   // d'avant le 2026-11-29, encore reconnu : la note Réglages d'un coffre est conservée à la mise à jour).

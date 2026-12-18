@@ -1892,10 +1892,8 @@ body:is(.theme-dark, .theme-light) .view-header-title {
 /* --- Intertitres en minuscules : repères de position ------------------
    Sans majuscule initiale, les intertitres se démarquent moins du texte.
    On reprend l'espace au-dessus des titres de github.com (margin-top:
-   1.5rem; source : github-markdown-css) et on l'applique aussi à l'aperçu
-   en direct pour les niveaux 4 à 6, dont la taille égale ou précède celle
-   du texte courant. Aucune transformation de casse : les noms propres et
-   les sigles restent tels qu'écrits. */
+   1.5rem; source : github-markdown-css). Aucune transformation de casse :
+   les noms propres et les sigles restent tels qu'écrits. */
 body:is(.theme-dark, .theme-light) .markdown-rendered h1,
 body:is(.theme-dark, .theme-light) .markdown-rendered h2,
 body:is(.theme-dark, .theme-light) .markdown-rendered h3,
@@ -1904,10 +1902,25 @@ body:is(.theme-dark, .theme-light) .markdown-rendered h5,
 body:is(.theme-dark, .theme-light) .markdown-rendered h6 {
   margin-top: 1.5rem;
 }
-body:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-4,
-body:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-5,
-body:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-6 {
-  padding-top: 0.75rem;
+/* Aperçu en direct (2026-12-18) : l'espacement des intertitres de github-markdown-css 5.9.0, comme en mode lecture.
+   Les éléments de l'éditeur n'ont pas de marge (app.css d'Obsidian : .cm-content > * { margin: 0 !important }) :
+   padding-top donne l'espace. 24 px au-dessus d'un intertitre, à tous les niveaux (auparavant 16 px, valeur
+   d'Obsidian, et 12 px aux niveaux 4 à 6). 16 px sous un intertitre (--p-spacing-empty, lu par app.css pour la
+   ligne qui suit un intertitre). Un bloc de Portulan (cm-lang-portulan) est espacé comme une liste de GitHub :
+   16 px au-dessus et au-dessous, 24 px avant l'intertitre suivant, la marge de 4 px du bloc comprise. Une ligne
+   vide garde sa hauteur, sans espace ajouté. La source (sans aperçu) reste serrée, comme le veut Obsidian. */
+body:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6.is-live-preview {
+  --p-spacing-empty: 1rem;
+}
+body:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-header {
+  padding-top: 1.5rem;
+}
+body:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6.is-live-preview .cm-line:not(:has(> br:only-child)) + .cm-embed-block.cm-lang-portulan,
+body:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6.is-live-preview .cm-embed-block.cm-lang-portulan + .cm-line:not(.HyperMD-header):not(:has(> br:only-child)) {
+  padding-top: 12px;
+}
+body:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6.is-live-preview .cm-embed-block.cm-lang-portulan + .cm-line.HyperMD-header {
+  padding-top: 20px;
 }
 
 /* Portulan (2026-11-06) : propriétés sur deux colonnes, regroupées verticalement. Colonne de gauche :
@@ -2800,6 +2813,15 @@ body:is(.theme-dark, .theme-light) .tree-item.nav-folder > .nav-folder-title[dat
   display: none;
 }
 
+/* Notifications (2026-12-18, demande de l'utilisateur) : le Toast de Primer (Primer CSS 21.5.1, toasts.scss), dans les deux
+   modes : fond de la page, texte par défaut, contour de 1 px et ombre flottante. Le fond « emphasis » d'avant, foncé dans
+   les deux modes, ne suivait pas le mode clair. Les infobulles gardent le leur (Tooltip de Primer). */
+body:is(.theme-dark, .theme-light) .notice {
+  background-color: var(--gh-bgColor-default);
+  color: var(--gh-fgColor-default);
+  border-radius: var(--gh-radius-medium);
+  box-shadow: inset 0 0 0 1px var(--gh-borderColor-default), var(--gh-shadow-floating-small);
+}
 /* Notifications de Portulan (2026-11-29) : le pictogramme devant le message. */
 .portulan-avis {
   display: flex;
