@@ -3382,6 +3382,19 @@ body:is(.theme-dark, .theme-light) .metadata-property-value .multi-select-pill.i
 .nav-folder-title:not(.is-being-renamed) > .nav-folder-title-content[data-portulan-nom]:not([contenteditable="true"]) { line-height: 0; }
 .nav-folder-title:not(.is-being-renamed) > .nav-folder-title-content[data-portulan-nom]:not([contenteditable="true"])::before { vertical-align: -3px; }
 .nav-folder-title:not(.is-being-renamed) > .nav-folder-title-content[data-portulan-nom]:not([contenteditable="true"])::after { line-height: 20px; }
+/* Point « nouveau » d'un dossier numéroté (2026-12-18) : ::after porte déjà le nom sans numéro, et la règle du point
+   (Script.md, 2026-11-05) lui donnait 6 px de côté : le nom passait à la ligne à chaque lettre, sous le point. Le point
+   est alors le fond de ::after, à droite du nom, à 6 px comme ailleurs. */
+.portulan-nouveau > .nav-folder-title-content[data-portulan-nom]:not([contenteditable="true"])::after {
+  display: inline;
+  width: auto;
+  height: auto;
+  margin-left: 0;
+  padding-right: 12px;
+  border-radius: 0;
+  vertical-align: baseline;
+  background: radial-gradient(circle, var(--interactive-accent) 3px, transparent 3.5px) no-repeat right center / 6px 6px;
+}
 
 /* Bulle du tableau de bord (2026-12-05) : texte entier d'une valeur coupée, d'après Tooltip de Primer. */
 .portulan-bulle { position: fixed; z-index: var(--layer-tooltip, 1000); max-width: 360px; padding: 4px 8px; border-radius: 6px;
