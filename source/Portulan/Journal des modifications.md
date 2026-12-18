@@ -3,7 +3,12 @@ Les changements de Portulan, de la version la plus récente à la plus ancienne.
 ```portulan
 mise à jour
 ```
-> [!version]+ 2026.12.24 (2026-12-16)
+> [!version]+ 2026.12.25 (2026-12-17)
+> - **Projets** : votre nom est proposé en premier dans **Demandeur**, comme dans **Responsable**, à la création d'un projet et dans ses propriétés. Le nouveau réglage **Volet** choisit d'avance le volet de vos nouveaux projets.
+> - **Évènements** : la fenêtre « Créer un évènement » a un champ **Projet**, avec le dossier, sous « Liens ». Le projet de la note ouverte y est choisi d'avance.
+> - **Tableaux** : le tableau Projets reçoit sa disposition une seule fois. Son avis reparaissait à chaque démarrage.
+
+> [!version]- 2026.12.24 (2026-12-16)
 > - **Tableaux** : dans le tableau Projets, les colonnes Demandeur et Responsable sont plus larges. Dans tous les tableaux, une valeur coupée paraît en entier dans une infobulle, au survol.
 
 > [!version]- 2026.12.23 (2026-12-16)
