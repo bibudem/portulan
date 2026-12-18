@@ -1,6 +1,7 @@
 ---
 type: réglages
 responsable: Prénom Nom
+volet_defaut:
 suivi_actif: false
 taches_actives: true
 contacts_actif: false

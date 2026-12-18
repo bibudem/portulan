@@ -12,7 +12,7 @@
 
 // --- Valeurs (2026-11-11) -------------------------------------------
 // Une seule fenêtre de Portulan, « Créer un évènement » : nom, catégorie, date de la séance, formateur,
-// organisateur, dossier de rattachement. Le menu Créer l'ouvre avant de créer la note; sinon, le modèle
+// organisateur, projet (2026-12-17) et dossier de rattachement. Le menu Créer l'ouvre avant de créer la note; sinon, le modèle
 // l'ouvre. Annuler : la note est mise à la corbeille.
 const P = window.__suiviRCS || {};
 const v = P.valeursEvenement || (P.formulaireEvenement ? await P.formulaireEvenement() : null);
@@ -42,6 +42,8 @@ if (v && !enPlace) {
 }
 const q = s => '"' + String(s).replace(/\\/g, "\\\\").replace(/"/g, '\\"') + '"';
 const categorie = e.categorie || "";
+// Projet (2026-12-17) : champ Projet de la fenêtre; la note paraît sous les documents du projet.
+const ligneProjet = e.projet ? 'projet:\n  - "[[' + e.projet + ']]"' : "projet:";
 const ligneDossier = e.dossier ? 'dossier:\n  - "[[' + e.dossier + ']]"' : "dossier:";
 // Module Contacts (2026-11-27) : e.formateur.contacts, plusieurs noms, chacun inscrit en lien.
 const formateurs = !e.formateur ? [] : e.formateur.contacts ? e.formateur.contacts.map(n => '"[[' + n + ']]"')
@@ -54,7 +56,7 @@ const ligneOrganisateur = Array.isArray(e.organisateur)
 // Une ligne vide sous les propriétés, à la fin de ce modèle (2026-12-01) : Templater applique le modèle du dossier
 // (Note du jour; Ressource de travail avant le 2026-12-10) à une note sans texte sous ses propriétés, 300 ms après sa création.
 // Propriétés vides retirées (2026-11-27).
-const entete = (P.sansVides || (x => x))(["type: évènement", "categorie: " + categorie, ligneDossier, 'seance: "' + seance + '"',
+const entete = (P.sansVides || (x => x))(["type: évènement", "categorie: " + categorie, ligneProjet, ligneDossier, 'seance: "' + seance + '"',
   ligneFormateur, ligneOrganisateur, "lien:", 'creation: "' + aujourdhui + '"'].join("\n"));
 -%>
 ---

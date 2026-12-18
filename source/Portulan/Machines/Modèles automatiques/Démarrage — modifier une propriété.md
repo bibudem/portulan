@@ -79,6 +79,9 @@ const proprietes = () => {
       lire: v => lienEnNom(v) || null, ecrire: v => (v ? "[[" + v + "]]" : null) },
     { cle: "evaluation", libelle: "Évaluation", types: ["ressource de travail"], choix: valeurs(EVALUATIONS), lire: v => nfc(v) || null },
     { cle: "categorie", libelle: "Catégorie", types: ["évènement"], choix: valeurs(CATEGORIES), lire: v => categorieConnue(v) || nfc(v) || null },
+    // Volet par défaut, dans Réglages (2026-12-17, demande de l'utilisateur) : le volet que Créer un projet choisit d'avance,
+    // parmi les volets des Réglages communs, en ordre alphabétique.
+    { cle: "volet_defaut", libelle: "Volet", types: ["réglages"], choix: [{ valeur: null, libelle: "Aucun" }, ...valeurs(liste(L.volets).sort((a, b) => a.localeCompare(b, "fr")))], lire: v => nfc(v) || null },
   ];
 };
 const modifier = async note => {
@@ -100,7 +103,7 @@ const modifier = async note => {
 // Case menus_proprietes de Réglages. Un clic sur la valeur d'une propriété à choix fermés, dans le panneau des propriétés ou
 // dans une cellule d'un tableau Bases (2026-12-06), ouvre la liste des choix permis
 // au lieu de la saisie libre d'Obsidian : Type (toute note d'un type choisi par l'utilisateur), État, Priorité, Volet, Secteur, Rôle et Collaborateurs RCS (projets), Participants (duos, réunions internes), Évaluation
-// (ressources de travail), Catégorie (évènements), Type et Projet/Dossier (idées, 2026-12-02).
+// (ressources de travail), Catégorie (évènements), Type et Projet/Dossier (idées, 2026-12-02), Volet (Réglages, 2026-12-17).
 // Propriétés de noms (Client le 2026-12-11, les autres le 2026-12-16) : une fenêtre avec le champ de noms plutôt qu'un menu (NOMS, modifierNoms).
 // Protections, pour durer d'une version d'Obsidian à l'autre :
 // - repère : l'attribut data-property-key du panneau, celui que vise aussi l'extrait github-primer.css;
@@ -114,12 +117,13 @@ const typeDe = f => (f && f.extension === "md" && nfc(app.metadataCache.getFileC
 // seul Client avait sa fenêtre (2026-12-11). Chacune ouvre maintenant la fenêtre de Client, avec les noms de sa fenêtre
 // de création : personnes et organisations (organisations), ou personnes. unique : un seul nom, sauf s'il y en a déjà
 // plusieurs (rien n'est perdu). scalaire : un texte plutôt qu'une liste (responsable, « text » dans types.json). moi : le
-// nom de l'utilisateur (responsable de Réglages) en tête, inscrit en texte, comme dans Créer un projet.
+// nom de l'utilisateur (responsable de Réglages) en tête, inscrit en texte, comme dans Créer un projet : Responsable, et
+// Demandeur depuis le 2026-12-17 (demande de l'utilisateur).
 // Participants d'un duo ou d'une réunion interne : leur menu de l'équipe reste (modifierParticipants). Gestionnaire d'un
 // duo : aucune fenêtre, sa valeur relie la note à celle de l'autre personne (cleRencontre, dans Script.md).
 const NOMS = {
   client: { types: ["projet"], organisations: true },
-  demandeur: { types: ["projet"], organisations: true, unique: true },
+  demandeur: { types: ["projet"], organisations: true, unique: true, moi: true },   // moi : 2026-12-17
   responsable: { types: ["projet", "dossier"], unique: true, scalaire: true, moi: true },
   bibliothecaire_disciplinaire: { types: ["projet"] },
   participants: { types: ["projet", "dossier", "rencontre"] },

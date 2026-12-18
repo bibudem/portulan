@@ -484,7 +484,7 @@ const reglages = () => {
   const nom = nettoyer(texte(liste(fm.responsable)[0]));
   if (!nom || nom === "Prénom Nom") return null;
   const dossier = nfc(OBS.normalizePath(DOSSIER_MEMBRES + "/" + nom));
-  return { dossier, responsable: nom, volet: texte(fm.volet_defaut) };
+  return { dossier, responsable: nom };
 };
 // Tâches dans les notes (2026-11-12) : case « taches_actives » de Réglages. Absente = cochée, puisque la mise à
 // jour ne remplace jamais Réglages. Décochée : les modèles n'écrivent aucune section de tâches.
@@ -1134,7 +1134,9 @@ const construire = (cfg, fichier, fm, ancienne) => {
     // Bibliothécaire disciplinaire (2026-11-06) : au tableau de suivi, par son nom; le lien vers la fiche de
     // contact reste dans la note, puisque les fiches de contact sont propres à chaque coffre.
     bibliothecaire_disciplinaire: liste(fm.bibliothecaire_disciplinaire).map(nomSimple).filter(Boolean),
-    volet: texte(fm.volet) || cfg.volet,
+    // Volet de la note seulement (2026-12-17) : le réglage volet_defaut choisit d'avance le volet de Créer un projet. La
+    // fiche d'un projet sans volet ne le reçoit plus (réglage absent de Réglages.md jusque-là, donc sans effet).
+    volet: texte(fm.volet),
     secteur: texte(fm.secteur),
     etat: etat,
     priorite: Number.isFinite(prio) ? prio : "",
@@ -2832,6 +2834,8 @@ S.formulaireProjet = async ({ note = null, fm = {}, nom = "", intro = "" } = {})
     const g = optionsOrganisations();
     return [...choixContacts(...noms).filter(o => !g.some(x => pareilCasse(x.valeur, o.valeur))), ...g];
   };
+  // Nom de l'utilisateur en tête d'une liste de noms, une seule fois (2026-12-17).
+  const avecMoi = o => moi ? [{ valeur: moi, libelle: moi, meta: "" }, ...o.filter(x => !pareilCasse(x.valeur, moi))] : o;
   const creerAussi = [
     S.zoteroActif() ? { valeur: "zotero", libelle: "Zotero", aide: "« 1. Projets »" } : null,
     S.dossierDeveloper() ? { valeur: "code", libelle: "GitHub", aide: "~/Developer" } : null
@@ -2867,8 +2871,9 @@ S.formulaireProjet = async ({ note = null, fm = {}, nom = "", intro = "" } = {})
         gauche.stats] },
       { section: "Classement", colonnes: 2,
         champs: [
+        // Volet d'un nouveau projet (2026-12-17) : celui du réglage volet_defaut, s'il est dans la liste commune; sinon, Aucun.
         volets.length ? { cle: "volet", type: "liste", libelle: "Volet", options: [ ["", "Aucun"], ...volets.map(x => [x, x])],
-          valeur: volets.includes(volet0) ? volet0 : note ? "" : nfc(texte(R.volet_defaut)) } : null,
+          valeur: volets.includes(volet0) ? volet0 : note ? "" : (x => volets.includes(x) ? x : "")(nfc(texte(R.volet_defaut))) } : null,
         secteurs.length ? { cle: "secteur", type: "liste", libelle: "Secteur", options: [ ["", "Aucun"], ...secteurs.map(x => [x, x])],
           valeur: secteurs.includes(secteur0) ? secteur0 : "" } : null,
         gauche.dossier] },
@@ -2883,9 +2888,11 @@ S.formulaireProjet = async ({ note = null, fm = {}, nom = "", intro = "" } = {})
           valeur: resp === "@autre" ? [respAutre] : resp ? [resp] : [] }
         : { cle: "responsable", type: "liste", libelle: "Responsable", options: [...(moi ? [ [moi, moi] ] : []), ["@autre", "Autre…"]],
           valeur: resp, autre: "Nom du responsable", valeurAutre: respAutre },
-        // Demandeur (2026-12-01) : une personne, obligatoire, dans Créer un projet et Ajouter au suivi.
+        // Demandeur (2026-12-01) : une personne, obligatoire, dans Créer un projet et Ajouter au suivi. Le nom de l'utilisateur
+        // en tête (2026-12-17, demande de l'utilisateur), comme Responsable : il en était exclu, et l'utilisateur demandeur de son
+        // propre projet l'ajoutait comme un nouveau nom, inscrit en lien vers une fiche absente.
         avecContacts ? { cle: "demandeur", type: "filtre", libelle: "Demandeur", unique: true, libre: true, requis: true,
-          indice: "Rechercher ou ajouter", types: true, options: choixDemandeur(demandeur0), valeur: demandeur0 ? [demandeur0] : [] }
+          indice: "Rechercher ou ajouter", types: true, options: avecMoi(choixDemandeur(demandeur0)), valeur: demandeur0 ? [demandeur0] : [] }
         : { cle: "demandeur", type: "texte", libelle: "Demandeur", requis: true, indice: "Prénom et nom", valeur: demandeur0 },
         // Bibliothécaire disciplinaire retiré de la fenêtre (2026-12-01) : la propriété s'ajoute dans la
         // note, par « Ajouter une propriété ». Ajouter au suivi conserve une valeur déjà inscrite.
@@ -2935,7 +2942,7 @@ S.formulaireProjet = async ({ note = null, fm = {}, nom = "", intro = "" } = {})
     priorite: v.priorite ? Number(v.priorite) : "",
     responsable: r ? (r === moi ? moi : avecContacts ? lienToujours(r) : lien(r)) : "",
     collaborateurs_rcs: (v.collaborateurs || []).map(lien),
-    demandeur: d ? [avecContacts ? lienToujours(d) : lien(d)] : [],
+    demandeur: d ? [moi && pareilCasse(d, moi) ? moi : avecContacts ? lienToujours(d) : lien(d)] : [],   // l'utilisateur en texte (2026-12-17)
     echeance: dateISO(v.echeance),
     bibliothecaire_disciplinaire: undefined,   // hors de la fenêtre (2026-12-01) : rien n'est écrit
     volet: v.volet || "",
@@ -3051,16 +3058,21 @@ app.workspace.onLayoutReady(() => setTimeout(async () => {
   if (corrigees) console.info("Portulan, catégories d'évènement corrigées :", corrigees);
 }, 6000));
 // date : celle de la note du jour d'où vient le bouton « Créer un évènement » (2026-12-01).
-S.formulaireEvenement = async ({ date = "" } = {}) => {
+S.formulaireEvenement = async ({ date = "", projet = "" } = {}) => {   // projet : note de projet ouverte (2026-12-17)
   const contacts = notesDuType("contact").map(f => nfc(f.basename)), dossiers = notesDuType("dossier").map(f => nfc(f.basename));
   const v = await dialogue({ titre: "Créer un évènement", icone: IC.evenement, bouton: "Créer",
     champs: [
       // Ordre commun des fenêtres (2026-11-26) : nom, date, classement, liens, personnes, options de création.
       champNom("Nom", "Ex. Formation Python 101"),
       { cle: "seance", type: "date", libelle: "Date", valeur: date || aujourdhui() },
-      // Sections (2026-11-27) : Classement, Contacts (« Personnes » avant le 2026-12-02).
+      // Sections (2026-11-27) : Classement, Liens (2026-12-17), Contacts (« Personnes » avant le 2026-12-02).
       { section: "Classement", champs: [
-       { cle: "categorie", type: "liste", libelle: "Catégorie", options: CATEGORIES.map(g => [g, g]), valeur: CATEGORIES[0] },
+       { cle: "categorie", type: "liste", libelle: "Catégorie", options: CATEGORIES.map(g => [g, g]), valeur: CATEGORIES[0] }] },
+      // Liens (2026-12-17, demande de l'utilisateur) : Projet, puis Dossier (dans Classement avant), comme Créer une rencontre.
+      // La propriété projet rattache l'évènement au projet (Ressources rattachées au projet). Le menu Créer, avec une note de
+      // projet ouverte, choisit ce projet d'avance, comme pour une ressource.
+      { section: "Liens", champs: [
+       { cle: "projet", type: "liste", libelle: "Projet", options: [ ["", "Aucun"], ...optionsProjets().map(o => [o.valeur, o.libelle])], valeur: projet },
        dossiers.length ? { cle: "dossier", type: "liste", libelle: "Dossier", options: [ ["", "Aucun"], ...dossiers.map(d => [d, d])], valeur: "" } : null] },
       // Module Contacts (2026-11-27) : Formateur et Organisateur deviennent la liste « Rechercher ou ajouter », plusieurs noms.
       { section: "Contacts", champs: [
@@ -3081,7 +3093,7 @@ S.formulaireEvenement = async ({ date = "" } = {}) => {
   return { nom: nomPropre(v.nom), categorie: v.categorie, seance: texte(v.seance) || aujourdhui(), organisateur: Array.isArray(v.organisateur) ? noms(v.organisateur) : texte(v.organisateur).trim(),
     formateur: Array.isArray(v.formateur) ? (v.formateur.length ? { contacts: v.formateur.map(n => nettoyer(n)).filter(Boolean).map(n => contacts.find(c => pareilCasse(c, n)) || n) } : null)
       : (t => !t ? null : (c => c ? { contact: c } : { texte: t })(contacts.find(c => pareilCasse(c, t))))(texte(v.formateur).trim()),
-    dossier: v.dossier || "" };
+    projet: v.projet || "", dossier: v.dossier || "" };
 };
 const IAG = ["Claude (Anthropic)", "ChatGPT (OpenAI)", "Gemini (Google)", "Copilot (Microsoft)"];
 // Projet prérempli (2026-11-21) : depuis le menu +, avec une note de projet ouverte.
@@ -5727,8 +5739,12 @@ if (MODULE && !S.interfaceInscrite) {
   };
   // Évènement : menu Créer et bouton de la note du jour (2026-12-01). Créé dans le journal (2026-12-10; 3. Ressources
   // avant), dans le dossier de la note du jour de sa séance, sous le nom « AAAA-MM-JJ Nom », comme une rencontre.
-  const creerEvenement = (date = "") => avecValeurs("valeursEvenement", () => S.formulaireEvenement({ date }), MODELE_EVENEMENT,
-    v => ({ dossier: dossierDuJour(v.seance || aujourdhui()), nom: nomDuJour(v.seance || aujourdhui(), v.nom) }));
+  // Projet choisi d'avance (2026-12-17) : celui de la note ouverte, comme pour une ressource.
+  const creerEvenement = (date = "") => {
+    const o = noteOuverte();
+    return avecValeurs("valeursEvenement", () => S.formulaireEvenement({ date, projet: o?.type === "projet" ? o.titre : "" }), MODELE_EVENEMENT,
+      v => ({ dossier: dossierDuJour(v.seance || aujourdhui()), nom: nomDuJour(v.seance || aujourdhui(), v.nom) }));
+  };
   // Rencontre, Réunion RCS ou Duo : une seule entrée du menu, la sorte se choisit dans la fenêtre (2026-11-21).
   // date : celle de la note du jour, pour son bouton « Créer une rencontre » (2026-12-01); sinon, aujourd'hui.
   const creerRencontre = async (jour = "") => {
@@ -6326,7 +6342,8 @@ if (MODULE && !S.interfaceInscrite) {
   // dans la documentation (02 Fonctionnalités, « Réglages »). Les boutons sont posés par un observateur, remplacé à chaque
   // chargement.
   const BULLES_REGLAGES = {
-    responsable: "Votre prénom et votre nom, proposés comme responsable de vos projets; ils nomment aussi votre dossier dans le répertoire commun.",
+    responsable: "Votre prénom et votre nom, proposés comme responsable et comme demandeur de vos projets; ils nomment aussi votre dossier dans le répertoire commun.",
+    volet_defaut: "La fenêtre « Créer un projet » propose ce volet, choisi parmi ceux des réglages communs.",
     suivi_actif: "Envoie les métadonnées de vos notes de projet au tableau de suivi commun.",
     taches_actives: "Ajoute une section Tâches aux nouvelles notes de projet et les listes de tâches aux notes du jour.",
     contacts_actif: "Les champs de personnes proposent vos contacts, et un nouveau nom reçoit sa fiche dans le dossier Contacts.",
@@ -6548,8 +6565,10 @@ if (MODULE && !S.interfaceInscrite) {
   // (pictogramme, « En retard ») et de l'échéance, ordre et largeur des colonnes des vues de Portulan (Nom, État,
   // Échéance, Priorité, puis les autres). Filtres, tris et vues ajoutées restent. Une nouvelle disposition change
   // DISPOSITION_PROJETS. L'ancien fichier est dans la copie de sauvegarde de la mise à jour.
+  // La formule portulan_disposition vient de DISPOSITION_PROJETS (2026-12-17) : FORMULES_PROJETS l'inscrivait à 2026120701,
+  // et la disposition revenait à chaque démarrage, avec son avis, depuis la 2026.12.24.
   const DISPOSITION_PROJETS = "2026121601";   // Demandeur et Responsable à 260 px (2026-12-16; 180 avant)
-  const FORMULES_PROJETS = {"statut": "if(!etat, \"\", if(etat == \"En cours\", \"open\", if(etat == \"Terminé\", \"done\", if(etat == \"En attente\", \"queued\", if(etat == \"Annulé\", \"notplanned\", if(etat == \"À commencer\", \"draft\", \"autre\"))))))", "retard": "if(!echeance, \"\", if(etat != \"Terminé\" && etat != \"Annulé\" && echeance < today(), \"oui\", \"\"))", "etat_label": "if(!etat, \"\", html(\"<span class='portulan-statut portulan-statut-\" + if(formula.retard, \"retard\", formula.statut) + if(!echeance, \"\", if(etat != \"Terminé\" && etat != \"Annulé\" && echeance.format(\"YYYY-MM-DD\") == today().format(\"YYYY-MM-DD\"), \" portulan-echeance-jour\", \"\")) + \"'>\" + escapeHTML(if(formula.retard, \"En retard\", etat)) + \"</span>\"))", "echeance_etat": "if(!echeance, \"\", html(\"<span class='gh-echeance\" + if(formula.retard, \" gh-echeance-retard\", if(etat != \"Terminé\" && etat != \"Annulé\" && echeance.format(\"YYYY-MM-DD\") == today().format(\"YYYY-MM-DD\"), \" gh-echeance-aujourdhui\", \"\")) + \"'>\" + echeance.format(\"YYYY-MM-DD\") + \"</span>\"))", "portulan_disposition": "2026120701"};
+  const FORMULES_PROJETS = {"statut": "if(!etat, \"\", if(etat == \"En cours\", \"open\", if(etat == \"Terminé\", \"done\", if(etat == \"En attente\", \"queued\", if(etat == \"Annulé\", \"notplanned\", if(etat == \"À commencer\", \"draft\", \"autre\"))))))", "retard": "if(!echeance, \"\", if(etat != \"Terminé\" && etat != \"Annulé\" && echeance < today(), \"oui\", \"\"))", "etat_label": "if(!etat, \"\", html(\"<span class='portulan-statut portulan-statut-\" + if(formula.retard, \"retard\", formula.statut) + if(!echeance, \"\", if(etat != \"Terminé\" && etat != \"Annulé\" && echeance.format(\"YYYY-MM-DD\") == today().format(\"YYYY-MM-DD\"), \" portulan-echeance-jour\", \"\")) + \"'>\" + escapeHTML(if(formula.retard, \"En retard\", etat)) + \"</span>\"))", "echeance_etat": "if(!echeance, \"\", html(\"<span class='gh-echeance\" + if(formula.retard, \" gh-echeance-retard\", if(etat != \"Terminé\" && etat != \"Annulé\" && echeance.format(\"YYYY-MM-DD\") == today().format(\"YYYY-MM-DD\"), \" gh-echeance-aujourdhui\", \"\")) + \"'>\" + echeance.format(\"YYYY-MM-DD\") + \"</span>\"))", "portulan_disposition": DISPOSITION_PROJETS};
   const LARGEURS_PROJETS = {"file.name": 260, "formula.etat_label": 160, "note.echeance": 130, "note.priorite": 100, "note.demandeur": 260, "note.responsable": 260, "note.objectif": 300, "note.volet": 200, "note.secteur": 200};
   const VUES_PROJETS = {"Actifs seulement": ["file.name", "formula.etat_label", "echeance", "priorite", "demandeur"], "Par priorité": ["file.name", "formula.etat_label", "echeance", "priorite", "demandeur", "responsable"], "Par rôle": ["file.name", "formula.etat_label", "echeance", "priorite"], "Par état": ["file.name", "formula.etat_label", "echeance", "priorite"], "Échéances à venir": ["file.name", "formula.etat_label", "echeance", "priorite"], "À compléter": ["file.name", "formula.etat_label", "echeance", "priorite", "objectif", "volet", "secteur", "demandeur"], "Terminés à archiver": ["file.name", "formula.etat_label", "echeance", "demandeur"]};
   // Tableau Idées (2026-12-09) : sa disposition, une fois (disposerIdees), après celle du tableau Projets.
@@ -6837,9 +6856,9 @@ if (MODULE && !S.interfaceInscrite) {
   // personnalisables, Intégrations (OneDrive et ses deux champs, Teams, Things, Zotero), Clôture des projets. Les titres des
   // groupes et les champs dépendants sont dans github-primer.css; l'ordre des propriétés, ici. Au démarrage, la note
   // Réglages est remise dans cet ordre, et la case onedrive_actif est ajoutée, cochée si le dossier OneDrive est rempli;
-  // la case teams_application (2026-12-07), cochée.
+  // la case teams_application (2026-12-07), cochée; volet_defaut (2026-12-17), vide.
   // Une propriété inconnue de Portulan va avant portulan_visible; elle est masquée dans la note.
-  const ORDRE_REGLAGES = ["type", "responsable", "suivi_actif", "taches_actives", "contacts_actif", "idees_actif", "menus_proprietes",
+  const ORDRE_REGLAGES = ["type", "responsable", "volet_defaut", "suivi_actif", "taches_actives", "contacts_actif", "idees_actif", "menus_proprietes",
     "journal_quotidien_au_demarrage", "dev", "dossier_developer", "github_proprietaire", "roles", "types_idees", "onedrive_actif",
     "dossier_onedrive", "adresse_onedrive", "teams_application", "things_actif", "zotero_actif", "archivage_actif",
     "suppression_active", "suppression_onedrive", "suppression_zotero", "*", "portulan_visible", "creation", "maj"];
@@ -6849,10 +6868,11 @@ if (MODULE && !S.interfaceInscrite) {
     const fm = app.metadataCache.getFileCache(f)?.frontmatter;
     if (!fm || fm.type !== "réglages") return;
     const cles = Object.keys(fm);
-    if ("onedrive_actif" in fm && "teams_application" in fm && ordreVoulu(cles, ORDRE_REGLAGES).join("|") === cles.join("|")) return;
+    if ("onedrive_actif" in fm && "teams_application" in fm && "volet_defaut" in fm && ordreVoulu(cles, ORDRE_REGLAGES).join("|") === cles.join("|")) return;
     await app.fileManager.processFrontMatter(f, x => {
       if (!("onedrive_actif" in x)) x.onedrive_actif = !!texte(x.dossier_onedrive);
       if (!("teams_application" in x)) x.teams_application = true;
+      if (!("volet_defaut" in x)) x.volet_defaut = null;
       ordonner(x, ORDRE_REGLAGES);
     });
   };

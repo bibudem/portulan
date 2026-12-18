@@ -24,8 +24,8 @@ Les notes partagées passent par le même répertoire : notes de projet, notes 
 1. Sélectionnez **Créer** → **Projet**.
 2. Inscrivez le nom, puis remplissez les sections :
 	- **Suivi** : état, priorité et échéance, obligatoires, puis **Inclure**, sous « Statistiques », si le projet compte dans les statistiques;
-	- **Classement** : volet, secteur et dossier;
-	- **Contacts** : responsable et demandeur (obligatoire);
+	- **Classement** : volet, choisi d'avance d'après le réglage **Volet**, secteur et dossier;
+	- **Contacts** : responsable et demandeur (obligatoire), avec votre nom en premier dans chaque liste;
 	- **Intégrations** : dossier OneDrive, collection Zotero ou dossier de code, selon vos réglages : voir [[04 Automatisations]].
 3. Sélectionnez **Créer**. La note est créée dans le dossier des projets, et le script crée son fichier de métadonnées dans `Portulan/Commun/Membres/‹Prénom Nom›`.
 

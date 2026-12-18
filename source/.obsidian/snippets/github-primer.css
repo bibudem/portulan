@@ -2320,10 +2320,11 @@ body:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-line.HyperM
 .metadata-property[data-property-key="contacts_actif"] .metadata-property-key::after { content: "Gestionnaire de contacts"; }
 .metadata-property[data-property-key="idees_actif"] .metadata-property-key::after { content: "Organisateur d'idées"; }
 .metadata-property[data-property-key="roles"] .metadata-property-key::after { content: "Rôles de projet"; }
-/* Nouvelles clés des Réglages (2026-12-02) : case OneDrive et liste des types d'idées, même traitement. */
-.metadata-property:is([data-property-key="onedrive_actif"], [data-property-key="types_idees"]) .metadata-property-key { position: relative; }
-.metadata-property:is([data-property-key="onedrive_actif"], [data-property-key="types_idees"]) .metadata-property-key:not(:focus-within) .metadata-property-key-input { position: absolute; inset: 0; opacity: 0; }
-.metadata-property:is([data-property-key="onedrive_actif"], [data-property-key="types_idees"]) .metadata-property-key:not(:focus-within)::after {
+/* Nouvelles clés des Réglages (2026-12-02) : case OneDrive et liste des types d'idées, même traitement; volet par défaut
+   (2026-12-17), « Volet », sous Propriétaire. */
+.metadata-property:is([data-property-key="onedrive_actif"], [data-property-key="types_idees"], [data-property-key="volet_defaut"]) .metadata-property-key { position: relative; }
+.metadata-property:is([data-property-key="onedrive_actif"], [data-property-key="types_idees"], [data-property-key="volet_defaut"]) .metadata-property-key:not(:focus-within) .metadata-property-key-input { position: absolute; inset: 0; opacity: 0; }
+.metadata-property:is([data-property-key="onedrive_actif"], [data-property-key="types_idees"], [data-property-key="volet_defaut"]) .metadata-property-key:not(:focus-within)::after {
   display: block;
   padding: 0 var(--size-4-1);
   overflow: hidden;
@@ -2336,6 +2337,7 @@ body:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-line.HyperM
 }
 .metadata-property[data-property-key="onedrive_actif"] .metadata-property-key::after { content: "OneDrive"; }
 .metadata-property[data-property-key="types_idees"] .metadata-property-key::after { content: "Types d'idées"; }
+.metadata-property[data-property-key="volet_defaut"] .metadata-property-key::after { content: "Volet"; }
 .portulan-reglages .metadata-container {
   --metadata-label-width: 21em;   /* « Adresse web des Documents OneDrive » en entier, en retrait (2026-12-02; 15 em avant) */
 }
@@ -2383,7 +2385,7 @@ body:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-line.HyperM
 .portulan-reglages .metadata-container:not(:has(.metadata-property[data-property-key="suppression_active"] input:checked)) :is(.metadata-property[data-property-key="suppression_onedrive"], .metadata-property[data-property-key="suppression_zotero"]) {
   display: none;
 }
-.portulan-reglages .metadata-property:not(:is([data-property-key="responsable"], [data-property-key="suivi_actif"],
+.portulan-reglages .metadata-property:not(:is([data-property-key="responsable"], [data-property-key="volet_defaut"], [data-property-key="suivi_actif"],
   [data-property-key="taches_actives"], [data-property-key="contacts_actif"], [data-property-key="idees_actif"],
   [data-property-key="menus_proprietes"], [data-property-key="journal_quotidien_au_demarrage"], [data-property-key="dev"],
   [data-property-key="dossier_developer"], [data-property-key="github_proprietaire"], [data-property-key="roles"],
