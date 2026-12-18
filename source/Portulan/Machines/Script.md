@@ -2637,7 +2637,12 @@ const dialogue = ({ titre, intro = "", champs, bouton, verifier, danger = false,
         for (const f of dynamiques) f();
         for (const [b, si] of conditions) b.toggle(!!si(v));
         for (const rg of corps.querySelectorAll(".portulan-rangee")) rg.toggle([...rg.children].some(c => c.style.display !== "none"));
-        for (const sec of corps.querySelectorAll(".portulan-section")) sec.toggle([...sec.lastElementChild.children].some(c => c.style.display !== "none"));
+        // Champs d'une section : ceux de sa pile (2026-12-18). Le bouton Ajouter d'un encadré (Avancement, Documents, 2026-12-16)
+        // vient après la pile : jugée par son dernier élément, la section disparaissait à la première saisie.
+        for (const sec of corps.querySelectorAll(".portulan-section")) {
+          const col = sec.querySelector(":scope > .portulan-pile") || sec.lastElementChild;
+          sec.toggle([...col.children].some(c => c.style.display !== "none"));
+        }
         principal.setText(typeof bouton === "function" ? bouton(v) : bouton);
       };
       maj();
