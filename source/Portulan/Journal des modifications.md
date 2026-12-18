@@ -3,7 +3,10 @@ Les changements de Portulan, de la version la plus récente à la plus ancienne.
 ```portulan
 mise à jour
 ```
-> [!version]+ 2026.12.25 (2026-12-17)
+> [!version]+ 2026.12.26 (2026-12-18)
+> - **Projets** : dans les fenêtres « Avancement » et « Documents », l'encadré « Ajouter » disparaissait à la première saisie. Il reste maintenant affiché.
+
+> [!version]- 2026.12.25 (2026-12-17)
 > - **Projets** : votre nom est proposé en premier dans **Demandeur**, comme dans **Responsable**, à la création d'un projet et dans ses propriétés. Le nouveau réglage **Volet** choisit d'avance le volet de vos nouveaux projets.
 > - **Évènements** : la fenêtre « Créer un évènement » a un champ **Projet**, avec le dossier, sous « Liens ». Le projet de la note ouverte y est choisi d'avance.
 > - **Tableaux** : le tableau Projets reçoit sa disposition une seule fois. Son avis reparaissait à chaque démarrage.
