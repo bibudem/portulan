@@ -3,7 +3,10 @@ Les changements de Portulan, de la version la plus récente à la plus ancienne.
 ```portulan
 mise à jour
 ```
-> [!version]+ 2026.12.27 (2026-12-18)
+> [!version]+ 2026.12.28 (2026-12-18)
+> - **Explorateur de fichiers** : un dossier numéroté qui contient une nouvelle note garde son nom sur une ligne, suivi du point bleu. Son nom passait à la ligne à chaque lettre.
+
+> [!version]- 2026.12.27 (2026-12-18)
 > - **Notifications** : elles suivent le mode clair ou sombre, avec un contour. Une action dont le résultat se voit, comme l'enregistrement d'« Avancement », n'en affiche plus.
 > - **Créer un projet** : **OneDrive** est une case de « Correspondances », comme Zotero et GitHub. Le champ « Répertoire » disparaît.
 > - **Tableau de bord** : un projet montre son demandeur, avant les jalons.
