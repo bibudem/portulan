@@ -1556,7 +1556,7 @@ const PROPRIETES_MASQUEES = ["mois", "partage", "partage_id", PROP_PROPRIETAIRE,
 // puis les personnes et le classement (colonne de droite), creation et maj; les participants toujours en dernier, sur les deux
 // colonnes (2026-11-30).
 const ORDRE_PROJET = ["type", "date", "tags", "dossier", "objectif", "etat", "attentes", "attentes_recues", "priorite", "echeance",
-  "commentaire", "*", "volet", "secteur", "dossiers_en_ligne", "teams", "code", "taches", "lien", "stats_rcs", PROP_SUIVI,
+  "commentaire", "*", "volet", "secteur", "dossiers_en_ligne", "teams", "code", "repertoires_github", "taches", "lien", "stats_rcs", PROP_SUIVI,
   "responsable", "collaborateurs_rcs", "bibliothecaire_disciplinaire", "demandeur", "creation", "maj", "participants", ...PROPRIETES_MASQUEES];
 const ORDRE_DUO = ["type", "date", "*", "gestionnaire", "creation", "maj", "participants", ...PROPRIETES_MASQUEES];
 const ordreVoulu = (cles, ordre) => {
@@ -6090,6 +6090,38 @@ if (MODULE && !S.interfaceInscrite) {
   S.depots = S.depots || new Map();
   const RE_DEPOT = /^https?:\/\/(?:www\.)?github\.com\/[\w.-]+\/[\w.-]+\/?$/i;
   const depotsDocuments = t => (lireDocuments(t) || []).map(x => texte(x.adresse)).filter(a => RE_DEPOT.test(a));
+  // Répertoires GitHub hors de la liste Documents (2026-12-18, option A de l'utilisateur) : un répertoire de la liste passe
+  // dans la propriété repertoires_github, en liste, que lit le lien GitHub du tableau de bord après la propriété code. La
+  // propriété code reste l'adresse unique du répertoire du projet, liée à son dossier de développement. Le titre et la
+  // description du document ne sont pas gardés. Au démarrage, à l'ouverture d'une note de projet et après la fenêtre
+  // Documents. Exclus : une copie reçue d'un collègue; une note partagée dont la section Documents n'est pas encore un bloc
+  // (même règle que la fenêtre Documents).
+  const PROP_REPERTOIRES = "repertoires_github";
+  const memeRepertoire = a => texte(a).toLowerCase().replace(/\/+$/, "").replace(/\.git$/, "").replace(/^http:/, "https:").replace("//www.", "//");
+  const enCoursRepertoires = new Set();
+  S.repertoiresGitHub = async f => {
+    if (!(f instanceof OBS.TFile) || !estProjetActif(f) || enCoursRepertoires.has(f.path)) return 0;
+    if ((app.metadataCache.getFileCache(f)?.frontmatter || {})[PROP_PROPRIETAIRE]) return 0;
+    const t0 = await app.vault.cachedRead(f), s0 = lignesSection(t0, RE_DOCUMENTS, "documents", ligneListeDocument);
+    if (!s0 || !(s0.bloc || (!notePartagee(f) && convertirDocuments(t0) !== null))) return 0;
+    const trouves = depotsDocuments(convertirDocuments(t0) ?? t0);
+    if (!trouves.length) return 0;
+    enCoursRepertoires.add(f.path);
+    try {
+      await app.fileManager.processFrontMatter(f, x => {
+        const code = liste(x.code).map(texte).filter(Boolean), l = liste(x[PROP_REPERTOIRES]).map(texte).filter(Boolean);
+        for (const a of trouves) if (![...code, ...l].some(y => memeRepertoire(y) === memeRepertoire(a))) l.push(a);
+        if (l.length) x[PROP_REPERTOIRES] = l;
+        ordonner(x, ORDRE_PROJET);
+      });
+      await app.vault.process(f, t => {
+        t = convertirDocuments(t) ?? t;
+        const docs = lireDocuments(t) || [], reste = docs.filter(x => !RE_DEPOT.test(texte(x.adresse)));
+        return reste.length === docs.length ? t : avecDocuments(t, reste);
+      });
+      return trouves.length;
+    } finally { enCoursRepertoires.delete(f.path); }
+  };
   // États (2026-12-05) : pictogramme et couleur de StateLabel de Primer; un état inconnu prend circle, en gris.
   const ETATS_TDB = { "À commencer": ["issue-draft", "neutre"], "En cours": ["issue-opened", "open"], "En attente": ["clock", "attention"],
     "Terminé": ["issue-closed", "done"], "Annulé": ["skip", "neutre"] };
@@ -6256,17 +6288,18 @@ if (MODULE && !S.interfaceInscrite) {
     // Personnes (2026-12-07, colGens; toutes depuis le 2026-12-08) : chacune est un lien vers sa fiche (Link de Primer),
     // qui porte la bulle « Poste, Unité » des liens, au survol et au focus du clavier; sans fiche, son nom seul. Primer,
     // Tooltip : « A Tooltip may only be used on an element that is interactive ». bruts et l ont le même ordre (gens, noms).
-    // Fonction commune aux autres notes et au Demandeur d'un projet (2026-12-18).
+    // Fonction commune aux autres notes et au Demandeur d'un projet (2026-12-18). Une valeur par ligne (2026-12-18, option
+    // C) : une liste de plusieurs valeurs paraît comme les attentes; une valeur seule reste dans sa ligne.
     const personnes = (val, l, bruts) => l.forEach((nom, i) => {
-      if (i) val.appendText(", ");
+      const ici = l.length > 1 ? val.createDiv() : val;
       const fiche = bruts ? ficheContact(bruts[i], f.path) : null;
-      if (!fiche) return valeur(val, nom);
-      const a = val.createEl("a", { cls: "internal-link", text: nom, href: fiche.path, attr: { "data-href": fiche.path } });
+      if (!fiche) return valeur(ici, nom);
+      const a = ici.createEl("a", { cls: "internal-link", text: nom, href: fiche.path, attr: { "data-href": fiche.path } });
       a.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); app.workspace.openLinkText(fiche.path, f.path, OBS.Keymap.isModEvent(e)); });
     });
     if (cfg) for (const [libelle, x, large = false, picto = null, cle = null, bruts = null] of cfg.colonnes) {
-      // Autres notes (2026-12-08) : une liste montre toutes ses valeurs, séparées par des virgules (la première et « +N »
-      // avant, la liste dans une bulle au survol).
+      // Autres notes (2026-12-08) : une liste montre toutes ses valeurs (la première et « +N » avant, la liste dans une
+      // bulle au survol), séparées par des virgules jusqu'au 2026-12-18, une par ligne depuis.
       const val = colonne(libelle, large, cle), l = Array.isArray(x) ? x : [x].filter(Boolean);
       if (picto && l.length) pictogramme(val, picto);
       if (!l.length) { valeur(val, "", videDe(libelle)); continue; }
@@ -6299,7 +6332,9 @@ if (MODULE && !S.interfaceInscrite) {
     if (nomsDem.length) personnes(dem, nomsDem, gens(fm.demandeur)); else valeur(dem, "", videDe("Demandeur"));
     const jalon = S.jalons.get(f.path);
     // Singulier pour un ou aucun jalon à venir, pluriel à partir de deux (2026-12-06), comme « Complété(s) » dans Avancement.
-    const cj = colonne(jalon && jalon.reste > 0 ? "Jalons" : "Jalon", true);
+    // Largeur (2026-12-18, option B) : la place restante seulement avec un jalon à venir; « Aucun » garde la largeur de son
+    // contenu, et Attente prend le reste (DataTable de Primer : colonnes « auto » et « grow »).
+    const cj = colonne(jalon && jalon.reste > 0 ? "Jalons" : "Jalon", !!jalon);
     // Liens du jalon et des attentes (2026-12-08) : comme dans la liste Avancement de la note (texteAvecLiens), [[Note]]
     // et [texte](adresse) deviennent des liens, sans crochets.
     if (jalon) texteAvecLiens(cj.createSpan(), jalon.jalon, f.path); else valeur(cj, "", "Aucun");
@@ -6339,11 +6374,11 @@ if (MODULE && !S.interfaceInscrite) {
       lien("Infonuagique", enLigne.filter(x => !["onedrive", "teams"].includes(serviceEnLigne(x))));
       lien("Things", fm.taches);
       lien("Zotero", fm.zotero);
-      // GitHub : la propriété code, puis les répertoires de la liste Documents (2026-12-16), sans doublon (casse, « .git » et
-      // barre oblique finale ignorés). Un seul répertoire : le lien l'ouvre; plusieurs : le menu (menuLiens).
-      const memeDepot = a => texte(a).toLowerCase().replace(/\/+$/, "").replace(/\.git$/, "").replace(/^http:/, "https:").replace("//www.", "//");
-      lien("GitHub", [...code.filter(x => serviceEnLigne(x) === "github"), ...(S.depots.get(f.path) || [])]
-        .filter((x, i, l) => l.findIndex(y => memeDepot(y) === memeDepot(x)) === i));
+      // GitHub : la propriété code, puis repertoires_github (2026-12-18), puis les répertoires encore dans la liste Documents
+      // (2026-12-16; ils passent dans repertoires_github), sans doublon (casse, « .git » et barre oblique finale ignorés).
+      // Un seul répertoire : le lien l'ouvre; plusieurs : le menu (menuLiens).
+      lien("GitHub", [...code.filter(x => serviceEnLigne(x) === "github"), ...liste(fm[PROP_REPERTOIRES]).map(texte).filter(Boolean),
+        ...(S.depots.get(f.path) || [])].filter((x, i, l) => l.findIndex(y => memeRepertoire(y) === memeRepertoire(x)) === i));
       lien("Code", code.filter(x => serviceEnLigne(x) !== "github"));
     }
     const acts = bas.createDiv({ cls: "portulan-tdb-actions" });
@@ -8547,6 +8582,8 @@ if (MODULE && !S.interfaceInscrite) {
       return avecDocuments(t, [...docs, ...ajouts]);
     });
     else if (ajouts.length) await app.vault.process(f, t => ajouts.reduce((x, a) => avecDocument(x, a, !notePartagee(f)), t));
+    // Un répertoire GitHub ajouté ici va dans repertoires_github (2026-12-18).
+    if (S.repertoiresGitHub) await S.repertoiresGitHub(f).catch(e => console.warn("Portulan, répertoires GitHub", e));
   };
   // Retirer un document depuis le clic droit (2026-12-07, option A) : tout de suite; l'avis offre Annuler, qui le remet à sa
   // place. Un document est reconnu par sa clé (clesDocuments : titre, adresse et rang parmi les identiques, 2026-12-14).
@@ -9314,10 +9351,15 @@ if (MODULE && !S.interfaceInscrite) {
     finally { enCoursOneDrive.delete(f.path); }
   };
   S.refs.push([app.workspace, app.workspace.on("file-open", f => {
-    if (estProjetActif(f)) S.documentsOneDrive(f).catch(e => console.warn("Portulan, documents OneDrive", e));
+    if (!estProjetActif(f)) return;
+    S.repertoiresGitHub(f).catch(e => console.warn("Portulan, répertoires GitHub", e));
+    S.documentsOneDrive(f).catch(e => console.warn("Portulan, documents OneDrive", e));
   })]);
   app.workspace.onLayoutReady(() => setTimeout(async () => {
-    for (const f of app.vault.getMarkdownFiles().filter(estProjetActif)) await S.documentsOneDrive(f).catch(e => console.warn("Portulan, documents OneDrive", e));
+    for (const f of app.vault.getMarkdownFiles().filter(estProjetActif)) {
+      await S.repertoiresGitHub(f).catch(e => console.warn("Portulan, répertoires GitHub", e));   // 2026-12-18
+      await S.documentsOneDrive(f).catch(e => console.warn("Portulan, documents OneDrive", e));
+    }
   }, 20000));
   // Menu d'un document (2026-12-07, option A) : au clic droit d'une ligne du bloc Documents. Ouvrir (comme le clic), Ouvrir
   // sur le Web (seulement si le clic ouvre une application : document OneDrive synchronisé, lien Teams), Copier l'adresse;
