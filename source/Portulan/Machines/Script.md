@@ -6077,8 +6077,9 @@ if (MODULE && !S.interfaceInscrite) {
   // État (projet, idée) et Évaluation (ressource) (2026-12-06) : un clic ouvre le menu de leurs valeurs, celui des menus des
   // propriétés (window.__portulanModifierUne, script « Démarrage — modifier une propriété »).
   // Jalons : le prochain jalon du tableau Avancement (premier sans ✓) et le nombre des suivants (+2), dont la liste est
-  // dans la section Avancement de la note; « Aucun » sans jalon à venir. Attente : les attentes du prochain jalon
-  // (propriété attentes), une par ligne; masquée s'il n'y en a pas. Aucune bulle (2026-12-08) : le Tooltip de Primer est
+  // dans la section Avancement de la note; « Aucun » sans jalon à venir. Attente : la première attente du prochain jalon
+  // (propriété attentes) et le nombre des suivantes (+3), comme les jalons (2026-12-18; avant : une par ligne); masquée
+  // s'il n'y en a pas. Aucune bulle (2026-12-08) : le Tooltip de Primer est
   // réservé aux éléments interactifs, et Primer préfère un contenu toujours visible; les valeurs longues vont à la ligne. État, Échéance et Priorité sont toujours là (« Aucune » en gris). Le panneau des
   // propriétés est masqué (classe portulan-tdb-actif, github-primer.css); Propriétés l'affiche jusqu'à l'ouverture d'une
   // autre note dans l'onglet. Les jalons, lus dans le texte, sont gardés par note (S.jalons) : le tableau se redessine
@@ -6342,7 +6343,7 @@ if (MODULE && !S.interfaceInscrite) {
     else menuAvancement(cj, "Jalons");
     if (jalon) plus(cj, jalon.reste);
     const attentes = liste(fm.attentes).map(texte).filter(Boolean);
-    if (attentes.length) { const ca = colonne(attentes.length > 1 ? "Attentes" : "Attente", true); for (const a of attentes) texteAvecLiens(ca.createDiv(), a, f.path);
+    if (attentes.length) { const ca = colonne(attentes.length > 1 ? "Attentes" : "Attente", true); texteAvecLiens(ca.createSpan(), attentes[0], f.path); plus(ca, attentes.length - 1);
       menuAvancement(ca, attentes.length > 1 ? "Attentes" : "Attente"); }
     app.vault.cachedRead(f).then(t => {
       const d = resumeJalons(t), g = depotsDocuments(t);
