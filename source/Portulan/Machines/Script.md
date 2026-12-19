@@ -2024,8 +2024,8 @@ const DEPOT_PORTULAN = "bibudem/portulan";
 // cle-publique » sur chaque Mac. Une clé perdue se retire, et une nouvelle s'ajoute, dans une version installée par
 // l'installateur. Liste vide : aucune version ne s'installe depuis Obsidian.
 const CLES_SIGNATURE = [
-  { nom: "principale (Mac mini)", cle: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEYUW7ZacXIhlc6px5S2biXlCNP79Wj3Cyeo4kqzgnfEwHtPBdKm2ZPw+9vSn3xQBHgwZWfo8gTMRmc2h1YSEEQg==" },   // 2026-12-06
-  { nom: "secours (MacBook)", cle: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEzqdsxdPbnr0obADnD7esustsNzjjn9HQ1DlEElwYOe90LVo/Ic29wJFAeAWY772a3gqcSXXW4OOGBghpn9DmGA==" },   // 2026-12-06
+  // Clé « principale (Mac mini) » retirée le 2026-12-19 : Mac mini effacé le 2026-12-16 et devenu serveur.
+  { nom: "principale (MacBook)", cle: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEzqdsxdPbnr0obADnD7esustsNzjjn9HQ1DlEElwYOe90LVo/Ic29wJFAeAWY772a3gqcSXXW4OOGBghpn9DmGA==" },   // 2026-12-06
 ];
 const signatureValide = (donnees, signature) => CLES_SIGNATURE.find(c => {
   try {

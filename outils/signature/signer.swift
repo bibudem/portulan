@@ -2,8 +2,8 @@
 //
 // La clé privée est créée dans la Secure Enclave du Mac et n'en sort jamais (CryptoKit, SecureEnclave.P256.Signing).
 // Le fichier de la clé ne contient qu'une forme chiffrée, utilisable seulement par la Secure Enclave de ce Mac : copié
-// ailleurs, il ne sert à rien. Clé principale sur le Mac mini, clé de secours sur le deuxième Mac; les deux clés
-// publiques sont inscrites dans source/Portulan/Machines/Script.md (CLES_SIGNATURE).
+// ailleurs, il ne sert à rien. Clé principale sur le MacBook (clé du Mac mini retirée le
+// 2026-12-19, Mac mini effacé); la clé publique est inscrite dans source/Portulan/Machines/Script.md (CLES_SIGNATURE).
 //
 // Usage, dans le dossier outils :
 //   swift signature/signer.swift creer-cle          crée la clé de ce Mac et affiche sa clé publique
