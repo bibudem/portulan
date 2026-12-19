@@ -3,7 +3,11 @@ Les changements de Portulan, de la version la plus récente à la plus ancienne.
 ```portulan
 mise à jour
 ```
-> [!version]+ 2026.12.28 (2026-12-18)
+> [!version]+ 2026.12.29 (2026-12-18)
+> - **Documents** : un répertoire GitHub ne paraît plus dans la liste. Il passe dans la propriété `repertoires_github`, et le lien **GitHub** du tableau de bord l'ouvre.
+> - **Tableau de bord** : les demandeurs, les participants et les autres listes paraissent une valeur par ligne. Sans jalon à venir, la colonne « Jalon » reste étroite, et la colonne « Attente » prend la place restante.
+
+> [!version]- 2026.12.28 (2026-12-18)
 > - **Explorateur de fichiers** : un dossier numéroté qui contient une nouvelle note garde son nom sur une ligne, suivi du point bleu. Son nom passait à la ligne à chaque lettre.
 
 > [!version]- 2026.12.27 (2026-12-18)
